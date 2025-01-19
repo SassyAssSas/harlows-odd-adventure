@@ -20,13 +20,14 @@ namespace Violoncello.Bluename {
         private Vector2 facingDirection;
 
         public event Action<Player, InteractableObject> OnHitInteractableObject;
+        public event Action<Player, RoomExit> OnHitRoomExitObject;
 
         protected override void Awake() {
             base.Awake();
 
             input = new();
             input.Player.Z.started += OnInteractStarted;
-
+            
             _animator = GetComponent<Animator>();
 
             Routine.Run(MoveRoutine);
@@ -45,6 +46,17 @@ namespace Violoncello.Bluename {
 
         public void DisableInput() {
             input.Disable();
+        }
+
+        public void OnTriggerEnter2D(Collider2D collision) {
+            if (collision.gameObject.layer == Layers.TriggerLayer) {
+                if (collision.gameObject.TryGetComponent(out RoomExit trigger)) {
+                    OnHitRoomExitObject?.Invoke(this, trigger);
+                }
+                else {
+                    throw new MissingComponentException("GameObject on trigger layer is missing the RoomExit component.");
+                }
+            }
         }
 
         public void OnInteractStarted(InputAction.CallbackContext context) {

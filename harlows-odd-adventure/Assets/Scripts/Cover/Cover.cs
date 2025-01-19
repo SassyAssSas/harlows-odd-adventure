@@ -37,6 +37,24 @@ namespace Violoncello.Bluename {
             Routine.Run(EaseAlpha(cts.Token, 1, 0, timeSeconds));
         }
 
+        public IEnumerator<Routine> ShowRoutine(float timeSeconds) {
+            cts?.Cancel();
+            cts?.Dispose();
+
+            cts = new();
+
+            yield return Routine.WaitForSubroutine(EaseAlpha(cts.Token, 0, 1, timeSeconds));
+        }
+
+        public IEnumerator<Routine> HideRoutine(float timeSeconds) {
+            cts?.Cancel();
+            cts?.Dispose();
+
+            cts = new();
+
+            yield return Routine.WaitForSubroutine(EaseAlpha(cts.Token, 1, 0, timeSeconds));
+        }
+
         private IEnumerator<Routine> EaseAlpha(CancellationToken cancellationToken, float startAlpha, float targetAlpha, float timeSeconds) {
             if (timeSeconds == 0) {
                 _canvasGroup.alpha = targetAlpha;

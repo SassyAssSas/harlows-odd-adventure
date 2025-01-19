@@ -9,6 +9,9 @@ namespace Violoncello.Bluename {
         private Player _player;
 
         [SerializeField]
+        private CameraBehaviour _camera;
+
+        [SerializeField]
         private TextBox _textBox;
 
         [SerializeField]
@@ -22,10 +25,12 @@ namespace Violoncello.Bluename {
 
         private void Awake() {
             _player.OnHitInteractableObject += OnPlayerHitInteraction;
+            _player.OnHitRoomExitObject += OnPlayerHitTrigger;
         }
 
         private void OnDestroy() {
             _player.OnHitInteractableObject -= OnPlayerHitInteraction;
+            _player.OnHitRoomExitObject -= OnPlayerHitTrigger;
         }
 
         private void Start() {
@@ -53,6 +58,10 @@ namespace Violoncello.Bluename {
             Routine.Run(InteractionRoutine(interactableObject.Dialogue));
         }
 
+        private void OnPlayerHitTrigger(Player sender, RoomExit exit) {
+            Routine.Run(RoomExitRoutine(exit));
+        }
+
         private IEnumerator<Routine> InteractionRoutine(Dialogue dialogue) {
             _player.DisableInput();
             _musicPlayer.EaseToDialogueVolume();
@@ -62,6 +71,22 @@ namespace Violoncello.Bluename {
             _player.EnableInput();
 
             _musicPlayer.EaseToDefaultVolume();
+        }
+
+        private IEnumerator<Routine> RoomExitRoutine(RoomExit exit) {
+            _player.DisableInput();
+
+            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.25f));
+
+            exit.TargetRoom.SetActive(true);
+            exit.OwnRoom.SetActive(false);
+
+            _player.Position = exit.GetPlayerTargetPosition();
+            _camera.SetPosition(exit.GetCameraTargetPosition());
+
+            _player.EnableInput();
+
+            yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.25f));
         }
     }
 }
