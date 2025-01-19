@@ -95,20 +95,17 @@ namespace Violoncello.Bluename {
                     animationDirection = previousAnimationDirection;
                 }
 
-                var isRunning = input.Player.X.inProgress;
-
                 if (animationDirection != previousAnimationDirection || movementDirection != previousMovementDirection) {
                     if (movementDirection == Vector2.zero) {
                         _animator.Play($"Idle{GetDirectionName(animationDirection)}");
                     }
                     else {
-                        _animator.speed = isRunning ? 1.6f : 1;
-
                         _animator.Play($"Walk{GetDirectionName(animationDirection)}");
                     }
                 }
 
-                var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
+                _animator.speed = input.Player.X.inProgress ? 1.6f : 1;
+                var movementSpeed = input.Player.X.inProgress ? _runningSpeed : _walkingSpeed;
 
                 PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
 
