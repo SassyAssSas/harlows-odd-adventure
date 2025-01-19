@@ -8,7 +8,10 @@ namespace Violoncello.Bluename {
     [RequireComponent(typeof(Animator))]
     public class Player : PixelPerfectMonobehaviour {
         [SerializeField, Min(0)]
-        private float _movementSpeed;
+        private float _walkingSpeed = 3;
+
+        [SerializeField, Min(0)]
+        private float _runningSpeed = 6;
 
         private InputService input;
 
@@ -92,16 +95,22 @@ namespace Violoncello.Bluename {
                     animationDirection = previousAnimationDirection;
                 }
 
+                var isRunning = input.Player.X.inProgress;
+
                 if (animationDirection != previousAnimationDirection || movementDirection != previousMovementDirection) {
                     if (movementDirection == Vector2.zero) {
                         _animator.Play($"Idle{GetDirectionName(animationDirection)}");
                     }
                     else {
+                        _animator.speed = isRunning ? 1.6f : 1;
+
                         _animator.Play($"Walk{GetDirectionName(animationDirection)}");
                     }
                 }
 
-                PixelPerfectMove(Time.deltaTime * _movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
+                var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
+
+                PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
 
                 previousAnimationDirection = animationDirection;
                 previousMovementDirection = movementDirection;
