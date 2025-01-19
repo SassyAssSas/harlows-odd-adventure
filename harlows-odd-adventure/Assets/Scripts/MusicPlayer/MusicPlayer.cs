@@ -16,7 +16,7 @@ namespace Violoncello.Bluename {
         private float _dialogueVolume;
 
         [SerializeField, Min(0)]
-        private float _easeTimeSeconds;
+        private float _easeSpeed;
 
         private AudioSource _audioSource;
 
@@ -43,40 +43,66 @@ namespace Violoncello.Bluename {
             _audioSource.Pause();
         }
 
+        public void SetVolume(float value) {
+            _audioSource.volume = value;
+        }
+
+        public void EaseToDeaf() {
+            CancelAndReinitializeCancellationTokenSource();
+
+            Routine.Run(EaseVolumeRoutine(cts.Token, 0f));
+        }
+
         public void EaseToDialogueVolume() {
-            cts?.Cancel();
-            cts?.Dispose();
+            CancelAndReinitializeCancellationTokenSource();
 
-            cts = new();
-
-            Routine.Run(EaseVolumeRoutine(cts.Token, _defaultVolume, _dialogueVolume));
+            Routine.Run(EaseVolumeRoutine(cts.Token, _dialogueVolume));
         }
 
         public void EaseToDefaultVolume() {
-            cts?.Cancel();
-            cts?.Dispose();
+            CancelAndReinitializeCancellationTokenSource();
 
-            cts = new();
-
-            Routine.Run(EaseVolumeRoutine(cts.Token, _dialogueVolume, _defaultVolume));
+            Routine.Run(EaseVolumeRoutine(cts.Token, _defaultVolume));
         }
 
-        private IEnumerator<Routine> EaseVolumeRoutine(CancellationToken cancellationToken, float startVolume, float targetVolume) {
-            if (_easeTimeSeconds == 0) {
-                _audioSource.volume = _defaultVolume;
+        public IEnumerator<Routine> EaseToDialogueVolumeRoutine() {
+            CancelAndReinitializeCancellationTokenSource();
+
+            yield return Routine.WaitForSubroutine(EaseVolumeRoutine(cts.Token, _dialogueVolume));
+        }
+
+        public IEnumerator<Routine> EaseToDefaultVolumeRoutine() {
+            CancelAndReinitializeCancellationTokenSource();
+
+            yield return Routine.WaitForSubroutine(EaseVolumeRoutine(cts.Token, _defaultVolume));
+        }
+
+        private IEnumerator<Routine> EaseVolumeRoutine(CancellationToken cancellationToken, float targetVolume) {
+            if (_easeSpeed == 0) {
+                _audioSource.volume = targetVolume;
 
                 yield break;
             }
 
-            var elapsedTime = 0f;
+            while (!cancellationToken.IsCancellationRequested && _audioSource.volume != targetVolume) {
+                var delta = Time.deltaTime * _easeSpeed;
 
-            while (!cancellationToken.IsCancellationRequested && elapsedTime <= 1f) {
-                elapsedTime += Time.deltaTime / _easeTimeSeconds;
-
-                _audioSource.volume = Mathf.Lerp(startVolume, targetVolume, elapsedTime);
+                if (_audioSource.volume < targetVolume) {
+                    _audioSource.volume = Mathf.Min(_audioSource.volume + delta, targetVolume);
+                }
+                else {
+                    _audioSource.volume = Mathf.Max(_audioSource.volume - delta, targetVolume);
+                }
 
                 yield return Routine.NextFrame();
             }
+        }
+
+        private void CancelAndReinitializeCancellationTokenSource() {
+            cts?.Cancel();
+            cts?.Dispose();
+
+            cts = new();
         }
     }
 }

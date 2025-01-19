@@ -47,5 +47,11 @@ TagManager:
   - name: Characters
     uniqueID: 2034228587
     locked: 0
+  - name: Foreground
+    uniqueID: 3242937521
+    locked: 0
+  - name: UI
+    uniqueID: 3646591705
+    locked: 0
   m_RenderingLayers:
   - Default

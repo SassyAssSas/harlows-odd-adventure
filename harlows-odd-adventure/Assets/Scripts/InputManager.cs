@@ -15,6 +15,9 @@ namespace Violoncello.Bluename {
         private MusicPlayer _musicPlayer;
 
         [SerializeField]
+        private Cover _cover;
+
+        [SerializeField]
         private Dialogue _testDialogue;
 
         private void Awake() {
@@ -25,10 +28,23 @@ namespace Violoncello.Bluename {
             _player.OnHitInteractableObject -= OnPlayerHitInteraction;
         }
 
-        private IEnumerator Start() {
+        private void Start() {
+            Routine.Run(StartRoutine);
+        }
+
+        private IEnumerator<Routine> StartRoutine() {
+            yield return Routine.WaitForSeconds(0.2f);
+
+            _cover.Hide(1.5f);
+
+            _musicPlayer.SetVolume(0f);
             _musicPlayer.Play();
 
-            yield return new WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(0.5f);
+
+            yield return Routine.WaitForSubroutine(_musicPlayer.EaseToDefaultVolumeRoutine());
+
+            yield return Routine.WaitForSeconds(0.75f);
 
             Routine.Run(InteractionRoutine(_testDialogue));
         }
@@ -41,9 +57,10 @@ namespace Violoncello.Bluename {
             _player.DisableInput();
             _musicPlayer.EaseToDialogueVolume();
 
-            yield return new Routine(_textBox.PlayDialogue(dialogue));
+            yield return Routine.WaitForSubroutine(_textBox.PlayDialogue(dialogue));
 
             _player.EnableInput();
+
             _musicPlayer.EaseToDefaultVolume();
         }
     }
