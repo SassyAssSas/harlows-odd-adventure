@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d0d1eb61b3ab64b82ede936a86cf6d, type: 3}
+  m_Name: Audio Service Config
+  m_EditorClassIdentifier: 
+  _masterVolume: 1
+  _samplesAmount: 512
+  _cacheAudioT: 1
+  _audioTCacheLifetimeFrames: 1
+  _cacheBands: 1
+  _bandsCacheLifetimeFrames: 1
+  _cacheSmoothedBands: 1
+  _smoothedBandsCacheLifetimeFrames: 1
+  _soundsGroups:
+  - {fileID: 11400000, guid: ee4a166e4219e0e4ea91053da41eeefb, type: 2}
+  - {fileID: 11400000, guid: d98cb1619aebd7845a091c13cffe3d59, type: 2}
+  - {fileID: 11400000, guid: 2f5608b6ff03e3d43b900e68038be9d4, type: 2}
