@@ -12,16 +12,13 @@ namespace Violoncello.Bluename {
         private Player _player;
 
         [SerializeField]
-        private GameObject _soul;
+        private RectTransform _soul;
 
         [SerializeField]
         private GameObject _encounterMark;
 
         [SerializeField]
         private CameraBehaviour _mainCamera;
-
-        [SerializeField]
-        private CameraBehaviour _encounterCamera;
 
         [SerializeField]
         private TextBox _textBox;
@@ -33,7 +30,13 @@ namespace Violoncello.Bluename {
         private Cover _cover;
 
         [SerializeField]
+        private Cover _encounterCover;
+
+        [SerializeField]
         private Dialogue _testDialogue;
+
+        [SerializeField]
+        private EncounterManager _encounterRunner;
 
         private CancellationTokenSource cts;
 
@@ -81,7 +84,7 @@ namespace Violoncello.Bluename {
 
             while (!cancellationToken.IsCancellationRequested) {
                 encounterPoints = 0f;
-                nextEncounterPointsThreshold = Random.Range(8, 12);
+                nextEncounterPointsThreshold = Random.Range(3, 5);
 
                 while (encounterPoints < nextEncounterPointsThreshold) {
                     if (_player.IsMoving) {
@@ -90,14 +93,65 @@ namespace Violoncello.Bluename {
                             : Time.deltaTime;
                     }
 
-               //     Debug.Log(encounterPoints);
-
                     yield return Routine.NextFrame();
                 }
 
                 _player.DisableInput();
 
+                _audioPlayer.Pause("music", "here-we-are");
 
+                _encounterMark.SetActive(true);
+                _audioPlayer.PlayOneShot("sfx", "encounter");
+
+                yield return Routine.WaitForSeconds(0.5f);
+
+                _encounterCover.Show(0f);
+                _encounterMark.SetActive(false);
+
+                _soul.transform.position = _player.Position;
+
+                for (int i = 0; i < 3; i++) {
+                    _soul.gameObject.SetActive(false);
+
+                    yield return Routine.WaitForSeconds(0.05f);
+
+                    _soul.gameObject.SetActive(true);
+                    _audioPlayer.PlayOneShot("sfx", "vine-boom");
+
+                    yield return Routine.WaitForSeconds(0.05f);
+                }
+
+                _player.gameObject.SetActive(false);
+                
+                _audioPlayer.PlayOneShot("sfx", "window-scare");
+
+                var soulMovementElapsedTime = 0f;
+                var soulStartPosition = _soul.anchoredPosition;
+
+                while (soulMovementElapsedTime < 1f) {
+                    soulMovementElapsedTime = Mathf.Clamp01(soulMovementElapsedTime + Time.deltaTime * 2);
+
+                    _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-136.5f, -106.3f), soulMovementElapsedTime);
+
+                    yield return Routine.NextFrame();
+                }
+
+                yield return Routine.WaitForSeconds(0.1f);
+
+                _mainCamera.enabled = false;
+
+                yield return Routine.WaitForSubroutine(_encounterRunner.StartEncounterRoutine(Difficulty.Ruins));
+
+                _mainCamera.enabled = true;
+
+                _soul.gameObject.SetActive(false);
+                _player.gameObject.SetActive(true);
+
+                _encounterCover.Hide(0f);
+
+                _audioPlayer.Resume("music", "here-we-are");
+
+                _player.EnableInput();
 
                 yield return Routine.NextFrame();
             }
