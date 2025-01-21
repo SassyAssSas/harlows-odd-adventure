@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: vine-boom
   _auidoClip: {fileID: 8300000, guid: 20c7bc30fc78b5849b96240ff26d8fe4, type: 3}
-  _volume: 1
+  _volume: 0.65

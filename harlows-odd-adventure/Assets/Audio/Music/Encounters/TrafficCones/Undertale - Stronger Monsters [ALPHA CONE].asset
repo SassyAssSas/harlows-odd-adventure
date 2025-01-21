@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
   m_Name: 'Undertale - Stronger Monsters [ALPHA CONE]'
   m_EditorClassIdentifier: 
-  _name: battle-alpha
-  _auidoClip: {fileID: 8300000, guid: 7b1da54939c0099449345f4bce0d9c52, type: 3}
+  _name: encounter-alpha
+  _auidoClip: {fileID: 8300000, guid: 38e3fd6348d73ff4791930aa28a26832, type: 3}
   _volume: 1

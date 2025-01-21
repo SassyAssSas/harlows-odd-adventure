@@ -16,3 +16,5 @@ MonoBehaviour:
   _volume: 1
   _sounds:
   - {fileID: 11400000, guid: 854bcdfb2fa5dac47b44105662375f98, type: 2}
+  - {fileID: 11400000, guid: 2e386785bfa409f409536538a9872db4, type: 2}
+  - {fileID: 11400000, guid: e49d328e18deb02418cb4854c3b62442, type: 2}

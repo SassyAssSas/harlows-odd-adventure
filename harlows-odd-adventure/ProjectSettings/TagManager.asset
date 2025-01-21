@@ -47,6 +47,12 @@ TagManager:
   - name: Characters
     uniqueID: 2034228587
     locked: 0
+  - name: Encounter Cover
+    uniqueID: 2339402581
+    locked: 0
+  - name: Player
+    uniqueID: 3643484257
+    locked: 0
   - name: Foreground
     uniqueID: 3242937521
     locked: 0
