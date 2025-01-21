@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5e2c3aa89f1173b4a8f088cd4b5c27ce
+guid: 2f08f4d1512960640a1f914145352149
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -336436019531651472
-    second: DONTFORGET_lFFVUKlNBO_0
+      213: -3859251792551187290
+    second: DONTFORGET_P3i5MKB4x0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DONTFORGET_lFFVUKlNBO_0
+      name: DONTFORGET_P3i5MKB4x0_0
       rect:
         serializedVersion: 2
         x: 0
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0766b26093db45bf0800000000000000
-      internalID: -336436019531651472
+      spriteID: 6ac623e11fe217ac0800000000000000
+      internalID: -3859251792551187290
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DONTFORGET_lFFVUKlNBO_0: -336436019531651472
+      DONTFORGET_P3i5MKB4x0_0: -3859251792551187290
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
