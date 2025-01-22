@@ -49,6 +49,10 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private SecondaryButton _bottomRightSecondaryButton;
 
+        [Header("Prefabs")]
+        [SerializeField]
+        private Enemy _enemyPrefab;
+
         public bool IsRunningEncounter { get; private set; }
 
         private CancellationTokenSource cts;
@@ -103,8 +107,17 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Play("music", "encounter-alpha");
 
-            var enemiesAmount = Random.Range(0, 4);
-            
+            var enemiesAmount = Random.Range(3, 4);
+            var enemies = new List<Enemy>();
+
+            var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * 2, 2.875f);
+
+            for (int i = 0; i < enemiesAmount; i++) {
+                var position = leftEnemyPosition + new Vector3(i * 4f, 0f);
+
+                enemies.Add(Instantiate(_enemyPrefab, position, new Quaternion()));
+            }
+
             input.Enable();
 
             var selectedMainButtonIdContainer = new HeapContainer<int>();
@@ -123,9 +136,12 @@ namespace Violoncello.Bluename {
 
                 secondaryButtons[selectedSecondaryButtonIdContainer.Value.x, selectedSecondaryButtonIdContainer.Value.y].SetSelected(false);
 
+                // Restarting if action was cancelled
                 if (!selectSecondaryButtonSuccess.Value) {
                     continue;
                 }
+
+
 
                 yield return Routine.NextFrame();
             }
