@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.Windows;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Violoncello.Bluename {
     public class EncounterManager : MonoBehaviour {
@@ -82,9 +83,9 @@ namespace Violoncello.Bluename {
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
                 yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken,
-                                                                                           topLeft: null, topRight: "[TEXT]",
+                                                                                           topLeft: "[TEXT]", topRight: "[TEXT]",
                                                                                            middleLeft: "[TEXT]", middleRight: null,
-                                                                                           bottomLeft: "[TEXT]", bottomRight: null));
+                                                                                           bottomLeft: null, bottomRight: null));
                 
                 // Restarting if action was cancelled
                 if (!confirmedTextboxButtonSelection.Value) {

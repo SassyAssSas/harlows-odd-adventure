@@ -59,6 +59,8 @@ namespace Violoncello.Bluename {
             var currentButtonId = selectedId.Value;
             var previousButtonId = currentButtonId;
 
+            _soul.gameObject.SetActive(true);
+
             _soul.anchoredPosition = buttons[currentButtonId].RectTransform.anchoredPosition + SoulOffset;
             buttons[currentButtonId].SetSelected(true);
 
@@ -96,6 +98,8 @@ namespace Violoncello.Bluename {
 
                 previousButtonId = currentButtonId;
             }
+
+            _soul.gameObject.SetActive(false);
 
             input.Disable();
 
