@@ -15,6 +15,9 @@ namespace Violoncello.Bluename {
         private RectTransform _soul;
 
         [SerializeField]
+        private CanvasGroup _soulMeme;
+
+        [SerializeField]
         private GameObject _encounterMark;
 
         [SerializeField]
@@ -125,13 +128,16 @@ namespace Violoncello.Bluename {
                 
                 _audioPlayer.PlayOneShot("sfx", "window-scare");
 
-                var soulMovementElapsedTime = 0f;
+                _soulMeme.alpha = 1f;
+
+                var soulAnimationElapsedTime = 0f;
                 var soulStartPosition = _soul.anchoredPosition;
 
-                while (soulMovementElapsedTime < 1f) {
-                    soulMovementElapsedTime = Mathf.Clamp01(soulMovementElapsedTime + Time.deltaTime * 2);
+                while (soulAnimationElapsedTime < 1f) {
+                    soulAnimationElapsedTime = Mathf.Clamp01(soulAnimationElapsedTime + Time.deltaTime * 2);
 
-                    _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-136.5f, -106.3f), soulMovementElapsedTime);
+                    _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-136.5f, -106.3f), soulAnimationElapsedTime);
+                    _soulMeme.alpha = Mathf.Lerp(1f, 0f, soulAnimationElapsedTime);
 
                     yield return Routine.NextFrame();
                 }

@@ -1,10 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace Violoncello.Routines.Tests
-{
-    internal class HeapContainer<T> {
+namespace Violoncello.Routines {
+    public class HeapContainer<T> {
         public T Value { get; set; }
 
         public HeapContainer() {
