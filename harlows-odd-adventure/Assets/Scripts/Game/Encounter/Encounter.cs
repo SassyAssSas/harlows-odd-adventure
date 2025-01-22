@@ -1,0 +1,27 @@
+using System;
+using UnityEngine;
+
+namespace Violoncello.Bluename {
+    [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]
+    public class Encounter : ScriptableObject {
+        [field: SerializeField, TextArea]
+        public string IntroText { get; private set; }
+
+        [field: SerializeField, TextArea]
+        public string[] TextPool { get; private set; }
+
+        [field: SerializeField]
+        public EnemyPositionPair[] Enemies { get; private set; }
+
+        [Serializable]
+        public class EnemyPositionPair {
+            [field: SerializeField]
+            public Enemy Enemy { get; private set; }
+
+            [field: SerializeField]
+            public Vector2 Position { get; private set; }
+
+            public Vector3 Position3D => (Vector3)Position;
+        }
+    }
+}

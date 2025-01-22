@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3694518813945942509}
   - component: {fileID: 7704643342566251357}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: Traffic Cone Alpha
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

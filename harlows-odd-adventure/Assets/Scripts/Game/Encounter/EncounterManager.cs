@@ -36,18 +36,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private ActionButton _fleeButton;
 
-        [Header("Secondary Buttons")]
+        [Header("Textbox Buttons")]
         [SerializeField]
-        private SecondaryButton _topLeftSecondaryButton;
-
-        [SerializeField]
-        private SecondaryButton _topRightSecondaryButton;
-
-        [SerializeField]
-        private SecondaryButton _bottomLeftSecondaryButton;
-
-        [SerializeField]
-        private SecondaryButton _bottomRightSecondaryButton;
+        private TextboxButtons _textBoxButtons;
 
         [Header("Prefabs")]
         [SerializeField]
@@ -58,7 +49,7 @@ namespace Violoncello.Bluename {
         private CancellationTokenSource cts;
 
         private ActionButton[] mainButtons;
-        private SecondaryButton[,] secondaryButtons;
+        private TextboxButton[,] secondaryButtons;
 
         private InputService input;
 
@@ -71,11 +62,6 @@ namespace Violoncello.Bluename {
                 _itemButton,
                 _defendButton,
                 _fleeButton
-            };
-
-            secondaryButtons = new SecondaryButton[,] {
-                { _bottomLeftSecondaryButton, _topLeftSecondaryButton },
-                { _bottomRightSecondaryButton, _topRightSecondaryButton }
             };
         }
 
@@ -107,7 +93,7 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Play("music", "encounter-alpha");
 
-            var enemiesAmount = Random.Range(3, 4);
+            var enemiesAmount = Random.Range(1, 4);
             var enemies = new List<Enemy>();
 
             var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * 2, 2.875f);
@@ -127,21 +113,20 @@ namespace Violoncello.Bluename {
 
                 mainButtons[selectedMainButtonIdContainer.Value].SetSelected(false);
 
-                var selectedSecondaryButtonIdContainer = new HeapContainer<Vector2Int>();
-                var selectSecondaryButtonSuccess = new HeapContainer<bool>();
+                var confirmedTextboxButtonSelection = new HeapContainer<bool>();
+                var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(SelectSecondaryButtonRoutine(selectedSecondaryButtonIdContainer, selectSecondaryButtonSuccess, cancellationToken));
-
-                secondaryButtons[selectedSecondaryButtonIdContainer.Value.x, selectedSecondaryButtonIdContainer.Value.y].SetSelected(false);
-
+                yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken,
+                                                                                           topLeft: null, topRight: "TopRight",
+                                                                                           middleLeft: "MiddleLeft", middleRight: "MiddleRight",
+                                                                                           bottomLeft: "BottomLeft", bottomRight: null));
+                
                 // Restarting if action was cancelled
-                if (!selectSecondaryButtonSuccess.Value) {
+                if (!confirmedTextboxButtonSelection.Value) {
                     continue;
                 }
-
-
 
                 yield return Routine.NextFrame();
             }
@@ -197,7 +182,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
         }
-
+        /*
         private IEnumerator<Routine> SelectSecondaryButtonRoutine(HeapContainer<Vector2Int> id, HeapContainer<bool> selected, CancellationToken cancellationToken) {
             id.Value = new Vector2Int(0, 1);
             var previousId = new Vector2Int(0, 1);
@@ -209,18 +194,18 @@ namespace Violoncello.Bluename {
 
             // <Temporary>
             _topRightSecondaryButton.gameObject.SetActive(true);
-            _topLeftSecondaryButton.gameObject.SetActive(true);
+            _textBoxButtons.gameObject.SetActive(true);
             _bottomRightSecondaryButton.gameObject.SetActive(true);
             _bottomLeftSecondaryButton.gameObject.SetActive(true);
 
             _topRightSecondaryButton.SetText("[TEST]");
-            _topLeftSecondaryButton.SetText("[TEST]");
+            _textBoxButtons.SetText("[TEST]");
             _bottomRightSecondaryButton.SetText("[TEST]");
             _bottomLeftSecondaryButton.SetText("[TEST]");
             // <\Temporary>
 
-            _topLeftSecondaryButton.SetSelected(true);
-            _soul.anchoredPosition = _topLeftSecondaryButton.RectTransform.anchoredPosition + soulOffset;
+            _textBoxButtons.SetSelected(true);
+            _soul.anchoredPosition = _textBoxButtons.RectTransform.anchoredPosition + soulOffset;
 
             while (!cancellationToken.IsCancellationRequested) {
                 // Select
@@ -271,7 +256,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
         }
-
+        */
         private int GetNextButtonId(int id, int arrayLength, bool circulate) {
             if (id + 1 >= arrayLength) {
                 return circulate 

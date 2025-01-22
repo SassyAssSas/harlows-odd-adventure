@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
-  m_Name: Persona 4 - I'll face myself
+  m_Name: 'Persona 4 - I''ll face myself [QUESTION MARK CLONE]'
   m_EditorClassIdentifier: 
   _name: battle-myself
   _auidoClip: {fileID: 8300000, guid: 894e35ae398d23c469f7b030d8ab9bd7, type: 3}

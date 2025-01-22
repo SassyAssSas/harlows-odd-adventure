@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public class SecondaryButton : MonoBehaviour {
+    public class TextboxButton : MonoBehaviour {
         private TextMeshProUGUI _tmp;
 
         public string Text { get; private set; }
