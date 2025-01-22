@@ -108,6 +108,8 @@ namespace Violoncello.Bluename {
             input.Enable();
 
             while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.NextFrame();
+
                 // Confirm
                 if (input.Player.Z.WasPressedThisFrame()) {
                     confirmedSelection.Value = true;
@@ -160,8 +162,6 @@ namespace Violoncello.Bluename {
                 }
 
                 previousButtonId = currentButtonId;
-
-                yield return Routine.NextFrame();
             }
 
             // Deactivating chosen buttons

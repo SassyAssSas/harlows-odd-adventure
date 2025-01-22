@@ -22,19 +22,7 @@ namespace Violoncello.Bluename {
 
         [Header("Main Buttons")]
         [SerializeField]
-        private ActionButton _fightButton;
-
-        [SerializeField]
-        private ActionButton _skillButton;
-
-        [SerializeField]
-        private ActionButton _itemButton;
-
-        [SerializeField]
-        private ActionButton _defendButton;
-
-        [SerializeField]
-        private ActionButton _fleeButton;
+        private ActionButtons _actionButtons;
 
         [Header("Textbox Buttons")]
         [SerializeField]
@@ -47,23 +35,6 @@ namespace Violoncello.Bluename {
         public bool IsRunningEncounter { get; private set; }
 
         private CancellationTokenSource cts;
-
-        private ActionButton[] mainButtons;
-        private TextboxButton[,] secondaryButtons;
-
-        private InputService input;
-
-        private void Awake() {
-            input = new();
-
-            mainButtons = new ActionButton[] {
-                _fightButton,
-                _skillButton,
-                _itemButton,
-                _defendButton,
-                _fleeButton
-            };
-        }
 
         private void OnDestroy() {
             cts?.Cancel();
@@ -89,8 +60,6 @@ namespace Violoncello.Bluename {
 
             _cover.Hide(0.5f);
 
-            _fightButton.SetSelected(true);
-
             _audioPlayer.Play("music", "encounter-alpha");
 
             var enemiesAmount = Random.Range(1, 4);
@@ -104,24 +73,18 @@ namespace Violoncello.Bluename {
                 enemies.Add(Instantiate(_enemyPrefab, position, new Quaternion()));
             }
 
-            input.Enable();
-
             var selectedMainButtonIdContainer = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(SelectMainButtonRoutine(selectedMainButtonIdContainer, cancellationToken));
-
-                mainButtons[selectedMainButtonIdContainer.Value].SetSelected(false);
+                yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(selectedMainButtonIdContainer, cancellationToken));
 
                 var confirmedTextboxButtonSelection = new HeapContainer<bool>();
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
-                yield return Routine.NextFrame();
-
                 yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken,
-                                                                                           topLeft: null, topRight: "TopRight",
-                                                                                           middleLeft: "MiddleLeft", middleRight: "MiddleRight",
-                                                                                           bottomLeft: "BottomLeft", bottomRight: null));
+                                                                                           topLeft: null, topRight: "[TEXT]",
+                                                                                           middleLeft: "[TEXT]", middleRight: null,
+                                                                                           bottomLeft: "[TEXT]", bottomRight: null));
                 
                 // Restarting if action was cancelled
                 if (!confirmedTextboxButtonSelection.Value) {
@@ -131,8 +94,6 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
 
-            input.Disable();
-
             _audioPlayer.Stop("music", "encounter-alpha");
 
             _cover.Show(0f);
@@ -141,6 +102,7 @@ namespace Violoncello.Bluename {
             IsRunningEncounter = false;
         }
 
+        /*
         private IEnumerator<Routine> SelectMainButtonRoutine(HeapContainer<int> id, CancellationToken cancellationToken) {
             var mainButtonSoulOffset = new Vector2(-39.01f, 0f);
 
@@ -178,80 +140,6 @@ namespace Violoncello.Bluename {
                 }
 
                 previousButtonId = id.Value;
-
-                yield return Routine.NextFrame();
-            }
-        }
-        /*
-        private IEnumerator<Routine> SelectSecondaryButtonRoutine(HeapContainer<Vector2Int> id, HeapContainer<bool> selected, CancellationToken cancellationToken) {
-            id.Value = new Vector2Int(0, 1);
-            var previousId = new Vector2Int(0, 1);
-
-            var verticalLength = secondaryButtons.GetLength(0);
-            var horizontalLength = secondaryButtons.GetLength(1);
-
-            var soulOffset = new Vector2(-117f, -80f);
-
-            // <Temporary>
-            _topRightSecondaryButton.gameObject.SetActive(true);
-            _textBoxButtons.gameObject.SetActive(true);
-            _bottomRightSecondaryButton.gameObject.SetActive(true);
-            _bottomLeftSecondaryButton.gameObject.SetActive(true);
-
-            _topRightSecondaryButton.SetText("[TEST]");
-            _textBoxButtons.SetText("[TEST]");
-            _bottomRightSecondaryButton.SetText("[TEST]");
-            _bottomLeftSecondaryButton.SetText("[TEST]");
-            // <\Temporary>
-
-            _textBoxButtons.SetSelected(true);
-            _soul.anchoredPosition = _textBoxButtons.RectTransform.anchoredPosition + soulOffset;
-
-            while (!cancellationToken.IsCancellationRequested) {
-                // Select
-                if (input.Player.Z.WasPressedThisFrame()) {
-                    selected.Value = true;
-                    id.Value = id.Value;
-
-                    _audioPlayer.PlayOneShot("sfx", "menu-select");
-                    yield break;
-                }
-
-                // Cancel
-                if (input.Player.X.WasPressedThisFrame()) {
-                    selected.Value = false;
-
-                    _audioPlayer.PlayOneShot("sfx", "menu-move");
-                    yield break;
-                }
-
-                // Move
-                if (input.Player.MoveRight.WasPressedThisFrame()) {
-                    id.Value = id.Value.But(x: GetNextButtonId(id.Value.x, horizontalLength, false));
-                }
-
-                if (input.Player.MoveLeft.WasPressedThisFrame()) {
-                    id.Value = id.Value.But(x: GetPreviousButtonId(id.Value.x, horizontalLength, false));
-                }
-
-                if (input.Player.MoveUp.WasPressedThisFrame()) {
-                    id.Value = id.Value.But(y: GetNextButtonId(id.Value.y, verticalLength, false));
-                }
-
-                if (input.Player.MoveDown.WasPressedThisFrame()) {
-                    id.Value = id.Value.But(y: GetPreviousButtonId(id.Value.y, verticalLength, false));
-                }
-
-                if (id.Value != previousId) {
-                    secondaryButtons[previousId.x, previousId.y].SetSelected(false);
-                    secondaryButtons[id.Value.x, id.Value.y].SetSelected(true);
-
-                    _soul.anchoredPosition = secondaryButtons[id.Value.x, id.Value.y].RectTransform.anchoredPosition + soulOffset;
-
-                    _audioPlayer.PlayOneShot("sfx", "menu-move");
-                }
-
-                previousId = id.Value;
 
                 yield return Routine.NextFrame();
             }
