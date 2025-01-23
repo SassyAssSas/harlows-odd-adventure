@@ -14,8 +14,8 @@ namespace Violoncello.Bluename {
 
         public TextboxPage(string tl = null, string tr = null, string ml = null, string mr = null, string bl = null, string br = null) {
             buttons = new string[Width, Height] {
-                { bl, ml, tl },
-                { br, mr, tr }
+                { tl, ml, bl },
+                { tr, mr, br }
             };
         }
 

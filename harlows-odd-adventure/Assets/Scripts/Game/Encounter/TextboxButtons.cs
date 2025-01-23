@@ -54,8 +54,8 @@ namespace Violoncello.Bluename {
             input = new();
 
             buttons = new TextboxButton[Width, Height] {
-                { _bottomLeftButton, _middleLeftButton, _topLeftButton },
-                { _bottomRightButton, _middleRightButton, _topRightButton}
+                { _topLeftButton, _middleLeftButton, _bottomLeftButton },
+                { _topRightButton, _middleRightButton, _bottomRightButton }
             };
         }
 
@@ -63,9 +63,7 @@ namespace Violoncello.Bluename {
             input.Disable();
             input.Dispose();
         }
-
-
-
+        
         public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, CancellationToken cancellationToken, PageMode pageMode, params TextboxPage[] pages) {
             PageDisplay pageDisplay = pageMode switch {
                 PageMode.Horizontal => _horizontalPageDisplay,
@@ -87,7 +85,7 @@ namespace Violoncello.Bluename {
             var currentButtonId = new Vector2Int();
 
             // Selecting the first selected button. Prioritizing left side
-            for (int y = Height - 1; y > 0; y--) {
+            for (int y = 0; y < Height; y++) {
                 var selected = false;
 
                 for (int x = 0; x < Width; x++) {
@@ -146,29 +144,83 @@ namespace Violoncello.Bluename {
 
                 // Move
                 if (input.Player.MoveRight.WasPressedThisFrame()) {
-                    var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, true);
+                    switch (pageMode) {
+                        case PageMode.Horizontal: {
+                            var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, true);
 
-                    currentButtonId = result.buttonId;
-                    currentPageId = result.pageId;
+                            currentButtonId = result.buttonId;
+                            currentPageId = result.pageId;
+                            break;
+                        }
+                        case PageMode.Vertical: {
+                            var buttonId = GetHorizontalMovementId(pages[currentPageId], currentButtonId, true);
+
+                            currentButtonId = buttonId;
+                            break;
+                        }
+                        default:
+                            throw new System.NotImplementedException();
+                    }    
                 }
 
                 if (input.Player.MoveLeft.WasPressedThisFrame()) {
-                    var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, false);
+                    switch (pageMode) {
+                        case PageMode.Horizontal: {
+                            var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, false);
 
-                    currentButtonId = result.buttonId;
-                    currentPageId = result.pageId;
+                            currentButtonId = result.buttonId;
+                            currentPageId = result.pageId;
+                            break;
+                        }
+                        case PageMode.Vertical: {
+                            var buttonId = GetHorizontalMovementId(pages[currentPageId], currentButtonId, false);
+
+                            currentButtonId = buttonId;
+                            break;
+                        }
+                        default:
+                            throw new System.NotImplementedException();
+                    }
                 }
 
                 if (input.Player.MoveUp.WasPressedThisFrame()) {
-                    var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, true);
+                    switch (pageMode) {
+                        case PageMode.Horizontal: {
+                            var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, true);
 
-                    currentButtonId = targetId;
+                            currentButtonId = targetId;
+                            break;
+                        }
+                        case PageMode.Vertical: {
+                            var result = GetVerticalMovementId(pages, currentButtonId, currentPageId, true);
+                            
+                            currentButtonId = result.buttonId;
+                            currentPageId = result.pageId;
+                            break;
+                        }
+                        default:
+                            throw new System.NotImplementedException();
+                    }
                 }
 
                 if (input.Player.MoveDown.WasPressedThisFrame()) {
-                    var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, false);
+                    switch (pageMode) {
+                        case PageMode.Horizontal: {
+                            var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, false);
 
-                    currentButtonId = targetId;
+                            currentButtonId = targetId;
+                            break;
+                        }
+                        case PageMode.Vertical: {
+                            var result = GetVerticalMovementId(pages, currentButtonId, currentPageId, false);
+
+                            currentButtonId = result.buttonId;
+                            currentPageId = result.pageId;
+                            break;
+                        }
+                        default:
+                            throw new System.NotImplementedException();
+                    }
                 }
 
                 if (currentButtonId != previousButtonId) {
@@ -219,7 +271,7 @@ namespace Violoncello.Bluename {
             var direction = moveRight ? Vector2Int.right : Vector2Int.left;
             var targetPosition = currentButtonId.But(x: currentButtonId.x + Width * currentPageId) + direction;
 
-            var targetPageId = (targetPosition.x + 1 + ((targetPosition.x + 1) % 2)) / 2 - 1;
+            var targetPageId = Mathf.FloorToInt((float)targetPosition.x / Width);
             var targetButtonId = targetPosition.But(x: targetPosition.x % Width);
 
             if (targetPageId < 0 || targetPageId == pages.Length) {
@@ -257,8 +309,75 @@ namespace Violoncello.Bluename {
             return (targetButtonId, targetPageId);
         }
 
+        private Vector2Int GetHorizontalMovementId(TextboxPage page, Vector2Int currentButtonId, bool moveRight) {
+            var direction = moveRight ? Vector2Int.right : Vector2Int.left;
+            var targetId = currentButtonId + direction;
+
+            if (targetId.x < 0 || targetId.x == Width) { // Out of bounds
+                targetId = currentButtonId;
+            }
+            else if (page[targetId.x, targetId.y] == null) { // Missing button
+                var options = new List<int>(2);
+
+                for (int y = Height - 1; y > 0; y--) {
+                    if (page[targetId.x, y] != null) {
+                        options.Add(y);
+                    }
+                }
+                if (options.Count > 0) {
+                    var shortestDistance = float.PositiveInfinity;
+                    var closestOption = 0;
+
+                    foreach (var option in options) {
+                        var distance = Mathf.Abs(currentButtonId.y - option);
+
+                        if (distance < shortestDistance) {
+                            closestOption = option;
+                        }
+                    }
+
+                    targetId.y = closestOption;
+                }
+                else {
+                    targetId = currentButtonId;
+                }
+            }
+            return targetId;
+        }
+
+        private (Vector2Int buttonId, int pageId) GetVerticalMovementId(TextboxPage[] pages, Vector2Int currentButtonId, int currentPageId, bool moveUp) {
+            var direction = moveUp ? Vector2Int.down : Vector2Int.up;// Inverted since upper buttons have lower indexes
+            var targetPosition = currentButtonId.But(y: currentButtonId.y + Height * currentPageId) + direction;
+
+            var targetPageId = Mathf.FloorToInt((float)targetPosition.y / Height);
+            var targetButtonId = targetPosition.But(y: targetPosition.y % Height);
+
+            if (targetPageId < 0 || targetPageId == pages.Length) {
+                targetPageId = currentPageId;
+                targetButtonId = currentButtonId;
+            }
+            else if (pages[targetPageId][targetButtonId.x, targetButtonId.y] == null) { // Missing button
+                var selectedNewTarget = false;
+
+                for (int x = 0; x < Width; x++) {
+                    if (pages[targetPageId][x, targetButtonId.y] != null) {
+                        targetButtonId.x = x;
+                        selectedNewTarget = true;
+
+                        break;
+                    }
+                }
+
+                if (!selectedNewTarget) {
+                    targetButtonId = currentButtonId;
+                }
+            }
+
+            return (targetButtonId, targetPageId);
+        }
+
         private Vector2Int GetVerticalMovementId(TextboxPage page, Vector2Int currentButtonId, bool moveUp) {
-            var direction = moveUp ? Vector2Int.up : Vector2Int.down;
+            var direction = moveUp ? Vector2Int.down : Vector2Int.up; // Inverted since upper buttons have lower indexes
             var targetId = currentButtonId + direction;
 
             if (targetId.y < 0 || targetId.y == Height) { // Out of bounds

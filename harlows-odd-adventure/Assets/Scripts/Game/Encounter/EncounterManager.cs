@@ -87,8 +87,10 @@ namespace Violoncello.Bluename {
                         // Fight
                         var page = new TextboxPage();
 
-                        for (int y = enemiesAmount - 1; y >= 0; y--) {
-                            page[0, y] = $"Traffic Cone ALPHA {(char)('A' + (enemiesAmount - 1 - y))}";
+                        for (int y = 0; y < enemiesAmount; y++) {
+                            var suffix = (char)('A' + y);
+
+                            page[0, y] = $"Traffic Cone ALPHA {suffix}";
                         }
 
                         yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Vertical, page, page));
@@ -102,9 +104,9 @@ namespace Violoncello.Bluename {
 
                     case 2: { // Item
                         var page = new TextboxPage(
-                            "Item", "Item",
-                            "Item", "Item",
-                            "Item", "Item"
+                            "TL", "TR",
+                            "ML", "MR",
+                            "BL", "BR"
                         );
 
                         yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Horizontal, page, page, page));
