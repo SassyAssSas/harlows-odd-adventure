@@ -63,7 +63,7 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Play("music", "encounter-alpha");
 
-            var enemiesAmount = Random.Range(1, 4);
+            var enemiesAmount = Random.Range(3, 4);
             var enemies = new List<Enemy>();
 
             var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * 2, 2.875f);
@@ -82,48 +82,50 @@ namespace Violoncello.Bluename {
                 var confirmedTextboxButtonSelection = new HeapContainer<bool>();
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
-                var pages = new TextboxPage[] {
-                    new(
-                        "[TEXT]", "[TEXT]",
-                        "[TEXT]", "[TEXT]",
-                        "[TEXT]", "[TEXT]"
-                    ),
-                    new(
-                        "[TEXT]", "[TEXT]",
-                        "[TEXT]", null,
-                        null, null
-                    ),
-                };
-
-                yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, pages));
-
                 switch (selectedActionButtonIdContainer) {
-                    case 0: // Fight
+                    case 0: {
+                        // Fight
+                        var page = new TextboxPage();
+
+                        for (int y = enemiesAmount - 1; y >= 0; y--) {
+                            page[0, y] = $"Traffic Cone ALPHA {(char)('A' + (enemiesAmount - 1 - y))}";
+                        }
+
+                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Vertical, page, page));
                         
                         break;
-
+                    }
+                        
                     case 1: // Skill
 
                         break;
 
-                    case 2: // Item
+                    case 2: { // Item
+                        var page = new TextboxPage(
+                            "Item", "Item",
+                            "Item", "Item",
+                            "Item", "Item"
+                        );
+
+                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Horizontal, page, page, page));
 
                         break;
+                    }
 
                     case 3: // Defend
 
                         break;
 
-                    case 4: // Flee
+                    case 4: {
+                        // Flee
+                        var page = new TextboxPage(
+                            "Flee"
+                        );
+
+                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Horizontal, page));
 
                         break;
-                }
-
-                
-                
-                // Restarting if action was cancelled
-                if (!confirmedTextboxButtonSelection.Value) {
-                    continue;
+                    }
                 }
 
                 yield return Routine.NextFrame();
@@ -135,69 +137,6 @@ namespace Violoncello.Bluename {
 
             _camera.enabled = false;
             IsRunningEncounter = false;
-        }
-
-        /*
-        private IEnumerator<Routine> SelectMainButtonRoutine(HeapContainer<int> id, CancellationToken cancellationToken) {
-            var mainButtonSoulOffset = new Vector2(-39.01f, 0f);
-
-            var previousButtonId = id.Value;
-
-            _soul.anchoredPosition = mainButtons[id.Value].RectTransform.anchoredPosition + mainButtonSoulOffset;
-            mainButtons[id.Value].SetSelected(true);
-
-            while (!cancellationToken.IsCancellationRequested) {
-                // Select
-                if (input.Player.Z.WasPressedThisFrame()) {
-                    id.Value = id.Value;
-
-                    _audioPlayer.PlayOneShot("sfx", "menu-select");
-                    yield break;
-                }
-
-                // Move
-                if (input.Player.MoveRight.WasPressedThisFrame()) {
-                    id.Value = GetNextButtonId(id.Value, mainButtons.Length, true);
-                }
-
-                if (input.Player.MoveLeft.WasPressedThisFrame()) {
-                    id.Value = GetPreviousButtonId(id.Value, mainButtons.Length, true);
-                }
-
-                // If player pressed both buttons - nothing will happen
-                if (id.Value != previousButtonId) {
-                    mainButtons[previousButtonId].SetSelected(false);
-                    mainButtons[id.Value].SetSelected(true);
-
-                    _soul.anchoredPosition = mainButtons[id.Value].RectTransform.anchoredPosition + mainButtonSoulOffset;
-
-                    _audioPlayer.PlayOneShot("sfx", "menu-move");
-                }
-
-                previousButtonId = id.Value;
-
-                yield return Routine.NextFrame();
-            }
-        }
-        */
-        private int GetNextButtonId(int id, int arrayLength, bool circulate) {
-            if (id + 1 >= arrayLength) {
-                return circulate 
-                    ? 0
-                    : arrayLength - 1;
-            }
-
-            return id + 1;
-        }
-
-        private int GetPreviousButtonId(int id, int arrayLength, bool circulate) {
-            if (id - 1 < 0) {
-                return circulate
-                    ? arrayLength - 1
-                    : 0;
-            }
-
-            return id - 1;
         }
     }
 }

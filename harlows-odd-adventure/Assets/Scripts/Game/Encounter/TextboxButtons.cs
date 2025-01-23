@@ -36,14 +36,17 @@ namespace Violoncello.Bluename {
         private RectTransform _soul;
 
         [SerializeField]
-        private TextMeshProUGUI _pageDisplay;
+        private HorizontalPageDisplay _horizontalPageDisplay;
+
+        [SerializeField]
+        private VerticalPageDisplay _verticalPageDisplay;
 
         private TextboxButton[,] buttons;
 
         private const int Width = 2;
         private const int Height = 3;
 
-        private static readonly Vector2 SoulOffset = new Vector2(-117f, 0f);
+        private static readonly Vector2 SoulOffset = new Vector2(8f, 0f);
 
         private InputService input;
 
@@ -63,10 +66,19 @@ namespace Violoncello.Bluename {
 
 
 
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, CancellationToken cancellationToken, params TextboxPage[] pages) {
+        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, CancellationToken cancellationToken, PageMode pageMode, params TextboxPage[] pages) {
+            PageDisplay pageDisplay = pageMode switch {
+                PageMode.Horizontal => _horizontalPageDisplay,
+                PageMode.Vertical => _verticalPageDisplay,
+
+                _ => throw new System.NotImplementedException($"Unhandled case: {pageMode}")
+            };
+        
             if (pages.Length > 1) {
-                _pageDisplay.text = $"Pages {1}/{pages.Length}";
-                _pageDisplay.gameObject.SetActive(true);
+                pageDisplay.gameObject.SetActive(true);
+                pageDisplay.SetDotsAmount(pages.Length - 1);
+
+                pageDisplay.SelectDot(0);
             }
 
             Assert.IsTrue(IsAnyNotNull(pages), "You didn't select any buttons for this action.");
@@ -166,7 +178,7 @@ namespace Violoncello.Bluename {
                     _soul.anchoredPosition = buttons[currentButtonId.x, currentButtonId.y].RectTransform.anchoredPosition + SoulOffset;
 
                     if (currentPageId != previousPageId) {
-                        _pageDisplay.text = $"Pages {currentPageId + 1}/{pages.Length}";
+                        pageDisplay.SelectDot(currentPageId);
 
                         for (int y = 0; y < Height; y++) {
                             for (int x = 0; x < Width; x++) {
@@ -200,6 +212,7 @@ namespace Violoncello.Bluename {
             buttons[currentButtonId.x, currentButtonId.y].SetSelected(false);
 
             _soul.gameObject.SetActive(false);
+            pageDisplay.gameObject.SetActive(false);
         }
 
         private (Vector2Int buttonId, int pageId) GetHorizontalMovementId(TextboxPage[] pages, Vector2Int currentButtonId, int currentPageId, bool moveRight) {
