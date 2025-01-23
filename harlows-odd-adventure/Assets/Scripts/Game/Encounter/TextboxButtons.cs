@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Threading;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Assertions;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
@@ -33,6 +35,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private RectTransform _soul;
 
+        [SerializeField]
+        private TextMeshProUGUI _pageDisplay;
+
         private TextboxButton[,] buttons;
 
         private const int Width = 2;
@@ -56,19 +61,17 @@ namespace Violoncello.Bluename {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> SelectButtonRoutine(
-            HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, CancellationToken cancellationToken,
-            string topLeft = null, string topRight = null,
-            string middleLeft = null, string middleRight = null,
-            string bottomLeft = null, string bottomRight = null
-        ) {
-            var chosenButtons = new string[Width, Height] {
-                { bottomLeft, middleLeft, topLeft },
-                { bottomRight, middleRight, topRight }
-            };
 
-            Assert.IsTrue(IsAnyNotNull(chosenButtons), "You didn't select any buttons for this action.");
 
+        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, CancellationToken cancellationToken, params TextboxPage[] pages) {
+            if (pages.Length > 1) {
+                _pageDisplay.text = $"Pages {1}/{pages.Length}";
+                _pageDisplay.gameObject.SetActive(true);
+            }
+
+            Assert.IsTrue(IsAnyNotNull(pages), "You didn't select any buttons for this action.");
+
+            var currentPageId = 0;
             var currentButtonId = new Vector2Int();
 
             // Selecting the first selected button. Prioritizing left side
@@ -76,9 +79,10 @@ namespace Violoncello.Bluename {
                 var selected = false;
 
                 for (int x = 0; x < Width; x++) {
-                    if (chosenButtons[x, y] != null) {
+                    if (pages[0][x, y] != null) {
                         currentButtonId = new Vector2Int(x, y);
                         selected = true;
+
                         break;
                     }
                 }
@@ -88,14 +92,15 @@ namespace Violoncello.Bluename {
                 }
             }
 
+            var previousPageId = currentPageId;
             var previousButtonId = currentButtonId;
 
             // Activating chosen buttons
             for (int y = 0; y < Height; y++) {
                 for (int x = 0; x < Width; x++) {
-                    if (chosenButtons[x, y] != null) {
+                    if (pages[0][x, y] != null) {
                         buttons[x, y].gameObject.SetActive(true);
-                        buttons[x, y].SetText(chosenButtons[x, y]);
+                        buttons[x, y].SetText(pages[0][x, y]);
                     }
                 }
             }
@@ -129,25 +134,27 @@ namespace Violoncello.Bluename {
 
                 // Move
                 if (input.Player.MoveRight.WasPressedThisFrame()) {
-                    var targetId = GetHorizontalMovementId(currentButtonId, chosenButtons, true); ;
+                    var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, true);
 
-                    currentButtonId = targetId;
+                    currentButtonId = result.buttonId;
+                    currentPageId = result.pageId;
                 }
 
                 if (input.Player.MoveLeft.WasPressedThisFrame()) {
-                    var targetId = GetHorizontalMovementId(currentButtonId, chosenButtons, false);
+                    var result = GetHorizontalMovementId(pages, currentButtonId, currentPageId, false);
 
-                    currentButtonId = targetId;
+                    currentButtonId = result.buttonId;
+                    currentPageId = result.pageId;
                 }
 
                 if (input.Player.MoveUp.WasPressedThisFrame()) {
-                    var targetId = GetVerticalMovementId(currentButtonId, chosenButtons, true);
+                    var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, true);
 
                     currentButtonId = targetId;
                 }
 
                 if (input.Player.MoveDown.WasPressedThisFrame()) {
-                    var targetId = GetVerticalMovementId(currentButtonId, chosenButtons, false);
+                    var targetId = GetVerticalMovementId(pages[currentPageId], currentButtonId, false);
 
                     currentButtonId = targetId;
                 }
@@ -158,16 +165,33 @@ namespace Violoncello.Bluename {
 
                     _soul.anchoredPosition = buttons[currentButtonId.x, currentButtonId.y].RectTransform.anchoredPosition + SoulOffset;
 
+                    if (currentPageId != previousPageId) {
+                        _pageDisplay.text = $"Pages {currentPageId + 1}/{pages.Length}";
+
+                        for (int y = 0; y < Height; y++) {
+                            for (int x = 0; x < Width; x++) {
+                                if (pages[currentPageId][x, y] != null) {
+                                    buttons[x, y].gameObject.SetActive(true);
+                                    buttons[x, y].SetText(pages[currentPageId][x, y]);
+                                }
+                                else {
+                                    buttons[x, y].gameObject.SetActive(false);
+                                }
+                            }
+                        }
+                    }
+
                     _audioPlayer.PlayOneShot("sfx", "menu-move");
                 }
 
                 previousButtonId = currentButtonId;
+                previousPageId = currentPageId;
             }
 
             // Deactivating chosen buttons
             for (int y = 0; y < Height; y++) {
                 for (int x = 0; x < Width; x++) {
-                    if (chosenButtons[x, y] != null) {
+                    if (pages[currentPageId][x, y] != null) {
                         buttons[x, y].gameObject.SetActive(false);
                     }
                 }
@@ -178,18 +202,22 @@ namespace Violoncello.Bluename {
             _soul.gameObject.SetActive(false);
         }
 
-        private Vector2Int GetHorizontalMovementId(Vector2Int currentButtonId, string[,] chosenButtons, bool moveRight) {
+        private (Vector2Int buttonId, int pageId) GetHorizontalMovementId(TextboxPage[] pages, Vector2Int currentButtonId, int currentPageId, bool moveRight) {
             var direction = moveRight ? Vector2Int.right : Vector2Int.left;
-            var targetId = currentButtonId + direction;
+            var targetPosition = currentButtonId.But(x: currentButtonId.x + Width * currentPageId) + direction;
 
-            if (targetId.x < 0 || targetId.x == Width) { // Out of bounds
-                targetId = currentButtonId;
+            var targetPageId = (targetPosition.x + 1 + ((targetPosition.x + 1) % 2)) / 2 - 1;
+            var targetButtonId = targetPosition.But(x: targetPosition.x % Width);
+
+            if (targetPageId < 0 || targetPageId == pages.Length) {
+                targetPageId = currentPageId;
+                targetButtonId = currentButtonId;
             }
-            else if (chosenButtons[targetId.x, targetId.y] == null) { // Missing button
+            else if (pages[targetPageId][targetButtonId.x, targetButtonId.y] == null) { // Disabled button
                 var options = new List<int>(2);
 
                 for (int y = Height - 1; y > 0; y--) {
-                    if (chosenButtons[targetId.x, y] != null) {
+                    if (pages[targetPageId][targetButtonId.x, y] != null) {
                         options.Add(y);
                     }
                 }
@@ -206,28 +234,28 @@ namespace Violoncello.Bluename {
                         }
                     }
 
-                    targetId.y = closestOption;
+                    targetButtonId.y = closestOption;
                 }
                 else {
-                    targetId = currentButtonId;
+                    targetButtonId = currentButtonId;
                 }
             }
 
-            return targetId;
+            return (targetButtonId, targetPageId);
         }
 
-        private Vector2Int GetVerticalMovementId(Vector2Int currentButtonId, string[,] chosenButtons, bool moveUp) {
+        private Vector2Int GetVerticalMovementId(TextboxPage page, Vector2Int currentButtonId, bool moveUp) {
             var direction = moveUp ? Vector2Int.up : Vector2Int.down;
             var targetId = currentButtonId + direction;
 
             if (targetId.y < 0 || targetId.y == Height) { // Out of bounds
                 targetId = currentButtonId;
             }
-            else if (chosenButtons[targetId.x, targetId.y] == null) { // Missing button
+            else if (page[targetId.x, targetId.y] == null) { // Missing button
                 var selectedNewTarget = false;
 
                 for (int x = 0; x < Width; x++) {
-                    if (chosenButtons[x, targetId.y] != null) {
+                    if (page[x, targetId.y] != null) {
                         targetId.x = x;
                         selectedNewTarget = true;
 
@@ -243,14 +271,24 @@ namespace Violoncello.Bluename {
             return targetId;
         }
 
-        private bool IsAnyNotNull(string[,] items) {
-            foreach (var item in items) {
-                if (item != null) {
-                    return true;
+        private bool IsAnyNotNull(TextboxPage[] pages) {
+            foreach (var page in pages) {
+                var pageHasButtons = false;
+
+                foreach (var button in page) {
+                    if (button != null) {
+                        pageHasButtons = true;
+
+                        break;
+                    }
+                }
+
+                if (!pageHasButtons) {
+                    return false;
                 }
             }
 
-            return false;
+            return true;
         }
     }
 }

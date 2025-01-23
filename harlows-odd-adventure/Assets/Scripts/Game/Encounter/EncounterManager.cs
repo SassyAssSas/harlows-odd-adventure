@@ -74,18 +74,52 @@ namespace Violoncello.Bluename {
                 enemies.Add(Instantiate(_enemyPrefab, position, new Quaternion()));
             }
 
-            var selectedMainButtonIdContainer = new HeapContainer<int>();
+            var selectedActionButtonIdContainer = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(selectedMainButtonIdContainer, cancellationToken));
+                yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(selectedActionButtonIdContainer, cancellationToken));
 
                 var confirmedTextboxButtonSelection = new HeapContainer<bool>();
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
-                yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken,
-                                                                                           topLeft: "[TEXT]", topRight: "[TEXT]",
-                                                                                           middleLeft: "[TEXT]", middleRight: null,
-                                                                                           bottomLeft: null, bottomRight: null));
+                var pages = new TextboxPage[] {
+                    new(
+                        "[TEXT]", "[TEXT]",
+                        "[TEXT]", "[TEXT]",
+                        "[TEXT]", "[TEXT]"
+                    ),
+                    new(
+                        "[TEXT]", "[TEXT]",
+                        "[TEXT]", null,
+                        null, null
+                    ),
+                };
+
+                yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, pages));
+
+                switch (selectedActionButtonIdContainer) {
+                    case 0: // Fight
+                        
+                        break;
+
+                    case 1: // Skill
+
+                        break;
+
+                    case 2: // Item
+
+                        break;
+
+                    case 3: // Defend
+
+                        break;
+
+                    case 4: // Flee
+
+                        break;
+                }
+
+                
                 
                 // Restarting if action was cancelled
                 if (!confirmedTextboxButtonSelection.Value) {
