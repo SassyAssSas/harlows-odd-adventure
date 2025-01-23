@@ -1,11 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Windows;
-using Violoncello.Extensions;
 using Violoncello.Routines;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Violoncello.Bluename {
     public class EncounterManager : MonoBehaviour {
@@ -25,9 +21,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private ActionButtons _actionButtons;
 
-        [Header("Textbox Buttons")]
+        [Header("Textbox")]
         [SerializeField]
-        private TextboxButtons _textBoxButtons;
+        private Textbox _textbox;
 
         [Header("Prefabs")]
         [SerializeField]
@@ -61,15 +57,17 @@ namespace Violoncello.Bluename {
 
             _cover.Hide(0.5f);
 
-            _audioPlayer.Play("music", "encounter-alpha");
+            _audioPlayer.Play("mus-battle-alpha-cone");
 
-            var enemiesAmount = Random.Range(3, 4);
+            var enemiesAmount = Random.Range(1, 4);
             var enemies = new List<Enemy>();
 
-            var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * 2, 2.875f);
+            var horizontalDistance = 2f;
+
+            var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * horizontalDistance / 2, 2.875f);
 
             for (int i = 0; i < enemiesAmount; i++) {
-                var position = leftEnemyPosition + new Vector3(i * 4f, 0f);
+                var position = leftEnemyPosition + new Vector3(i * horizontalDistance, 0f);
 
                 enemies.Add(Instantiate(_enemyPrefab, position, new Quaternion()));
             }
@@ -84,16 +82,20 @@ namespace Violoncello.Bluename {
 
                 switch (selectedActionButtonIdContainer) {
                     case 0: {
-                        // Fight
-                        var page = new TextboxPage();
+                        var pagesAmount = Mathf.CeilToInt(enemiesAmount / 3f);
+                        var pages = new TextboxPage[pagesAmount];
 
-                        for (int y = 0; y < enemiesAmount; y++) {
-                            var suffix = (char)('A' + y);
+                        for (int i = 0; i < enemiesAmount; i++) {
+                            var pageId = Mathf.FloorToInt(i / 3f);
+                            var buttonY = i % 3;
 
-                            page[0, y] = $"Traffic Cone ALPHA {suffix}";
+                            var suffix = (char)('A' + i);
+
+                            pages[pageId] ??= new();
+                            pages[pageId][0, buttonY] = $"Traffic Cone ALPHA {suffix}";
                         }
 
-                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Vertical, page, page));
+                        yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Vertical, cancellationToken, pages));
                         
                         break;
                     }
@@ -109,7 +111,7 @@ namespace Violoncello.Bluename {
                             "BL", "BR"
                         );
 
-                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Horizontal, page, page, page));
+                        yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Horizontal, cancellationToken, page, page, page));
 
                         break;
                     }
@@ -124,7 +126,7 @@ namespace Violoncello.Bluename {
                             "Flee"
                         );
 
-                        yield return Routine.WaitForSubroutine(_textBoxButtons.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, cancellationToken, PageMode.Horizontal, page));
+                        yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Horizontal, cancellationToken, page));
 
                         break;
                     }
@@ -133,7 +135,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
 
-            _audioPlayer.Stop("music", "encounter-alpha");
+            _audioPlayer.Stop("mus-battle-alpha-cone");
 
             _cover.Show(0f);
 

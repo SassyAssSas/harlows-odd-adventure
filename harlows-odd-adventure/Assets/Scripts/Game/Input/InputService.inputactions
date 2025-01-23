@@ -127,6 +127,28 @@
                 },
                 {
                     "name": "",
+                    "id": "b10b92b9-f717-4bdd-81a5-66cc45d6eb7f",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Z",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "36738cd7-9812-41a2-9f19-32b9b2e5e5a3",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Z",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "860856e9-d85f-4c05-aa5f-48dafd24e3f2",
                     "path": "<Keyboard>/x",
                     "interactions": "",

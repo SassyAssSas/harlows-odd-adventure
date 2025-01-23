@@ -1,10 +1,7 @@
 using UnityEngine;
-using System.Collections;
 using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
-using Zenject;
-using Violoncello.Services;
 
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {
@@ -24,7 +21,7 @@ namespace Violoncello.Bluename {
         private CameraBehaviour _mainCamera;
 
         [SerializeField]
-        private TextBox _textBox;
+        private Textbox _textBox;
 
         [SerializeField]
         private AudioPlayer _audioPlayer;
@@ -68,13 +65,13 @@ namespace Violoncello.Bluename {
 
             _cover.Hide(1.5f);
 
-            _audioPlayer.SetSoundVolume("music", "here-we-are", 0f);
+            _audioPlayer.SetSoundVolume("mus-location-main", 0f);
 
             yield return Routine.WaitForSeconds(0.5f);
 
-            _audioPlayer.Play("music", "here-we-are");
+            _audioPlayer.Play("mus-location-main");
 
-            yield return Routine.WaitForSubroutine(_audioPlayer.EaseSoundVolumeToDefaultRoutine("music", "here-we-are"));
+            yield return Routine.WaitForSubroutine(_audioPlayer.EaseSoundVolumeToDefaultRoutine("mus-location-main"));
 
             yield return Routine.WaitForSeconds(0.75f);
 
@@ -87,7 +84,7 @@ namespace Violoncello.Bluename {
 
             while (!cancellationToken.IsCancellationRequested) {
                 encounterPoints = 0f;
-                nextEncounterPointsThreshold = Random.Range(3, 5);
+                nextEncounterPointsThreshold = Random.Range(10, 12);
 
                 while (encounterPoints < nextEncounterPointsThreshold) {
                     if (_player.IsMoving) {
@@ -101,10 +98,10 @@ namespace Violoncello.Bluename {
 
                 _player.DisableInput();
 
-                _audioPlayer.Pause("music", "here-we-are");
+                _audioPlayer.Pause("mus-location-main");
 
                 _encounterMark.SetActive(true);
-                _audioPlayer.PlayOneShot("sfx", "encounter");
+                _audioPlayer.PlayOneShot("sfx-encounter");
 
                 yield return Routine.WaitForSeconds(0.5f);
 
@@ -116,17 +113,17 @@ namespace Violoncello.Bluename {
                 for (int i = 0; i < 3; i++) {
                     _soul.gameObject.SetActive(false);
 
-                    yield return Routine.WaitForSeconds(0.05f);
+                    yield return Routine.WaitForSeconds(0.075f);
 
                     _soul.gameObject.SetActive(true);
-                    _audioPlayer.PlayOneShot("sfx", "vine-boom");
+                    _audioPlayer.PlayOneShot("sfx-vine-boom");
 
                     yield return Routine.WaitForSeconds(0.05f);
                 }
 
                 _player.gameObject.SetActive(false);
                 
-                _audioPlayer.PlayOneShot("sfx", "window-scare");
+                _audioPlayer.PlayOneShot("sfx-window-scare");
 
                 _soulMeme.alpha = 1f;
 
@@ -136,7 +133,7 @@ namespace Violoncello.Bluename {
                 while (soulAnimationElapsedTime < 1f) {
                     soulAnimationElapsedTime = Mathf.Clamp01(soulAnimationElapsedTime + Time.deltaTime * 2);
 
-                    _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-136.5f, -106.3f), soulAnimationElapsedTime);
+                    _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-273.01f, -212.6f), soulAnimationElapsedTime);
                     _soulMeme.alpha = Mathf.Lerp(1f, 0f, soulAnimationElapsedTime);
 
                     yield return Routine.NextFrame();
@@ -155,7 +152,7 @@ namespace Violoncello.Bluename {
 
                 _encounterCover.Hide(0f);
 
-                _audioPlayer.Resume("music", "here-we-are");
+                _audioPlayer.Resume("mus-location-main");
 
                 _player.EnableInput();
 
@@ -173,13 +170,17 @@ namespace Violoncello.Bluename {
 
         private IEnumerator<Routine> InteractionRoutine(Dialogue dialogue) {
             _player.DisableInput();
-            _audioPlayer.EaseSoundVolumeToDialogue("music", "here-we-are");
+            _audioPlayer.EaseSoundVolumeToDialogue("mus-location-main");
+
+            _textBox.Show();
 
             yield return Routine.WaitForSubroutine(_textBox.PlayDialogue(dialogue));
 
+            _textBox.Hide();
+
             _player.EnableInput();
 
-            _audioPlayer.EaseSoundVolumeToDefault("music", "here-we-are");
+            _audioPlayer.EaseSoundVolumeToDefault("mus-location-main");
         }
 
         private IEnumerator<Routine> RoomExitRoutine(RoomExit exit) {

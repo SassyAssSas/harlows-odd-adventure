@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.Windows;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
@@ -73,7 +72,7 @@ namespace Violoncello.Bluename {
                 if (input.Player.Z.WasPressedThisFrame()) {
                     selectedId.Value = currentButtonId;
 
-                    _audioPlayer.PlayOneShot("sfx", "menu-select");
+                    _audioPlayer.PlayOneShot("sfx-menu-select");
 
                     break;
                 }
@@ -93,7 +92,7 @@ namespace Violoncello.Bluename {
 
                     _soul.anchoredPosition = buttons[currentButtonId].RectTransform.anchoredPosition + SoulOffset;
 
-                    _audioPlayer.PlayOneShot("sfx", "menu-move");
+                    _audioPlayer.PlayOneShot("sfx-menu-move");
                 }
 
                 previousButtonId = currentButtonId;

@@ -2,29 +2,22 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
-using Violoncello.Services.Generic;
 
-namespace Violoncello.Services.Generic {
+namespace Violoncello.Bluename {
     public class Sound {
         public string Name => _soundConfig.Name;
         public float Volume => _soundConfig.Volume;
 
-        public string GroupName => _soundGroupConfig.Name;
-
         public SoundConfig SoundConfig => _soundConfig;
         private readonly SoundConfig _soundConfig;
-
-        public SoundsGroupConfig SoundGroupConfig => _soundGroupConfig;
-        private readonly SoundsGroupConfig _soundGroupConfig;
 
         public AudioSource AudioSource => _audioSource;
         private readonly AudioSource _audioSource;
 
         private CancellationTokenSource cts;
 
-        public Sound(SoundConfig soundConfig, SoundsGroupConfig soundsGroupConfig, AudioSource audioSource) {
+        public Sound(SoundConfig soundConfig, AudioSource audioSource) {
             _soundConfig = soundConfig;
-            _soundGroupConfig = soundsGroupConfig;
             _audioSource = audioSource;
         }
 

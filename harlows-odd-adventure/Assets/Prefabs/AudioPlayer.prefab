@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1118304881830615021
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8366860814592694365}
+  - component: {fileID: 8497880943685672670}
+  - component: {fileID: 6021252346615942919}
+  m_Layer: 0
+  m_Name: AudioPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &8366860814592694365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118304881830615021}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8497880943685672670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118304881830615021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e363d56f6ad961146aa7900edfaa83f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundConfigs:
+  - {fileID: 11400000, guid: 18610ba83747c1b40a839914ced35bac, type: 2}
+  - {fileID: 11400000, guid: 9fac716c3c28bdd47a9e5ade8e76c5ac, type: 2}
+  - {fileID: 11400000, guid: 86e231c16a8f4c449bdc6443c1289d75, type: 2}
+  - {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
+  - {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
+  - {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
+  - {fileID: 11400000, guid: 2e386785bfa409f409536538a9872db4, type: 2}
+  - {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+  - {fileID: 11400000, guid: d337b4a5778e69f4b9de9f0b058317c0, type: 2}
+  - {fileID: 11400000, guid: d8ceb4ad758b664459b0effd099dabea, type: 2}
+  - {fileID: 11400000, guid: 854bcdfb2fa5dac47b44105662375f98, type: 2}
+  - {fileID: 11400000, guid: e49d328e18deb02418cb4854c3b62442, type: 2}
+  - {fileID: 11400000, guid: b68a5d412a853cd4a9e465931885e9dc, type: 2}
+  - {fileID: 11400000, guid: 1cdc2f99a2836874c8010a6b5a2c0b6d, type: 2}
+  - {fileID: 11400000, guid: 52fb18a43e5578d45aa71b497e5d357c, type: 2}
+  - {fileID: 11400000, guid: 66be08f2fa9d7aa42afb7216755831c4, type: 2}
+  - {fileID: 11400000, guid: 240555a47021cd841b13ef2736cd1b28, type: 2}
+  - {fileID: 11400000, guid: 1cb073b3d72885c408e334cb73efb6bb, type: 2}
+  - {fileID: 11400000, guid: 623f68ecd02541647814c814c36d23e9, type: 2}
+  _defaultVolume: 0.25
+  _dialogueVolume: 0.1
+  _easeSpeed: 0.35
+--- !u!81 &6021252346615942919
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118304881830615021}
+  m_Enabled: 1
