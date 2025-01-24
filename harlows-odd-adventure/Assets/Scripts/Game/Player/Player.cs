@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Violoncello.Routines;
@@ -13,27 +14,33 @@ namespace Violoncello.Bluename {
         [SerializeField, Min(0)]
         private float _runningSpeed = 6;
 
-        public bool IsMoving { get; set; }
-        public bool IsRunning { get; set; }
-
+        public bool IsMoving { get; private set; }
+        public bool IsRunning { get; private set; }
+        public Vector2 FacingDirection { get; private set; }
+        public Vector2 MovementDirection { get; private set; }
+        public float MovementSpeed { get; private set; }
+        
         private InputService input;
 
         private Animator _animator;
 
-        private Vector2 facingDirection;
-
         public event Action<Player, InteractableObject> OnHitInteractableObject;
         public event Action<Player, RoomExit> OnHitRoomExitObject;
+
+        private CancellationTokenSource cts;
 
         protected override void Awake() {
             base.Awake();
 
             input = new();
             input.Player.Z.started += OnInteractStarted;
-            
+
             _animator = GetComponent<Animator>();
 
-            Routine.Run(MoveRoutine);
+            cts = new();
+
+            Routine.Run(MoveRoutine(cts.Token));
+            Routine.Run(MonitorMovement(cts.Token));
         }
 
         private void OnDestroy() {
@@ -41,6 +48,9 @@ namespace Violoncello.Bluename {
 
             input.Disable();
             input.Dispose();
+
+            cts.Cancel();
+            cts.Dispose();
         }
 
         public void EnableInput() {
@@ -63,7 +73,7 @@ namespace Violoncello.Bluename {
         }
 
         public void OnInteractStarted(InputAction.CallbackContext context) {
-            var hit = Physics2D.Raycast(transform.position, facingDirection, 0.7f, Layers.InteractableLayerMask);
+            var hit = Physics2D.Raycast(transform.position, FacingDirection, 0.7f, Layers.InteractableLayerMask);
 
             if (hit) {
                 if (hit.collider.gameObject.TryGetComponent(out InteractableObject interactableObject)) {
@@ -75,11 +85,43 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public IEnumerator<Routine> MoveRoutine() {
+        private IEnumerator<Routine> MonitorMovement(CancellationToken cancellationToken) {
+            var previousPosition = Position;
+
+            while (!cancellationToken.IsCancellationRequested) {
+                var roundDirection = Vector2.zero;
+                var delta = Position - previousPosition;
+
+                if (delta.x > 0) {
+                    roundDirection.x = 1f;
+                }
+
+                if (delta.x < 0) {
+                    roundDirection.x = -1f;
+                }
+
+                if (delta.y > 0) {
+                    roundDirection.y = 1f;
+                }
+
+                if (delta.y < 0) {
+                    roundDirection.y = -1f;
+                }
+
+                MovementDirection = roundDirection;
+                IsMoving = previousPosition != Position;
+
+                previousPosition = Position;
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> MoveRoutine(CancellationToken cancellationToken) {
             var previousMovementDirection = Vector2.zero;
             var previousAnimationDirection = Vector2.down;
 
-            while (true) { 
+            while (!cancellationToken.IsCancellationRequested) { 
                 // Replicating DFC's movement system
                 var movementDirection = Vector2.zero;
                 var animationDirection = Vector2.zero;
@@ -121,16 +163,14 @@ namespace Violoncello.Bluename {
 
                 _animator.speed = input.Player.X.inProgress ? 1.6f : 1;
                 var movementSpeed = input.Player.X.inProgress ? _runningSpeed : _walkingSpeed;
-
-                IsMoving = movementDirection != Vector2.zero;
-                IsRunning = input.Player.X.inProgress;
-
                 PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
 
                 previousAnimationDirection = animationDirection;
                 previousMovementDirection = movementDirection;
 
-                facingDirection = animationDirection;
+                FacingDirection = animationDirection;
+                MovementSpeed = movementSpeed;
+                IsRunning = input.Player.X.inProgress;
 
                 yield return Routine.NextFrame();
             }

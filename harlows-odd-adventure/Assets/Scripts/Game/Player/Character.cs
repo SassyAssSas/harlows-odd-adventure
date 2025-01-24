@@ -1,40 +1,64 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
+using UnityEngine.Windows;
 
 namespace Violoncello.Bluename {
-    public class Character {
-        public string Name { get; private set; }
-        public int Level { get; private set; }
+    [RequireComponent(typeof(Animator))]
+    public class Character : PixelPerfectMonobehaviour {
+        private Animator _animator;
 
-        public int MaxHealth { get; private set; }
-        public int Health { get; private set; }
+        private Queue<CharacterState> _states;
 
-        public int Experience { get; private set; }
+        private const float WalkingSpeed = 5f;
+        private const float RunningSpeed = 7.5f;
 
-        public void SetName(string value) {
-            if (Name.Length > 6) {
-                Debug.LogWarning("Character name can't be longer than 6 characters.");
+        private CharacterState currentState;
 
-                value = value[0..6];
-            }
+        protected override void Awake() {
+            base.Awake();
 
-            Name = value;
+            _states = new();
+            _animator = GetComponent<Animator>();
         }
 
-        public void SetLevel(int value) {
-            if (value < 1 || value > 20) {
-                Debug.LogWarning("Level must be in a range between 1 and 20 inclusively.");
-
-                value = Mathf.Clamp(value, 1, 20);
-            }
-
-            Level = value;
-
-            MaxHealth = Level == 20
-                ? 99
-                : 16 + Level * 4;
+        public void AppendState(CharacterState characterState) {
+            _states.Enqueue(characterState);
         }
 
+        public void NextState() {
+            if (_states.TryDequeue(out CharacterState state)) {
+                currentState = state;
 
+                PixelPerfectMove(state.MovementSpeed * state.DeltaTime * state.MovementDirection);
+
+                _animator.speed = state.IsRunning ? 1.6f : 1;
+                _animator.Play($"walk-{DirectionToAnimationName(state.Direction)}");
+            }
+        }
+
+        public void Idle() {
+            _animator.Play($"idle-{DirectionToAnimationName(currentState.Direction)}");
+        }
+
+        private string DirectionToAnimationName(Vector2 direction) {
+            if (direction == Vector2.up) {
+                return "up";
+            }
+
+            if (direction == Vector2.down) {
+                return "down";
+            }
+
+            if (direction == Vector2.left) {
+                return "left";
+            }
+
+            if (direction == Vector2.right) {
+                return "right";
+            }
+
+            throw new NotImplementedException(direction.ToString());
+        }
     }
 }

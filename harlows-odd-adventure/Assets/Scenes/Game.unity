@@ -256,8 +256,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -651483039
-  m_SortingLayer: 3
+  m_SortingLayerID: 2034228587
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -6007857137893288414, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -279,7 +279,7 @@ Transform:
   m_GameObject: {fileID: 30424415}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalPosition: {x: 0, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1783,6 +1783,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1191524819}
+  - {fileID: 846879936}
+  - {fileID: 375143829}
+  - {fileID: 1813313517}
   - {fileID: 30424417}
   - {fileID: 1856196322}
   - {fileID: 1156410153}
@@ -1805,6 +1808,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _audioPlayer: {fileID: 1979165252}
   _player: {fileID: 30424418}
+  _partyMembers:
+  - {fileID: 1813313518}
+  - {fileID: 375143831}
   _soul: {fileID: 338647041}
   _soulMeme: {fileID: 681780352}
   _encounterMark: {fileID: 666209997}
@@ -1897,6 +1903,7 @@ GameObject:
   - component: {fileID: 375143829}
   - component: {fileID: 375143828}
   - component: {fileID: 375143830}
+  - component: {fileID: 375143831}
   m_Layer: 0
   m_Name: Chara
   m_TagString: Untagged
@@ -1945,8 +1952,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2034228587
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 4662123735922085908, guid: a99f325f00f78234bbb477d58745272b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1967,12 +1974,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375143827}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5500001, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 367293657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &375143830
 Animator:
@@ -1996,6 +2003,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &375143831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375143827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fed35224dcc5584693e0d37ebb5beff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &393907393
 GameObject:
   m_ObjectHideFlags: 0
@@ -8275,6 +8294,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802626062}
   m_CullTransparentMesh: 1
+--- !u!1 &846879935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 846879936}
+  - component: {fileID: 846879937}
+  m_Layer: 0
+  m_Name: PlayerData
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &846879936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846879935}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 367293657}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &846879937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846879935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43d526a8bfc4c1d4282f5bd1dd856017, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &869347531
 GameObject:
   m_ObjectHideFlags: 0
@@ -12365,6 +12428,7 @@ GameObject:
   - component: {fileID: 1813313517}
   - component: {fileID: 1813313516}
   - component: {fileID: 1813313515}
+  - component: {fileID: 1813313518}
   m_Layer: 0
   m_Name: Asriel
   m_TagString: Untagged
@@ -12435,8 +12499,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2034228587
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -4091013901898243518, guid: 2157fa77cb04e044dbce92a4dea82cb1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12457,13 +12521,25 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813313514}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.4558716, y: 0.02505809, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 367293657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1813313518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813313514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fed35224dcc5584693e0d37ebb5beff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1856196321
 GameObject:
   m_ObjectHideFlags: 0
@@ -18399,5 +18475,3 @@ SceneRoots:
   - {fileID: 1795874214}
   - {fileID: 397105018}
   - {fileID: 1237391765}
-  - {fileID: 375143829}
-  - {fileID: 1813313517}
