@@ -14,9 +14,25 @@ namespace Violoncello.Bluename {
         public float TextPlaybackSpeed { get; private set; }
 
         [field: SerializeField]
-        public bool HasSound { get; private set; }
+        public SoundConfig Sound { get; private set; }
 
         [field: SerializeField]
-        public SoundConfig Sound { get; private set; }
+        public SoundMode SoundMode { get; private set; }
+
+        public bool HasSound => Sound != null;
+
+        public DialogueLine(string text, float playbackSpeed, Sprite avatar = null) {
+            Text = text;
+            TextPlaybackSpeed = playbackSpeed;
+            Avatar = avatar;
+        }
+
+        public DialogueLine(string text, float playbackSpeed, SoundMode soundMode, SoundConfig sound, Sprite avatar = null) {
+            Text = text;
+            TextPlaybackSpeed = playbackSpeed;
+            Avatar = avatar;
+            Sound = sound;
+            SoundMode = soundMode;
+        }
     }
 }

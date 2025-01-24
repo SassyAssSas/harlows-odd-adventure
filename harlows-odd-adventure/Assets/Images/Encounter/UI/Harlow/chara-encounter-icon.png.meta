@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b5c6cf1d2d62c4840a2f0c16ba84fe67
+guid: b8a60bbff5849d846a61ae895d1042c4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5312552651943781192
-    second: DONTFORGET_5XfMUckNNC_0
+      213: -6812094616399172917
+    second: Chara-encounter-icon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DONTFORGET_5XfMUckNNC_0
+      name: Chara-encounter-icon_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 320
-        height: 240
+        width: 20
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8bcd45a92850646b0800000000000000
-      internalID: -5312552651943781192
+      spriteID: bca2d25d9049671a0800000000000000
+      internalID: -6812094616399172917
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DONTFORGET_5XfMUckNNC_0: -5312552651943781192
+      Chara-encounter-icon_0: -6812094616399172917
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

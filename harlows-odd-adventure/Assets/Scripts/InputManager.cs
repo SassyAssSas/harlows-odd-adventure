@@ -5,6 +5,11 @@ using System.Threading;
 
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {
+        [Header("Services")]
+        [SerializeField]
+        private AudioPlayer _audioPlayer;
+
+        [Header("Objects")]
         [SerializeField]
         private Player _player;
 
@@ -22,9 +27,6 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private Textbox _textBox;
-
-        [SerializeField]
-        private AudioPlayer _audioPlayer;
 
         [SerializeField]
         private Cover _cover;
@@ -150,9 +152,11 @@ namespace Violoncello.Bluename {
                 _soul.gameObject.SetActive(false);
                 _player.gameObject.SetActive(true);
 
-                _encounterCover.Hide(0f);
+                _encounterCover.Hide(0.5f);
 
+                _audioPlayer.SetSoundVolume("mus-location-main", 0f);
                 _audioPlayer.Resume("mus-location-main");
+                _audioPlayer.EaseSoundVolumeToDefault("mus-location-main");
 
                 _player.EnableInput();
 

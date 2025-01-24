@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2f08f4d1512960640a1f914145352149
+guid: 2f8874ea655d0a14ca225e6baa227a8a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3859251792551187290
-    second: DONTFORGET_P3i5MKB4x0_0
+      213: 8411032171955180549
+    second: Harlow-encounter-icon_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DONTFORGET_P3i5MKB4x0_0
+      name: Harlow-encounter-icon_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 640
-        height: 480
+        width: 20
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6ac623e11fe217ac0800000000000000
-      internalID: -3859251792551187290
+      spriteID: 50455c3623df9b470800000000000000
+      internalID: 8411032171955180549
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DONTFORGET_P3i5MKB4x0_0: -3859251792551187290
+      Harlow-encounter-icon_0: 8411032171955180549
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

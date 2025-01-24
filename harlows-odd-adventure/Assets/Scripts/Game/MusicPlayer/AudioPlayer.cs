@@ -64,7 +64,6 @@ namespace Violoncello.Bluename {
 
             sound.AudioSource.UnPause();
         }
-
         public void Stop(string soundName) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 return;

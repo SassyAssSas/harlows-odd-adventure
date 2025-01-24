@@ -27,7 +27,23 @@ namespace Violoncello.Bluename {
 
         [Header("Prefabs")]
         [SerializeField]
-        private Enemy _enemyPrefab;
+        private Enemy _ruinsEnemyPrefab;
+
+        [SerializeField]
+        private Enemy _snowdinEnemyPrefab;
+
+        [SerializeField]
+        private Enemy _waterfallEnemyPrefab;
+
+        [SerializeField]
+        private Enemy _hotlandEnemyPrefab;
+
+        [SerializeField]
+        private Enemy _coreEnemyPrefab;
+
+        [Header("Sounds")]
+        [SerializeField]
+        private SoundConfig _textSfx;
 
         public bool IsRunningEncounter { get; private set; }
 
@@ -48,10 +64,19 @@ namespace Violoncello.Bluename {
 
             cts = new();
 
-            yield return Routine.WaitForSubroutine(RunEncounterRoutine(cts.Token));
+            yield return Routine.WaitForSubroutine(RunEncounterRoutine(difficulty, cts.Token));
         }
 
-        private IEnumerator<Routine> RunEncounterRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> RunEncounterRoutine(Difficulty difficutly, CancellationToken cancellationToken) {
+            var enemyPrefab = difficutly switch {
+                Difficulty.Ruins => _ruinsEnemyPrefab,
+                Difficulty.Snowdin => _snowdinEnemyPrefab,
+                Difficulty.Waterfall => _waterfallEnemyPrefab,
+                Difficulty.Hotland => _hotlandEnemyPrefab,
+                Difficulty.Core => _coreEnemyPrefab,
+                _ => throw new System.NotImplementedException()
+            };
+            
             IsRunningEncounter = true;
             _camera.enabled = true;
 
@@ -59,23 +84,32 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Play("mus-battle-alpha-cone");
 
+            var finishEncounter = false;
+
             var enemiesAmount = Random.Range(1, 4);
             var enemies = new List<Enemy>();
 
-            var horizontalDistance = 2f;
+            var horizontalDistance = enemiesAmount < 4 ? 4f : 2f;
 
             var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * horizontalDistance / 2, 2.875f);
 
             for (int i = 0; i < enemiesAmount; i++) {
                 var position = leftEnemyPosition + new Vector3(i * horizontalDistance, 0f);
 
-                enemies.Add(Instantiate(_enemyPrefab, position, new Quaternion()));
+                enemies.Add(Instantiate(enemyPrefab, position, new Quaternion()));
             }
 
             var selectedActionButtonIdContainer = new HeapContainer<int>();
 
-            while (!cancellationToken.IsCancellationRequested) {
+            while (!cancellationToken.IsCancellationRequested && !finishEncounter) {
+                var c = new CancellationTokenSource();
+
+                Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine("* Traffic Cone ALPHA appeared!", 25, SoundMode.Repeat, _textSfx), false, c.Token));
+
                 yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(selectedActionButtonIdContainer, cancellationToken));
+
+                c.Cancel();
+                c.Dispose();
 
                 var confirmedTextboxButtonSelection = new HeapContainer<bool>();
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
@@ -128,6 +162,10 @@ namespace Violoncello.Bluename {
 
                         yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Horizontal, cancellationToken, page));
 
+                        if (confirmedTextboxButtonSelection.Value) {
+                            finishEncounter = true;
+                        }
+
                         break;
                     }
                 }
@@ -137,7 +175,14 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Stop("mus-battle-alpha-cone");
 
-            _cover.Show(0f);
+            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+            yield return Routine.WaitForSeconds(0.2f);
+
+            foreach (var enemy in enemies) {
+                if (enemy != null) {
+                    Destroy(enemy.gameObject);
+                }
+            }
 
             _camera.enabled = false;
             IsRunningEncounter = false;

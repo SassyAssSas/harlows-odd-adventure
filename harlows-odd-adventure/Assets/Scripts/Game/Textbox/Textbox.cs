@@ -23,7 +23,7 @@ namespace Violoncello.Bluename {
             yield return new Routine(_textboxText.PlayDialogueRoutine(dialogue, cancellationToken));
         }
 
-        public IEnumerator<Routine> DisplayLine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default) {
             yield return new Routine(_textboxText.DisplayDialogueLineRoutine(line, awaitInput, cancellationToken));
         }
 

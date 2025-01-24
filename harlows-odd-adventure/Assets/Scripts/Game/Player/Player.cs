@@ -112,10 +112,10 @@ namespace Violoncello.Bluename {
 
                 if (animationDirection != previousAnimationDirection || movementDirection != previousMovementDirection) {
                     if (movementDirection == Vector2.zero) {
-                        _animator.Play($"Idle{GetDirectionName(animationDirection)}");
+                        _animator.Play($"idle-{GetDirectionName(animationDirection)}");
                     }
                     else {
-                        _animator.Play($"Walk{GetDirectionName(animationDirection)}");
+                        _animator.Play($"walk-{GetDirectionName(animationDirection)}");
                     }
                 }
 
@@ -138,22 +138,22 @@ namespace Violoncello.Bluename {
 
         private string GetDirectionName(Vector2 direction) {
             if (direction == Vector2.up) {
-                return "Top";
+                return "up";
             }
 
             if (direction == Vector2.down) {
-                return "Down";
+                return "down";
             }
 
             if (direction == Vector2.left) {
-                return "Left";
+                return "left";
             }
 
             if (direction == Vector2.right) {
-                return "Right";
+                return "right";
             }
             
-            throw new System.NotImplementedException(direction.ToString());
+            throw new NotImplementedException(direction.ToString());
         }
     }
 }

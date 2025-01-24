@@ -26,6 +26,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private float _noSkipTimeAfterLineEndSeconds;
 
+        [SerializeField]
+        private float soundPerLetters;
+
         private InputService input;
 
         public bool IsPlayingDialogue { get; set; }
@@ -70,7 +73,7 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default) {
-            if (line.Sound != null) {
+            if (line.HasSound && line.SoundMode == SoundMode.Single) {
                 _audioPlayer.PlayOneShot(line.Sound.Name);
             }
 
@@ -84,9 +87,16 @@ namespace Violoncello.Bluename {
 
             var rightBound = 1f;
 
+            var nextSoundBound = 2f;
+
             while (!cancellationToken.IsCancellationRequested && rightBound != line.Text.Length) {
                 if (input.Player.X.inProgress) {
                     rightBound = line.Text.Length;
+                }
+
+                if (rightBound > nextSoundBound && line.HasSound && line.SoundMode == SoundMode.Repeat) {
+                    _audioPlayer.PlayOneShot(line.Sound.Name);
+                    nextSoundBound = rightBound + soundPerLetters;
                 }
 
                 rightBound = Mathf.Min(rightBound + Time.deltaTime * line.TextPlaybackSpeed, line.Text.Length);
@@ -103,11 +113,14 @@ namespace Violoncello.Bluename {
                     subscribe: (action) => input.Player.Z.started += action,
                     unsubscribe: (action) => input.Player.Z.started -= action,
                     cancellationToken: cancellationToken
-                );
+                );   
+            }
+            else {
+                yield return Routine.WaitUntil(() => false, cancellationToken); // Waiting until cancellation is reqeusted
+            }
 
-                if (line.Sound != null) {
-                    _audioPlayer.Stop(line.Sound.Name);
-                }
+            if (line.Sound != null && line.SoundMode == SoundMode.Single) {
+                _audioPlayer.Stop(line.Sound.Name);
             }
 
             textDisplay.gameObject.SetActive(false);
