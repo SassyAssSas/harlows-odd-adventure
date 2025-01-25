@@ -2,8 +2,6 @@ using UnityEngine;
 using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
-using TMPro;
-using Unity.VisualScripting;
 
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {
@@ -17,6 +15,9 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private Party _party;
+
+        [SerializeField]
+        private NavigationMenu _navigationMenu;
 
         [SerializeField]
         private RectTransform _soul;
@@ -52,43 +53,55 @@ namespace Violoncello.Bluename {
 
             Application.targetFrameRate = -1;
 
-            _player.OnHitInteractableObject += OnPlayerHitInteraction;
             _player.OnHitRoomExitObject += OnPlayerHitTrigger;
         }
 
         private void Start() {
-            Routine.Run(StartRoutine);
-       //     Routine.Run(PrepareEncountersRoutine(cts.Token));
-            
+            Routine.Run(UpdateRoutine(cts.Token));
         }
 
         private void OnDestroy() {
             cts.Cancel();
             cts.Dispose();
 
-            _player.OnHitInteractableObject -= OnPlayerHitInteraction;
             _player.OnHitRoomExitObject -= OnPlayerHitTrigger;
         }
 
-        private IEnumerator<Routine> StartRoutine() {
-            yield return Routine.WaitForSeconds(0.2f);
+        private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_navigationMenu.AttemptOpenRoutine(cancellationToken));
+
+                _player.AttemptMove();
+
+                if (_player.TryInteract(out InteractableObject interactableObject)) {
+                    yield return Routine.WaitForSubroutine(InteractionRoutine(interactableObject.Dialogue, cancellationToken));                    
+                }
+
+
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> PlayIntroRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSeconds(0.2f, cancellationToken);
 
             _cover.Hide(1.5f);
 
             _audioPlayer.SetSoundVolume("mus-location-main", 0f);
 
-            yield return Routine.WaitForSeconds(0.5f);
+            yield return Routine.WaitForSeconds(0.5f, cancellationToken);
 
             _audioPlayer.Play("mus-location-main");
 
             yield return Routine.WaitForSubroutine(_audioPlayer.EaseSoundVolumeToDefaultRoutine("mus-location-main"));
 
-            yield return Routine.WaitForSeconds(0.75f);
+            yield return Routine.WaitForSeconds(0.75f, cancellationToken);
 
-            Routine.Run(InteractionRoutine(_testDialogue));
+            yield return Routine.WaitForSubroutine(InteractionRoutine(_testDialogue, cancellationToken));
         }
-
-       
 
         private IEnumerator<Routine> PrepareEncountersRoutine(CancellationToken cancellationToken) {
             float encounterPoints;
@@ -174,22 +187,18 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private void OnPlayerHitInteraction(Player sender, InteractableObject interactableObject) {
-            Routine.Run(InteractionRoutine(interactableObject.Dialogue));
-        }
-
         private void OnPlayerHitTrigger(Player sender, RoomExit exit) {
             Routine.Run(RoomExitRoutine(exit));
         }
 
-        private IEnumerator<Routine> InteractionRoutine(Dialogue dialogue) {
+        private IEnumerator<Routine> InteractionRoutine(Dialogue dialogue, CancellationToken cancellationToken) {
             _player.DisableInput();
             _audioPlayer.EaseSoundVolumeToDialogue("mus-location-main");
 
             _textBox.Show();
 
-            yield return Routine.WaitForSubroutine(_textBox.PlayDialogue(dialogue));
-
+            yield return Routine.WaitForSubroutine(_textBox.PlayDialogue(dialogue, cancellationToken));
+            
             _textBox.Hide();
 
             _player.EnableInput();
@@ -205,7 +214,7 @@ namespace Violoncello.Bluename {
             exit.TargetRoom.SetActive(true);
             exit.OwnRoom.SetActive(false);
 
-            _player.Position = exit.GetPlayerTargetPosition();
+            _party.Warp(exit.GetPlayerTargetPosition());
             _mainCamera.SetPosition(exit.GetCameraTargetPosition());
 
             _player.EnableInput();

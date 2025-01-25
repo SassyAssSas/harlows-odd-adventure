@@ -16,6 +16,8 @@ namespace Violoncello.Bluename {
 
             _states = new();
             _animator = GetComponent<Animator>();
+
+            currentState = new CharacterState(Vector2.zero, Vector2.down, 0f, 0f, false);
         }
 
         public void AppendState(CharacterState characterState) {

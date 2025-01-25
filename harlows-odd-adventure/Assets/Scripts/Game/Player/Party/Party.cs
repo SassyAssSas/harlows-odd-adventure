@@ -13,6 +13,8 @@ namespace Violoncello.Bluename {
 
         private CancellationTokenSource cts;
 
+        private float movedDistance;
+
         private void Awake() {
             cts = new();
         }
@@ -32,19 +34,18 @@ namespace Violoncello.Bluename {
             foreach (var member in _partyMembers) {
                 member.Position = position;
             }
+
+            movedDistance = 0f;
         }
 
         private IEnumerator<Routine> MovePartyMembersRoutine(CancellationToken cancellationToken) {
-            var movedDistance = 0f;
-            var membersDistance = 0.2f;
+            var membersDistance = 1f;
 
             var wasMovingLastFrame = false;
 
-            var previousPlayerPosition = _player.Position;
-
             while (!cancellationToken.IsCancellationRequested) {
                 if (_player.IsMoving) {
-                    movedDistance += Vector2.Distance(_player.Position, previousPlayerPosition);
+                    movedDistance += Time.deltaTime * 4f;
 
                     var state = new CharacterState(_player.MovementDirection, _player.FacingDirection, _player.MovementSpeed, Time.deltaTime, _player.IsRunning);
 
@@ -55,8 +56,6 @@ namespace Violoncello.Bluename {
                             _partyMembers[i].NextState();
                         }
                     }
-
-                    previousPlayerPosition = _player.Position;
                 }
                 else if (wasMovingLastFrame) {
                     foreach (var member in _partyMembers) {
