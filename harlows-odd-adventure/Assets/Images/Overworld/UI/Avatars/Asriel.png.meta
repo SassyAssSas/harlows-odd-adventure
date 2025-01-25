@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -126,15 +126,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Asriel_0
+      name: asriel-avatar-50x50
       rect:
         serializedVersion: 2
-        x: 22
-        y: 19
-        width: 33
-        height: 34
+        x: 12
+        y: 12
+        width: 50
+        height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,6 +143,28 @@ TextureImporter:
       bones: []
       spriteID: 242ab26088cc937c0800000000000000
       internalID: -4091013901898243518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: asriel-avatar-75x75
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 75
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d8ff6a53acc1004d9d9b7933017b7f0
+      internalID: -1731708036
       vertices: []
       indices: 
       edges: []
@@ -161,7 +183,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Asriel_0: -4091013901898243518
+      asriel-avatar-50x50: -4091013901898243518
+      asriel-avatar-75x75: -1731708036
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

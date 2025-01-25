@@ -5,14 +5,10 @@ using UnityEngine.Windows;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(Animator))]
-    public class Character : PixelPerfectMonobehaviour {
+    public class PartyMember : PixelPerfectMonobehaviour {
         private Animator _animator;
 
         private Queue<CharacterState> _states;
-
-        private const float WalkingSpeed = 5f;
-        private const float RunningSpeed = 7.5f;
-
         private CharacterState currentState;
 
         protected override void Awake() {

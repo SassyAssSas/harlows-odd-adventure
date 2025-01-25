@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -126,15 +126,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: harlow-icon_0
+      name: harlow-avatar-75x75
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 39
-        height: 36
+        width: 75
+        height: 75
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,6 +143,28 @@ TextureImporter:
       bones: []
       spriteID: eba59d2ae15241150800000000000000
       internalID: 5842335430117776062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: harlow-avatar-50x50
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 12
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e74d89ce492dc14dbd03377e3561119
+      internalID: 793440196
       vertices: []
       indices: 
       edges: []
@@ -161,7 +183,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      harlow-icon_0: 5842335430117776062
+      harlow-avatar-50x50: 793440196
+      harlow-avatar-75x75: 5842335430117776062
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

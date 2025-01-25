@@ -16,7 +16,7 @@ namespace Violoncello.Bluename {
         private Player _player;
 
         [SerializeField]
-        private Character[] _partyMembers;
+        private Party _party;
 
         [SerializeField]
         private RectTransform _soul;
@@ -59,7 +59,7 @@ namespace Violoncello.Bluename {
         private void Start() {
             Routine.Run(StartRoutine);
        //     Routine.Run(PrepareEncountersRoutine(cts.Token));
-            Routine.Run(MovePartyMembersRoutine(cts.Token));
+            
         }
 
         private void OnDestroy() {
@@ -88,37 +88,7 @@ namespace Violoncello.Bluename {
             Routine.Run(InteractionRoutine(_testDialogue));
         }
 
-        private IEnumerator<Routine> MovePartyMembersRoutine(CancellationToken cancellationToken) {
-            var characterPoints = 0f;
-            var characterPointsThreshold = 0.2f;
-
-            bool wasMovingLastFrame = false;
-
-            while (!cancellationToken.IsCancellationRequested) {
-                if (_player.IsMoving) {
-                    characterPoints += Time.deltaTime;
-
-                    var state = new CharacterState(_player.MovementDirection, _player.FacingDirection, _player.MovementSpeed, Time.deltaTime, _player.IsRunning);
-
-                    for (int i = 0; i < _partyMembers.Length; i++) {
-                        _partyMembers[i].AppendState(state);
-
-                        if (characterPoints >= characterPointsThreshold * (i + 1)) {
-                            _partyMembers[i].NextState();
-                        }
-                    }
-                }
-                else if (wasMovingLastFrame) {
-                    foreach (var member in _partyMembers) {
-                        member.Idle();
-                    }  
-                }
-
-                wasMovingLastFrame = _player.IsMoving;
-
-                yield return Routine.NextFrame();
-            }
-        }
+       
 
         private IEnumerator<Routine> PrepareEncountersRoutine(CancellationToken cancellationToken) {
             float encounterPoints;
