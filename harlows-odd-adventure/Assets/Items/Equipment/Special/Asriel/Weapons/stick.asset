@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
-  m_Name: toy-stick
+  m_Name: stick
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Toy Spear
-  <ShortName>k__BackingField: Toy Spear
+  <Name>k__BackingField: Stick
+  <ShortName>k__BackingField: Stick
   <Description>k__BackingField: '* Asriel''s stick.'
   <Attack>k__BackingField: 8
   <Defense>k__BackingField: 0

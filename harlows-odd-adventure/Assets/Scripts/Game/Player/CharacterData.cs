@@ -1,21 +1,28 @@
+using System;
 using UnityEngine;
 
 namespace Violoncello.Bluename {
-    public class Character {
-        private string _name;
-        public string Name {
-            get => _name;
-            set {
-                if (value.Length > 6) {
-                    Debug.LogWarning("Character name can't be longer than 6 characters.");
+    [Serializable]
+    public class CharacterData {
+        [field: Header("Static")]
+        [field: SerializeField]
+        public Character Character { get; private set; }
 
-                    value = value[0..6];
-                }
+        [field: Header("Equipment")]
+        [field: SerializeField]
+        public Equipment Weapon { get; set; }
 
-                _name = value;
-            } 
-        }
+        [field: SerializeField]
+        public Equipment Armor { get; set; }
 
+        [field: SerializeField]
+        public Equipment Shield { get; set; }
+
+        [field: SerializeField]
+        public Equipment Boost { get; set; }
+
+        [Header("Values")]
+        [SerializeField]
         private int _level;
         public int Level {
             get => _level;
@@ -33,7 +40,8 @@ namespace Violoncello.Bluename {
                     : 16 + _level * 4;
             }
         }
-        
+
+        [SerializeField]
         private int _mana;
         public int Mana {
             get => _mana;
@@ -51,10 +59,5 @@ namespace Violoncello.Bluename {
         public int Health { get; private set; }
         public int MaxHealth { get; private set; }
         public int Experience { get; private set; }
-
-        public Equipment Weapon { get; set; }
-        public Equipment Armor { get; set; }
-        public Equipment Shield { get; set; }
-        public Equipment Boost { get; set; }
     }
 }

@@ -9,8 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 304dbf4077e64bd47a3dd381294813ac, type: 3}
+  m_Script: {fileID: 11500000, guid: 4a9d28761b6a27b4697ffae8cfbea425, type: 3}
   m_Name: Chara
   m_EditorClassIdentifier: 
+  <Name>k__BackingField: Chara
   <AnimatorController>k__BackingField: {fileID: 9100000, guid: 36d1b59c0bb4ae443ba3603982d120c3, type: 2}
+  <MenuAvatar>k__BackingField: {fileID: 4662123735922085908, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
   <EncounterIcon>k__BackingField: {fileID: 21300000, guid: b8a60bbff5849d846a61ae895d1042c4, type: 3}

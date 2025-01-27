@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c362ccc7c82c7d7479a139d8600065c0, type: 3}
+  m_Name: GameData
+  m_EditorClassIdentifier: 
+  foodItems:
+  - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
+  - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
+  - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
+  - {fileID: 11400000, guid: f33a5f302d3ebd74bb21e6e4a96aad4b, type: 2}
+  equipment:
+  - {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
+  - {fileID: 11400000, guid: 7fe8b17978bfed34c96f682e5d0c11a2, type: 2}
+  - {fileID: 11400000, guid: 58c82912213aeb14bbfa0ebd400a0354, type: 2}
+  - {fileID: 11400000, guid: 4987da28784f8a64fb49697cb8aa9ee0, type: 2}
+  - {fileID: 11400000, guid: 3321b51d26bb7524b9adc9aa13bdcc5c, type: 2}
+  - {fileID: 11400000, guid: eb436438f4726df45b7b7e7ba37f9462, type: 2}
+  - {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
+  - {fileID: 11400000, guid: 0478c7a170e7f4d44a1cf484c1130682, type: 2}
+  - {fileID: 11400000, guid: 2037cfbd66aa2f94788a6e95b4ddb870, type: 2}
+  - {fileID: 11400000, guid: d871ccdaab25a4e4cb32054550d5b222, type: 2}
+  - {fileID: 11400000, guid: e4152f08f1d559642bf29019bde3a418, type: 2}
+  - {fileID: 11400000, guid: 34cd5419c44b5ef4590d80a9ba89e17e, type: 2}
+  - {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
+  - {fileID: 11400000, guid: 53187d9246886524bb9aa87f07cfdf39, type: 2}
+  - {fileID: 11400000, guid: bd1ffa7aa42a5c040827fedad2c08056, type: 2}
+  - {fileID: 11400000, guid: b7c0d20c40eb729439280371d1843574, type: 2}
+  - {fileID: 11400000, guid: 6e021fa936c1b9648a67904f5563d587, type: 2}
+  - {fileID: 11400000, guid: 34cd5419c44b5ef4590d80a9ba89e17e, type: 2}
+  - {fileID: 11400000, guid: 42874ac12e94a1449994ed3c5b0a5ded, type: 2}
+  keyItems: []

@@ -5,14 +5,14 @@ using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(ButtonSelector))]
-    public class NavigationMenu : MonoBehaviour {
+    public class NavigationMenu : Menu {
         [Header("Services")]
         [SerializeField]
         private AudioPlayer _audioPlayer;
 
         [Header("Menus")]
         [SerializeField]
-        private Submenu[] submenus;
+        private Menu[] submenus;
 
         private ButtonSelector _buttonSelector;
 
@@ -20,7 +20,7 @@ namespace Violoncello.Bluename {
 
         private CancellationTokenSource cts;
 
-        private void Awake() {
+        protected override void Awake() {
             input = new();
             input.Enable();
 
@@ -38,7 +38,7 @@ namespace Violoncello.Bluename {
             cts.Dispose();
         }
 
-        public IEnumerator<Routine> AttemptOpenRoutine(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             if (!input.Player.C.WasPressedThisFrame()) {
                 yield break;
             }
@@ -59,7 +59,7 @@ namespace Violoncello.Bluename {
 
                 var selectedMenu = submenus[navigationButtonSelectionId];
 
-                yield return Routine.WaitForSubroutine(selectedMenu.ShowRoutine(cancellationToken));
+                yield return Routine.WaitForSubroutine(selectedMenu.BrowseRoutine(cancellationToken, this));
 
                 yield return Routine.NextFrame();
             }

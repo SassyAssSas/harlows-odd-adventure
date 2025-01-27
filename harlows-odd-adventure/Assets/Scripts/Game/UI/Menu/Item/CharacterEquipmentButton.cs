@@ -3,7 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 namespace Violoncello.Bluename {
-    public class ItemEquipCharacterDisplay : MonoBehaviour {
+    public class CharacterEquipmentButton : MenuButton {
+        public override bool Selected { get; set; }
+
         [SerializeField]
         private Image _avatar;
         public Sprite Avatar {
@@ -46,8 +48,27 @@ namespace Violoncello.Bluename {
             set => _boostDisplay.text = value;
         }
 
-        public void Initialize(Character character) {
-            
+        public void Initialize(CharacterData data) {
+            const string ItemMissingText = "(None)";
+
+            Avatar = data.Character.MenuAvatar;
+            Name = data.Character.Name;
+
+            Weapon = data.Weapon != null
+                ? $"{data.Weapon.Name} (+{data.Weapon.Attack})"
+                : ItemMissingText;
+
+            Armor = data.Armor != null
+                ? $"{data.Armor.Name} (+{data.Armor.Defense})"
+                : ItemMissingText;
+
+            Shield = data.Shield != null
+                ? $"{data.Shield.Name} (+{data.Shield.Defense})" 
+                : ItemMissingText;
+
+            Boost = data.Boost != null
+                ? $"{data.Weapon.Name}"
+                : ItemMissingText;
         }
     }
 }

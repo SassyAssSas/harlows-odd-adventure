@@ -5,17 +5,21 @@ using UnityEngine.InputSystem;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
-    public class StatMenu : Submenu {
+    public class StatMenu : Menu {
         private InputService input;
 
-        private void Awake() {
+        protected override void Awake() {
+            base.Awake();
+
             input = new();
             input.Enable();
+        }
 
+        private void Start() {
             gameObject.SetActive(false);
         }
 
-        public override IEnumerator<Routine> ShowRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken) {
             gameObject.SetActive(true);
 
             yield return Routine.WaitForEvent<InputAction.CallbackContext>(

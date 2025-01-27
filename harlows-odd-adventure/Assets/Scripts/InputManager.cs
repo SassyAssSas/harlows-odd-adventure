@@ -71,7 +71,7 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_navigationMenu.AttemptOpenRoutine(cancellationToken));
+                yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
 
                 _player.AttemptMove();
 

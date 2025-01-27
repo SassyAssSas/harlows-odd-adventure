@@ -23,6 +23,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private RectTransform _selectionMarker;
 
+        [SerializeField]
+        private PageDisplay _pageDisplay;
+
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
 
@@ -43,6 +46,17 @@ namespace Violoncello.Bluename {
                 }
                 else {
                     _buttons[i].gameObject.SetActive(false);
+                }
+            }
+
+            if (_pageDisplay != null) {
+                if (_contentSourceLength > _buttons.Length) {
+                    _pageDisplay.gameObject.SetActive(true);
+
+                    _pageDisplay.SetDotsAmount(_contentSourceLength / _buttons.Length);
+                }
+                else {
+                    _pageDisplay.gameObject.SetActive(false);
                 }
             }
         }
