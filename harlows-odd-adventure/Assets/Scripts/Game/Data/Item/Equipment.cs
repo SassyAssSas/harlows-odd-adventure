@@ -1,0 +1,12 @@
+using UnityEngine;
+
+namespace Violoncello.Bluename {
+    [CreateAssetMenu(fileName = "New Equipment Item", menuName = "Project/Items/Equipment")]
+    public class Equipment : Item {
+        [field: SerializeField]
+        public int Attack { get; private set; }
+
+        [field: SerializeField]
+        public int Defense { get; private set; }
+    }
+}

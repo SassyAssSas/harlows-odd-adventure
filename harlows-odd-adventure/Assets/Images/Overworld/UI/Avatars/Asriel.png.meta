@@ -129,7 +129,7 @@ TextureImporter:
       name: asriel-avatar-50x50
       rect:
         serializedVersion: 2
-        x: 12
+        x: 14
         y: 12
         width: 50
         height: 50
@@ -156,7 +156,7 @@ TextureImporter:
         width: 75
         height: 75
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
