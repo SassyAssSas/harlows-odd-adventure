@@ -26,8 +26,6 @@ namespace Violoncello.Bluename {
 
         private void Start() {
             _feedCharacterSelector.gameObject.SetActive(false);
-
-            gameObject.SetActive(false);
         }
 
         public override void UpdateContent() {
@@ -38,10 +36,10 @@ namespace Violoncello.Bluename {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             UpdateFoodItemsButtonsContent();
 
+            _actionSelector.gameObject.SetActive(true);
+
             var itemConfirmedSelection = new HeapContainer<bool>();
             var itemSelectedButtonId = new HeapContainer<int>();
-
-            _actionSelector.gameObject.SetActive(true);
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
@@ -62,7 +60,7 @@ namespace Violoncello.Bluename {
                 }
 
                 yield return actionSelectedButtonId.Value switch {
-                    0 => Routine.WaitForSubroutine(FeedCharacterRoutine(_playerData.FoodItems[itemSelectedButtonId.Value], cancellationToken)), // TEMP
+                    0 => Routine.WaitForSubroutine(FeedCharacterRoutine(_playerData.FoodItems[itemSelectedButtonId.Value], cancellationToken)),
                     1 => Routine.WaitForSubroutine(DisplayInfoRoutine(_playerData.FoodItems[itemSelectedButtonId.Value].Item, cancellationToken)),
                     2 => Routine.NextFrame(), // TEMP
                     _ => throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}")
@@ -97,6 +95,10 @@ namespace Violoncello.Bluename {
                 _playerData.PartyMembers[characterSelectedButtonId.Value].Mana += itemAmountPair.Item.RestoreMana;
 
                 itemAmountPair.Amount--;
+            }
+
+            if (itemAmountPair.Amount < 1) {
+                _playerData.RemoveFoodItem(itemAmountPair.Item);
             }
 
             _actionSelector.gameObject.SetActive(true);

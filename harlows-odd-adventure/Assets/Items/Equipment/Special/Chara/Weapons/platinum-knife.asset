@@ -17,3 +17,7 @@ MonoBehaviour:
   <Description>k__BackingField: '* A weapon for Chara.'
   <Attack>k__BackingField: 8
   <Defense>k__BackingField: 0
+  <Slot>k__BackingField: 0
+  <UseWhitelist>k__BackingField: 1
+  <EquipWhilelist>k__BackingField:
+  - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}

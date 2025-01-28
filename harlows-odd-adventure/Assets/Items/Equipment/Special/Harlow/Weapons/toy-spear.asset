@@ -17,3 +17,7 @@ MonoBehaviour:
   <Description>k__BackingField: '* Harlow''s spear.'
   <Attack>k__BackingField: 8
   <Defense>k__BackingField: 0
+  <Slot>k__BackingField: 0
+  <UseWhitelist>k__BackingField: 1
+  <EquipWhilelist>k__BackingField:
+  - {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}

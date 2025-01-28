@@ -8,5 +8,14 @@ namespace Violoncello.Bluename {
 
         [field: SerializeField]
         public int Defense { get; private set; }
+
+        [field: SerializeField]
+        public EquipmentSlot Slot { get; private set; }
+
+        [field: SerializeField]
+        public bool UseWhitelist { get; private set; }
+
+        [field: SerializeField]
+        public Character[] EquipWhilelist { get; private set; }
     }
 }

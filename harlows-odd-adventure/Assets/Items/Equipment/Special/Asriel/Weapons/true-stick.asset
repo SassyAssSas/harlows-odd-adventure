@@ -17,3 +17,7 @@ MonoBehaviour:
   <Description>k__BackingField: '* The ultimate weapon.'
   <Attack>k__BackingField: 8
   <Defense>k__BackingField: 0
+  <Slot>k__BackingField: 0
+  <UseWhitelist>k__BackingField: 1
+  <EquipWhilelist>k__BackingField:
+  - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}

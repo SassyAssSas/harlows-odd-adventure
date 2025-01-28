@@ -73,7 +73,7 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public bool TryInteract(out InteractableObject interactableObject) {
+        public bool TryInteract(out IInteractable interactableObject) {
             interactableObject = null;
 
             if (input.Player.Z.WasPressedThisFrame()) {
@@ -84,7 +84,7 @@ namespace Violoncello.Bluename {
                         return true;
                     }
                     else {
-                        throw new MissingComponentException("GameObject on interactable layer is missing the InteractableObject component.");
+                        throw new MissingComponentException("GameObject on interactable layer is missing an IInteractable component.");
                     }
                 }
             }
