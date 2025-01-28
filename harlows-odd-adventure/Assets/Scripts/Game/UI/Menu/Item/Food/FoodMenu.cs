@@ -67,6 +67,8 @@ namespace Violoncello.Bluename {
                     2 => Routine.NextFrame(), // TEMP
                     _ => throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}")
                 };
+
+                UpdateFoodItemsButtonsContent();
             }
 
             _actionSelector.gameObject.SetActive(false);
@@ -80,18 +82,21 @@ namespace Violoncello.Bluename {
             var characterConfirmedSelection = new HeapContainer<bool>();
             var characterSelectedButtonId = new HeapContainer<int>();
 
-            UpdateFeedCharactersButtonsContent();
+            var characterBlockSelectionCondition = new Func<int, bool>((id) => itemAmountPair.Amount < 1); 
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
+                UpdateFeedCharactersButtonsContent();
 
-                yield return Routine.WaitForSubroutine(_feedCharacterSelector.SelectButtonRoutine(characterConfirmedSelection, characterSelectedButtonId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_feedCharacterSelector.SelectButtonRoutine(characterConfirmedSelection, characterSelectedButtonId, cancellationToken, blockSelectionCondition: characterBlockSelectionCondition));
 
                 if (!characterConfirmedSelection) {
                     break;
                 }
 
-                
+                _playerData.PartyMembers[characterSelectedButtonId.Value].Health += itemAmountPair.Item.RestoreHealth;
+                _playerData.PartyMembers[characterSelectedButtonId.Value].Mana += itemAmountPair.Item.RestoreMana;
+
+                itemAmountPair.Amount--;
             }
 
             _actionSelector.gameObject.SetActive(true);

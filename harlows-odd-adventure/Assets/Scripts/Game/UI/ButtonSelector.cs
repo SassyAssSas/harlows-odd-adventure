@@ -26,6 +26,27 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private PageDisplay _pageDisplay;
 
+        [SerializeField]
+        private string _selectSoundName = "sfx-menu-select";
+        public string SelectSoundName {
+            get => _selectSoundName;
+            set => _selectSoundName = value;
+        }
+
+        [SerializeField]
+        private string _moveSoundName = "sfx-menu-move";
+        public string MoveSoundName {
+            get => _moveSoundName;
+            set => _moveSoundName = value;
+        }
+
+        [SerializeField]
+        private string _blockSoundName = "sfx-hurt";
+        public string BlockSoundName {
+            get => _blockSoundName;
+            set => _blockSoundName = value;
+        }
+
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
 
@@ -61,7 +82,13 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedButtonId, CancellationToken cancellationToken, Action<int> onButtonSwitch = null) {
+        public IEnumerator<Routine> SelectButtonRoutine(
+            HeapContainer<bool> confirmedSelection,
+            HeapContainer<int> selectedButtonId,
+            CancellationToken cancellationToken = default,
+            Action<int> onButtonSwitch = null,
+            Func<int, bool> blockSelectionCondition = null
+        ) {
             var currentButtonId = selectedButtonId.Value;
             var previousButtonId = currentButtonId;
 
@@ -100,11 +127,16 @@ namespace Violoncello.Bluename {
 
                 // Select
                 if (input.Player.Z.WasPressedThisFrame()) {
-                    confirmedSelection.Value = true;
-                    selectedButtonId.Value = currentButtonId;
+                    if (blockSelectionCondition?.Invoke(currentButtonId) ?? false) {
+                        _audioPlayer.PlayOneShot(BlockSoundName);
+                    }
+                    else {
+                        confirmedSelection.Value = true;
+                        selectedButtonId.Value = currentButtonId;
 
-                    _audioPlayer.PlayOneShot("sfx-menu-select");
-                    break;
+                        _audioPlayer.PlayOneShot(SelectSoundName);
+                        break;
+                    }
                 }
 
                 // Move
@@ -120,7 +152,7 @@ namespace Violoncello.Bluename {
                     _buttons[currentButtonId].Selected = true;
                     _buttons[previousButtonId].Selected = false;
 
-                    _audioPlayer.PlayOneShot("sfx-menu-move");
+                    _audioPlayer.PlayOneShot(MoveSoundName);
 
                     onButtonSwitch?.Invoke(currentButtonId);
 

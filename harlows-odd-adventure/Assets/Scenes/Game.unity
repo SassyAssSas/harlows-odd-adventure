@@ -795,6 +795,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: 0, y: -1}
   _selectionMarker: {fileID: 1874368519}
   _pageDisplay: {fileID: 808937655}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &35433044
 GameObject:
   m_ObjectHideFlags: 0
@@ -1302,6 +1305,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -24, y: 0}
   _selectionMarker: {fileID: 499727575}
   _pageDisplay: {fileID: 0}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &87039401
 GameObject:
   m_ObjectHideFlags: 0
@@ -2063,6 +2069,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -20, y: 0}
   _selectionMarker: {fileID: 431747825}
   _pageDisplay: {fileID: 0}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!225 &121708732
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5562,6 +5571,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -24, y: 0}
   _selectionMarker: {fileID: 1471135158}
   _pageDisplay: {fileID: 0}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &343555987
 GameObject:
   m_ObjectHideFlags: 0
@@ -11885,6 +11897,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -24, y: 0}
   _selectionMarker: {fileID: 2019590795}
   _pageDisplay: {fileID: 0}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &548719656
 GameObject:
   m_ObjectHideFlags: 0
@@ -22053,6 +22068,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -16, y: -42}
   _selectionMarker: {fileID: 1789471552}
   _pageDisplay: {fileID: 808937655}
+  _selectSoundName: sfx-heal
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &1184682220
 GameObject:
   m_ObjectHideFlags: 0
@@ -23553,7 +23571,7 @@ MonoBehaviour:
     <Experience>k__BackingField: 0
     _level: 7
     _health: 20
-    _mana: 100
+    _mana: 25
   - <Character>k__BackingField: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
     <Weapon>k__BackingField: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
     <Armor>k__BackingField: {fileID: 11400000, guid: de5c5c05525f3dd4e83fcf53ac289bb2, type: 2}
@@ -23562,7 +23580,7 @@ MonoBehaviour:
     <Experience>k__BackingField: 0
     _level: 19
     _health: 50
-    _mana: 100
+    _mana: 50
   - <Character>k__BackingField: {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
     <Weapon>k__BackingField: {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
     <Armor>k__BackingField: {fileID: 0}
@@ -23673,6 +23691,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: -10, y: -42}
   _selectionMarker: {fileID: 1170312651}
   _pageDisplay: {fileID: 808937655}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!225 &1301308237
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -34810,6 +34831,9 @@ MonoBehaviour:
   _selectionMarkerOffset: {x: 0, y: -1}
   _selectionMarker: {fileID: 450345467}
   _pageDisplay: {fileID: 808937655}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
 --- !u!1 &2143488884
 GameObject:
   m_ObjectHideFlags: 0
