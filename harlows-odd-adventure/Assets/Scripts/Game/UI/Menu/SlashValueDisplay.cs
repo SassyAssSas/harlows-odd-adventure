@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 
 namespace Violoncello.Bluename {
+    [RequireComponent(typeof(TextMeshProUGUI))]
     public class SlashValueDisplay : MonoBehaviour {
         private TextMeshProUGUI _tmp;
 
@@ -13,7 +14,7 @@ namespace Violoncello.Bluename {
 
                 _value = value;
 
-                _tmp.text = $"{value}%";
+                _tmp.text = $"{_value}/{_maxValue}";
             }
         }
 

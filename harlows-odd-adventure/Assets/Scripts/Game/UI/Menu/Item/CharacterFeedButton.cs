@@ -30,7 +30,7 @@ namespace Violoncello.Bluename {
             get => _healthValueDisplay.Value;
             set {
                 _healthValueDisplay.Value = value;
-                _healthBar.FillingPercentage = _healthValueDisplay.Value / _healthValueDisplay.MaxValue;
+                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
             }
         }
 
@@ -38,7 +38,7 @@ namespace Violoncello.Bluename {
             get => _healthValueDisplay.MaxValue;
             set {
                 _healthValueDisplay.MaxValue = value;
-                _healthBar.FillingPercentage = _healthValueDisplay.Value / _healthValueDisplay.MaxValue;
+                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
             }
         }
 
