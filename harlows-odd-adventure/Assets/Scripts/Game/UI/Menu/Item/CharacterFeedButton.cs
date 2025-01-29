@@ -52,7 +52,7 @@ namespace Violoncello.Bluename {
             get => _healthValueDisplay.Value;
             set {
                 _manaValueDisplay.Value = value;
-                _manaBar.FillingPercentage = value / 100;
+                _manaBar.FillingPercentage = (float)value / 100;
             }
         }
 

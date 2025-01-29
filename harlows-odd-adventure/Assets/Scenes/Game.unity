@@ -23976,7 +23976,7 @@ MonoBehaviour:
   - {fileID: 1550260653}
   _navigation: 1
   _cancelKey: 1
-  _selectionMarkerOffset: {x: -16, y: -42}
+  _selectionMarkerOffset: {x: -22, y: -44}
   _selectionMarker: {fileID: 1789471552}
   _pageDisplay: {fileID: 0}
   _selectSoundName: sfx-heal
@@ -25779,7 +25779,7 @@ MonoBehaviour:
   - {fileID: 1744630571}
   _navigation: 1
   _cancelKey: 1
-  _selectionMarkerOffset: {x: -10, y: -42}
+  _selectionMarkerOffset: {x: -14, y: -42}
   _selectionMarker: {fileID: 1170312651}
   _pageDisplay: {fileID: 0}
   _selectSoundName: sfx-menu-select
