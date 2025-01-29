@@ -24,6 +24,11 @@ namespace Violoncello.Bluename {
         [field: SerializeField]
         public int Experience { get; set; }
 
+        public int MaxHealth => _level == 20 ? 99 : 16 + _level * 4;
+        public int Attack => _level * 2 - 2;
+        public int Defense => _level / 4;
+        public Equipment[] Equipment => new Equipment[4] { Weapon, Armor, Shield, Boost };
+
         [SerializeField]
         private int _level;
         public int Level {
@@ -42,14 +47,29 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public int MaxHealth => _level == 20 ? 99 : 16 + _level * 4;
-
         [SerializeField]
         private int _mana;
         public int Mana {
             get => _mana;
             set {
                 _mana = Mathf.Clamp(value, 0, 100);
+            }
+        }
+
+        public void ReplaceEquipmentInSlot(EquipmentSlot slot, Equipment replacement) {
+            switch (slot) {
+                case EquipmentSlot.Weapon:
+                    Weapon = replacement;
+                    break;
+                case EquipmentSlot.Armor:
+                    Armor = replacement;
+                    break;
+                case EquipmentSlot.Shield:
+                    Shield = replacement;
+                    break;
+                case EquipmentSlot.Boost:
+                    Boost = replacement;
+                    break;
             }
         }
     }

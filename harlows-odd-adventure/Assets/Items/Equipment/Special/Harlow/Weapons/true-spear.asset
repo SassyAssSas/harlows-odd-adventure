@@ -15,7 +15,7 @@ MonoBehaviour:
   <Name>k__BackingField: True Spear
   <ShortName>k__BackingField: True Spear
   <Description>k__BackingField: '* The ultimate weapon.'
-  <Attack>k__BackingField: 8
+  <Attack>k__BackingField: 99
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

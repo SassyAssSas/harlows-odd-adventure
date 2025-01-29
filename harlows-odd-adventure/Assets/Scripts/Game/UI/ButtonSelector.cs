@@ -139,7 +139,7 @@ namespace Violoncello.Bluename {
 
             if (activeButtonsAmount == 0) {
                 confirmedSelection.Value = false;
-                Debug.LogWarning("Button content was empty.");
+                Debug.LogWarning("Buttons gameobjects are inactive.");
                 yield break;
             }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
@@ -15,7 +16,12 @@ namespace Violoncello.Bluename {
         private ButtonSelector _pieceSelector;
 
         [SerializeField]
+        private EquipPieceSelectionMenuInfoDisplay _pieceSelectionMenuInfo;
+
+        [SerializeField]
         private ButtonSelector _itemSelector;
+
+        private bool inPreviewMode;
 
         public override void UpdateContent() {
             _characterSelector.SetButtonsContent(
@@ -25,37 +31,129 @@ namespace Violoncello.Bluename {
         }
 
         public override void EnablePreview() {
+            if (inPreviewMode) {
+                return;
+            }
+
+            inPreviewMode = true;
+
             UpdateContent();
 
+            _characterSelector.EnablePreview();
             _characterSelector.gameObject.SetActive(true);
         }
 
         public override void DisablePreview() {
+            if (!inPreviewMode) {
+                return;
+            }
+
+            inPreviewMode = false;
+
+            _characterSelector.DisablePreview();
             _characterSelector.gameObject.SetActive(false);
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             UpdateContent();
 
+            DisablePreview();
+
             _characterSelector.gameObject.SetActive(true);
 
-            var equipConfirmedSelection = new HeapContainer<bool>();
-            var equipSelectedButtonId = new HeapContainer<int>();
+            var characterSelectionConfirmed = new HeapContainer<bool>();
+            var characterSelectedContentId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(equipConfirmedSelection, equipSelectedButtonId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(characterSelectionConfirmed, characterSelectedContentId, cancellationToken));
 
-                if (!equipConfirmedSelection) {
+                if (!characterSelectionConfirmed) {
                     break;
                 }
+                _characterSelector.gameObject.SetActive(false);
 
-                var actionConfirmedSelection = new HeapContainer<bool>();
-                var actionSelectedButtonId = new HeapContainer<int>();
+                yield return Routine.WaitForSubroutine(EquipMenuRoutine(_playerData.PartyMembers[characterSelectedContentId.Value], cancellationToken));
+
+                _characterSelector.gameObject.SetActive(true);
             }
 
             _characterSelector.gameObject.SetActive(false);
+        }
+
+        private IEnumerator<Routine> EquipMenuRoutine(CharacterData data, CancellationToken cancellationToken = default) {
+            _pieceSelector.gameObject.SetActive(true);
+
+            var pieceSelectionConfirmed = new HeapContainer<bool>();
+            var pieceSelectedContentId = new HeapContainer<int>();
+
+            InitializePieceSelectionMenu(data);
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken));
+
+                if (!pieceSelectionConfirmed) {
+                    break;
+                }
+
+                _pieceSelector.gameObject.SetActive(false);
+                _itemSelector.gameObject.SetActive(true);
+
+                var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
+                var filteredEquipment = _playerData.Equipment.Where(p => {
+                    if (p.Item.UseWhitelist) {
+                        return p.Item.Slot == selectedSlot && p.Item.EquipWhilelist.Contains(data.Character);
+                    }
+
+                    return p.Item.Slot == selectedSlot;
+                }).ToArray();
+
+                _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
+                    var name = filteredEquipment[id].Item.ShortName;
+                    var amount = filteredEquipment[id].Amount > 1
+                        ? $" (x{filteredEquipment[id].Amount})"
+                        : string.Empty;
+
+                    ((TextButton)button).Text = $"{name}{amount}";
+                });
+
+                var itemSelectionConfirmed = new HeapContainer<bool>();
+                var itemSelectedContentId = new HeapContainer<int>();
+
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(itemSelectionConfirmed, itemSelectedContentId));
+
+                _pieceSelector.gameObject.SetActive(true);
+                _itemSelector.gameObject.SetActive(false);
+
+                if (!itemSelectionConfirmed) {
+                    continue;
+                }
+
+                if (filteredEquipment[itemSelectedContentId.Value].Amount > 1) {
+                    filteredEquipment[itemSelectedContentId.Value].Amount--;
+                }
+                else {
+                    _playerData.RemoveEquipmentItem(filteredEquipment[itemSelectedContentId.Value].Item);
+                }
+
+                if (data.Equipment[pieceSelectedContentId.Value] != null) {
+                    _playerData.AddEquipmentItem(data.Equipment[pieceSelectedContentId.Value]);
+                }
+
+                data.ReplaceEquipmentInSlot(selectedSlot, filteredEquipment[itemSelectedContentId.Value].Item);
+
+                InitializePieceSelectionMenu(data);
+
+                yield return Routine.NextFrame();
+            }
+
+            _pieceSelector.gameObject.SetActive(false);
+        }
+
+        private void InitializePieceSelectionMenu(CharacterData data) {
+            _pieceSelectionMenuInfo.Initialize(data);
+            _pieceSelector.SetButtonsContent(data.Equipment.Length, (id, button) => ((TextButton)button).Text = data.Equipment[id] != null ? data.Equipment[id].Name : "(none)");
         }
     }
 }

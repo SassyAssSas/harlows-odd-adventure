@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
   m_Name: true-stick
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: True Spear
-  <ShortName>k__BackingField: True Spear
+  <Name>k__BackingField: True Stick
+  <ShortName>k__BackingField: True Stick
   <Description>k__BackingField: '* The ultimate weapon.'
-  <Attack>k__BackingField: 8
+  <Attack>k__BackingField: 99
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

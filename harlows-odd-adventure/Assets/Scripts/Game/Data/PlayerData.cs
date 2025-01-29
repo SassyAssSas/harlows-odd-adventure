@@ -49,6 +49,10 @@ namespace Violoncello.Bluename {
             }
         }
 
+        public void RemoveEquipmentItem(Equipment item) {
+            equipment.RemoveAll(p => p.Item == item);
+        }
+
         public void AddKeyItem(KeyItem item) {
             var pair = keyItems.FirstOrDefault(p => p.Item.Name == item.Name);
 

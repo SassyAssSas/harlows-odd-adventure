@@ -1266,10 +1266,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1817566394}
-  - {fileID: 1318005507}
-  - {fileID: 1594374942}
-  - {fileID: 815459308}
+  - {fileID: 984896216}
+  - {fileID: 1346445598}
+  - {fileID: 1321410199}
+  - {fileID: 942294693}
+  - {fileID: 1288274093}
+  - {fileID: 836298984}
+  - {fileID: 852766937}
+  - {fileID: 92209763}
   - {fileID: 1538604299}
   m_Father: {fileID: 441812435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1725,7 +1729,7 @@ GameObject:
   - component: {fileID: 92209765}
   - component: {fileID: 92209764}
   m_Layer: 5
-  m_Name: Button
+  m_Name: BoostButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1743,11 +1747,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 815459308}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15.000002}
+  m_AnchoredPosition: {x: 0, y: -247}
   m_SizeDelta: {x: 278, y: 18}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &92209764
@@ -3022,6 +3026,7 @@ MonoBehaviour:
   _playerData: {fileID: 1289384239}
   _characterSelector: {fileID: 1301308236}
   _pieceSelector: {fileID: 441812436}
+  _pieceSelectionMenuInfo: {fileID: 441812438}
   _itemSelector: {fileID: 578326947}
 --- !u!225 &154575780
 CanvasGroup:
@@ -8648,6 +8653,7 @@ GameObject:
   m_Component:
   - component: {fileID: 441812435}
   - component: {fileID: 441812437}
+  - component: {fileID: 441812438}
   - component: {fileID: 441812436}
   m_Layer: 5
   m_Name: EquipPieceSelector
@@ -8697,8 +8703,8 @@ MonoBehaviour:
   - {fileID: 92209764}
   _navigation: 1
   _cancelKey: 1
-  _selectionMarkerOffset: {x: -10, y: -42}
-  _selectionMarker: {fileID: 0}
+  _selectionMarkerOffset: {x: -3, y: 2}
+  _selectionMarker: {fileID: 1538604299}
   _pageDisplay: {fileID: 0}
   _selectSoundName: sfx-menu-select
   _moveSoundName: sfx-menu-move
@@ -8715,6 +8721,22 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &441812438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441812434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef27bf7486ddb24a953a1678cee5132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _avatarDisplay: {fileID: 619194933}
+  _nameDisplay: {fileID: 43017269}
+  _attackValueDisplay: {fileID: 1693781581}
+  _defenseValueDisplay: {fileID: 1491982657}
 --- !u!1 &450345466
 GameObject:
   m_ObjectHideFlags: 0
@@ -8837,15 +8859,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 468048737}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13b90c5ccac0e1b438ae5022eb2af470, type: 3}
+  m_Script: {fileID: 11500000, guid: 1ef27bf7486ddb24a953a1678cee5132, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _avatar: {fileID: 619194933}
-  _nameDisplay: {fileID: 43017269}
-  _weaponDisplay: {fileID: 1693781581}
-  _armorDisplay: {fileID: 0}
-  _shieldDisplay: {fileID: 0}
-  _boostDisplay: {fileID: 0}
+  _avatarDisplay: {fileID: 0}
+  _nameDisplay: {fileID: 0}
+  _attackValueDisplay: {fileID: 0}
+  _defenseValueDisplay: {fileID: 0}
 --- !u!1 &469278025
 GameObject:
   m_ObjectHideFlags: 0
@@ -18231,43 +18251,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 810838068}
   m_CullTransparentMesh: 1
---- !u!1 &815459307
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 815459308}
-  m_Layer: 5
-  m_Name: Boost
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &815459308
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 815459307}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 852766937}
-  - {fileID: 92209763}
-  m_Father: {fileID: 44414633}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -232}
-  m_SizeDelta: {x: 0, y: 34}
-  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &818531139
 GameObject:
   m_ObjectHideFlags: 0
@@ -18569,7 +18552,7 @@ GameObject:
   - component: {fileID: 836298986}
   - component: {fileID: 836298985}
   m_Layer: 5
-  m_Name: Button
+  m_Name: ShieldButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18587,11 +18570,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1594374942}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15.000002}
+  m_AnchoredPosition: {x: 0, y: -201}
   m_SizeDelta: {x: 278, y: 18}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &836298985
@@ -18894,7 +18877,7 @@ GameObject:
   - component: {fileID: 852766939}
   - component: {fileID: 852766938}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BoostLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18912,11 +18895,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 815459308}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -232}
   m_SizeDelta: {x: 0, y: 9}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &852766938
@@ -20134,7 +20117,7 @@ GameObject:
   - component: {fileID: 942294695}
   - component: {fileID: 942294694}
   m_Layer: 5
-  m_Name: Button
+  m_Name: ArmorButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20152,11 +20135,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1318005507}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15.000002}
+  m_AnchoredPosition: {x: 0, y: -155}
   m_SizeDelta: {x: 278, y: 18}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &942294694
@@ -20847,7 +20830,7 @@ GameObject:
   - component: {fileID: 984896218}
   - component: {fileID: 984896217}
   m_Layer: 5
-  m_Name: Label
+  m_Name: WeaponLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20865,11 +20848,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1817566394}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -94.00001}
   m_SizeDelta: {x: 0, y: 9}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &984896217
@@ -25444,7 +25427,7 @@ GameObject:
   - component: {fileID: 1288274095}
   - component: {fileID: 1288274094}
   m_Layer: 5
-  m_Name: Label
+  m_Name: ShieldLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25462,11 +25445,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1594374942}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -186}
   m_SizeDelta: {x: 0, y: 9}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1288274094
@@ -25665,9 +25648,11 @@ MonoBehaviour:
     <Amount>k__BackingField: 1
   - <Item>k__BackingField: {fileID: 11400000, guid: de5c5c05525f3dd4e83fcf53ac289bb2, type: 2}
     <Amount>k__BackingField: 1
-  - <Item>k__BackingField: {fileID: 0}
+  - <Item>k__BackingField: {fileID: 11400000, guid: 42874ac12e94a1449994ed3c5b0a5ded, type: 2}
     <Amount>k__BackingField: 1
-  - <Item>k__BackingField: {fileID: 0}
+  - <Item>k__BackingField: {fileID: 11400000, guid: 0fd02f5cfa8e39647a27d42d8406faa4, type: 2}
+    <Amount>k__BackingField: 1
+  - <Item>k__BackingField: {fileID: 11400000, guid: 7f0dc909f8f03e44d87eeed7c803e6d8, type: 2}
     <Amount>k__BackingField: 1
   keyItems: []
   partyMembers:
@@ -26124,43 +26109,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316755654}
   m_CullTransparentMesh: 1
---- !u!1 &1318005506
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1318005507}
-  m_Layer: 5
-  m_Name: Armor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1318005507
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1318005506}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1321410199}
-  - {fileID: 942294693}
-  m_Father: {fileID: 44414633}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -140}
-  m_SizeDelta: {x: 0, y: 34}
-  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1321410198
 GameObject:
   m_ObjectHideFlags: 0
@@ -26174,7 +26122,7 @@ GameObject:
   - component: {fileID: 1321410201}
   - component: {fileID: 1321410200}
   m_Layer: 5
-  m_Name: Label
+  m_Name: ArmorLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26192,11 +26140,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1318005507}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -140.00002}
   m_SizeDelta: {x: 0, y: 9}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1321410200
@@ -27125,7 +27073,7 @@ GameObject:
   - component: {fileID: 1346445600}
   - component: {fileID: 1346445599}
   m_Layer: 5
-  m_Name: Button
+  m_Name: WeaponButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27143,11 +27091,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1817566394}
+  m_Father: {fileID: 44414633}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15.000002}
+  m_AnchoredPosition: {x: 0, y: -109.00001}
   m_SizeDelta: {x: 278, y: 18}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1346445599
@@ -30950,43 +30898,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590711464}
   m_CullTransparentMesh: 1
---- !u!1 &1594374941
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1594374942}
-  m_Layer: 5
-  m_Name: Shield
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1594374942
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594374941}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1288274093}
-  - {fileID: 836298984}
-  m_Father: {fileID: 44414633}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -186}
-  m_SizeDelta: {x: 0, y: 34}
-  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1599612794
 GameObject:
   m_ObjectHideFlags: 0
@@ -33648,43 +33559,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b185b62bce3d774eb6d4b4cbb9658e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1817566393
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1817566394}
-  m_Layer: 5
-  m_Name: Weapon
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1817566394
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1817566393}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 984896216}
-  - {fileID: 1346445598}
-  m_Father: {fileID: 44414633}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -94}
-  m_SizeDelta: {x: 0, y: 34}
-  m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1856196321
 GameObject:
   m_ObjectHideFlags: 0
