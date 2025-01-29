@@ -128,6 +128,8 @@ namespace Violoncello.Bluename {
 
             var activeButtonsAmount = 0;
 
+            BindButtonsContent(currentPage);
+
             foreach (var button in _buttons) {
                 if (button.gameObject.activeInHierarchy) {
                     activeButtonsAmount++;

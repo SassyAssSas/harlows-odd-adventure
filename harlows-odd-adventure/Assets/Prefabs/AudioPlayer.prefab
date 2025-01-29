@@ -68,6 +68,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1cb073b3d72885c408e334cb73efb6bb, type: 2}
   - {fileID: 11400000, guid: 623f68ecd02541647814c814c36d23e9, type: 2}
   - {fileID: 11400000, guid: f5626080b99932247a3bade4f4c3c03a, type: 2}
+  - {fileID: 11400000, guid: eec7c2de24234444fb91539f147a936c, type: 2}
   _defaultVolume: 0.25
   _dialogueVolume: 0.1
   _easeSpeed: 0.35

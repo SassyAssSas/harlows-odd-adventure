@@ -15,8 +15,8 @@ MonoBehaviour:
   <Name>k__BackingField: True Locket
   <ShortName>k__BackingField: True Locket
   <Description>k__BackingField: '* Chara''s ultimate armor.'
-  <Attack>k__BackingField: 8
-  <Defense>k__BackingField: 0
+  <Attack>k__BackingField: 0
+  <Defense>k__BackingField: 99
   <Slot>k__BackingField: 1
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:

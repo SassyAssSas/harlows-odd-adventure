@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79c1d258da7b8f247a1c3d25d58065c6, type: 3}
+  m_Name: fleshlight
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Fleshlight
+  <ShortName>k__BackingField: Fleshlight
+  <Description>k__BackingField: '* Obviously used.
+
+    * Try not to touch it too
+    much.'
+  <UseDialogueLine>k__BackingField:
+    <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: '* Hell no.
+
+      * I''m not doing that.'
+    <TextPlaybackSpeed>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: eec7c2de24234444fb91539f147a936c, type: 2}
+    <SoundMode>k__BackingField: 0

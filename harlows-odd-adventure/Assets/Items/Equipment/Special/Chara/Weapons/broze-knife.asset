@@ -15,7 +15,7 @@ MonoBehaviour:
   <Name>k__BackingField: Bronze Knife
   <ShortName>k__BackingField: Bronze Knife
   <Description>k__BackingField: '* A weapon for Chara.'
-  <Attack>k__BackingField: 8
+  <Attack>k__BackingField: 12
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1
