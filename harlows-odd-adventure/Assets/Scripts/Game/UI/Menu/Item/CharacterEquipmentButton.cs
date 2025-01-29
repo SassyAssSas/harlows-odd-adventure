@@ -54,17 +54,38 @@ namespace Violoncello.Bluename {
             Avatar = data.Character.MenuAvatar;
             Name = data.Character.Name;
 
-            Weapon = data.Weapon != null
-                ? $"{data.Weapon.Name} (+{data.Weapon.Attack})"
-                : ItemMissingText;
+            if (data.Weapon != null) {
+                var weaponStatsText = data.Weapon.Attack > 0
+                    ? $"(+{data.Weapon.Attack})"
+                    : string.Empty;
 
-            Armor = data.Armor != null
-                ? $"{data.Armor.Name} (+{data.Armor.Defense})"
-                : ItemMissingText;
+                Weapon = $"{data.Weapon.Name} {weaponStatsText}";
+            }
+            else {
+                Weapon = ItemMissingText;
+            }
 
-            Shield = data.Shield != null
-                ? $"{data.Shield.Name} (+{data.Shield.Defense})" 
-                : ItemMissingText;
+            if (data.Armor != null) {
+                var armorStatsText = data.Armor.Defense > 0
+                    ? $"(+{data.Armor.Defense})"
+                    : string.Empty;
+
+                Armor = $"{data.Armor.Name} {armorStatsText}";
+            }
+            else {
+                Armor = ItemMissingText;
+            }
+
+            if (data.Shield != null) {
+                var shieldStatsText = data.Shield.Defense > 0
+                ? $"(+{data.Shield.Defense})"
+                : string.Empty;
+
+                Shield = $"{data.Shield.Name} {shieldStatsText}";
+            }
+            else {
+                Shield = ItemMissingText;
+            }
 
             Boost = data.Boost != null
                 ? $"{data.Weapon.Name}"

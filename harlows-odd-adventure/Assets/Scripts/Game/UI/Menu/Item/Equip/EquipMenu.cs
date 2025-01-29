@@ -55,8 +55,6 @@ namespace Violoncello.Bluename {
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
-            UpdateContent();
-
             DisablePreview();
 
             _characterSelector.gameObject.SetActive(true);
@@ -65,6 +63,8 @@ namespace Violoncello.Bluename {
             var characterSelectedContentId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
+                UpdateContent();
+
                 yield return Routine.NextFrame();
 
                 yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(characterSelectionConfirmed, characterSelectedContentId, cancellationToken));
