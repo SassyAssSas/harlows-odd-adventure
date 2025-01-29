@@ -7,14 +7,11 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private RectTransform _selectionMarker;
 
-        private RectTransform _rectTransform;
-
-        private void Awake() {
-            _rectTransform = GetComponent<RectTransform>();
-        }
+        private RectTransform _rectTransformBuffer;
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         public override void SetDotsAmount(int amount) {
-            _rectTransform.sizeDelta = _rectTransform.sizeDelta.But(x: 20 + amount * 6);
+            RectTransform.sizeDelta = RectTransform.sizeDelta.But(x: 20 + amount * 6);
         }
 
         public override void SelectDot(int id) {

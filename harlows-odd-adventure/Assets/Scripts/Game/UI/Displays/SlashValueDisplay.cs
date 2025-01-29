@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
+using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class SlashValueDisplay : MonoBehaviour {
-        private TextMeshProUGUI _tmp;
+        private TextMeshProUGUI _tmpBuffer;
+        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
 
         private int _value;
         public int Value {
@@ -14,7 +16,7 @@ namespace Violoncello.Bluename {
 
                 _value = value;
 
-                _tmp.text = $"{_value}/{_maxValue}";
+                TextMeshPro.text = $"{_value}/{_maxValue}";
             }
         }
 
@@ -25,12 +27,8 @@ namespace Violoncello.Bluename {
                 _maxValue = value;
                 _value = Mathf.Clamp(value, 0, _maxValue);
 
-                _tmp.text = $"{_value}/{_maxValue}";
+                TextMeshPro.text = $"{_value}/{_maxValue}";
             }
-        }
-
-        private void Awake() {
-            _tmp = GetComponent<TextMeshProUGUI>();
         }
     }
 }

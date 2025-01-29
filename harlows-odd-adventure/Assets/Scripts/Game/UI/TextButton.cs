@@ -1,11 +1,15 @@
 using TMPro;
 using UnityEngine;
+using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public class TextboxTextButton : MenuButton {
+    public class TextButton : MenuButton {
         [SerializeField]
         private Font _font;
+
+        private TextMeshProUGUI _tmpBuffer;
+        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
 
         [SerializeField]
         private string _text;
@@ -38,15 +42,7 @@ namespace Violoncello.Bluename {
                 UpdateDisplayText();
             }
         }
-
-        private TextMeshProUGUI _tmp;
-
-        protected override void Awake() {
-            base.Awake();
-
-            _tmp = GetComponent<TextMeshProUGUI>();
-        }
-
+        
         private void UpdateDisplayText() {
             var prefix = PrependAsterisk
                 ? Selected
@@ -54,7 +50,7 @@ namespace Violoncello.Bluename {
                     : "* "
                 : string.Empty;
 
-            _tmp.text = $"{prefix}{Text}";
+            TextMeshPro.text = $"{prefix}{Text}";
         }
 
         private string GetSpacePrefix() {

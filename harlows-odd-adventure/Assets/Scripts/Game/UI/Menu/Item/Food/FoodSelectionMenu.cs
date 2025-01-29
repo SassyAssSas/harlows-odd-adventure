@@ -39,7 +39,7 @@ namespace Violoncello.Bluename {
                         ? $" (x{_playerData.FoodItems[id].Amount})"
                         : string.Empty;
 
-                    ((TextboxTextButton)button).Text = $"{name}{amount}";
+                    ((TextButton)button).Text = $"{name}{amount}";
                 }
             );
         }

@@ -24,6 +24,8 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private ButtonSelector _feedCharacterSelector;
 
+        private bool inPreviewMode;
+
         private void Start() {
             _feedCharacterSelector.gameObject.SetActive(false);
         }
@@ -32,10 +34,37 @@ namespace Violoncello.Bluename {
             UpdateFoodItemsButtonsContent();
             UpdateFeedCharactersButtonsContent();
         }
-        
+
+        public override void EnablePreview() {
+            if (inPreviewMode) {
+                return;
+            }
+
+            inPreviewMode = true;
+
+            UpdateFoodItemsButtonsContent();
+
+            _itemButtonSelector.EnablePreview();
+            _itemButtonSelector.gameObject.SetActive(true);
+        }
+
+        public override void DisablePreview() {
+            if (!inPreviewMode) {
+                return;
+            }
+
+            inPreviewMode = false;
+
+            _itemButtonSelector.DisablePreview();
+            _itemButtonSelector.gameObject.SetActive(false);
+        }
+
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             UpdateFoodItemsButtonsContent();
 
+            DisablePreview();
+
+            _itemButtonSelector.gameObject.SetActive(true);
             _actionSelector.gameObject.SetActive(true);
 
             var itemConfirmedSelection = new HeapContainer<bool>();
@@ -69,6 +98,7 @@ namespace Violoncello.Bluename {
                 UpdateFoodItemsButtonsContent();
             }
 
+            _itemButtonSelector.gameObject.SetActive(false);
             _actionSelector.gameObject.SetActive(false);
         }
 
@@ -147,7 +177,7 @@ namespace Violoncello.Bluename {
                         ? $" (x{_playerData.FoodItems[id].Amount})"
                         : string.Empty;
 
-                    ((TextboxTextButton)button).Text = $"{name}{amount}";
+                    ((TextButton)button).Text = $"{name}{amount}";
                 }
             );
         }

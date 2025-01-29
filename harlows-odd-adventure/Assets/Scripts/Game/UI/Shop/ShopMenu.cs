@@ -14,8 +14,8 @@ namespace Violoncello.Bluename {
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
-            var onCategoryButtonSwitch = new Action<int>((id) => {
-
+            var onCategoryButtonSwitch = new Action<int, int>((previousId, currentId) => {
+                
             });
 
             var confirmedCategorySelection = new HeapContainer<bool>();

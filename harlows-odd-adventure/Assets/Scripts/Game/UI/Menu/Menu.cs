@@ -26,6 +26,14 @@ namespace Violoncello.Bluename {
             
         }
 
+        public virtual void EnablePreview() {
+
+        }
+
+        public virtual void DisablePreview() {
+
+        }
+
         public virtual void Show() {
             CanvasGroup.alpha = 1f;
         }

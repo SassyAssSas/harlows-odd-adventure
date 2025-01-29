@@ -35,19 +35,12 @@ namespace Violoncello.Bluename {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             gameObject.SetActive(true);
 
-            var onButtonSwitch = new Action<int>((id) => {
-                for (int i = 0; i < submenus.Length; i++) {
-                    if (i != id) {
-                        submenus[i].gameObject.SetActive(false);
-                    }
-                }
-
-                submenus[id].UpdateContent();
-                submenus[id].gameObject.SetActive(true);
+            var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
+                submenus[previousId].DisablePreview();
+                submenus[currentId].EnablePreview();
             });
 
-            submenus[0].UpdateContent();
-            submenus[0].gameObject.SetActive(true);
+            submenus[0].EnablePreview();
 
             var navigationConfirmedSelection = new HeapContainer<bool>();
             var navigationSelectedButtonId = new HeapContainer<int>();
@@ -62,10 +55,12 @@ namespace Violoncello.Bluename {
                 }
 
                 yield return Routine.WaitForSubroutine(submenus[navigationSelectedButtonId.Value].BrowseRoutine(cancellationToken, this));
+
+                submenus[navigationSelectedButtonId.Value].EnablePreview();
             }
 
             for (int i = 0; i < submenus.Length; i++) {
-                submenus[i].gameObject.SetActive(false);
+                submenus[i].DisablePreview();
             }
 
             gameObject.SetActive(false);

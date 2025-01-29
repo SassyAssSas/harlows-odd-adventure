@@ -1,13 +1,15 @@
+using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(RectTransform))]
-    public class Bar : MonoBehaviour {
+    public class BarDisplay : MonoBehaviour {
         [SerializeField]
         private RectTransform _filling;
 
-        private RectTransform _rectTransform;
+        private RectTransform _rectTransformBuffer;
+        private RectTransform TextMeshPro => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private float _fillingPercentage;
         /// <summary>
@@ -18,14 +20,10 @@ namespace Violoncello.Bluename {
             set {
                 value = Mathf.Clamp01(value);
 
-                var width = _rectTransform.rect.width * value;
+                var width = TextMeshPro.rect.width * value;
 
                 _filling.sizeDelta = _filling.sizeDelta.But(x: width);
             }
-        }
-
-        private void Awake() {
-            _rectTransform = GetComponent<RectTransform>();
         }
     }
 }

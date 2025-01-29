@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
+    [RequireComponent(typeof(CanvasGroup))]
     public class ButtonSelector : MonoBehaviour {
         [SerializeField]
         private AudioPlayer _audioPlayer;
@@ -16,6 +18,9 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private Navigation _navigation;
+
+        [SerializeField]
+        private Key _cancelKey = Key.X;
 
         [SerializeField]
         private Vector2 _selectionMarkerOffset;
@@ -47,6 +52,9 @@ namespace Violoncello.Bluename {
             set => _blockSoundName = value;
         }
 
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
 
@@ -56,6 +64,14 @@ namespace Violoncello.Bluename {
             input = new();
 
             _contentSourceLength = _buttons.Length; 
+        }
+
+        public void EnablePreview() {
+            CanvasGroup.alpha = 0.25f;
+        }
+
+        public void DisablePreview() {
+            CanvasGroup.alpha = 1f;
         }
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
@@ -77,6 +93,10 @@ namespace Violoncello.Bluename {
         }
 
         private void BindButtonsContent(int page) {
+            if (_bindItem == null) {
+                return;
+            }
+
             var offset = page * _buttons.Length;
 
             for (int i = 0; i < _buttons.Length; i++) {
@@ -94,7 +114,7 @@ namespace Violoncello.Bluename {
             HeapContainer<bool> confirmedSelection,
             HeapContainer<int> selectedContentId,
             CancellationToken cancellationToken = default,
-            Action<int> onButtonSwitch = null,
+            Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null
         ) {
             var currentContentId = selectedContentId.Value;
@@ -134,8 +154,16 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
 
                 // Cancel
-                if (input.Player.C.WasPressedThisFrame() || input.Player.X.WasPressedThisFrame()) {
+                if ((_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) ||
+                    (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame())
+                ) {
                     confirmedSelection.Value = false;
+
+                    if (_pageDisplay != null) {
+                        _pageDisplay.SelectDot(0);
+                    }
+
+                    BindButtonsContent(0);
                     break;
                 }
 
@@ -181,7 +209,7 @@ namespace Violoncello.Bluename {
 
                     _audioPlayer.PlayOneShot(MoveSoundName);
 
-                    onButtonSwitch?.Invoke(currentContentId);
+                    onButtonSwitch?.Invoke(previousContentId, currentContentId);
 
                     _selectionMarker.anchoredPosition = _buttons[currentButtonId].RectTransform.anchoredPosition + _selectionMarkerOffset;
 
@@ -217,6 +245,12 @@ namespace Violoncello.Bluename {
         private enum Navigation {
             Horizontal = 0,
             Vertical
+        }
+
+        [Flags]
+        private enum Key {
+            X = 1,
+            C = 2
         }
     }
 }

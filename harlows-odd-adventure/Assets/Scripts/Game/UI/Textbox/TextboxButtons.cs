@@ -14,22 +14,22 @@ namespace Violoncello.Bluename {
 
         [Header("Buttons")]
         [SerializeField]
-        private TextboxTextButton _topLeftButton;
+        private TextButton _topLeftButton;
 
         [SerializeField]
-        private TextboxTextButton _topRightButton;
+        private TextButton _topRightButton;
 
         [SerializeField]
-        private TextboxTextButton _middleLeftButton;
+        private TextButton _middleLeftButton;
 
         [SerializeField]
-        private TextboxTextButton _middleRightButton;
+        private TextButton _middleRightButton;
 
         [SerializeField]
-        private TextboxTextButton _bottomLeftButton;
+        private TextButton _bottomLeftButton;
 
         [SerializeField]
-        private TextboxTextButton _bottomRightButton;
+        private TextButton _bottomRightButton;
 
         [Header("Extras")]
         [SerializeField]
@@ -41,7 +41,7 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private VerticalPageDisplay _verticalPageDisplay;
 
-        private TextboxTextButton[,] buttons;
+        private TextButton[,] buttons;
 
         private const int Width = 2;
         private const int Height = 3;
@@ -53,7 +53,7 @@ namespace Violoncello.Bluename {
         private void Awake() {
             input = new();
 
-            buttons = new TextboxTextButton[Width, Height] {
+            buttons = new TextButton[Width, Height] {
                 { _topLeftButton, _middleLeftButton, _bottomLeftButton },
                 { _topRightButton, _middleRightButton, _bottomRightButton }
             };

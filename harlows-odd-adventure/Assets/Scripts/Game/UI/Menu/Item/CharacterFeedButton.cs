@@ -24,7 +24,7 @@ namespace Violoncello.Bluename {
         private SlashValueDisplay _healthValueDisplay;
 
         [SerializeField]
-        private Bar _healthBar;
+        private BarDisplay _healthBar;
 
         public int Health {
             get => _healthValueDisplay.Value;
@@ -46,7 +46,7 @@ namespace Violoncello.Bluename {
         private PercentageValueDisplay _manaValueDisplay;
 
         [SerializeField]
-        private Bar _manaBar;
+        private BarDisplay _manaBar;
 
         public int Mana {
             get => _healthValueDisplay.Value;

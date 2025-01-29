@@ -9,23 +9,35 @@ namespace Violoncello.Bluename {
         private PlayerData _playerData;
 
         [SerializeField]
-        private ButtonSelector _equipmentButtonSelector;
+        private ButtonSelector _characterSelector;
 
-        private void Start() {
-            UpdateContent();
+        [SerializeField]
+        private ButtonSelector _pieceSelector;
 
-            gameObject.SetActive(false);
-        }
+        [SerializeField]
+        private ButtonSelector _itemSelector;
 
         public override void UpdateContent() {
-            _equipmentButtonSelector.SetButtonsContent(
+            _characterSelector.SetButtonsContent(
                 sourceLength: _playerData.PartyMembers.Count,
                 bindItem: (id, button) => ((CharacterEquipmentButton)button).Initialize(_playerData.PartyMembers[id])
             );
         }
 
+        public override void EnablePreview() {
+            UpdateContent();
+
+            _characterSelector.gameObject.SetActive(true);
+        }
+
+        public override void DisablePreview() {
+            _characterSelector.gameObject.SetActive(false);
+        }
+
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             UpdateContent();
+
+            _characterSelector.gameObject.SetActive(true);
 
             var equipConfirmedSelection = new HeapContainer<bool>();
             var equipSelectedButtonId = new HeapContainer<int>();
@@ -33,7 +45,7 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(_equipmentButtonSelector.SelectButtonRoutine(equipConfirmedSelection, equipSelectedButtonId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(equipConfirmedSelection, equipSelectedButtonId, cancellationToken));
 
                 if (!equipConfirmedSelection) {
                     break;
@@ -42,6 +54,8 @@ namespace Violoncello.Bluename {
                 var actionConfirmedSelection = new HeapContainer<bool>();
                 var actionSelectedButtonId = new HeapContainer<int>();
             }
+
+            _characterSelector.gameObject.SetActive(false);
         }
     }
 }
