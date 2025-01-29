@@ -9,22 +9,23 @@ namespace Violoncello.Bluename {
         private Textbox _textbox;
 
         [SerializeField]
-        private Dialogue _greetingDialogue;
+        private ShopMenu _shopMenu;
+
+        [SerializeField]
+        private Dialogue[] _greetingDialogues;
+
+        [SerializeField]
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
-            _textbox.Show();    
+            _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_greetingDialogue, cancellationToken));
+            var id = Random.Range(0, _greetingDialogues.Length);
+
+            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_greetingDialogues[id], cancellationToken));
 
             _textbox.Hide();
-            /*
-            while (!cancellationToken.IsCancellationRequested) {
-                if (input.Player.X.WasPerformedThisFrame()) {
-                    
-                }
 
-                yield return Routine.NextFrame();
-            }*/
+            yield return Routine.WaitForSubroutine(_shopMenu.BrowseRoutine(cancellationToken));
         }
     }
 }

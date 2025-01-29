@@ -76,7 +76,9 @@ namespace Violoncello.Bluename {
                 _player.AttemptMove();
 
                 if (_player.TryInteract(out IInteractable interactable)) {
-                    yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));                    
+                    yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));
+
+                    yield return Routine.NextFrame();
                 }
 
 

@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+
+namespace Violoncello.Bluename {
+    public class ShopMenu : Menu {
+        [SerializeField]
+        private ButtonSelector _categorySelector;
+
+        public void Start() {
+            gameObject.SetActive(false);
+        }
+
+        protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
+            var onCategoryButtonSwitch = new Action<int>((id) => {
+
+            });
+
+            var confirmedCategorySelection = new HeapContainer<bool>();
+            var selectedCategoryID = new HeapContainer<int>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_categorySelector.SelectButtonRoutine(confirmedCategorySelection, selectedCategoryID, cancellationToken, onCategoryButtonSwitch));
+            }
+        }
+    }
+}

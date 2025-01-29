@@ -54,21 +54,15 @@ namespace Violoncello.Bluename {
 
         private void Awake() {
             input = new();
+
+            _contentSourceLength = _buttons.Length; 
         }
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
             _contentSourceLength = sourceLength;
             _bindItem = bindItem;
 
-            for (int i = 0; i < _buttons.Length; i++) {
-                if (i < sourceLength) {
-                    _buttons[i].gameObject.SetActive(true);
-                    _bindItem.Invoke(i, _buttons[i]);
-                }
-                else {
-                    _buttons[i].gameObject.SetActive(false);
-                }
-            }
+            BindButtonsContent(0);
 
             if (_pageDisplay != null) {
                 if (_contentSourceLength > _buttons.Length) {
@@ -82,15 +76,35 @@ namespace Violoncello.Bluename {
             }
         }
 
+        private void BindButtonsContent(int page) {
+            var offset = page * _buttons.Length;
+
+            for (int i = 0; i < _buttons.Length; i++) {
+                if (i + offset < _contentSourceLength) {
+                    _buttons[i].gameObject.SetActive(true);
+                    _bindItem.Invoke(i + offset, _buttons[i]);
+                }
+                else {
+                    _buttons[i].gameObject.SetActive(false);
+                }
+            }
+        }
+
         public IEnumerator<Routine> SelectButtonRoutine(
             HeapContainer<bool> confirmedSelection,
-            HeapContainer<int> selectedButtonId,
+            HeapContainer<int> selectedContentId,
             CancellationToken cancellationToken = default,
             Action<int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null
         ) {
-            var currentButtonId = selectedButtonId.Value;
+            var currentContentId = selectedContentId.Value;
+            var previousContentId = currentContentId;
+
+            var currentButtonId = currentContentId % _buttons.Length;
             var previousButtonId = currentButtonId;
+
+            var currentPage = Mathf.FloorToInt(currentContentId / _buttons.Length);
+            var previousPage = currentPage;
 
             var activeButtonsAmount = 0;
 
@@ -127,12 +141,12 @@ namespace Violoncello.Bluename {
 
                 // Select
                 if (input.Player.Z.WasPressedThisFrame()) {
-                    if (blockSelectionCondition?.Invoke(currentButtonId) ?? false) {
+                    if (blockSelectionCondition?.Invoke(currentContentId) ?? false) {
                         _audioPlayer.PlayOneShot(BlockSoundName);
                     }
                     else {
                         confirmedSelection.Value = true;
-                        selectedButtonId.Value = currentButtonId;
+                        selectedContentId.Value = currentContentId;
 
                         _audioPlayer.PlayOneShot(SelectSoundName);
                         break;
@@ -141,25 +155,40 @@ namespace Violoncello.Bluename {
 
                 // Move
                 if (WasForwardButtonPressedThisFrame()) {
-                    currentButtonId = Mathf.Clamp(currentButtonId + 1, 0, activeButtonsAmount - 1);
+                    currentContentId = Mathf.Clamp(currentContentId + 1, 0, _contentSourceLength - 1);
                 }
 
                 if (WasBackwardButtonPressedThisFrame()) {
-                    currentButtonId = Mathf.Clamp(currentButtonId - 1, 0, activeButtonsAmount - 1);
+                    currentContentId = Mathf.Clamp(currentContentId - 1, 0, _contentSourceLength - 1);
                 }
 
-                if (currentButtonId != previousButtonId) {
+                if (currentContentId != previousContentId) {
+                    currentButtonId = currentContentId % _buttons.Length;
+                    currentPage = Mathf.FloorToInt(currentContentId / _buttons.Length);
+
                     _buttons[currentButtonId].Selected = true;
                     _buttons[previousButtonId].Selected = false;
 
+                    if (currentPage != previousPage) {
+                        if (_pageDisplay != null) {
+                            _pageDisplay.SelectDot(currentPage);
+                        }
+
+                        BindButtonsContent(currentPage);
+
+                        previousPage = currentPage;
+                    } 
+
                     _audioPlayer.PlayOneShot(MoveSoundName);
 
-                    onButtonSwitch?.Invoke(currentButtonId);
+                    onButtonSwitch?.Invoke(currentContentId);
 
                     _selectionMarker.anchoredPosition = _buttons[currentButtonId].RectTransform.anchoredPosition + _selectionMarkerOffset;
+
+                    previousButtonId = currentButtonId;
                 }
 
-                previousButtonId = currentButtonId;
+                previousContentId = currentContentId;
             }
 
             _buttons[currentButtonId].Selected = false;
