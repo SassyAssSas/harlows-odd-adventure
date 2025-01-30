@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class ShopInteraction : PixelPerfectMonobehaviour, IInteractable {
-        [SerializeField]
+        [Inject]
         private Textbox _textbox;
 
         [SerializeField]
@@ -13,8 +14,6 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private Dialogue[] _greetingDialogues;
-
-        [SerializeField]
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();

@@ -5,7 +5,14 @@ using System.Linq;
 
 namespace Violoncello.Bluename {
     public class PlayerData : MonoBehaviour {
-        [SerializeField] // TEMP
+        [SerializeField]
+        private int _gold;
+        public int Gold {
+            get => _gold;
+            set => Mathf.Clamp(_gold, 0, 999999);
+        }
+
+        [SerializeField] 
         private List<ItemAmountPair<FoodItem>> foodItems;
         public IReadOnlyList<ItemAmountPair<FoodItem>> FoodItems => foodItems;
 

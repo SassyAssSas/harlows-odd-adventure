@@ -2,9 +2,16 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
-    public class EncounterManager : MonoBehaviour {
+    public class EncounterRunner : MonoBehaviour {
+        [Inject]
+        private AudioPlayer _audioPlayer;
+
+        [SerializeField]
+        private Textbox _textbox;
+
         [SerializeField]
         private Camera _camera;
 
@@ -12,18 +19,11 @@ namespace Violoncello.Bluename {
         private Cover _cover;
 
         [SerializeField]
-        private AudioPlayer _audioPlayer;
-
-        [SerializeField]
         private RectTransform _soul;
 
         [Header("Main Buttons")]
         [SerializeField]
         private ActionButtons _actionButtons;
-
-        [Header("Textbox")]
-        [SerializeField]
-        private Textbox _textbox;
 
         [Header("Prefabs")]
         [SerializeField]
@@ -45,28 +45,10 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private SoundConfig _textSfx;
 
-        public bool IsRunningEncounter { get; private set; }
-
-        private CancellationTokenSource cts;
-
-        private void OnDestroy() {
-            cts?.Cancel();
-            cts?.Dispose();
+        public IEnumerator<Routine> AttemptStartEncounterRoutine(Difficulty difficulty, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(RunEncounterRoutine(difficulty, cancellationToken));
         }
-
-        public IEnumerator<Routine> StartEncounterRoutine(Difficulty difficulty) {
-            if (IsRunningEncounter) {
-                throw new System.Exception("There is already an encounter running.");
-            }
-
-            cts?.Cancel();
-            cts?.Dispose();
-
-            cts = new();
-
-            yield return Routine.WaitForSubroutine(RunEncounterRoutine(difficulty, cts.Token));
-        }
-
+        
         private IEnumerator<Routine> RunEncounterRoutine(Difficulty difficutly, CancellationToken cancellationToken) {
             var enemyPrefab = difficutly switch {
                 Difficulty.Ruins => _ruinsEnemyPrefab,
@@ -77,7 +59,6 @@ namespace Violoncello.Bluename {
                 _ => throw new System.NotImplementedException()
             };
             
-            IsRunningEncounter = true;
             _camera.enabled = true;
 
             _cover.Hide(0.5f);
@@ -185,7 +166,6 @@ namespace Violoncello.Bluename {
             }
 
             _camera.enabled = false;
-            IsRunningEncounter = false;
         }
     }
 }

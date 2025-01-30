@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class ActionButtons : MonoBehaviour {
-        [Header("Services")]
-        [SerializeField]
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [Header("Buttons")]

@@ -5,11 +5,11 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class TextboxButtons : MonoBehaviour {
-        [Header("Services")]
-        [SerializeField]
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [Header("Buttons")]

@@ -18,6 +18,8 @@ namespace Violoncello.Bluename {
         [SerializeField, Min(0)]
         private float _easeSpeed;
 
+        private Sound backgroundMusic;
+
         private void Awake() {
             _sounds = new();
 
@@ -64,6 +66,7 @@ namespace Violoncello.Bluename {
 
             sound.AudioSource.UnPause();
         }
+
         public void Stop(string soundName) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 return;
@@ -80,52 +83,44 @@ namespace Violoncello.Bluename {
             sound.SetVolume(value);
         }
 
-        public void EaseSoundVolumeToDeaf(string soundName) {
+        public void SetBackgroundMusic(string soundName) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 return;
             }
 
-            Routine.Run(sound.EaseVolumeRoutine(0f, _easeSpeed));
+            backgroundMusic = sound;
         }
 
-        public void EaseSoundVolumeToDialogue(string soundName) {
-            if (!TryGetSound(soundName, out Sound sound)) {
-                return;
-            }
-
-            Routine.Run(sound.EaseVolumeRoutine(_dialogueVolume, _easeSpeed));
+        public void PlayBackgroundMusic() {
+            backgroundMusic?.AudioSource.Play();
         }
 
-        public void EaseSoundVolumeToDefault(string soundName) {
-            if (!TryGetSound(soundName, out Sound sound)) {
-                return;
-            }
-
-            Routine.Run(sound.EaseVolumeRoutine(_defaultVolume, _easeSpeed));
+        public void PauseBackgroundMusic() {
+            backgroundMusic?.AudioSource.Pause();
         }
 
-        public IEnumerator<Routine> EaseSoundVolumeToDeafRoutine(string soundName) {
-            if (!TryGetSound(soundName, out Sound sound)) {
-                yield break;
-            }
-
-            yield return Routine.WaitForSubroutine(sound.EaseVolumeRoutine(0f, _easeSpeed));
+        public void ResumeBackgroundMusic() {
+            backgroundMusic?.AudioSource.UnPause();
         }
 
-        public IEnumerator<Routine> EaseSoundVolumeToDialogueRoutine(string soundName) {
-            if (!TryGetSound(soundName, out Sound sound)) {
-                yield break;
-            }
-
-            yield return Routine.WaitForSubroutine(sound.EaseVolumeRoutine(_dialogueVolume, _easeSpeed));
+        public void StopBackgroundMusic() {
+            backgroundMusic?.AudioSource.Stop();
         }
 
-        public IEnumerator<Routine> EaseSoundVolumeToDefaultRoutine(string soundName) {
-            if (!TryGetSound(soundName, out Sound sound)) {
-                yield break;
-            }
+        public void SetBackgroundMusicVolume(float value) {
+            backgroundMusic?.SetVolume(value);
+        }
 
-            yield return Routine.WaitForSubroutine(sound.EaseVolumeRoutine(_defaultVolume, _easeSpeed));
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine() {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(0f, _easeSpeed));
+        }
+
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDialogueRoutine() {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(_dialogueVolume, _easeSpeed));
+        }
+
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultRoutine() {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(_defaultVolume, _easeSpeed));
         }
 
         private bool TryGetSound(string soundName, out Sound sound) {

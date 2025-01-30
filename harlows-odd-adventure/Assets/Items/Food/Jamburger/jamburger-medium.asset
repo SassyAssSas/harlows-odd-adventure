@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Medium Jamburger
   <ShortName>k__BackingField: M Jambuger
-  <Description>k__BackingField: "* Someone mixed up Jam and Ham\n  and now we have
-    to eat this."
+  <Description>k__BackingField:
+    <Avatar>k__BackingField: {fileID: 0}
+    <Text>k__BackingField: "* \"M Jamburger\" - Heals 24 HP.\n* Someone mixed up
+      Ham and Jam\n  and now we have to eat this."
+    <TextPlaybackSpeed>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
+    <SoundMode>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
   <RestoreHealth>k__BackingField: 24

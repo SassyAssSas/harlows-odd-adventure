@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
@@ -9,9 +8,6 @@ namespace Violoncello.Bluename {
     public class ItemMenu : Menu {
         [SerializeField]
         private PlayerData _playerData;
-
-        [SerializeField]
-        private Textbox _textbox;
 
         [SerializeField]
         private Menu[] submenus;

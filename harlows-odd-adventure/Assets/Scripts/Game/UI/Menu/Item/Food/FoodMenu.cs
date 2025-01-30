@@ -3,17 +3,18 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class FoodMenu : Menu {
-        [SerializeField]
-        private AudioPlayer _audioPlayer;
+        [Inject]
+        private Textbox _textbox;
 
         [SerializeField]
         private PlayerData _playerData;
 
         [SerializeField]
-        private Textbox _textbox;
+        private MiniatureStatsDisplay _miniatureStatsDisplay;
 
         [SerializeField]
         private ButtonSelector _itemButtonSelector;
@@ -138,6 +139,10 @@ namespace Violoncello.Bluename {
                 _playerData.PartyMembers[characterSelectedButtonId.Value].Health += itemAmountPair.Item.RestoreHealth;
                 _playerData.PartyMembers[characterSelectedButtonId.Value].Mana += itemAmountPair.Item.RestoreMana;
 
+                if (characterSelectedButtonId.Value == 0) {
+                    _miniatureStatsDisplay.Health = _playerData.PartyMembers[0].Health;
+                }
+                
                 itemAmountPair.Amount--;
             }
 
@@ -154,27 +159,9 @@ namespace Violoncello.Bluename {
             ParentMenu.Hide();
             Hide();
 
-            var restores = new List<string>(2);
-
-            if (foodItem.RestoreHealth > 0) {
-                restores.Add($"{foodItem.RestoreHealth} HP");
-            }
-
-            if (foodItem.RestoreMana > 0) {
-                restores.Add($"{foodItem.RestoreMana} MANA");
-            }
-
-            var text = $"* \"{foodItem.ShortName}\" - {string.Join(" and ", restores)}.\n" +
-                       $"{foodItem.Description}";
-
-            var line = new DialogueLine(
-                text: text,
-                playbackSpeed: 25
-            );
-
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, true, cancellationToken));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, true, cancellationToken, false));
 
             _textbox.Hide();
 

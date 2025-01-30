@@ -12,8 +12,6 @@ namespace Violoncello.Bluename {
         public int Value {
             get => _value;
             set {
-                value = Mathf.Clamp(value, 0, _maxValue);
-
                 _value = value;
 
                 TextMeshPro.text = $"{_value}/{_maxValue}";
@@ -25,7 +23,6 @@ namespace Violoncello.Bluename {
             get => _maxValue;
             set {
                 _maxValue = value;
-                _value = Mathf.Clamp(value, 0, _maxValue);
 
                 TextMeshPro.text = $"{_value}/{_maxValue}";
             }

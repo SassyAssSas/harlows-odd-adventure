@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(ButtonSelector))]
     public class NavigationMenu : Menu {
-        [Header("Services")]
-        [SerializeField]
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [Header("Menus")]

@@ -1,16 +1,15 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(CanvasGroup))]
     public class ButtonSelector : MonoBehaviour {
-        [SerializeField]
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [SerializeField]

@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class KeyMenu : Menu {
-        [SerializeField]
-        private PlayerData _playerData;
+        [Inject]
+        private Textbox _textbox;
 
         [SerializeField]
-        private Textbox _textbox;
+        private PlayerData _playerData;
 
         [SerializeField]
         private ButtonSelector _itemButtonSelector;
@@ -90,8 +91,8 @@ namespace Violoncello.Bluename {
                 }
 
                 yield return actionSelectedButtonId.Value switch {
-                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken)),
-                    1 => Routine.WaitForSubroutine(DisplayInfoRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item, cancellationToken)),
+                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken, true)),
+                    1 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item.Description, cancellationToken, false)),
                     _ => throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}")
                 };
             }
@@ -100,22 +101,13 @@ namespace Violoncello.Bluename {
             _actionButtonSelector.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> DisplayInfoRoutine(KeyItem keyItem, CancellationToken cancellationToken) {
-            var line = new DialogueLine(
-                text: keyItem.Description,
-                playbackSpeed: 25
-            );
-
-            yield return Routine.WaitForSubroutine(DisplayDialogueLineRoutine(line, cancellationToken));
-        }
-
-        private IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, CancellationToken cancellationToken, bool adjustBackgroundMusicVolume) {
             ParentMenu.Hide();
             Hide();
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, true, cancellationToken));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, true, cancellationToken, adjustBackgroundMusicVolume));
 
             _textbox.Hide();
 

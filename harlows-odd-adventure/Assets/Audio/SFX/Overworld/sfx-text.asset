@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: sfx-text
   _auidoClip: {fileID: 8300000, guid: aacb565e61286c940a975652bf264bfc, type: 3}
-  _volume: 1
+  _volume: 0.5
