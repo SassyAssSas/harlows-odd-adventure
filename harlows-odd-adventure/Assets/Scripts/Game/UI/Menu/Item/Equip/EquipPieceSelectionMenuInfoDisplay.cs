@@ -32,7 +32,7 @@ namespace Violoncello.Bluename {
         }
 
         private int _equipmentAttackValue;
-        private int EquipmentAttackValue {
+        public int EquipmentAttackValue {
             get => _equipmentAttackValue;
             set {
                 _equipmentAttackValue = value;
@@ -68,18 +68,8 @@ namespace Violoncello.Bluename {
             Avatar = data.Character.MenuAvatar;
             Name = data.Character.Name;
 
-            var equipmentAttack = 0;
-            var equipmentDefense = 0;
-
-            foreach (var equipment in data.Equipment) {
-                if (equipment != null) {
-                    equipmentAttack += equipment.Attack;
-                    equipmentDefense += equipment.Defense;
-                }
-            }
-
-            SetCharacterAndEquipmentAttackValues(data.Attack, equipmentAttack);
-            SetCharacterAndEquipmentDefenseValues(data.Defense, equipmentDefense);
+            SetCharacterAndEquipmentAttackValues(data.Attack, data.GetTotalEquipmentAttack());
+            SetCharacterAndEquipmentDefenseValues(data.Defense, data.GetTotalEquipmentDefense());
         }
 
         public void SetCharacterAndEquipmentAttackValues(int character, int equipment) {

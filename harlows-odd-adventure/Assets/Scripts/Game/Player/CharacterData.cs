@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 namespace Violoncello.Bluename {
@@ -54,6 +55,30 @@ namespace Violoncello.Bluename {
             set {
                 _mana = Mathf.Clamp(value, 0, 100);
             }
+        }
+
+        public int GetTotalEquipmentAttack() {
+            var value = 0;
+
+            foreach (var piece in Equipment) {
+                if (piece != null) {
+                    value += piece.Attack;
+                }
+            }
+
+            return value;
+        }
+
+        public int GetTotalEquipmentDefense() {
+            var value = 0;
+
+            foreach (var piece in Equipment) {
+                if (piece != null) {
+                    value += piece.Defense;
+                }
+            }
+
+            return value;
         }
 
         public void ReplaceEquipmentInSlot(EquipmentSlot slot, Equipment replacement) {
