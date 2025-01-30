@@ -44,12 +44,8 @@ namespace Violoncello.Bluename {
         [Header("Sounds")]
         [SerializeField]
         private SoundConfig _textSfx;
-
-        public IEnumerator<Routine> AttemptStartEncounterRoutine(Difficulty difficulty, CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(RunEncounterRoutine(difficulty, cancellationToken));
-        }
         
-        private IEnumerator<Routine> RunEncounterRoutine(Difficulty difficutly, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> RunEncounterRoutine(Difficulty difficutly, CancellationToken cancellationToken) {
             var enemyPrefab = difficutly switch {
                 Difficulty.Ruins => _ruinsEnemyPrefab,
                 Difficulty.Snowdin => _snowdinEnemyPrefab,

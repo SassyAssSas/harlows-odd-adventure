@@ -46,7 +46,7 @@ namespace Violoncello.Bluename {
         private const int Width = 2;
         private const int Height = 3;
 
-        private static readonly Vector2 SoulOffset = new Vector2(8f, 0f);
+        private static readonly Vector2 SoulOffset = new Vector2(8f, -1f);
 
         private InputService input;
 

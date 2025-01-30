@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
@@ -9,6 +10,13 @@ namespace Violoncello.Bluename {
         [Inject]
         private AudioPlayer _audioPlayer;
 
+        [SerializeField, Min(1)]
+        private float _minEncounterDistanceThreshold;
+
+        [SerializeField, Min(1)]
+        private float _maxEncounterDistanceThreshold;
+
+        [Header("Objects")]
         [SerializeField]
         private Player _player;
 
@@ -16,16 +24,16 @@ namespace Violoncello.Bluename {
         private Party _party;
 
         [SerializeField]
-        private RectTransform _soul;
+        private Image _encounterHarlow;
 
         [SerializeField]
-        private CanvasGroup _soulMeme;
+        private RectTransform _soul;
 
         [SerializeField]
         private GameObject _encounterMark;
 
         [SerializeField]
-        private Cover _encounterCover;
+        private Cover _cover;
 
         [SerializeField]
         private CameraBehaviour _mainCamera;
@@ -33,7 +41,31 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private EncounterRunner _encounterRunner;
 
-        public IEnumerator<Routine> StartEncounterRoutine(CancellationToken cancellationToken) {
+        private Vector2 playerPreviousPosition;
+        private float playerMovedDistance;
+        private float encounterDistanceThreshold;
+
+        private void Start() {
+            playerPreviousPosition = _player.Position;
+            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+        }
+
+        public IEnumerator<Routine> TryStartEncounterRoutine(CancellationToken cancellationToken) {
+            if (_player.IsMoving) {
+                playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.Position);
+
+                playerPreviousPosition = _player.Position;
+            }
+
+            if (playerMovedDistance >= encounterDistanceThreshold) {
+                playerMovedDistance = 0f;
+                encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(cancellationToken));
+            }
+        }
+
+        private IEnumerator<Routine> StartEncounterRoutine(CancellationToken cancellationToken) {
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -41,10 +73,14 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSeconds(0.5f);
 
-            _encounterCover.Show(0f);
+            _cover.Show(0f);
             _encounterMark.SetActive(false);
 
             _soul.transform.position = _player.Position;
+
+            _encounterHarlow.sprite = _player.Sprite;
+            _encounterHarlow.transform.position = _player.Position;
+            _encounterHarlow.gameObject.SetActive(true);
 
             for (int i = 0; i < 3; i++) {
                 _soul.gameObject.SetActive(false);
@@ -54,14 +90,14 @@ namespace Violoncello.Bluename {
                 _soul.gameObject.SetActive(true);
                 _audioPlayer.PlayOneShot("sfx-vine-boom");
 
-                yield return Routine.WaitForSeconds(0.05f);
+                yield return Routine.WaitForSeconds(0.075f);
             }
 
             _player.gameObject.SetActive(false);
 
             _audioPlayer.PlayOneShot("sfx-window-scare");
 
-            _soulMeme.alpha = 1f;
+            _encounterHarlow.gameObject.SetActive(false);
 
             var soulAnimationElapsedTime = 0f;
             var soulStartPosition = _soul.anchoredPosition;
@@ -70,7 +106,6 @@ namespace Violoncello.Bluename {
                 soulAnimationElapsedTime = Mathf.Clamp01(soulAnimationElapsedTime + Time.deltaTime * 2);
 
                 _soul.anchoredPosition = Vector2.Lerp(soulStartPosition, new Vector2(-273.01f, -212.6f), soulAnimationElapsedTime);
-                _soulMeme.alpha = Mathf.Lerp(1f, 0f, soulAnimationElapsedTime);
 
                 yield return Routine.NextFrame();
             }
@@ -79,14 +114,14 @@ namespace Violoncello.Bluename {
 
             _mainCamera.enabled = false;
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.AttemptStartEncounterRoutine(Difficulty.Ruins, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(Difficulty.Ruins, cancellationToken));
 
             _mainCamera.enabled = true;
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);
 
-            _encounterCover.Hide(0.5f);
+            _cover.Hide(0.5f);
 
             _audioPlayer.ResumeBackgroundMusic();
             _audioPlayer.SetBackgroundMusicVolume(0f);

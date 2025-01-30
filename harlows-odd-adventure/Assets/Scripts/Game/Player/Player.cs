@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(Animator))]
+    [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
     public class Player : PixelPerfectMonobehaviour {
         [SerializeField, Min(0)]
         private float _walkingSpeed = 3;
@@ -19,8 +19,11 @@ namespace Violoncello.Bluename {
         public Vector2 FacingDirection { get; private set; }
         public Vector2 MovementDirection { get; private set; }
         public float MovementSpeed { get; private set; }
-        
+
+        public Sprite Sprite => _sr.sprite;
+
         private Animator _animator;
+        private SpriteRenderer _sr;
 
         private InputService input;
         private CancellationTokenSource cts;
@@ -33,8 +36,10 @@ namespace Violoncello.Bluename {
             base.Awake();
 
             input = new();
+            input.Enable();
 
             _animator = GetComponent<Animator>();
+            _sr = GetComponent<SpriteRenderer>();
 
             cts = new();
 
@@ -52,14 +57,6 @@ namespace Violoncello.Bluename {
 
             cts.Cancel();
             cts.Dispose();
-        }
-
-        public void EnableInput() {
-            input.Enable();
-        }
-
-        public void DisableInput() {
-            input.Disable();
         }
 
         public void OnTriggerEnter2D(Collider2D collision) {

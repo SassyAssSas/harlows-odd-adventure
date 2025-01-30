@@ -39,10 +39,6 @@ namespace Violoncello.Bluename {
 
         private CancellationTokenSource cts;
 
-        private float encounterPoints;
-        private float encounterPointsThreshold;
-        private bool startEncounter;
-
         private void Awake() {
             cts = new();
         
@@ -64,13 +60,7 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             while (!cancellationToken.IsCancellationRequested) {
-               // AccumulateEncounterPoints();
-
-                if (startEncounter) {
-                    startEncounter = false;
-
-                    yield return Routine.WaitForSubroutine(_encounterStarter.StartEncounterRoutine(cancellationToken));
-                }
+                yield return Routine.WaitForSubroutine(_encounterStarter.TryStartEncounterRoutine(cancellationToken));
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
 
@@ -108,28 +98,12 @@ namespace Violoncello.Bluename {
 
             _textBox.Hide();
         }
-
-        private void AccumulateEncounterPoints() {
-            if (_player.IsMoving) {
-                encounterPoints += _player.IsRunning
-                    ? Time.deltaTime * 2
-                    : Time.deltaTime;
-            }
-
-            if (encounterPoints >= encounterPointsThreshold) {
-                encounterPoints = 0f;
-
-                startEncounter = true;
-            }
-        }
-
+        
         private void OnPlayerHitTrigger(Player sender, RoomExit exit) {
             Routine.Run(RoomExitRoutine(exit));
         }
 
         private IEnumerator<Routine> RoomExitRoutine(RoomExit exit) {
-            _player.DisableInput();
-
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.25f));
 
             exit.TargetRoom.SetActive(true);
@@ -137,8 +111,6 @@ namespace Violoncello.Bluename {
 
             _party.Warp(exit.GetPlayerTargetPosition());
             _mainCamera.SetPosition(exit.GetCameraTargetPosition());
-
-            _player.EnableInput();
 
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.25f));
         }
