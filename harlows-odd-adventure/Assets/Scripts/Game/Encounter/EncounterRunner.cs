@@ -23,7 +23,7 @@ namespace Violoncello.Bluename {
 
         [Header("Main Buttons")]
         [SerializeField]
-        private ActionButtons _actionButtons;
+        private ButtonSelector _actionButtons;
 
         [Header("Prefabs")]
         [SerializeField]
@@ -76,14 +76,15 @@ namespace Violoncello.Bluename {
                 enemies.Add(Instantiate(enemyPrefab, position, new Quaternion()));
             }
 
-            var selectedActionButtonIdContainer = new HeapContainer<int>();
+            var actionButtonConfirmedSelection = new HeapContainer<bool>();
+            var actionButtonSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested && !finishEncounter) {
                 var c = new CancellationTokenSource();
 
                 Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine("* Traffic Cone ALPHA appeared!", 25, SoundMode.Repeat, _textSfx), false, c.Token));
 
-                yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(selectedActionButtonIdContainer, cancellationToken));
+                yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken));
 
                 c.Cancel();
                 c.Dispose();
@@ -91,7 +92,7 @@ namespace Violoncello.Bluename {
                 var confirmedTextboxButtonSelection = new HeapContainer<bool>();
                 var selectedTextboxButton = new HeapContainer<Vector2Int>();
 
-                switch (selectedActionButtonIdContainer) {
+                switch (actionButtonSelectedId) {
                     case 0: {
                         var pagesAmount = Mathf.CeilToInt(enemiesAmount / 3f);
                         var pages = new TextboxPage[pagesAmount];

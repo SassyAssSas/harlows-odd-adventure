@@ -22,6 +22,9 @@ namespace Violoncello.Bluename {
         private Key _cancelKey = Key.X;
 
         [SerializeField]
+        private bool _cyclable;
+
+        [SerializeField]
         private Vector2 _selectionMarkerOffset;
 
         [SerializeField]
@@ -184,11 +187,25 @@ namespace Violoncello.Bluename {
 
                 // Move
                 if (WasForwardButtonPressedThisFrame()) {
-                    currentContentId = Mathf.Clamp(currentContentId + 1, 0, _contentSourceLength - 1);
+                    if (_cyclable) {
+                        currentContentId = currentContentId + 1 >= _contentSourceLength
+                            ? 0
+                            : currentContentId + 1;
+                    }
+                    else {
+                        currentContentId = Mathf.Clamp(currentContentId + 1, 0, _contentSourceLength - 1);
+                    }
                 }
 
                 if (WasBackwardButtonPressedThisFrame()) {
-                    currentContentId = Mathf.Clamp(currentContentId - 1, 0, _contentSourceLength - 1);
+                    if (_cyclable) {
+                        currentContentId = currentContentId - 1 < 0
+                            ? _contentSourceLength - 1
+                            : currentContentId - 1;
+                    }
+                    else {
+                        currentContentId = Mathf.Clamp(currentContentId - 1, 0, _contentSourceLength - 1);
+                    }
                 }
 
                 if (currentContentId != previousContentId) {

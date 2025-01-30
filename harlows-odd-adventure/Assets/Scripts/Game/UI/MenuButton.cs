@@ -1,14 +1,12 @@
 using UnityEngine;
+using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(RectTransform))]
     public abstract class MenuButton : MonoBehaviour {
-        public RectTransform RectTransform { get; private set; }
+        private RectTransform _rectTransformBuffer;
+        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         public abstract bool Selected { get; set; }
-
-        protected virtual void Awake() {
-            RectTransform = GetComponent<RectTransform>();
-        }
     }
 }

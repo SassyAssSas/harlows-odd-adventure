@@ -1799,6 +1799,7 @@ MonoBehaviour:
   - {fileID: 397778858}
   _navigation: 0
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -26, y: 2}
   _selectionMarker: {fileID: 499727575}
   _pageDisplay: {fileID: 0}
@@ -2820,6 +2821,7 @@ MonoBehaviour:
   - {fileID: 628463811}
   _navigation: 1
   _cancelKey: -1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -24, y: 0}
   _selectionMarker: {fileID: 431747825}
   _pageDisplay: {fileID: 0}
@@ -6866,6 +6868,7 @@ MonoBehaviour:
   - {fileID: 2053034514}
   _navigation: 0
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -26, y: 0}
   _selectionMarker: {fileID: 1471135158}
   _pageDisplay: {fileID: 0}
@@ -8252,7 +8255,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8510,6 +8513,7 @@ MonoBehaviour:
   - {fileID: 92209764}
   _navigation: 1
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -3, y: 2}
   _selectionMarker: {fileID: 1538604299}
   _pageDisplay: {fileID: 0}
@@ -10483,6 +10487,7 @@ MonoBehaviour:
   - {fileID: 404740555}
   _navigation: 1
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -3, y: 2}
   _selectionMarker: {fileID: 450345467}
   _pageDisplay: {fileID: 1624945172}
@@ -16459,12 +16464,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 889135551}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1461362520}
+  m_Father: {fileID: 2036830454}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -22402,6 +22407,7 @@ MonoBehaviour:
   - {fileID: 200535523}
   _navigation: 1
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -22, y: -44}
   _selectionMarker: {fileID: 1789471552}
   _pageDisplay: {fileID: 0}
@@ -24449,15 +24455,6 @@ MonoBehaviour:
     _level: 19
     _health: 50
     _mana: 50
-  - <Character>k__BackingField: {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
-    <Weapon>k__BackingField: {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
-    <Armor>k__BackingField: {fileID: 0}
-    <Shield>k__BackingField: {fileID: 0}
-    <Boost>k__BackingField: {fileID: 0}
-    <Experience>k__BackingField: 0
-    _level: 20
-    _health: 99
-    _mana: 100
 --- !u!1 &1292202173
 GameObject:
   m_ObjectHideFlags: 0
@@ -24725,6 +24722,7 @@ MonoBehaviour:
   - {fileID: 1744630571}
   _navigation: 1
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -14, y: -42}
   _selectionMarker: {fileID: 1170312651}
   _pageDisplay: {fileID: 0}
@@ -28491,7 +28489,6 @@ RectTransform:
   - {fileID: 1212209551}
   - {fileID: 2036830454}
   - {fileID: 145219903}
-  - {fileID: 889135552}
   - {fileID: 573688999}
   m_Father: {fileID: 1088854917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -31979,7 +31976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -32465,6 +32462,7 @@ MonoBehaviour:
   - {fileID: 1593191465}
   _navigation: 1
   _cancelKey: 1
+  _cyclable: 0
   _selectionMarkerOffset: {x: -3, y: 2}
   _selectionMarker: {fileID: 2034105331}
   _pageDisplay: {fileID: 529844915}
@@ -37187,9 +37185,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2036830454}
+  - component: {fileID: 2036830456}
   - component: {fileID: 2036830455}
   m_Layer: 0
-  m_Name: ActionButtons
+  m_Name: ActionButtonSelector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37212,6 +37211,7 @@ RectTransform:
   - {fileID: 1063415633}
   - {fileID: 152358901}
   - {fileID: 1458638585}
+  - {fileID: 889135552}
   m_Father: {fileID: 1461362520}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -37228,15 +37228,36 @@ MonoBehaviour:
   m_GameObject: {fileID: 2036830453}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0402ef4692314114eb99478f04078637, type: 3}
+  m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _fightButton: {fileID: 1445170860}
-  _skillButton: {fileID: 142329749}
-  _itemButton: {fileID: 1063415634}
-  _defendButton: {fileID: 152358902}
-  _fleeButton: {fileID: 1458638586}
-  _soul: {fileID: 889135552}
+  _buttons:
+  - {fileID: 1445170860}
+  - {fileID: 142329749}
+  - {fileID: 1063415634}
+  - {fileID: 152358902}
+  - {fileID: 1458638586}
+  _navigation: 0
+  _cancelKey: 1
+  _cyclable: 1
+  _selectionMarkerOffset: {x: -39, y: 0}
+  _selectionMarker: {fileID: 889135552}
+  _pageDisplay: {fileID: 0}
+  _selectSoundName: sfx-menu-select
+  _moveSoundName: sfx-menu-move
+  _blockSoundName: sfx-hurt
+--- !u!225 &2036830456
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036830453}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2037899275
 GameObject:
   m_ObjectHideFlags: 0

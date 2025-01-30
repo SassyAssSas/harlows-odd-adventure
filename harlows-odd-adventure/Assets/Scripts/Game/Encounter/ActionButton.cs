@@ -1,31 +1,27 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(Image), typeof(RectTransform))]
-    public class ActionButton : MonoBehaviour {
+    [RequireComponent(typeof(Image))]
+    public class ActionButton : MenuButton {
         [SerializeField]
         private Sprite _selectedSprite;
 
         [SerializeField]
         private Sprite _deselectedSprite;
 
-        public RectTransform RectTransform => _rectTransform;
+        private Image _imageBuffer;
+        private Image Image => this.GetComponentBuffer(ref _imageBuffer);
 
-        public bool Selected { get; private set; }
+        private bool _selected;
+        public override bool Selected {
+            get => _selected;
+            set {
+                _selected = value;
 
-        private Image _image;
-        private RectTransform _rectTransform;
-
-        private void Awake() {
-            _image = GetComponent<Image>();
-            _rectTransform = GetComponent<RectTransform>();
-        }
-
-        public void SetSelected(bool value) {
-            Selected = value;
-
-            _image.sprite = Selected ? _selectedSprite : _deselectedSprite;
+                Image.sprite = _selected ? _selectedSprite : _deselectedSprite;
+            } 
         }
     }
 }

@@ -15,5 +15,8 @@ namespace Violoncello.Bluename {
 
         [field: SerializeField]
         public Sprite EncounterIcon { get; private set; }
+
+        [field: SerializeField]
+        public SoulType Soul { get; private set; }
     }
 }
