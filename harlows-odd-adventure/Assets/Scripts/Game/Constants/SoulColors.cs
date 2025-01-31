@@ -10,5 +10,19 @@ namespace Violoncello.Bluename {
         public static Color32 Kindness => new Color32(0, 192, 0, 255);
         public static Color32 Justice => new Color32(255, 255, 0, 255);
         public static Color32 Monster => new Color32(255, 255, 255, 255);
+
+        public static Color32 FromSoulType(SoulType soulType) {
+            return soulType switch {
+                SoulType.Determination => Determination,
+                SoulType.Perseverance  => Perseverance,
+                SoulType.Patience      => Patience,
+                SoulType.Bravery       => Bravery,
+                SoulType.Integrity     => Integrity,
+                SoulType.Kindness      => Kindness,
+                SoulType.Justice       => Justice,
+                SoulType.Monster       => Monster,
+                _ => throw new System.NotImplementedException()
+            };
+        }
     }
 }

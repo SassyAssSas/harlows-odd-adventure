@@ -9,6 +9,12 @@ namespace Violoncello.Bluename {
         [field: SerializeField]
         public Character Character { get; private set; }
 
+        public string Name => Character.Name;
+        public Sprite MenuAvatar => Character.MenuAvatar;
+        public Sprite Icon => Character.EncounterIcon;
+        public SoulType Soul => Character.Soul;
+        public Color AssociatedColor => Character.AssociatedColor;
+
         [field: Header("Equipment")]
         [field: SerializeField]
         public Equipment Weapon { get; set; }

@@ -59,7 +59,7 @@ namespace Violoncello.Bluename {
         public void Initialize(CharacterData data) {
             Avatar = data.Character.MenuAvatar;
             Name = data.Character.Name;
-            MaxHealth = data.MaxHealth; // it is important to set max health before health
+            MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;
         }

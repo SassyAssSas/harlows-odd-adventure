@@ -23,7 +23,7 @@ namespace Violoncello.Bluename {
 
                 UpdateNameLevelDisplay();
             }
-    }
+        }
 
         private int _level;
         public int Level {

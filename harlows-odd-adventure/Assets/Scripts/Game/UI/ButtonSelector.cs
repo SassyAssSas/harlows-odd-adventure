@@ -117,7 +117,8 @@ namespace Violoncello.Bluename {
             HeapContainer<int> selectedContentId,
             CancellationToken cancellationToken = default,
             Action<int, int> onButtonSwitch = null,
-            Func<int, bool> blockSelectionCondition = null
+            Func<int, bool> blockSelectionCondition = null,
+            bool canBeCancelled = true
         ) {
             var currentContentId = selectedContentId.Value;
             var previousContentId = currentContentId;
@@ -158,9 +159,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
 
                 // Cancel
-                if ((_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) ||
-                    (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame())
-                ) {
+                if (canBeCancelled && ((_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) || (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame()))) {
                     confirmedSelection.Value = false;
 
                     if (_pageDisplay != null) {

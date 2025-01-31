@@ -18,5 +18,8 @@ namespace Violoncello.Bluename {
 
         [field: SerializeField]
         public SoulType Soul { get; private set; }
+
+        [field: SerializeField]
+        public Color AssociatedColor { get; private set; }
     }
 }

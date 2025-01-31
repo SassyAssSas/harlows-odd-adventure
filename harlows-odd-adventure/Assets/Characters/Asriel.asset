@@ -16,3 +16,5 @@ MonoBehaviour:
   <AnimatorController>k__BackingField: {fileID: 9100000, guid: 4c8da531902effa42adc4b71ec14000b, type: 2}
   <MenuAvatar>k__BackingField: {fileID: -4091013901898243518, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
   <EncounterIcon>k__BackingField: {fileID: 21300000, guid: 1cee292409823824e81f983dcee262ee, type: 3}
+  <Soul>k__BackingField: 7
+  <AssociatedColor>k__BackingField: {r: 0, g: 0.88235295, b: 0.03529412, a: 1}
