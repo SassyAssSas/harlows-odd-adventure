@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c362ccc7c82c7d7479a139d8600065c0, type: 3}
   m_Name: GameData
   m_EditorClassIdentifier: 
-  foodItems:
-  - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
-  - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
+  characters:
+  - {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}
+  - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
+  - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
+  _foodItems:
   - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
+  - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
+  - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
   - {fileID: 11400000, guid: f33a5f302d3ebd74bb21e6e4a96aad4b, type: 2}
   equipment:
   - {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
@@ -37,4 +41,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6e021fa936c1b9648a67904f5563d587, type: 2}
   - {fileID: 11400000, guid: 34cd5419c44b5ef4590d80a9ba89e17e, type: 2}
   - {fileID: 11400000, guid: 42874ac12e94a1449994ed3c5b0a5ded, type: 2}
-  keyItems: []
+  _keyItems:
+  - {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
+  _rooms: []

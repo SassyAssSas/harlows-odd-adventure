@@ -66,16 +66,6 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> TestRoutine() {
-            while (true) {
-                for (int i = 0; i < _characterInfoDisplays.Length; i++) {
-                    SetSelectedCharacter(i);
-
-                    yield return Routine.WaitForSeconds(1f);
-                }
-            }
-        }
-
         public void SetSelectedCharacter(int id) {
             selectionAnimationCts?.Cancel();
             selectionAnimationCts?.Dispose();

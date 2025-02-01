@@ -3,6 +3,7 @@ using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
 using Zenject;
+using Newtonsoft.Json;
 
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {

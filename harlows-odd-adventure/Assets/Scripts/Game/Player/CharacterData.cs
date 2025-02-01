@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
 
         public string Name => Character.Name;
         public Sprite MenuAvatar => Character.MenuAvatar;
-        public Sprite Icon => Character.EncounterIcon;
+        public Sprite Icon => Character.Icon;
         public SoulType Soul => Character.Soul;
         public Color AssociatedColor => Character.AssociatedColor;
 

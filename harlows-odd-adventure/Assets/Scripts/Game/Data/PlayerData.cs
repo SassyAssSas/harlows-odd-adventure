@@ -9,7 +9,14 @@ namespace Violoncello.Bluename {
         private int _gold;
         public int Gold {
             get => _gold;
-            set => Mathf.Clamp(_gold, 0, 999999);
+            set => Mathf.Clamp(value, 0, 999999);
+        }
+
+        [SerializeField]
+        private Room _currentRoom;
+        public Room CurrentRoom {
+            get => _currentRoom;
+            set => _currentRoom = value;
         }
 
         [SerializeField] 

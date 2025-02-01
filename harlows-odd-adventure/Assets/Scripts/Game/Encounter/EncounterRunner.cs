@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
@@ -24,45 +26,54 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private RectTransform _soul;
 
-        [Header("Main Buttons")]
+        [Header("Button Selectors")]
         [SerializeField]
-        private ButtonSelector _actionButtons;
+        private ButtonSelector _actionButtonSelector;
+
+        [SerializeField]
+        private ButtonSelector _fightButtonSelector;
 
         [SerializeField]
         private EncounterInfoDisplay _infoDisplay;
 
-        [Header("Prefabs")]
+        [Header("Enemies")]
         [SerializeField]
-        private Enemy _ruinsEnemyPrefab;
+        private SpriteRenderer _enemyPrefab;
 
         [SerializeField]
-        private Enemy _snowdinEnemyPrefab;
+        private Enemy _ruinsEnemy;
 
         [SerializeField]
-        private Enemy _waterfallEnemyPrefab;
+        private Enemy _snowdinEnemy;
 
         [SerializeField]
-        private Enemy _hotlandEnemyPrefab;
+        private Enemy _waterfallEnemy;
 
         [SerializeField]
-        private Enemy _coreEnemyPrefab;
+        private Enemy _hotlandEnemy;
+
+        [SerializeField]
+        private Enemy _coreEnemy;
 
         [Header("Sounds")]
         [SerializeField]
         private SoundConfig _textSfx;
-        
-        public IEnumerator<Routine> RunEncounterRoutine(Difficulty difficutly, CancellationToken cancellationToken) {
+
+        private SpriteRenderer[] spawnedEnemies;
+        private EnemyData[] enemiesData;
+
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
             _camera.enabled = true;
 
             _cover.Hide(0.5f);
 
-            _audioPlayer.Play("mus-battle-alpha-cone");
+            _audioPlayer.Play(encounter.Music.Name);
 
-            var finishEncounter = false;
-
-            var enemies = SpawnEnemies(difficutly);
+            SpawnEnemies(encounter);
 
             _infoDisplay.UpdateContent();
+
+            var finishEncounter = false;
 
             while (!cancellationToken.IsCancellationRequested && !finishEncounter) {
                 var charactersSelectedAction = 0;
@@ -72,6 +83,8 @@ namespace Violoncello.Bluename {
 
                 CancellationTokenSource displayLineCts = null;
 
+                var selectedActions = new List<(int action, Vector2Int specific)>(3);
+
                 while (!cancellationToken.IsCancellationRequested && charactersSelectedAction < _playerData.PartyMembers.Count) {
                     _infoDisplay.SetSelectedCharacter(charactersSelectedAction);
 
@@ -79,7 +92,7 @@ namespace Violoncello.Bluename {
 
                     Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine("* Traffic Cone ALPHA appeared!", 25, SoundMode.Repeat, _textSfx), false, displayLineCts.Token));
 
-                    yield return Routine.WaitForSubroutine(_actionButtons.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
+                    yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
 
                     if (!actionButtonConfirmedSelection) {
                         charactersSelectedAction--;
@@ -90,67 +103,24 @@ namespace Violoncello.Bluename {
                     displayLineCts.Dispose();
                     displayLineCts = null;
 
-                    var confirmedTextboxButtonSelection = new HeapContainer<bool>();
-                    var selectedTextboxButton = new HeapContainer<Vector2Int>();
+                    var specificActionConfirmedSelection = new HeapContainer<bool>();
 
-                    switch (actionButtonSelectedId) {
-                        case 0: {
-                            var pagesAmount = Mathf.CeilToInt(enemies.Count / 3f);
-                            var pages = new TextboxPage[pagesAmount];
+                    yield return actionButtonSelectedId.Value switch {
+                        0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, cancellationToken)),
+                        1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, cancellationToken)),
+                        2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, cancellationToken)),
+                        3 => Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, cancellationToken)),
+                        4 => Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, cancellationToken)),
+                        _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
+                    };
 
-                            for (int i = 0; i < enemies.Count; i++) {
-                                var pageId = Mathf.FloorToInt(i / 3f);
-                                var buttonY = i % 3;
-
-                                var suffix = (char)('A' + i);
-
-                                pages[pageId] ??= new();
-                                pages[pageId][0, buttonY] = $"Traffic Cone ALPHA {suffix}";
-                            }
-
-                            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Vertical, cancellationToken, pages));
-
-                            break;
-                        }
-
-                        case 1: // Skill
-
-                            break;
-
-                        case 2: { // Item
-                            var page = new TextboxPage(
-                                "TL", "TR",
-                                "ML", "MR",
-                                "BL", "BR"
-                            );
-
-                            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Horizontal, cancellationToken, page, page, page));
-
-                            break;
-                        }
-
-                        case 3: // Defend
-
-                            break;
-
-                        case 4: {
-                            // Flee
-                            var page = new TextboxPage(
-                                "Flee"
-                            );
-
-                            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedTextboxButtonSelection, selectedTextboxButton, PageMode.Horizontal, cancellationToken, page));
-
-                            if (confirmedTextboxButtonSelection.Value) {
-                                finishEncounter = true;
-                            }
-
-                            break;
-                        }
+                    if (!specificActionConfirmedSelection) {
+                        continue;
                     }
 
-                    if (!confirmedTextboxButtonSelection) {
-                        continue;
+                    if (actionButtonSelectedId.Value == 4) { // Ugly ass mfer
+                        finishEncounter = true;
+                        break;
                     }
 
                     charactersSelectedAction++;
@@ -166,7 +136,7 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
             yield return Routine.WaitForSeconds(0.2f);
 
-            foreach (var enemy in enemies) {
+            foreach (var enemy in spawnedEnemies) {
                 if (enemy != null) {
                     Destroy(enemy.gameObject);
                 }
@@ -175,30 +145,64 @@ namespace Violoncello.Bluename {
             _camera.enabled = false;
         }
 
-        private List<Enemy> SpawnEnemies(Difficulty difficulty) {
-            var enemyPrefab = difficulty switch {
-                Difficulty.Ruins => _ruinsEnemyPrefab,
-                Difficulty.Snowdin => _snowdinEnemyPrefab,
-                Difficulty.Waterfall => _waterfallEnemyPrefab,
-                Difficulty.Hotland => _hotlandEnemyPrefab,
-                Difficulty.Core => _coreEnemyPrefab,
-                _ => throw new System.NotImplementedException()
-            };
+        private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmed, CancellationToken cancellationToken) {
+            _fightButtonSelector.SetButtonsContent(enemiesData.Length, (id, button) => ((EncounterEnemyButton)button).Initialize(enemiesData[id].Name, enemiesData[id].Health / enemiesData[id].MaxHealth));
+            
+            _fightButtonSelector.gameObject.SetActive(true);
 
-            var enemiesAmount = Random.Range(1, 4);
-            var enemies = new List<Enemy>();
+            var selectedId = new HeapContainer<int>();
+            
+            yield return Routine.WaitForSubroutine(_fightButtonSelector.SelectButtonRoutine(confirmed, selectedId, cancellationToken));
 
-            var horizontalDistance = enemiesAmount < 4 ? 4f : 2f;
+            _fightButtonSelector.gameObject.SetActive(false);
+        }
 
-            var leftEnemyPosition = transform.position + new Vector3(-(enemiesAmount - 1) * horizontalDistance / 2, 2.875f);
+        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmed, CancellationToken cancellationToken) {
+            var selectedId = new HeapContainer<Vector2Int>();
 
-            for (int i = 0; i < enemiesAmount; i++) {
-                var position = leftEnemyPosition + new Vector3(i * horizontalDistance, 0f);
+            var page = new TextboxPage(tl: "Button");
 
-                enemies.Add(Instantiate(enemyPrefab, position, new Quaternion()));
+            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, page));
+        }
+
+        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmed, CancellationToken cancellationToken) {
+            var selectedId = new HeapContainer<Vector2Int>();
+
+            var page = new TextboxPage(tl: "Button");
+
+            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, page));
+        }
+
+        private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmed, CancellationToken cancellationToken) {
+            var selectedId = new HeapContainer<Vector2Int>();
+
+            var page = new TextboxPage();
+
+            for (int i = 0; i < _playerData.PartyMembers.Count; i++) {
+                page[0, i] = _playerData.PartyMembers[i].Name;
             }
 
-            return enemies;
+            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, page));
+        }
+
+        private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmed, CancellationToken cancellationToken) {
+            var selectedId = new HeapContainer<Vector2Int>();
+
+            var page = new TextboxPage(tl: "Flee");
+
+            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, page));
+        }
+
+        private void SpawnEnemies(Encounter encounter) {
+            spawnedEnemies = new SpriteRenderer[encounter.Enemies.Length];
+            enemiesData = new EnemyData[encounter.Enemies.Length];
+
+            for (int i = 0; i < encounter.Enemies.Length; i++) {
+                spawnedEnemies[i] = Instantiate(_enemyPrefab, encounter.Enemies[i].Position, new Quaternion());
+                spawnedEnemies[i].sprite = encounter.Enemies[i].Enemy.Sprite;
+
+                enemiesData[i] = new EnemyData(encounter.Enemies[i].Enemy);
+            }
         }
     }
 }

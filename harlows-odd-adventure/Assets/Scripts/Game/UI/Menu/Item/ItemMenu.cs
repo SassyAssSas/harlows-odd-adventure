@@ -17,9 +17,7 @@ namespace Violoncello.Bluename {
 
         private InputService input;
 
-        protected override void Awake() {
-            base.Awake();
-
+        private void Awake() {
             input = new();
             input.Enable();
         }

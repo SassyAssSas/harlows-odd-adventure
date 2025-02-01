@@ -10,6 +10,9 @@ namespace Violoncello.Bluename {
         [Inject]
         private AudioPlayer _audioPlayer;
 
+        [SerializeField]
+        private PlayerData _playerData;
+
         [SerializeField, Min(1)]
         private float _minEncounterDistanceThreshold;
 
@@ -114,7 +117,9 @@ namespace Violoncello.Bluename {
 
             _mainCamera.enabled = false;
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(Difficulty.Ruins, cancellationToken));
+            var encounterId = Random.Range(0, _playerData.CurrentRoom.Encounters.Length);
+
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(_playerData.CurrentRoom.Encounters[encounterId], cancellationToken));
 
             _mainCamera.enabled = true;
 

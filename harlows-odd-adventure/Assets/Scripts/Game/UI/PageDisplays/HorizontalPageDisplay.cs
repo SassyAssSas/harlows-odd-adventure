@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         public override void SetDotsAmount(int amount) {
-            RectTransform.sizeDelta = RectTransform.sizeDelta.But(x: 20 + amount * 6);
+            RectTransform.sizeDelta = RectTransform.sizeDelta.But(x: 14 + amount * 6);
         }
 
         public override void SelectDot(int id) {

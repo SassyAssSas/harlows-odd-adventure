@@ -102,6 +102,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, CancellationToken cancellationToken, bool adjustBackgroundMusicVolume) {
+            ParentMenu.ParentMenu.Hide();
             ParentMenu.Hide();
             Hide();
 
@@ -111,6 +112,7 @@ namespace Violoncello.Bluename {
 
             _textbox.Hide();
 
+            ParentMenu.ParentMenu.Hide();
             ParentMenu.Show();
             Show();
         }

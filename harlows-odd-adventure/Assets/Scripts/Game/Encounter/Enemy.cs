@@ -1,16 +1,15 @@
 using UnityEngine;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(SpriteRenderer))]
-    public class Enemy : MonoBehaviour {
-        public int Health { get; set; }
+    [CreateAssetMenu(fileName = "New Enemy", menuName = "Project/Enemy")]
+    public class Enemy : ScriptableObject {
+        [field: SerializeField]
+        public string Name { get; private set; }
 
-        public Sprite Sprite { get => _sr.sprite; set => _sr.sprite = value; }
+        [field: SerializeField]
+        public int MaxHealth { get; private set; }
 
-        private SpriteRenderer _sr;
-
-        private void Awake() {
-            _sr = GetComponent<SpriteRenderer>();
-        }
+        [field: SerializeField]
+        public Sprite Sprite { get; private set; }
     }
 }

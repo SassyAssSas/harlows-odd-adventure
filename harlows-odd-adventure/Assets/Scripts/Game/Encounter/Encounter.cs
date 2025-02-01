@@ -4,6 +4,9 @@ using UnityEngine;
 namespace Violoncello.Bluename {
     [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]
     public class Encounter : ScriptableObject {
+        [field: SerializeField]
+        public SoundConfig Music { get; private set; }
+
         [field: SerializeField, TextArea]
         public string IntroText { get; private set; }
 

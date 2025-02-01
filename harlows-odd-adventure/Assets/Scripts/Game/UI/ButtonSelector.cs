@@ -62,10 +62,15 @@ namespace Violoncello.Bluename {
 
         private InputService input;
 
+        private bool setButtonContent;
+
         private void Awake() {
             input = new();
 
-            _contentSourceLength = _buttons.Length; 
+            if (!setButtonContent) {
+                _contentSourceLength = _buttons.Length;
+            }
+
         }
 
         public void EnablePreview() {
@@ -77,6 +82,8 @@ namespace Violoncello.Bluename {
         }
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
+            setButtonContent = true;
+
             _contentSourceLength = sourceLength;
             _bindItem = bindItem;
 
@@ -86,7 +93,7 @@ namespace Violoncello.Bluename {
                 if (_contentSourceLength > _buttons.Length) {
                     _pageDisplay.gameObject.SetActive(true);
 
-                    _pageDisplay.SetDotsAmount(_contentSourceLength / _buttons.Length);
+                    _pageDisplay.SetDotsAmount(Mathf.CeilToInt((float)_contentSourceLength / _buttons.Length));
                 }
                 else {
                     _pageDisplay.gameObject.SetActive(false);

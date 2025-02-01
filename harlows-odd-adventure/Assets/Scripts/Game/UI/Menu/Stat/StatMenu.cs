@@ -14,9 +14,7 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private CharacterStatsDisplay[] _characterStatsDisplays;
 
-        protected override void Awake() {
-            base.Awake();
-
+        private void Awake() {
             input = new();
             input.Enable();
         }

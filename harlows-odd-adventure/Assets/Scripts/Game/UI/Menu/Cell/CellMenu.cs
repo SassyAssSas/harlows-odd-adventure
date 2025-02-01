@@ -7,9 +7,7 @@ namespace Violoncello.Bluename {
     public class CellMenu : Menu {
         private InputService input;
 
-        protected override void Awake() {
-            base.Awake();
-
+        private void Awake() {
             input = new();
             input.Enable();
         }

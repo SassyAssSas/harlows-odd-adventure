@@ -20,10 +20,10 @@ namespace Violoncello.Bluename {
 
         private CancellationTokenSource cts;
 
-        protected override void Awake() {
+        private void Awake() {
             input = new();
             input.Enable();
-
+        
             _buttonSelector = GetComponent<ButtonSelector>();
 
             cts = new();

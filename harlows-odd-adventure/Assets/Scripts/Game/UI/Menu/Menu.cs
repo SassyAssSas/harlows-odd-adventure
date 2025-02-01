@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(CanvasGroup))]
     public abstract class Menu : MonoBehaviour {
-        protected CanvasGroup CanvasGroup { get; private set; }
+        private CanvasGroup _canvasGroupBuffer;
+        protected CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         public Menu ParentMenu { get; protected set; }
 
@@ -17,10 +19,6 @@ namespace Violoncello.Bluename {
         }
 
         protected abstract IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default);
-
-        protected virtual void Awake() {
-            CanvasGroup = GetComponent<CanvasGroup>();
-        }
 
         public virtual void UpdateContent() {
             

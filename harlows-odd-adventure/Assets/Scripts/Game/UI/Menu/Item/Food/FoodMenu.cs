@@ -156,6 +156,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> DisplayInfoRoutine(FoodItem foodItem, CancellationToken cancellationToken) {
+            ParentMenu.ParentMenu.Hide();
             ParentMenu.Hide();
             Hide();
 
@@ -165,6 +166,7 @@ namespace Violoncello.Bluename {
 
             _textbox.Hide();
 
+            ParentMenu.ParentMenu.Show();
             ParentMenu.Show();
             Show();
         }

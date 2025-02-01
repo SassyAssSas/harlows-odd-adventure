@@ -53,7 +53,7 @@ namespace Violoncello.Bluename {
         }
 
         public void Initialize(CharacterData data) {
-            Icon = data.Character.EncounterIcon;
+            Icon = data.Character.Icon;
             MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;
