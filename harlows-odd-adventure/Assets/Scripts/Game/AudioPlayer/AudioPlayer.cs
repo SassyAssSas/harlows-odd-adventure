@@ -9,6 +9,8 @@ namespace Violoncello.Bluename {
 
         private Dictionary<string, Sound> _sounds;
 
+        private Dictionary<SoundType, List<Sound>> _groupedSounds;
+
         [SerializeField, Min(0)]
         private float _defaultVolume;
 
@@ -22,6 +24,7 @@ namespace Violoncello.Bluename {
 
         private void Awake() {
             _sounds = new();
+            _groupedSounds = new();
 
             foreach (var soundConfig in _soundConfigs) {
                 var audioSource = gameObject.AddComponent<AudioSource>();
@@ -31,7 +34,24 @@ namespace Violoncello.Bluename {
                 audioSource.volume = soundConfig.Volume;
                 audioSource.clip = soundConfig.AudioClip;
 
-                _sounds.Add(soundConfig.Name, new Sound(soundConfig, audioSource));
+                var sound = new Sound(soundConfig, audioSource);
+
+                _sounds.Add(soundConfig.Name, sound);
+
+                if (_groupedSounds.TryGetValue(soundConfig.SoundType, out List<Sound> group)) {
+                    group.Add(sound);
+                }
+                else {
+                    _groupedSounds.Add(soundConfig.SoundType, new() { sound });
+                }
+            }
+        }
+
+        public void SetSoundTypeVolume(SoundType soundType, float value) {
+            if (_groupedSounds.TryGetValue(soundType, out List<Sound> sounds)) {
+                foreach (var sound in sounds) {
+                    sound.GroupVolume = value;
+                }
             }
         }
 
@@ -80,7 +100,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.SetVolume(value);
+            sound.Volume = value;
         }
 
         public void SetBackgroundMusic(string soundName) {
@@ -108,7 +128,9 @@ namespace Violoncello.Bluename {
         }
 
         public void SetBackgroundMusicVolume(float value) {
-            backgroundMusic?.SetVolume(value);
+            if (backgroundMusic != null) {
+                backgroundMusic.Volume = value;
+            } 
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine() {

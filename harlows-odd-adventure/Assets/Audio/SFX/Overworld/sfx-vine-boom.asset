@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-vine-boom
   _auidoClip: {fileID: 8300000, guid: 20c7bc30fc78b5849b96240ff26d8fe4, type: 3}
   _volume: 0.65
+  <SoundType>k__BackingField: 1

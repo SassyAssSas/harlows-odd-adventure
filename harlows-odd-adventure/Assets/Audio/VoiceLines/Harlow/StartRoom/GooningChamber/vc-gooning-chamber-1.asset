@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: vc-gooning-chamber-1
   _auidoClip: {fileID: 8300000, guid: 777b95ada9b64884997e5bf6d634b673, type: 3}
   _volume: 1
+  <SoundType>k__BackingField: 2

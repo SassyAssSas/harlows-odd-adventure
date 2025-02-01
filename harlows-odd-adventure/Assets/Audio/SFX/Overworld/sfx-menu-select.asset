@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-menu-select
   _auidoClip: {fileID: 8300000, guid: 4b88c30de5a3f66418f68966ff8b3c1c, type: 3}
   _volume: 0.5
+  <SoundType>k__BackingField: 1

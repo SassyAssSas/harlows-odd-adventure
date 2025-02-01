@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-encounter
   _auidoClip: {fileID: 8300000, guid: f679720cd59a5584da4e983f454292b4, type: 3}
   _volume: 0.5
+  <SoundType>k__BackingField: 1

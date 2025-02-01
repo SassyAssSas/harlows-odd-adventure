@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: vc-perpegraphy-tv-1
   _auidoClip: {fileID: 8300000, guid: be95ac951228f6946a55478b28c34250, type: 3}
   _volume: 1
+  <SoundType>k__BackingField: 2

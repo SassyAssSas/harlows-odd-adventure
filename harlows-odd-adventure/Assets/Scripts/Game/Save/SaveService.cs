@@ -14,7 +14,7 @@ namespace Violoncello.Bluename.Saves {
             var saves = new SaveData[16];
 
             for (int i = 0; i < saves.Length; i++) {
-                var path = Path.Combine(SavesPath, $"slot-{i + 1}.json");
+                var path = Path.Combine(SavesPath, $"slot-{i}.json");
 
                 if (File.Exists(path)) {
                     var text = File.ReadAllText(path);
@@ -34,6 +34,10 @@ namespace Violoncello.Bluename.Saves {
             var task = File.WriteAllTextAsync(path, JsonConvert.SerializeObject(saveData, Formatting.Indented));
 
             yield return Routine.WaitUntil(() => task.IsCompleted);
+        }
+
+        public static void SaveSettings() {
+            
         }
 
         private static void EnsureSavesDirectoryExists() {

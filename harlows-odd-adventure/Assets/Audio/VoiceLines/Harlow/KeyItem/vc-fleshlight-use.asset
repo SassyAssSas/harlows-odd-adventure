@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: vc-fleshlight-use
   _auidoClip: {fileID: 8300000, guid: 6b1be4c783e4bdf488fb6d6265ea3b29, type: 3}
   _volume: 1
+  <SoundType>k__BackingField: 2

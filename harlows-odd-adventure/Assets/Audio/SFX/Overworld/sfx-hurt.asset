@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-hurt
   _auidoClip: {fileID: 8300000, guid: 03037b405b39f9647b2e3b0f984363fe, type: 3}
   _volume: 0.5
+  <SoundType>k__BackingField: 1

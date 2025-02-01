@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-text-2
   _auidoClip: {fileID: 8300000, guid: af3a6b65bd41b134a9c1278771df6fa4, type: 3}
   _volume: 0.5
+  <SoundType>k__BackingField: 1

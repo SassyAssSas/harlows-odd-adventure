@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: sfx-window-scare
   _auidoClip: {fileID: 8300000, guid: 0ae6b7c194bbf62448d434d90f9ebbad, type: 3}
   _volume: 0.8
+  <SoundType>k__BackingField: 1

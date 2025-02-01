@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: vc-harlow-yes
   _auidoClip: {fileID: 8300000, guid: 12b45c687a6a98145b1622a22e6fc9d4, type: 3}
   _volume: 1
+  <SoundType>k__BackingField: 2

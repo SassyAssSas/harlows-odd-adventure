@@ -15,3 +15,4 @@ MonoBehaviour:
   _name: vc-fongle-diddle
   _auidoClip: {fileID: 8300000, guid: 0617e032f570eaa4aa97eeb877f42ba2, type: 3}
   _volume: 1
+  <SoundType>k__BackingField: 2
