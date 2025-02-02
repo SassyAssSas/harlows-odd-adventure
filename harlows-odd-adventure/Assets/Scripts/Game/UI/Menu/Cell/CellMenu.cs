@@ -9,6 +9,9 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class CellMenu : Menu {
         [Inject]
+        private PlayerData _playerData;
+
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [Inject]
@@ -143,10 +146,12 @@ namespace Violoncello.Bluename {
                 }
 
                 yield return actionSelectedId.Value switch {
-                    0 => Routine.WaitForSubroutine(WriteSaveFile(cancellationToken)),
+                    0 => Routine.WaitForSubroutine(WriteSaveFile(slotSelectedId.Value, cancellationToken)),
                     1 => Routine.WaitForSubroutine(LoadSaveFile(cancellationToken)),
                     _ => throw new NotImplementedException($"Unhandled selection value: {actionSelectedId.Value}"),
                 };
+
+                _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 
                 yield return Routine.NextFrame();
             }
@@ -161,12 +166,27 @@ namespace Violoncello.Bluename {
             var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "No", "Yes");
             
             yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
-
-            Debug.Log(selectedId.Value);
         }
 
-        private IEnumerator<Routine> WriteSaveFile(CancellationToken cancellationToken) {
-            yield return Routine.NextFrame();
+        private IEnumerator<Routine> WriteSaveFile(int slotId, CancellationToken cancellationToken) {
+            var save = true;
+
+            if (saveFiles[slotId] != null) {
+                var selectedId = new HeapContainer<int>();
+                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", "No", "Yes");
+
+                yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
+
+                save = selectedId == 1;
+            }
+
+            if (save) {
+                var saveData = _playerData.CreateSaveData();
+
+                saveFiles[slotId] = saveData;
+
+                yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(saveData, slotId));
+            }
         }
 
         private IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken) {

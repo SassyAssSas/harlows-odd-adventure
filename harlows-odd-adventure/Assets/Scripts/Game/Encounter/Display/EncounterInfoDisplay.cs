@@ -10,7 +10,7 @@ using Zenject;
 
 namespace Violoncello.Bluename {
     public class EncounterInfoDisplay : MonoBehaviour {
-        [SerializeField]
+        [Inject]
         private PlayerData _playerData;
 
         [SerializeField]

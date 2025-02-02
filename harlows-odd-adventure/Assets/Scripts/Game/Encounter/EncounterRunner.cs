@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         [Inject]
         private AudioPlayer _audioPlayer;
 
-        [SerializeField]
+        [Inject]
         private PlayerData _playerData;
 
         [SerializeField]

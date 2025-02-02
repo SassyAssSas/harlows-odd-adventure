@@ -52,9 +52,10 @@ MonoBehaviour:
   _scriptableObjectInstallers:
   - {fileID: 11400000, guid: 5eaa6afb7ad70c942b6254b46a845e2a, type: 2}
   _monoInstallers:
+  - {fileID: 8807555577735224362}
+  - {fileID: -2365533142547960796}
   - {fileID: 1768271754921382145}
   - {fileID: -5333014524291279290}
-  - {fileID: 8807555577735224362}
   _installerPrefabs: []
   _parentNewObjectsUnderContext: 1
   _editorReflectionBakingCoverageMode: 0

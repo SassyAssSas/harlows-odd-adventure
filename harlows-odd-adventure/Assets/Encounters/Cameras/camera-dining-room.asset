@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: camera-dining-room
   m_EditorClassIdentifier: 
+  <Music>k__BackingField: {fileID: 0}
   <IntroText>k__BackingField: "* Security Camera notices you\n  and calls for backup!\n*
-    Traffic Cones ALPHA appeared!!"
+    Traffic Cones ALPHA appeared!"
   <TextPool>k__BackingField:
   - "* Security Camera watches your\n  every action."
   <Enemies>k__BackingField:

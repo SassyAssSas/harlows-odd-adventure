@@ -10,7 +10,7 @@ namespace Violoncello.Bluename {
         [Inject]
         private Textbox _textbox;
 
-        [SerializeField]
+        [Inject]
         private PlayerData _playerData;
 
         [SerializeField]

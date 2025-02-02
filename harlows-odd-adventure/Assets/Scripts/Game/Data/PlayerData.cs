@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using System.Linq;
+using Violoncello.Bluename.Saves;
 
 namespace Violoncello.Bluename {
     public class PlayerData : MonoBehaviour {
@@ -34,6 +35,8 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private CharacterData[] partyMembers = new CharacterData[3];
         public IReadOnlyList<CharacterData> PartyMembers => partyMembers;
+
+        public Player Player { get; set; }
 
         public void AddFoodItem(FoodItem item) {
             var pair = foodItems.FirstOrDefault(p => p.Item.Id == item.Id);
@@ -74,6 +77,34 @@ namespace Violoncello.Bluename {
             else {
                 keyItems.Add(new(item, 1));
             }
+        }
+
+        public SaveData CreateSaveData() {
+            return new SaveData() {
+                Gold = Gold,
+                PlayerPositionX = Player.Position.x,
+                PlayerPositionY = Player.Position.y,
+                RoomId = _currentRoom.Id,
+                PlaytimeMinutes = 0,
+                FirstPartyMember = partyMembers.Length > 1
+                    ? CreatePartyMemberSaveData(partyMembers[1])
+                    : null,
+                SecondPartyMember = partyMembers.Length > 2
+                    ? CreatePartyMemberSaveData(partyMembers[2])
+                    : null,
+            };
+        }
+
+        private SaveData.PartyMember CreatePartyMemberSaveData(CharacterData data) {
+            return new() {
+                CharacterId = data.Character.Id,
+                Health = data.Health,
+                Experience = data.Experience,
+                WeaponId = data.Weapon != null ? data.Weapon.Id : -1,
+                ArmorId = data.Armor != null ? data.Armor.Id : -1,
+                ShieldId = data.Shield != null ? data.Shield.Id : -1,
+                BoostId = data.Boost != null ? data.Boost.Id : -1,
+            };
         }
 
         [Serializable]

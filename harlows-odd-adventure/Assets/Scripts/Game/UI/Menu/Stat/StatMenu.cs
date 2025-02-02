@@ -3,10 +3,11 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class StatMenu : Menu {
-        [SerializeField]
+        [Inject]
         private PlayerData _playerData;
 
         private InputService input;

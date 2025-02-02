@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _gold: 200000
-  _currentRoom: {fileID: 0}
+  _currentRoom: {fileID: 11400000, guid: cf3cdb6ad88ac7042a20526bfef9546a, type: 2}
   foodItems:
   - <Item>k__BackingField: {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
     <Amount>k__BackingField: 20

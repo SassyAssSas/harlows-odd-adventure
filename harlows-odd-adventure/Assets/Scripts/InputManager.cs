@@ -8,6 +8,9 @@ using Newtonsoft.Json;
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {
         [Inject]
+        private PlayerData _playerData;
+
+        [Inject]
         private AudioPlayer _audioPlayer;
 
         [Inject]
@@ -58,6 +61,8 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
+            _playerData.Player = _player;
+
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             while (!cancellationToken.IsCancellationRequested) {

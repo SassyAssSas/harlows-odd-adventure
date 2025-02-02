@@ -3,10 +3,11 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     public class EquipMenu : Menu {
-        [SerializeField]
+        [Inject]
         private PlayerData _playerData;
 
         [SerializeField]
