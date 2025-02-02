@@ -157,30 +157,24 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> LoadSaveFile(CancellationToken cancellationToken) {
-            var answer = new HeapContainer<bool>();
+            var selectedId = new HeapContainer<int>();
+            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "No", "Yes");
+            
+            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
 
-            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine("* All the unsaved progress will\n  be lost. Load the file?", answer, cancellationToken));
+            Debug.Log(selectedId.Value);
         }
 
         private IEnumerator<Routine> WriteSaveFile(CancellationToken cancellationToken) {
             yield return Routine.NextFrame();
         }
 
-        private IEnumerator<Routine> DisplayQuestionRoutine(string text, HeapContainer<bool> answer, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
             Hide();
 
             _textbox.Show();
 
-            var line = new DialogueLine(text, 40);
-
-            Routine.Run(_textbox.DisplayLineRoutine(line, false, cancellationToken, false));
-
-            var confirmedSelection = new HeapContainer<bool>();
-            var selectedId = new HeapContainer<Vector2Int>();
-
-            var page = new TextboxPage(bl: "No", br: "Yes");
-
-            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedSelection, selectedId, PageMode.Horizontal, cancellationToken, page));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken));
 
             _textbox.Hide();
 

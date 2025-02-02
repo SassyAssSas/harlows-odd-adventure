@@ -1,17 +1,14 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
     public class TextboxText : MonoBehaviour {
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
         [Header("UI")]
         [SerializeField]
         private Image _avatarDisplay;
@@ -22,19 +19,18 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private TextMeshProUGUI _characterTextDisplay;
 
-        [Header("Extras")]
-        [SerializeField]
-        private float _noSkipTimeAfterLineEndSeconds;
-
-        [SerializeField]
-        private float soundPerLetters;
-
         private InputService input;
-
-        public bool IsPlayingDialogue { get; set; }
 
         private void Awake() {
             input = new();
+        }
+
+        public void OnEnable() {
+            input.Enable();
+        }
+
+        public void OnDisable() {
+            input.Disable();
         }
 
         private void OnDestroy() {
@@ -42,97 +38,67 @@ namespace Violoncello.Bluename {
             input.Dispose();
         }
 
-        public void EnableInput() {
-            input.Enable();
+        public void Clear() {
+            _avatarDisplay.gameObject.SetActive(false);
+
+            _narrationTextDisplay.text = string.Empty;
+            _narrationTextDisplay.gameObject.SetActive(false);
+
+            _characterTextDisplay.text = string.Empty;
+            _characterTextDisplay.gameObject.SetActive(false);
         }
 
-        public void DisableInput() {
-            input.Disable();
+        public void SetNarrationText(string text) {
+            Clear();
+
+            _narrationTextDisplay.gameObject.SetActive(true);
+
+            _narrationTextDisplay.text = text;
         }
 
-        public IEnumerator<Routine> PlayDialogueRoutine(Dialogue dialogue, CancellationToken cancellationToken = default) {
-            if (IsPlayingDialogue) {
-                throw new TextBoxBusyException("TextBox is already playing a dialogue.");
-            }
+        public IEnumerator<Routine> TypeNarrationTextRoutine(string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
+            Clear();
 
-            IsPlayingDialogue = true;
+            _narrationTextDisplay.gameObject.SetActive(true);
 
-            EnableInput();
-
-            foreach (var line in dialogue.Lines) {
-                if (cancellationToken.IsCancellationRequested) {
-                    break;
-                }
-
-                yield return Routine.WaitForSubroutine(TypeDialogueLineRoutine(line, true, cancellationToken));
-            }
-
-            IsPlayingDialogue = false;
-
-            DisableInput();
+            yield return Routine.WaitForSubroutine(TypeTextRoutine(_narrationTextDisplay, text, charactersPerSecond, onProgress, cancellationToken));
         }
 
-        public IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default) {
-            EnableInput();
+        public IEnumerator<Routine> TypeCharacterTextRoutine(Sprite avatar, string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
+            Clear();
 
-            yield return Routine.WaitForSubroutine(TypeDialogueLineRoutine(line, awaitInput, cancellationToken));
+            _avatarDisplay.sprite = avatar;
+            _avatarDisplay.gameObject.SetActive(true);
 
-            DisableInput();
+            _characterTextDisplay.gameObject.SetActive(true);
+
+            yield return Routine.WaitForSubroutine(TypeTextRoutine(_characterTextDisplay, text, charactersPerSecond, onProgress, cancellationToken));
         }
 
-        private IEnumerator<Routine> TypeDialogueLineRoutine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default) {
-            if (line.HasSound && line.SoundMode == SoundMode.Single) {
-                _audioPlayer.PlayOneShot(line.Sound.Name);
-            }
-
-            if (line.Avatar != null) {
-                _avatarDisplay.sprite = line.Avatar;
-                _avatarDisplay.gameObject.SetActive(true);
-            }
-
-            var textDisplay = line.Avatar == null ? _narrationTextDisplay : _characterTextDisplay;
-            textDisplay.gameObject.SetActive(true);
-
+        private IEnumerator<Routine> TypeTextRoutine(TextMeshProUGUI textMeshProDisplay, string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
             var rightBound = 1f;
+            var previousRightBound = 1;
 
-            var nextSoundBound = 2f;
+            string delta;
 
-            while (!cancellationToken.IsCancellationRequested && rightBound != line.Text.Length) {
-                if (input.Player.X.inProgress) {
-                    rightBound = line.Text.Length;
+            while (!cancellationToken.IsCancellationRequested && rightBound != text.Length) {
+                rightBound = input.Player.X.WasPressedThisFrame()
+                    ? text.Length
+                    : Mathf.Min(rightBound + Time.deltaTime * charactersPerSecond, text.Length);
+
+                var roundRightBound = (int)rightBound;
+
+                if (roundRightBound != previousRightBound) {
+                    textMeshProDisplay.text = text[0..roundRightBound];
+                    delta = text[previousRightBound..roundRightBound];
+
+                    onProgress?.Invoke(delta);
+
+                    previousRightBound = roundRightBound;
                 }
-
-                if (rightBound > nextSoundBound && line.HasSound && line.SoundMode == SoundMode.Repeat) {
-                    _audioPlayer.PlayOneShot(line.Sound.Name);
-                    nextSoundBound = rightBound + soundPerLetters;
-                }
-
-                rightBound = Mathf.Min(rightBound + Time.deltaTime * line.TextPlaybackSpeed, line.Text.Length);
-
-                textDisplay.text = line.Text[0..(int)rightBound];
 
                 yield return Routine.NextFrame();
             }
-
-            yield return Routine.WaitForSeconds(_noSkipTimeAfterLineEndSeconds, cancellationToken);
-
-            if (awaitInput) {
-                yield return Routine.WaitForEvent<InputAction.CallbackContext>(
-                    subscribe: (action) => input.Player.Z.started += action,
-                    unsubscribe: (action) => input.Player.Z.started -= action,
-                    cancellationToken: cancellationToken
-                );
-            }
-            else {
-                yield return Routine.WaitUntil(() => false, cancellationToken); // Waiting until cancellation is reqeusted
-            }
-
-            if (line.Sound != null && line.SoundMode == SoundMode.Single) {
-                _audioPlayer.Stop(line.Sound.Name);
-            }
-
-            textDisplay.gameObject.SetActive(false);
-            _avatarDisplay.gameObject.SetActive(false);
         }
     }
 }

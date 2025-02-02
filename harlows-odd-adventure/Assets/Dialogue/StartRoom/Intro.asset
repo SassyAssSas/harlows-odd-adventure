@@ -15,6 +15,6 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <Text>k__BackingField: "* Are you ready\n  for Harlow?"
-    <TextPlaybackSpeed>k__BackingField: 25
+    <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 240555a47021cd841b13ef2736cd1b28, type: 2}
     <SoundMode>k__BackingField: 0

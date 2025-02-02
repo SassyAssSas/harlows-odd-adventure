@@ -15,17 +15,17 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <Text>k__BackingField: "* I wish I could go back\n  to my gooning chamber."
-    <TextPlaybackSpeed>k__BackingField: 25
+    <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 1cdc2f99a2836874c8010a6b5a2c0b6d, type: 2}
     <SoundMode>k__BackingField: 0
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <Text>k__BackingField: "* One day I just found\n  it broken."
-    <TextPlaybackSpeed>k__BackingField: 25
+    <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 52fb18a43e5578d45aa71b497e5d357c, type: 2}
     <SoundMode>k__BackingField: 0
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <Text>k__BackingField: "* Whoever did that,\n  one day I will find\n  and kill
       you."
-    <TextPlaybackSpeed>k__BackingField: 25
+    <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 66be08f2fa9d7aa42afb7216755831c4, type: 2}
     <SoundMode>k__BackingField: 0

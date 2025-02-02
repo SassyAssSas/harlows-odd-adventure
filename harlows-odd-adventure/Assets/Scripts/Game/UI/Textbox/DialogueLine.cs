@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         public string Text { get; private set; }
 
         [field: SerializeField, Min(1)]
-        public float TextPlaybackSpeed { get; private set; }
+        public int CharactersPerSecond { get; private set; } = 25;
 
         [field: SerializeField]
         public SoundConfig Sound { get; private set; }
@@ -21,15 +21,15 @@ namespace Violoncello.Bluename {
 
         public bool HasSound => Sound != null;
 
-        public DialogueLine(string text, float playbackSpeed, Sprite avatar = null) {
+        public DialogueLine(string text, int charactersPerSecond, Sprite avatar = null) {
             Text = text;
-            TextPlaybackSpeed = playbackSpeed;
+            CharactersPerSecond = charactersPerSecond;
             Avatar = avatar;
         }
 
-        public DialogueLine(string text, float playbackSpeed, SoundMode soundMode, SoundConfig sound, Sprite avatar = null) {
+        public DialogueLine(string text, int charactersPerSecond, SoundMode soundMode, SoundConfig sound, Sprite avatar = null) {
             Text = text;
-            TextPlaybackSpeed = playbackSpeed;
+            CharactersPerSecond = charactersPerSecond;
             Avatar = avatar;
             Sound = sound;
             SoundMode = soundMode;

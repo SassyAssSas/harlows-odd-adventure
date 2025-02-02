@@ -64,7 +64,7 @@ namespace Violoncello.Bluename {
             input.Dispose();
         }
         
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, params TextboxPage[] pages) {
+        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canCancel = true, params TextboxPage[] pages) {
             PageDisplay pageDisplay = pageMode switch {
                 PageMode.Horizontal => _horizontalPageDisplay,
                 PageMode.Vertical => _verticalPageDisplay,
@@ -136,7 +136,7 @@ namespace Violoncello.Bluename {
                 }
 
                 // Cancel
-                if (input.Player.X.WasPressedThisFrame()) {
+                if (canCancel && input.Player.X.WasPressedThisFrame()) {
                     confirmedSelection.Value = false;
 
                     break;
