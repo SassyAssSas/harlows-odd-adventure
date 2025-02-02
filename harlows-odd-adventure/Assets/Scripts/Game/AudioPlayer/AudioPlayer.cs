@@ -31,10 +31,12 @@ namespace Violoncello.Bluename {
 
                 audioSource.playOnAwake = false;
                 audioSource.loop = true;
-                audioSource.volume = soundConfig.Volume;
                 audioSource.clip = soundConfig.AudioClip;
 
                 var sound = new Sound(soundConfig, audioSource);
+
+                sound.Volume = 1f;
+                sound.GroupVolume = 1f;
 
                 _sounds.Add(soundConfig.Name, sound);
 
@@ -60,7 +62,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.AudioSource.Play();
+            sound.Play();
         }
 
         public void PlayOneShot(string soundName) {
@@ -68,7 +70,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.AudioSource.PlayOneShot(sound.AudioSource.clip);
+            sound.PlayOneShot();
         }
 
         public void Pause(string soundName) {
@@ -76,7 +78,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.AudioSource.Pause();
+            sound.Pause();
         }
 
         public void Resume(string soundName) {
@@ -84,7 +86,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.AudioSource.UnPause();
+            sound.Resume();
         }
 
         public void Stop(string soundName) {
@@ -92,7 +94,7 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            sound.AudioSource.Stop();
+            sound.Stop();
         }
 
         public void SetSoundVolume(string soundName, float value) {
@@ -112,19 +114,19 @@ namespace Violoncello.Bluename {
         }
 
         public void PlayBackgroundMusic() {
-            backgroundMusic?.AudioSource.Play();
+            backgroundMusic?.Play();
         }
 
         public void PauseBackgroundMusic() {
-            backgroundMusic?.AudioSource.Pause();
+            backgroundMusic?.Pause();
         }
 
         public void ResumeBackgroundMusic() {
-            backgroundMusic?.AudioSource.UnPause();
+            backgroundMusic?.Resume();
         }
 
         public void StopBackgroundMusic() {
-            backgroundMusic?.AudioSource.Stop();
+            backgroundMusic?.Stop();
         }
 
         public void SetBackgroundMusicVolume(float value) {

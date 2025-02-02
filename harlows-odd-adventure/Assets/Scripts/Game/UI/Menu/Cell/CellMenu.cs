@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Violoncello.Routines;
 using Violoncello.Bluename.Saves;
 using System;
@@ -10,7 +9,13 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class CellMenu : Menu {
         [Inject]
+        private AudioPlayer _audioPlayer;
+
+        [Inject]
         private Textbox _textbox;
+
+        [SerializeField]
+        private Player _player;
 
         [SerializeField]
         private ButtonSelector _navigationButtonSelector;
@@ -29,6 +34,7 @@ namespace Violoncello.Bluename {
         private ButtonSelector[] navigationSubselectors;
 
         private SaveData[] saveFiles;
+        private SettingsSaveData settings;
 
         private void Awake() {
             input = new();
@@ -48,6 +54,24 @@ namespace Violoncello.Bluename {
             gameObject.SetActive(true);
 
             saveFiles = SaveService.LoadSaveFiles();
+            settings = SaveService.LoadSettings();
+
+            _settingsButtonSelector.SetButtonsContent(4, (id, button) => { // ugly ass mfer
+                switch (id) {
+                    case 0:
+                        ((SettingsToggleButton)button).Value = settings.AutoRun;
+                        break;
+                    case 1:
+                        ((SettingsPercentageButton)button).Value = settings.MusicVolume;
+                        break;
+                    case 2:
+                        ((SettingsPercentageButton)button).Value = settings.SoundVolume;
+                        break;
+                    case 3:
+                        ((SettingsPercentageButton)button).Value = settings.VoiceVolume;
+                        break;
+                }
+            });
 
             _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 
@@ -140,7 +164,6 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> DisplayQuestionRoutine(string text, HeapContainer<bool> answer, CancellationToken cancellationToken) {
-            ParentMenu.Hide();
             Hide();
 
             _textbox.Show();
@@ -151,23 +174,55 @@ namespace Violoncello.Bluename {
 
             _textbox.Hide();
 
-            ParentMenu.Show();
             Show();
         }
 
         private IEnumerator<Routine> ConfigureSettingsRoutine(CancellationToken cancellationToken) {
-            var slotConfirmedSelection = new HeapContainer<bool>();
-            var slotSelectedId = new HeapContainer<int>();
+            _settingsButtonSelector.DisablePreview();
+
+            var settingConfirmedSelection = new HeapContainer<bool>();
+            var settingSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_settingsButtonSelector.SelectButtonRoutine(settingConfirmedSelection, settingSelectedId, cancellationToken));
 
-                if (!slotConfirmedSelection) {
+                if (!settingConfirmedSelection) {
                     break;
                 }
 
-                yield return Routine.NextFrame();
+                switch (settingSelectedId.Value) {
+                    case 0:
+                        settings.AutoRun = !settings.AutoRun;
+                        _player.AutoRun = settings.AutoRun;
+                        break;
+
+                    case 1:
+                        settings.MusicVolume = GetNextVolumeValue(settings.MusicVolume);
+                        _audioPlayer.SetSoundTypeVolume(SoundType.Music, (float)settings.MusicVolume / 100);
+                        break;
+
+                    case 2:
+                        settings.SoundVolume = GetNextVolumeValue(settings.SoundVolume);
+                        _audioPlayer.SetSoundTypeVolume(SoundType.SFX, (float)settings.SoundVolume / 100);
+                        break;
+
+                    case 3:
+                        settings.VoiceVolume = GetNextVolumeValue(settings.VoiceVolume);
+                        _audioPlayer.SetSoundTypeVolume(SoundType.Voice, (float)settings.VoiceVolume / 100);
+                        break;
+
+                    default:
+                        throw new NotImplementedException($"Unhandled selection case: {settingSelectedId.Value}");
+                }
             }
+
+            yield return Routine.WaitForSubroutine(SaveService.SaveSettingsRoutine(settings));
+
+            _settingsButtonSelector.EnablePreview();
+        }
+
+        private int GetNextVolumeValue(int current) {
+            return current <= 9 ? 100 : current - 10;
         }
     }
 }

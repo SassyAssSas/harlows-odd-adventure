@@ -46,12 +46,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _soundConfigs:
+  - {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
   - {fileID: 11400000, guid: 18610ba83747c1b40a839914ced35bac, type: 2}
   - {fileID: 11400000, guid: 9fac716c3c28bdd47a9e5ade8e76c5ac, type: 2}
   - {fileID: 11400000, guid: 86e231c16a8f4c449bdc6443c1289d75, type: 2}
   - {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
   - {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
-  - {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
   - {fileID: 11400000, guid: 2e386785bfa409f409536538a9872db4, type: 2}
   - {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   - {fileID: 11400000, guid: d337b4a5778e69f4b9de9f0b058317c0, type: 2}

@@ -14,6 +14,8 @@ namespace Violoncello.Bluename {
         [SerializeField, Min(0)]
         private float _runningSpeed = 6;
 
+        public bool AutoRun { get; set; } 
+
         public bool IsMoving { get; private set; }
         public bool IsRunning { get; private set; }
         public Vector2 FacingDirection { get; private set; }
@@ -120,8 +122,10 @@ namespace Violoncello.Bluename {
                 animationDirection = previousAnimationDirection;
             }
 
-            _animator.speed = input.Player.X.inProgress ? 1.6f : 1;
-            var movementSpeed = input.Player.X.inProgress ? _runningSpeed : _walkingSpeed;
+            var isRunning = (AutoRun && !input.Player.X.inProgress) || (!AutoRun && input.Player.X.inProgress);
+
+            _animator.speed = isRunning ? 1.6f : 1;
+            var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
             PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
 
@@ -129,7 +133,7 @@ namespace Violoncello.Bluename {
 
             FacingDirection = animationDirection;
             MovementSpeed = movementSpeed;
-            IsRunning = input.Player.X.inProgress;
+            IsRunning = isRunning;
         }
 
         private IEnumerator<Routine> PlayAnimation(CancellationToken cancellationToken) {

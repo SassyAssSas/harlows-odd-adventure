@@ -6,7 +6,6 @@ using Violoncello.Routines;
 namespace Violoncello.Bluename {
     public class Sound {
         public SoundConfig SoundConfig { get; }
-        public AudioSource AudioSource { get; }
 
         public string Name => SoundConfig.Name;
         public float FixedVolume => SoundConfig.Volume;
@@ -16,8 +15,10 @@ namespace Violoncello.Bluename {
         public float GroupVolume {
             get => _groupVolume;
             set {
+                value = Mathf.Clamp01(value);
+
                 _groupVolume = value;
-                AudioSource.volume = FixedVolume * Volume * Mathf.Clamp01(value);
+                _audioSource.volume = FixedVolume * Volume * value;
             }
         }
 
@@ -25,17 +26,31 @@ namespace Violoncello.Bluename {
         public float Volume {
             get => _volume;
             set {
+                value = Mathf.Clamp01(value);
+
                 _volume = value;
-                AudioSource.volume = FixedVolume * Volume * Mathf.Clamp01(value);
+                _audioSource.volume = FixedVolume * GroupVolume * value;
             }
         }
 
         private CancellationTokenSource cts;
 
+        private AudioSource _audioSource;
+
         public Sound(SoundConfig soundConfig, AudioSource audioSource) {
             SoundConfig = soundConfig;
-            AudioSource = audioSource;
+            _audioSource = audioSource;
         }
+
+        public void Play() => _audioSource.Play();
+
+        public void Stop() => _audioSource.Stop();
+
+        public void Pause() => _audioSource.Pause();
+
+        public void Resume() => _audioSource.UnPause();
+
+        public void PlayOneShot() => _audioSource.PlayOneShot(_audioSource.clip);
 
         public IEnumerator<Routine> EaseVolumeRoutine(float targetVolume, float easeSpeed) {
             cts?.Cancel();
@@ -49,21 +64,19 @@ namespace Violoncello.Bluename {
             targetVolume = Mathf.Clamp01(targetVolume);
 
             if (easeSpeed == 0) {
-                AudioSource.volume = Volume * targetVolume;
+                Volume = targetVolume;
 
                 yield break;
             }
 
-            var scaledTargetVolume = Volume * targetVolume;
-
-            while (!cancellationToken.IsCancellationRequested && AudioSource.volume != scaledTargetVolume) {
+            while (!cancellationToken.IsCancellationRequested && Volume != targetVolume) {
                 var delta = Time.deltaTime * easeSpeed;
 
-                if (AudioSource.volume < scaledTargetVolume) {
-                    AudioSource.volume = Mathf.Min(AudioSource.volume + delta, scaledTargetVolume);
+                if (Volume < targetVolume) {
+                    Volume = Mathf.Min(Volume + delta, targetVolume);
                 }
                 else {
-                    AudioSource.volume = Mathf.Max(AudioSource.volume - delta, scaledTargetVolume);
+                    Volume = Mathf.Max(Volume - delta, targetVolume);
                 }
 
                 yield return Routine.NextFrame();
