@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Violoncello.Bluename {
     [CreateAssetMenu()]
-    public class Room : ScriptableObject {
+    public class Room : IdentifiableScriptableObject {
         [field: SerializeField]
         public Vector2 Center { get; set; }
 

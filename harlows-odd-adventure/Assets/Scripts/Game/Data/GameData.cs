@@ -6,8 +6,8 @@ namespace Violoncello.Bluename {
     public class GameData : ScriptableObject {
         [Header("Characters")]
         [SerializeField]
-        private List<Character> characters;
-        public IReadOnlyList<Character> Characters => characters;
+        private List<Character> _characters;
+        public IReadOnlyList<Character> Characters => _characters;
 
         [Header("Items")]
         [SerializeField]
@@ -26,6 +26,38 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private List<Room> _rooms;
         public IReadOnlyList<Room> Rooms => _rooms;
+
+        public void OnValidate() {
+            for (int i = 0; i < _characters.Count; i++) {
+                if (_characters[i] != null) {
+                    _characters[i].Id = i;
+                }
+            }
+
+            for (int i = 0; i < _foodItems.Count; i++) {
+                if (_foodItems[i] != null) {
+                    _foodItems[i].Id = i;
+                }
+            }
+
+            for (int i = 0; i < equipment.Count; i++) {
+                if (equipment[i] != null) {
+                    equipment[i].Id = i;
+                }
+            }
+
+            for (int i = 0; i < _keyItems.Count; i++) {
+                if (_keyItems[i] != null) {
+                    _keyItems[i].Id = i;
+                }
+            }
+
+            for (int i = 0; i < _rooms.Count; i++) {
+                if (_rooms[i] != null) {
+                    _rooms[i].Id = i;
+                }
+            }
+        }
 
         public static GameData LoadFromResources() {
             return Resources.Load<GameData>("GameData.asset");

@@ -15,6 +15,9 @@ namespace Violoncello.Bluename {
         private Textbox _textbox;
 
         [SerializeField]
+        private DialogueLine _unsavedProgress;
+
+        [SerializeField]
         private Player _player;
 
         [SerializeField]
@@ -156,7 +159,7 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> LoadSaveFile(CancellationToken cancellationToken) {
             var answer = new HeapContainer<bool>();
 
-            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine("* All the unsaved progress\n  will be lost. Continue?", answer, cancellationToken));
+            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine("* All the unsaved progress will\n  be lost. Load the file?", answer, cancellationToken));
         }
 
         private IEnumerator<Routine> WriteSaveFile(CancellationToken cancellationToken) {
@@ -170,7 +173,14 @@ namespace Violoncello.Bluename {
 
             var line = new DialogueLine(text, 40);
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, true, cancellationToken, false));
+            Routine.Run(_textbox.DisplayLineRoutine(line, false, cancellationToken, false));
+
+            var confirmedSelection = new HeapContainer<bool>();
+            var selectedId = new HeapContainer<Vector2Int>();
+
+            var page = new TextboxPage(bl: "No", br: "Yes");
+
+            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmedSelection, selectedId, PageMode.Horizontal, cancellationToken, page));
 
             _textbox.Hide();
 

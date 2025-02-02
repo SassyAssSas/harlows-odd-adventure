@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Violoncello.Bluename {
     [CreateAssetMenu(fileName = "New Character", menuName = "Project/Character")]
-    public class Character : ScriptableObject {
+    public class Character : IdentifiableScriptableObject {
         [field: SerializeField]
         public string Name { get; private set; }
 

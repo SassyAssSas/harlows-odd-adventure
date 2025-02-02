@@ -36,9 +36,7 @@ namespace Violoncello.Bluename {
         public IReadOnlyList<CharacterData> PartyMembers => partyMembers;
 
         public void AddFoodItem(FoodItem item) {
-            // Will cause a bug if there are 2 different items with the same name
-            // But I just won't create items like that
-            var pair = foodItems.FirstOrDefault(p => p.Item.Name == item.Name);
+            var pair = foodItems.FirstOrDefault(p => p.Item.Id == item.Id);
 
             if (pair != null) {
                 pair.Amount++;
@@ -53,7 +51,7 @@ namespace Violoncello.Bluename {
         }
 
         public void AddEquipmentItem(Equipment item) {
-            var pair = equipment.FirstOrDefault(p => p.Item.Name == item.Name);
+            var pair = equipment.FirstOrDefault(p => p.Item.Id == item.Id);
 
             if (pair != null) {
                 pair.Amount++;
@@ -68,7 +66,7 @@ namespace Violoncello.Bluename {
         }
 
         public void AddKeyItem(KeyItem item) {
-            var pair = keyItems.FirstOrDefault(p => p.Item.Name == item.Name);
+            var pair = keyItems.FirstOrDefault(p => p.Item.Id == item.Id);
 
             if (pair != null) {
                 pair.Amount++;

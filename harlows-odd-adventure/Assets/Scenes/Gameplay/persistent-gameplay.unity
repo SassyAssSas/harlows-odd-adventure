@@ -45724,7 +45724,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4275494402075293074, guid: 63172a57c07e1d1498b7c716b308d5a1, type: 3}
       propertyPath: foodItems.Array.size
-      value: 10
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4275494402075293074, guid: 63172a57c07e1d1498b7c716b308d5a1, type: 3}
       propertyPath: partyMembers.Array.data[0]._level
@@ -45750,6 +45750,10 @@ PrefabInstance:
       propertyPath: partyMembers.Array.data[2]._health
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 4275494402075293074, guid: 63172a57c07e1d1498b7c716b308d5a1, type: 3}
+      propertyPath: foodItems.Array.data[3].<Item>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: f33a5f302d3ebd74bb21e6e4a96aad4b, type: 2}
     - target: {fileID: 4275494402075293074, guid: 63172a57c07e1d1498b7c716b308d5a1, type: 3}
       propertyPath: foodItems.Array.data[4].<Item>k__BackingField
       value: 

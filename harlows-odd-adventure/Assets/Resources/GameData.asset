@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c362ccc7c82c7d7479a139d8600065c0, type: 3}
   m_Name: GameData
   m_EditorClassIdentifier: 
-  characters:
+  _characters:
   - {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}
   - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
   - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}

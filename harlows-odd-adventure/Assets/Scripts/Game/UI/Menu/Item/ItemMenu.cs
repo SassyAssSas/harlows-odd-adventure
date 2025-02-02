@@ -29,6 +29,11 @@ namespace Violoncello.Bluename {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             gameObject.SetActive(true);
 
+            var blockSelectionCondition = new Func<int, bool>((id) => {
+                return (id == 0 && _playerData.FoodItems.Count == 0) || // Can't open item menu if there are no items
+                       (id == 2 && _playerData.KeyItems.Count == 0); // Can't open key menu if there are no key items
+            });
+
             var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
                 submenus[previousId].DisablePreview();
                 submenus[currentId].EnablePreview();
@@ -42,7 +47,7 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedButtonId, cancellationToken, onButtonSwitch));
+                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedButtonId, cancellationToken, onButtonSwitch, blockSelectionCondition));
 
                 if (!navigationConfirmedSelection) {
                     break;
