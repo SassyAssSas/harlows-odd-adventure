@@ -11,7 +11,7 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class EncounterInfoDisplay : MonoBehaviour {
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private TextMeshProUGUI _nameDisplay;

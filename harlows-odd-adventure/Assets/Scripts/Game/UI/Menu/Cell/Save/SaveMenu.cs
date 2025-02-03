@@ -15,7 +15,7 @@ namespace Violoncello.Bluename {
 
         private InputService input;
 
-        private SaveData[] saveFiles;
+        private SaveFile[] saveFiles;
 
         private void Awake() {
             input = new();

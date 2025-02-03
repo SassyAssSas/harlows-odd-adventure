@@ -56,15 +56,15 @@ namespace Violoncello.Bluename {
             _narrationTextDisplay.text = text;
         }
 
-        public IEnumerator<Routine> TypeNarrationTextRoutine(string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> TypeNarrationTextRoutine(string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
             Clear();
 
             _narrationTextDisplay.gameObject.SetActive(true);
 
-            yield return Routine.WaitForSubroutine(TypeTextRoutine(_narrationTextDisplay, text, charactersPerSecond, onProgress, cancellationToken));
+            yield return Routine.WaitForSubroutine(TypeTextRoutine(_narrationTextDisplay, text, charactersPerSecond, onProgress, skippable, cancellationToken));
         }
 
-        public IEnumerator<Routine> TypeCharacterTextRoutine(Sprite avatar, string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> TypeCharacterTextRoutine(Sprite avatar, string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
             Clear();
 
             _avatarDisplay.sprite = avatar;
@@ -72,17 +72,17 @@ namespace Violoncello.Bluename {
 
             _characterTextDisplay.gameObject.SetActive(true);
 
-            yield return Routine.WaitForSubroutine(TypeTextRoutine(_characterTextDisplay, text, charactersPerSecond, onProgress, cancellationToken));
+            yield return Routine.WaitForSubroutine(TypeTextRoutine(_characterTextDisplay, text, charactersPerSecond, onProgress, skippable, cancellationToken));
         }
 
-        private IEnumerator<Routine> TypeTextRoutine(TextMeshProUGUI textMeshProDisplay, string text, int charactersPerSecond, Action<string> onProgress = null, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> TypeTextRoutine(TextMeshProUGUI textMeshProDisplay, string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
             var rightBound = 1f;
             var previousRightBound = 1;
 
             string delta;
 
             while (!cancellationToken.IsCancellationRequested && rightBound != text.Length) {
-                rightBound = input.Player.X.WasPressedThisFrame()
+                rightBound = skippable && input.Player.X.WasPressedThisFrame()
                     ? text.Length
                     : Mathf.Min(rightBound + Time.deltaTime * charactersPerSecond, text.Length);
 

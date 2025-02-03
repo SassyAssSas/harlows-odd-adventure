@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Bluename.Saves;
@@ -55,7 +54,7 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public void Initialize(int fileId, SaveData data) {
+        public void Initialize(int fileId, SaveFile data) {
             FileId = fileId;
 
             if (data != null) {
@@ -67,16 +66,12 @@ namespace Violoncello.Bluename {
                 IconDisplays[0].gameObject.SetActive(true);
                 IconDisplays[0].sprite = _gameData.Characters[0].Icon;
 
-                IconDisplays[1].gameObject.SetActive(data.FirstPartyMember != null);
+                var minLength = Math.Min(IconDisplays.Count, data.PartyMembers.Length + 1);
 
-                if (data.FirstPartyMember != null) {
-                    IconDisplays[1].sprite = _gameData.Characters[data.FirstPartyMember.CharacterId].Icon;
-                }
+                for (int i = 1; i < minLength; i++) {
+                    IconDisplays[i].gameObject.SetActive(data.PartyMembers != null);
 
-                IconDisplays[2].gameObject.SetActive(data.SecondPartyMember != null);
-
-                if (data.SecondPartyMember != null) {
-                    IconDisplays[2].sprite = _gameData.Characters[data.SecondPartyMember.CharacterId].Icon;
+                    IconDisplays[i].sprite = _gameData.Characters[data.PartyMembers[i].CharacterId].Icon;
                 }
             }
             else {

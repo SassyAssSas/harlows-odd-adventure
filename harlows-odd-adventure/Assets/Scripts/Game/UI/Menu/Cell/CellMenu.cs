@@ -8,21 +8,6 @@ using Zenject;
 
 namespace Violoncello.Bluename {
     public class CellMenu : Menu {
-        [Inject]
-        private PlayerData _playerData;
-
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
-        [Inject]
-        private Textbox _textbox;
-
-        [SerializeField]
-        private DialogueLine _unsavedProgress;
-
-        [SerializeField]
-        private Player _player;
-
         [SerializeField]
         private ButtonSelector _navigationButtonSelector;
 
@@ -39,8 +24,23 @@ namespace Violoncello.Bluename {
 
         private ButtonSelector[] navigationSubselectors;
 
-        private SaveData[] saveFiles;
-        private SettingsSaveData settings;
+        private SaveFile[] saveFiles;
+        private SettingsFile settings;
+
+        private Player _player;
+        private ProjectModel _projectModel;
+        private AudioPlayer _audioPlayer;
+        private Textbox _textbox;
+        private SaveManager _saveManager;
+       
+        [Inject]
+        private void Construct(Player player, ProjectModel projectModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
+            _player = player;
+            _projectModel = projectModel;
+            _audioPlayer = audioPlayer;
+            _textbox = textbox;
+            _saveManager = saveManager;
+        }
 
         private void Awake() {
             input = new();
@@ -60,7 +60,7 @@ namespace Violoncello.Bluename {
             gameObject.SetActive(true);
 
             saveFiles = SaveService.LoadSaveFiles();
-            settings = SaveService.LoadSettings();
+            settings = SaveService.LoadSettingsFile();
 
             _settingsButtonSelector.SetButtonsContent(4, (id, button) => { // ugly ass mfer
                 switch (id) {
@@ -125,7 +125,7 @@ namespace Violoncello.Bluename {
             _saveActionButtonSelector.gameObject.SetActive(true);
 
             var slotConfirmedSelection = new HeapContainer<bool>();
-            var slotSelectedId = new HeapContainer<int>();
+            var slotSelectedId = new HeapContainer<int>(_projectModel.CurrentSaveFileID);
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken));
@@ -163,7 +163,7 @@ namespace Violoncello.Bluename {
 
         private IEnumerator<Routine> LoadSaveFile(CancellationToken cancellationToken) {
             var selectedId = new HeapContainer<int>();
-            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "No", "Yes");
+            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "Yes", "No");
             
             yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
         }
@@ -173,19 +173,19 @@ namespace Violoncello.Bluename {
 
             if (saveFiles[slotId] != null) {
                 var selectedId = new HeapContainer<int>();
-                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", "No", "Yes");
+                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", "Yes", "No");
 
                 yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
 
-                save = selectedId == 1;
+                save = selectedId == 0;
             }
 
             if (save) {
-                var saveData = _playerData.CreateSaveData();
+                var saveFile = _saveManager.CreateSessionSaveFile();
 
-                saveFiles[slotId] = saveData;
+                saveFiles[slotId] = saveFile;
 
-                yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(saveData, slotId));
+                yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(saveFile, slotId));
             }
         }
 

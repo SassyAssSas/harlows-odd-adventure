@@ -48,7 +48,7 @@ namespace Violoncello.Bluename {
             set => _boostDisplay.text = value;
         }
 
-        public void Initialize(CharacterData data) {
+        public void Initialize(CharacterModel data) {
             const string ItemMissingText = "(None)";
 
             Avatar = data.Character.MenuAvatar;

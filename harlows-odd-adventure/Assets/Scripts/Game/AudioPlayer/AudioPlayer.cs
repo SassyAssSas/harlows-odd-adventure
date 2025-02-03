@@ -73,6 +73,14 @@ namespace Violoncello.Bluename {
             sound.PlayOneShot();
         }
 
+        public IEnumerator<Routine> PlayOneShotRoutine(string soundName) {
+            if (!TryGetSound(soundName, out Sound sound)) {
+                yield break;
+            }
+
+            yield return Routine.WaitForSubroutine(sound.PlayOneShotRoutine());
+        }
+
         public void Pause(string soundName) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 return;
@@ -123,6 +131,14 @@ namespace Violoncello.Bluename {
 
         public void ResumeBackgroundMusic() {
             backgroundMusic?.Resume();
+        }
+
+        public void SoftResumeBackgroundMusic() {
+            if (backgroundMusic != null) {
+                backgroundMusic.Volume = 0;
+                backgroundMusic.Resume();
+                Routine.Run(EaseBackgroundMusicVolumeToDefaultRoutine);
+            }
         }
 
         public void StopBackgroundMusic() {

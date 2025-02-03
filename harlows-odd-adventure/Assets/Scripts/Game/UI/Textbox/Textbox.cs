@@ -43,7 +43,7 @@ namespace Violoncello.Bluename {
             }
 
             foreach (var line in dialogue.Lines) {
-                yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken));
+                yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, true));
 
                 yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime);
 
@@ -61,14 +61,14 @@ namespace Violoncello.Bluename {
             _textboxText.gameObject.SetActive(false);
         }
 
-        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, bool awaitInput, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true) {
+        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true, bool skippable = true) {
             _textboxText.gameObject.SetActive(true);
 
             if (adjustBackgroundMusicVolume) {
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
             }
 
-            yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken));
+            yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, skippable));
 
             yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime);
 
@@ -104,7 +104,7 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, false, pages));
         }
 
-        private IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {
             if (line.HasSound) {
                 if (line.SoundMode == SoundMode.Repeat) {
                     var onProgress = new Action<string>((delta) => {
@@ -114,21 +114,21 @@ namespace Violoncello.Bluename {
                     });
 
                     yield return line.Avatar != null
-                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, onProgress, cancellationToken))
-                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, onProgress, cancellationToken));
+                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, onProgress, skippable, cancellationToken))
+                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, onProgress, skippable, cancellationToken));
                 }
                 else if (line.SoundMode == SoundMode.Single) {
                     _audioPlayer.PlayOneShot(line.Sound.Name);
 
                     yield return line.Avatar != null
-                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, cancellationToken: cancellationToken))
-                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, cancellationToken: cancellationToken));
+                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken))
+                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken));
                 }
             }
             else {
                 yield return line.Avatar != null
-                     ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, cancellationToken: cancellationToken))
-                     : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, cancellationToken: cancellationToken));
+                     ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken))
+                     : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken));
             }
         }
     }

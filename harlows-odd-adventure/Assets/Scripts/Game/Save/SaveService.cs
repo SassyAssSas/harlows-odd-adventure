@@ -8,10 +8,10 @@ namespace Violoncello.Bluename.Saves {
     public static class SaveService {
         private static readonly string SavesPath = Path.Combine($"{Application.persistentDataPath}", "Saves");
 
-        public static SaveData[] LoadSaveFiles() {
+        public static SaveFile[] LoadSaveFiles() {
             EnsureSavesDirectoryExists();
 
-            var saves = new SaveData[16];
+            var saves = new SaveFile[16];
 
             for (int i = 0; i < saves.Length; i++) {
                 var path = GetSaveFilePath(i);
@@ -19,14 +19,30 @@ namespace Violoncello.Bluename.Saves {
                 if (File.Exists(path)) {
                     var text = File.ReadAllText(path);
 
-                    saves[i] = JsonConvert.DeserializeObject<SaveData>(text);
+                    saves[i] = JsonConvert.DeserializeObject<SaveFile>(text);
                 }
             }
 
             return saves;
         }
 
-        public static IEnumerator<Routine> CreateSaveFileRoutine(SaveData saveData, int slotId) {
+        public static SaveFile LoadSaveFile(int id) {
+            EnsureSavesDirectoryExists();
+
+            var path = GetSaveFilePath(id);
+
+            if (File.Exists(path)) {
+                var text = File.ReadAllText(path);
+
+                return JsonConvert.DeserializeObject<SaveFile>(text);
+            }
+            else {
+                throw new System.Exception("Save file not found.");
+            }
+        }
+
+
+        public static IEnumerator<Routine> CreateSaveFileRoutine(SaveFile saveData, int slotId) {
             EnsureSavesDirectoryExists();
 
             var path = GetSaveFilePath(slotId);
@@ -36,23 +52,23 @@ namespace Violoncello.Bluename.Saves {
             yield return Routine.WaitUntil(() => task.IsCompleted);
         }
 
-        public static SettingsSaveData LoadSettings() {
+        public static SettingsFile LoadSettingsFile() {
             var path = GetSettingsFilePage();
 
-            SettingsSaveData settingsData;
+            SettingsFile settingsData;
 
             if (File.Exists(path)) {
-                settingsData = JsonConvert.DeserializeObject<SettingsSaveData>(File.ReadAllText(path));
+                settingsData = JsonConvert.DeserializeObject<SettingsFile>(File.ReadAllText(path));
             }
             else {
-                settingsData = SettingsSaveData.CreateDefault();
+                settingsData = SettingsFile.CreateDefault();
                 Routine.Run(SaveSettingsRoutine(settingsData));
             }
 
             return settingsData;
         }
 
-        public static IEnumerator<Routine> SaveSettingsRoutine(SettingsSaveData settingsData) {
+        public static IEnumerator<Routine> SaveSettingsRoutine(SettingsFile settingsData) {
             var path = GetSettingsFilePage();
 
             var text = JsonConvert.SerializeObject(settingsData);

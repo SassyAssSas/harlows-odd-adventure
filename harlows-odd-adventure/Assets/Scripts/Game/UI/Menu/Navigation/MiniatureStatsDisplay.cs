@@ -5,7 +5,7 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class MiniatureStatsDisplay : MonoBehaviour {
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private TextMeshProUGUI _nameDisplay;
@@ -54,7 +54,7 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private void OnEnable() {
+        public void UpdateStats() {
             Name = _playerData.PartyMembers[0].Character.Name;
             Level = _playerData.PartyMembers[0].Level;
             MaxHealth = _playerData.PartyMembers[0].MaxHealth;

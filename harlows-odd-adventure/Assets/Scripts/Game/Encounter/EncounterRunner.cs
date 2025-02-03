@@ -12,7 +12,7 @@ namespace Violoncello.Bluename {
         private AudioPlayer _audioPlayer;
 
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private Textbox _textbox;
@@ -90,7 +90,7 @@ namespace Violoncello.Bluename {
 
                     displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-                    Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine("* Traffic Cone ALPHA appeared!", 25, SoundMode.Repeat, _textSfx), false, displayLineCts.Token));
+                    Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _textSfx), displayLineCts.Token, false, false));
 
                     yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
 

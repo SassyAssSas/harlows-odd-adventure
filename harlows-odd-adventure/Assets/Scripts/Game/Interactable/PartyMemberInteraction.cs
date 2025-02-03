@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Bluename {
+    public class PartyMemberInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField]
+        private SoundConfig _partyEnterSound;
+
+        [SerializeField]
+        private Character _character;
+
+        private AudioPlayer _audioPlayer;
+        private Textbox _textbox;
+        private PartyManager _partyManager;
+
+        [Inject]
+        private void Construct(Textbox textbox, PartyManager party, AudioPlayer audioPlayer) {
+            _textbox = textbox;
+            _partyManager = party;
+            _audioPlayer = audioPlayer;
+        }
+
+        [SerializeField]
+        private Dialogue _dialogue;
+
+        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+            _textbox.Show();
+
+            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_dialogue, cancellationToken));
+
+            var line = new DialogueLine($"* {_character.Name} joined the party!", 3);
+
+            _audioPlayer.PauseBackgroundMusic();
+
+            var audioRoutineAwaiter = Routine.Run(_audioPlayer.PlayOneShotRoutine(_partyEnterSound.Name)); ;
+
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
+
+            _partyManager.AddFollower(_character);
+
+            yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);
+
+            _textbox.Hide();
+
+            _audioPlayer.SoftResumeBackgroundMusic();
+        }
+    }
+}

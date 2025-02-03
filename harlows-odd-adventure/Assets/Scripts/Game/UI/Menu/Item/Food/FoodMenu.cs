@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         private Textbox _textbox;
 
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private MiniatureStatsDisplay _miniatureStatsDisplay;
@@ -109,7 +109,7 @@ namespace Violoncello.Bluename {
             _actionSelector.gameObject.SetActive(false);
         }
 
-        private void DropItem(PlayerData.ItemAmountPair<FoodItem> itemAmountPair) {
+        private void DropItem(SessionModel.ItemAmountPair<FoodItem> itemAmountPair) {
             itemAmountPair.Amount--;
 
             if (itemAmountPair.Amount < 1) {
@@ -117,7 +117,7 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> FeedCharacterRoutine(PlayerData.ItemAmountPair<FoodItem> itemAmountPair, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> FeedCharacterRoutine(SessionModel.ItemAmountPair<FoodItem> itemAmountPair, CancellationToken cancellationToken) {
             _actionSelector.gameObject.SetActive(false);    
             _itemButtonSelector.gameObject.SetActive(false);
             _feedCharacterSelector.gameObject.SetActive(true);
@@ -161,7 +161,7 @@ namespace Violoncello.Bluename {
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, true, cancellationToken, false));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, cancellationToken, true, false));
 
             _textbox.Hide();
 

@@ -72,23 +72,21 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public bool TryInteract(out IInteractable interactableObject) {
-            interactableObject = null;
-
+        public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
             if (input.Player.Z.WasPressedThisFrame()) {
                 var hit = Physics2D.Raycast(transform.position, FacingDirection, 0.7f, Layers.InteractableLayerMask);
 
                 if (hit) {
-                    if (hit.collider.gameObject.TryGetComponent(out interactableObject)) {
-                        return true;
+                    if (hit.collider.gameObject.TryGetComponent(out IInteractable interactable)) {
+                        yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));
+
+                        yield return Routine.NextFrame();
                     }
                     else {
                         throw new MissingComponentException("GameObject on interactable layer is missing an IInteractable component.");
                     }
                 }
             }
-
-            return false;
         }
 
         public void AttemptMove() {

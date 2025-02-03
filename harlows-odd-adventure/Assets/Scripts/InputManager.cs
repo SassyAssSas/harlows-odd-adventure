@@ -3,25 +3,13 @@ using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
 using Zenject;
-using Newtonsoft.Json;
+using Violoncello.Bluename.Saves;
+using System;
 
 namespace Violoncello.Bluename {
     public class InputManager : MonoBehaviour {
-        [Inject]
-        private PlayerData _playerData;
-
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
-        [Inject]
-        private Textbox _textBox;
-
-        [Header("Objects")]
         [SerializeField]
-        private Player _player;
-
-        [SerializeField]
-        private Party _party;
+        private PartyManager _party;
 
         [SerializeField]
         private NavigationMenu _navigationMenu;
@@ -43,6 +31,21 @@ namespace Violoncello.Bluename {
 
         private CancellationTokenSource cts;
 
+        private Player _player;
+        private AudioPlayer _audioPlayer;
+        private Textbox _textbox;
+        private ProjectModel _projectModel;
+        private SaveManager _saveManager;
+
+        [Inject]
+        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel) {
+            _player = player;
+            _audioPlayer = audioPlayer;
+            _textbox = textbox;
+            _saveManager = saveManager;
+            _projectModel = projectModel;
+        }
+
         private void Awake() {
             cts = new();
         
@@ -61,7 +64,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
-            _playerData.Player = _player;
+            _saveManager.InitializeSessionFromSaveFile(_projectModel.CurrentSaveFileID);
 
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
@@ -70,13 +73,9 @@ namespace Violoncello.Bluename {
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
 
+                yield return Routine.WaitForSubroutine(_player.AttemptInteractRoutine(cancellationToken));
+
                 _player.AttemptMove();
-
-                if (_player.TryInteract(out IInteractable interactable)) {
-                    yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));
-
-                    yield return Routine.NextFrame();
-                }
 
                 yield return Routine.NextFrame();
             }
@@ -98,11 +97,10 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSeconds(0.75f, cancellationToken);
 
-            _textBox.Show();
+            _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textBox.PlayDialogue(_testDialogue, cancellationToken));
-
-            _textBox.Hide();
+            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_testDialogue, cancellationToken));
+            _textbox.Hide();
         }
         
         private void OnPlayerHitTrigger(Player sender, RoomExit exit) {

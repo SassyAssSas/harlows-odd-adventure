@@ -12,6 +12,9 @@ namespace Violoncello.Bluename {
 
         [Header("Menus")]
         [SerializeField]
+        private MiniatureStatsDisplay _miniStatsDisplay;
+
+        [SerializeField]
         private Menu[] submenus;
 
         private ButtonSelector _buttonSelector;
@@ -42,6 +45,8 @@ namespace Violoncello.Bluename {
             if (!input.Player.C.WasPressedThisFrame()) {
                 yield break;
             }
+
+            _miniStatsDisplay.UpdateStats();
 
             gameObject.SetActive(true);
 

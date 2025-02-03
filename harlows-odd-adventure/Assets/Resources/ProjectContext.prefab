@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 3241148381925393748}
   - component: {fileID: 7069305722700836807}
   - component: {fileID: 8807555577735224362}
-  - component: {fileID: -2365533142547960796}
   - component: {fileID: 1768271754921382145}
   - component: {fileID: -5333014524291279290}
+  - component: {fileID: 7943051424787141539}
   m_Layer: 0
   m_Name: ProjectContext
   m_TagString: Untagged
@@ -53,9 +53,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5eaa6afb7ad70c942b6254b46a845e2a, type: 2}
   _monoInstallers:
   - {fileID: 8807555577735224362}
-  - {fileID: -2365533142547960796}
   - {fileID: 1768271754921382145}
   - {fileID: -5333014524291279290}
+  - {fileID: 7943051424787141539}
   _installerPrefabs: []
   _parentNewObjectsUnderContext: 1
   _editorReflectionBakingCoverageMode: 0
@@ -83,19 +83,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _gameData: {fileID: 11400000, guid: 58d717ea19a774a43af3f72b28b370ee, type: 2}
---- !u!114 &-2365533142547960796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2256766059431929949}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db5ef4f1b86e35143909a2f252bd2582, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _playerData: {fileID: 4275494402075293074, guid: 63172a57c07e1d1498b7c716b308d5a1, type: 3}
 --- !u!114 &1768271754921382145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,6 +110,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _textboxPrefab: {fileID: 5962143810216079565, guid: 70010b3c9f55d04408b7d14eea936d06, type: 3}
   _canvas: {fileID: 2497206983510575935}
+--- !u!114 &7943051424787141539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256766059431929949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9cd7ee5cd5a9914db5457086e71bbd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _gameManager: {fileID: 3449896644005983066, guid: 5723d7636b373724e9b2b77e7fe95cf3, type: 3}
 --- !u!1 &7234202248113657187
 GameObject:
   m_ObjectHideFlags: 0

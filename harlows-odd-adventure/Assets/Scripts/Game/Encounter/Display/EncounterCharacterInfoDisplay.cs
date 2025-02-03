@@ -52,7 +52,7 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public void Initialize(CharacterData data) {
+        public void Initialize(CharacterModel data) {
             Icon = data.Character.Icon;
             MaxHealth = data.MaxHealth;
             Health = data.Health;

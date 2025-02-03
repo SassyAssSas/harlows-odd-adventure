@@ -8,7 +8,7 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class StatMenu : Menu {
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         private InputService input;
 

@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         private Textbox _textbox;
 
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private ButtonSelector _itemButtonSelector;
@@ -107,7 +107,7 @@ namespace Violoncello.Bluename {
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, true, cancellationToken, adjustBackgroundMusicVolume));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, adjustBackgroundMusicVolume));
 
             _textbox.Hide();
 

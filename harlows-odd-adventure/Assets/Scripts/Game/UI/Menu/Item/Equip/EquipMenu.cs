@@ -8,7 +8,7 @@ using Zenject;
 namespace Violoncello.Bluename {
     public class EquipMenu : Menu {
         [Inject]
-        private PlayerData _playerData;
+        private SessionModel _playerData;
 
         [SerializeField]
         private ButtonSelector _characterSelector;
@@ -83,7 +83,7 @@ namespace Violoncello.Bluename {
             _characterSelector.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> EquipMenuRoutine(CharacterData data, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> EquipMenuRoutine(CharacterModel data, CancellationToken cancellationToken = default) {
             _pieceSelector.gameObject.SetActive(true);
 
             var pieceSelectionConfirmed = new HeapContainer<bool>();
@@ -152,7 +152,7 @@ namespace Violoncello.Bluename {
             _pieceSelector.gameObject.SetActive(false);
         }
 
-        private void InitializePieceSelectionMenu(CharacterData data) {
+        private void InitializePieceSelectionMenu(CharacterModel data) {
             _pieceSelectionMenuInfo.Initialize(data);
             _pieceSelector.SetButtonsContent(data.Equipment.Length, (id, button) => ((TextButton)button).Text = data.Equipment[id] != null ? data.Equipment[id].Name : "(none)");
         }

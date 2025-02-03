@@ -1,28 +1,31 @@
 using System;
-using System.Collections.Generic;
 
 namespace Violoncello.Routines {
-   public class RoutineAwaiter {
-      private Action _onCompleteCallback;
+    public class RoutineAwaiter {
+        public bool IsComplete { get; private set; }
 
-      internal void Complete() {
-         _onCompleteCallback?.Invoke();
-      }
+        private Action _onCompleteCallback;
 
-      public void Then(Action callback) {
-         _onCompleteCallback = callback;
-      }
-   }
+        internal void Complete() {
+            IsComplete = true;
 
-   public class RoutineAwaiter<T> {
-      private Action<T> _onCompleteCallback;
+            _onCompleteCallback?.Invoke();
+        }
 
-      internal void Complete(T result) {
-         _onCompleteCallback?.Invoke(result);
-      }
+        public void Then(Action callback) {
+            _onCompleteCallback = callback;
+        }
+    }
 
-      public void Then(Action<T> callback) {
-         _onCompleteCallback = callback;
-      }
-   }
+    public class RoutineAwaiter<T> {
+        private Action<T> _onCompleteCallback;
+
+        internal void Complete(T result) {
+            _onCompleteCallback?.Invoke(result);
+        }
+
+        public void Then(Action<T> callback) {
+            _onCompleteCallback = callback;
+        }
+    }
 }

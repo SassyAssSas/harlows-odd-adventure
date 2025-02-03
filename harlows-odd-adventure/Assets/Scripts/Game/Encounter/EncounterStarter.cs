@@ -7,24 +7,13 @@ using Zenject;
 
 namespace Violoncello.Bluename {
     public class EncounterStarter : MonoBehaviour {
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
-        [Inject]
-        private PlayerData _playerData;
-
         [SerializeField, Min(1)]
         private float _minEncounterDistanceThreshold;
 
         [SerializeField, Min(1)]
         private float _maxEncounterDistanceThreshold;
-
-        [Header("Objects")]
         [SerializeField]
-        private Player _player;
-
-        [SerializeField]
-        private Party _party;
+        private PartyManager _party;
 
         [SerializeField]
         private Image _encounterHarlow;
@@ -47,6 +36,17 @@ namespace Violoncello.Bluename {
         private Vector2 playerPreviousPosition;
         private float playerMovedDistance;
         private float encounterDistanceThreshold;
+
+        private Player _player;
+        private SessionModel _playerData;
+        private AudioPlayer _audioPlayer;
+
+        [Inject]
+        private void Construct(Player player, SessionModel playerData, AudioPlayer audioPlayer) {
+            _player = player;
+            _playerData = playerData;
+            _audioPlayer = audioPlayer;
+        }
 
         private void Start() {
             playerPreviousPosition = _player.Position;

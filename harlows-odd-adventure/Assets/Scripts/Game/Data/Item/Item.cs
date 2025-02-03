@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace Violoncello.Bluename {
-    public abstract class Item : IdentifiableScriptableObject {
+    public abstract class Item : GameData.IdentifiableScriptableObject {
         [field: SerializeField]
         public string Name { get; private set; }
 

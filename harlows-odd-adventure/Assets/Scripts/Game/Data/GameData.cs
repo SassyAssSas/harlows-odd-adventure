@@ -62,5 +62,10 @@ namespace Violoncello.Bluename {
         public static GameData LoadFromResources() {
             return Resources.Load<GameData>("GameData.asset");
         }
+
+        public abstract class IdentifiableScriptableObject : ScriptableObject {
+            [field: SerializeField]
+            public int Id { get; set; }
+        }
     }
 }
