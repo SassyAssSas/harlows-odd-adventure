@@ -8,10 +8,26 @@ namespace Violoncello.Bluename.Saves {
     public static class SaveService {
         private static readonly string SavesPath = Path.Combine($"{Application.persistentDataPath}", "Saves");
 
+        private const int saveFilesAmount = 16;
+
+        public static bool AnySaveFiles() {
+            EnsureSavesDirectoryExists();
+
+            for (int i = 0; i < saveFilesAmount; i++) {
+                var path = GetSaveFilePath(i);
+
+                if (File.Exists(path)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static SaveFile[] LoadSaveFiles() {
             EnsureSavesDirectoryExists();
 
-            var saves = new SaveFile[16];
+            var saves = new SaveFile[saveFilesAmount];
 
             for (int i = 0; i < saves.Length; i++) {
                 var path = GetSaveFilePath(i);
