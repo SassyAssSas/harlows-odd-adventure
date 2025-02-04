@@ -65,6 +65,7 @@ namespace Violoncello.Bluename {
 
                 IconDisplays[0].gameObject.SetActive(true);
                 IconDisplays[0].sprite = _gameData.Characters[0].Icon;
+                IconDisplays[0].color = _gameData.Characters[0].AssociatedColor;
 
                 var minLength = Math.Min(IconDisplays.Count, data.PartyMembers.Length + 1);
 
@@ -72,6 +73,7 @@ namespace Violoncello.Bluename {
                     IconDisplays[i].gameObject.SetActive(data.PartyMembers != null);
 
                     IconDisplays[i].sprite = _gameData.Characters[data.PartyMembers[i].CharacterId].Icon;
+                    IconDisplays[i].color = _gameData.Characters[data.PartyMembers[i].CharacterId].AssociatedColor;
                 }
             }
             else {

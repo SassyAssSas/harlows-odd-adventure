@@ -1,3 +1,5 @@
+using ModestTree;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -7,13 +9,25 @@ using Zenject;
 
 namespace Violoncello.Bluename {
     public class StatMenu : Menu {
-        [Inject]
-        private SessionModel _playerData;
+        [SerializeField]
+        private CharacterStatsDisplay _statsDisplay;
+
+        [SerializeField]
+        private ButtonSelector _characterSelector2;
+
+        [SerializeField]
+        private ButtonSelector _characterSelector3;
 
         private InputService input;
 
-        [SerializeField]
-        private CharacterStatsDisplay[] _characterStatsDisplays;
+        private SessionModel _playerData;
+        private GameData _gameData;
+
+        [Inject]
+        private void Construct(SessionModel playerData, GameData gameData) {
+            _playerData = playerData;
+            _gameData = gameData;
+        }
 
         private void Awake() {
             input = new();
@@ -27,15 +41,48 @@ namespace Violoncello.Bluename {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken) {
             gameObject.SetActive(true);
 
-            for (int i = 0; i < _playerData.PartyMembers.Count; i++) {
-                _characterStatsDisplays[i].Initialize(_playerData.PartyMembers[i]);
-            }
+            _statsDisplay.Initialize(_playerData.PartyMembers[0]);
 
-            yield return Routine.WaitForEvent<InputAction.CallbackContext>(
-                subscribe: (acttion) => input.Player.X.started += acttion,
-                unsubscribe: (acttion) => input.Player.X.started -= acttion,
-                cancellationToken: cancellationToken
-            );
+            if (_playerData.PartyMembers.Count > 1) {
+                var characterSelector = _playerData.PartyMembers.Count == 2
+                    ? _characterSelector2
+                    : _characterSelector3;
+
+                characterSelector.gameObject.SetActive(true);
+
+                characterSelector.SetButtonsContent(_playerData.PartyMembers.Count, (id, button) => ((ImageButton)button).Sprite = _playerData.PartyMembers[id].Character.Icon);
+
+                var onSelectionSwitch = new Action<int, int>((previousId, currentId) => _statsDisplay.Initialize(_playerData.PartyMembers[currentId]));
+
+                var confirmedSelection = new HeapContainer<bool>();
+                var selectedId = new HeapContainer<int>();
+
+                while (!cancellationToken.IsCancellationRequested) {
+                    yield return Routine.WaitForSubroutine(characterSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken, onSelectionSwitch));
+
+                    if (!confirmedSelection) {
+                        break;
+                    }
+
+                    yield return Routine.NextFrame();
+                }
+
+                characterSelector.gameObject.SetActive(false);
+            }
+            else {
+                while (!cancellationToken.IsCancellationRequested) {
+                    if (input.Player.X.WasPressedThisFrame()) {
+                        break;
+                    }
+
+                    if (input.Player.Z.WasPressedThisFrame()) {
+                        // Show skills
+                    }
+
+                    yield return Routine.NextFrame();
+                }
+            }
+            
 
             gameObject.SetActive(false);
         }

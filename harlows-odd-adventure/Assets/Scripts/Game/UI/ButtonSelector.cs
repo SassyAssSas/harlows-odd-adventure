@@ -14,6 +14,7 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private MenuButton[] _buttons;
+        protected MenuButton[] Buttons => _buttons;
 
         [SerializeField]
         private Navigation _navigation;
@@ -73,15 +74,15 @@ namespace Violoncello.Bluename {
 
         }
 
-        public void EnablePreview() {
+        public virtual void EnablePreview() {
             CanvasGroup.alpha = 0.25f;
         }
 
-        public void DisablePreview() {
+        public virtual void DisablePreview() {
             CanvasGroup.alpha = 1f;
         }
 
-        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
+        public virtual void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
             setButtonContent = true;
 
             _contentSourceLength = sourceLength;
@@ -125,7 +126,8 @@ namespace Violoncello.Bluename {
             CancellationToken cancellationToken = default,
             Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null,
-            bool canBeCancelled = true
+            bool canBeCancelled = true,
+            bool hideMarkerAfterSelection = true
         ) {
             var currentContentId = selectedContentId.Value;
             var previousContentId = currentContentId;
@@ -245,7 +247,9 @@ namespace Violoncello.Bluename {
 
             _buttons[currentButtonId].Selected = false;
 
-            _selectionMarker.gameObject.SetActive(false);
+            if (hideMarkerAfterSelection) {
+                _selectionMarker.gameObject.SetActive(false);
+            }
 
             input.Disable();
         }

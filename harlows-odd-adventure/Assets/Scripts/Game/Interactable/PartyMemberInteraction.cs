@@ -15,12 +15,14 @@ namespace Violoncello.Bluename {
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
         private PartyManager _partyManager;
+        private SessionModel _sessionModel;
 
         [Inject]
-        private void Construct(Textbox textbox, PartyManager party, AudioPlayer audioPlayer) {
+        private void Construct(Textbox textbox, PartyManager party, AudioPlayer audioPlayer, SessionModel sessionModel) {
             _textbox = textbox;
             _partyManager = party;
             _audioPlayer = audioPlayer;
+            _sessionModel = sessionModel;
         }
 
         [SerializeField]
@@ -39,6 +41,7 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
 
+            _sessionModel.AddPartyMember(new(_character) { Health = 20, Mana = 100 });
             _partyManager.AddFollower(_character);
 
             yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);

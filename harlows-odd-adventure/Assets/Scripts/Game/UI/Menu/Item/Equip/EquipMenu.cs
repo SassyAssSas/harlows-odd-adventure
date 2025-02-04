@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -91,8 +92,10 @@ namespace Violoncello.Bluename {
 
             InitializePieceSelectionMenu(data);
 
+            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.Equipment.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Character)));
+
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition));
 
                 if (!pieceSelectionConfirmed) {
                     break;
@@ -102,13 +105,7 @@ namespace Violoncello.Bluename {
                 _itemSelector.gameObject.SetActive(true);
 
                 var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _playerData.Equipment.Where(p => {
-                    if (p.Item.UseWhitelist) {
-                        return p.Item.Slot == selectedSlot && p.Item.EquipWhilelist.Contains(data.Character);
-                    }
-
-                    return p.Item.Slot == selectedSlot;
-                }).ToArray();
+                var filteredEquipment = _playerData.Equipment.Where(p => _playerData.Equipment.Any((p) => EquipmentFilter(p.Item, selectedSlot, data.Character))).ToArray();
 
                 _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
                     var name = filteredEquipment[id].Item.ShortName;
@@ -150,6 +147,14 @@ namespace Violoncello.Bluename {
             }
 
             _pieceSelector.gameObject.SetActive(false);
+        }
+
+        private bool EquipmentFilter(Equipment equipment, EquipmentSlot slot, Character character) {
+            if (equipment.UseWhitelist) {
+                return equipment.Slot == slot && equipment.EquipWhilelist.Contains(character);
+            }
+
+            return equipment.Slot == slot;
         }
 
         private void InitializePieceSelectionMenu(CharacterModel data) {

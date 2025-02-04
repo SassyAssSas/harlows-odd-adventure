@@ -124,8 +124,12 @@ namespace Violoncello.Bluename {
 
             _saveActionButtonSelector.gameObject.SetActive(true);
 
+            var defaultSelectedId = _projectModel.CurrentSaveFileID != -1
+                ? _projectModel.CurrentSaveFileID
+                : 0;
+
             var slotConfirmedSelection = new HeapContainer<bool>();
-            var slotSelectedId = new HeapContainer<int>(_projectModel.CurrentSaveFileID);
+            var slotSelectedId = new HeapContainer<int>(defaultSelectedId);
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken));

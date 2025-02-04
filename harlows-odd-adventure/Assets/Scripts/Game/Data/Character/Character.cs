@@ -7,6 +7,9 @@ namespace Violoncello.Bluename {
         public string Name { get; private set; }
 
         [field: SerializeField]
+        public string Class { get; private set; }
+
+        [field: SerializeField]
         public RuntimeAnimatorController AnimatorController { get; private set; }
 
         [field: SerializeField]

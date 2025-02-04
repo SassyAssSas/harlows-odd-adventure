@@ -19,6 +19,9 @@ namespace Violoncello.Bluename.Saves {
         [JsonProperty("playtime-minutes")]
         public int PlaytimeMinutes { get; set; }
 
+        [JsonProperty("playtime-seconds")]
+        public int PlaytimeSeconds { get; set; }
+
         [JsonProperty("party-members")]
         public PartyMember[] PartyMembers { get; set; }
 

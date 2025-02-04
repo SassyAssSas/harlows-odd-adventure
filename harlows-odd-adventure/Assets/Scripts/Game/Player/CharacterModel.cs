@@ -46,6 +46,17 @@ namespace Violoncello.Bluename {
                 return 20;
             }
         }
+        public int NextExperience {
+            get {
+                for (int i = 0; i < LevelExperienceChart.Length - 1; i++) {
+                    if (Experience >= LevelExperienceChart[i]) {
+                        return LevelExperienceChart[i + 1] - Experience;
+                    }
+                }
+
+                return -1;
+            }
+        }
 
         private static readonly int[] LevelExperienceChart = new int[20] {
             0,      // 1

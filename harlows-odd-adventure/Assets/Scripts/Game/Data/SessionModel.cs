@@ -37,6 +37,9 @@ namespace Violoncello.Bluename {
 
         public DateTime SessionStartDateTime { get; set; }
 
+        public int PreSessionPlaytimeMinutes { get; set; }
+        public int PreSessionPlaytimeSeconds { get; set; }
+
         public void AddPartyMember(CharacterModel characterModel) {
             partyMembers.Add(characterModel);
         }

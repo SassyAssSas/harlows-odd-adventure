@@ -1,3 +1,4 @@
+using System.Data.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,25 +14,21 @@ namespace Violoncello.Bluename {
         }
 
         [SerializeField]
-        private TextMeshProUGUI _nameLevelDisplay;
-
-        private string _name;
+        private TextMeshProUGUI _nameDisplay;
         public string Name {
-            get => _name;
-            set {
-                _name = value;
-
-                UpdateNameLevelDisplay();
-            }
+            get => _nameDisplay.text;
+            set => _nameDisplay.text = value;
         }
 
+        [SerializeField]
+        private TextMeshProUGUI _levelDisplay;
         private int _level;
         public int Level {
             get => _level;
             set {
                 _level = value;
 
-                UpdateNameLevelDisplay();
+                _levelDisplay.text = value.ToString();
             }
         }
 
@@ -65,37 +62,22 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private SlashValueDisplay _healthValueDisplay;
 
-        [SerializeField]
-        private BarDisplay _healthBar;
-
         public int Health {
             get => _healthValueDisplay.Value;
-            set {
-                _healthValueDisplay.Value = value;
-                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
-            }
+            set => _healthValueDisplay.Value = value;
         }
 
         public int MaxHealth {
             get => _healthValueDisplay.MaxValue;
-            set {
-                _healthValueDisplay.MaxValue = value;
-                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
-            }
+            set => _healthValueDisplay.MaxValue = value;
         }
 
         [SerializeField]
         private PercentageValueDisplay _manaValueDisplay;
 
-        [SerializeField]
-        private BarDisplay _manaBar;
-
         public int Mana {
             get => _healthValueDisplay.Value;
-            set {
-                _manaValueDisplay.Value = value;
-                _manaBar.FillingPercentage = (float)value / 100;
-            }
+            set => _manaValueDisplay.Value = value;
         }
 
         [SerializeField]
@@ -132,12 +114,40 @@ namespace Violoncello.Bluename {
             }
         }
 
+        [SerializeField]
+        private TextMeshProUGUI _weaponDisplay;
+        public string Weapon {
+            get => _weaponDisplay.text;
+            set => _weaponDisplay.text = value;
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _armorDisplay;
+        public string Armor {
+            get => _armorDisplay.text;
+            set => _armorDisplay.text = value;
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _shieldDisplay;
+        public string Shield {
+            get => _shieldDisplay.text;
+            set => _shieldDisplay.text = value;
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _boostDisplay;
+        public string Boost {
+            get => _boostDisplay.text;
+            set => _boostDisplay.text = value;
+        }
+
         public void Initialize(CharacterModel data) {
             Avatar = data.Character.MenuAvatar;
             Name = data.Character.Name;
             Level = data.Level;
             Experience = data.Experience;
-            NextExperience = -1;
+            NextExperience = data.NextExperience;;
 
             MaxHealth = data.MaxHealth;
             Health = data.Health;
@@ -146,10 +156,24 @@ namespace Violoncello.Bluename {
 
             _attackDisplay.SetMainAndAdditionValues(data.Attack, data.GetTotalEquipmentAttack());
             _defenseDisplay.SetMainAndAdditionValues(data.Defense, data.GetTotalEquipmentDefense());
-        }
 
-        private void UpdateNameLevelDisplay() {
-            _nameLevelDisplay.text = $"{_name} - LV {_level}";
+            const string ItemMissingText = "(none)";
+
+            Weapon = data.Weapon != null
+                ? data.Weapon.Name
+                : ItemMissingText;
+
+            Armor = data.Armor != null
+                ? data.Armor.Name
+                : ItemMissingText;
+
+            Shield = data.Shield != null
+                ? data.Shield.Name
+                : ItemMissingText;
+
+            Boost = data.Boost != null
+                ? data.Boost.Name
+                : ItemMissingText;
         }
     }
 }

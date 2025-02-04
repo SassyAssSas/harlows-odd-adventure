@@ -25,12 +25,18 @@ namespace Violoncello.Bluename.Saves {
         }
 
         public SaveFile CreateSessionSaveFile() {
+            var timePlayed = DateTime.UtcNow - _sessionModel.SessionStartDateTime;
+
+            var seconds = (int)timePlayed.TotalSeconds % 60;
+            var minutes = (int)timePlayed.TotalMinutes;
+
             return new SaveFile() {
                 Gold = _sessionModel.Gold,
                 PlayerPositionX = _player.RawPosition.x,
                 PlayerPositionY = _player.RawPosition.y,
                 RoomId = _sessionModel.CurrentRoom.Id,
-                PlaytimeMinutes = 0,
+                PlaytimeMinutes = minutes,
+                PlaytimeSeconds = seconds,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
                     CharacterId = characterModel.Character.Id,
                     Health = characterModel.Health,
@@ -85,6 +91,10 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeSessionModel(SaveFile save) {
+            _sessionModel.PreSessionPlaytimeMinutes = save.PlaytimeMinutes;
+            _sessionModel.PreSessionPlaytimeSeconds = save.PlaytimeSeconds;
+            _sessionModel.SessionStartDateTime = DateTime.UtcNow;
+
             _sessionModel.Gold = save.Gold;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
 
