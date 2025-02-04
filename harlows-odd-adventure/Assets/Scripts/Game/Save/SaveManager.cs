@@ -43,9 +43,11 @@ namespace Violoncello.Bluename.Saves {
             };
         }
 
-        public IEnumerator<Routine> InitializeSessionFromSaveFileRoutine(int saveSlotId) {
-            var save = SaveService.LoadSaveFile(saveSlotId);
+        public IEnumerator<Routine> InitializeSession(int saveFileId) {
             var settings = SaveService.LoadSettingsFile();
+            var save = saveFileId != -1
+                ? SaveService.LoadSaveFile(saveFileId)
+                : CreateNewSaveFile();
 
             InitializeSessionModel(save);
             InitializePlayer(save, settings);
@@ -101,6 +103,22 @@ namespace Violoncello.Bluename.Saves {
                     Boost = partyMember.BoostId != -1 ? _gameData.Equipment[partyMember.BoostId] : null,
                 });
             }
+        }
+
+        private SaveFile CreateNewSaveFile() {
+            return new SaveFile() {
+                PartyMembers = new SaveFile.PartyMember[] {
+                    new() {
+                        CharacterId = 0,
+                        WeaponId = -1,
+                        ArmorId = -1,
+                        ShieldId = -1,
+                        BoostId = -1,
+                        Health = 20,
+                        Experience = 0
+                    }
+                }
+            };
         }
     }
 }

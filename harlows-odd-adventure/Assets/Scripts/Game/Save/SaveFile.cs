@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using System;
 
 namespace Violoncello.Bluename.Saves {
     public class SaveFile {
@@ -20,6 +21,10 @@ namespace Violoncello.Bluename.Saves {
 
         [JsonProperty("party-members")]
         public PartyMember[] PartyMembers { get; set; }
+
+        public SaveFile() {
+            PartyMembers = Array.Empty<PartyMember>();
+        }
 
         public class PartyMember {
             [JsonProperty("character-id")]
@@ -42,7 +47,6 @@ namespace Violoncello.Bluename.Saves {
 
             [JsonProperty("boost-id")]
             public int BoostId { get; set; }
-
         }
     }
 }

@@ -25,6 +25,7 @@ namespace Violoncello.Bluename {
         private ButtonSelector _navigationButtonsSelector;
 
         private AudioPlayer _audioPlayer;
+        private ProjectModel _projectModel;
 
         private TextBehaviourPair[] NoSavesNavigationButtonsContent;
         private TextBehaviourPair[] HasSavesNavigationButtonsContent;
@@ -32,22 +33,23 @@ namespace Violoncello.Bluename {
         private InputService input;
 
         [Inject]
-        private void Construct(AudioPlayer audioPlayer) {
+        private void Construct(AudioPlayer audioPlayer, ProjectModel projectModel) {
             _audioPlayer = audioPlayer;
+            _projectModel = projectModel;
         }
 
         private void Awake() {
             input = new();
 
             NoSavesNavigationButtonsContent = new TextBehaviourPair[] {
-                new("New Game", OnPlayButtonPressed),
+                new("New Game", OnNewGameButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
                 new("Exit", OnExitButtonPressed)
             };
 
             HasSavesNavigationButtonsContent = new TextBehaviourPair[] {
                 new("Continue", OnContinueButtonPressed),
-                new("New Game", OnPlayButtonPressed),
+                new("New Game", OnNewGameButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
                 new("Exit", OnExitButtonPressed)
             };
@@ -83,7 +85,9 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> OnPlayButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+        private IEnumerator<Routine> OnNewGameButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+            _projectModel.CurrentSaveFileID = -1;
+
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(1f));
 
             Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDeafRoutine());
