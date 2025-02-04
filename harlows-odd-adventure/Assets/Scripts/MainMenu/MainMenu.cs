@@ -5,11 +5,22 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Violoncello.Bluename.Saves;
 using Violoncello.Routines;
-using Violoncello.Services;
 using Zenject;
 
 namespace Violoncello.Bluename {
     public class MainMenu : Menu {
+        [SerializeField]
+        private GameObject _intro;
+
+        [SerializeField]
+        private Cover _cover;
+
+        [SerializeField]
+        private float _introLoadingSleepTime;
+
+        [SerializeField]
+        private float _gameLoadingSleepTime;
+
         [SerializeField]
         private ButtonSelector _navigationButtonsSelector;
 
@@ -18,8 +29,7 @@ namespace Violoncello.Bluename {
         private TextBehaviourPair[] NoSavesNavigationButtonsContent;
         private TextBehaviourPair[] HasSavesNavigationButtonsContent;
 
-        [SerializeField]
-        private Cover _cover;
+        private InputService input;
 
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
@@ -27,6 +37,8 @@ namespace Violoncello.Bluename {
         }
 
         private void Awake() {
+            input = new();
+
             NoSavesNavigationButtonsContent = new TextBehaviourPair[] {
                 new("New Game", OnPlayButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
@@ -34,11 +46,16 @@ namespace Violoncello.Bluename {
             };
 
             HasSavesNavigationButtonsContent = new TextBehaviourPair[] {
-                new("New Game", OnPlayButtonPressed),
                 new("Continue", OnContinueButtonPressed),
+                new("New Game", OnPlayButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
                 new("Exit", OnExitButtonPressed)
             };
+        }
+
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
@@ -71,9 +88,26 @@ namespace Violoncello.Bluename {
 
             Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDeafRoutine());
 
-            SceneManager.LoadScene("persistent-gameplay", LoadSceneMode.Single);
+            var asyncOperation = SceneManager.LoadSceneAsync("persistent-gameplay", LoadSceneMode.Single);
+            asyncOperation.allowSceneActivation = false;
 
             finishExecution.Value = true;
+
+            _intro.SetActive(true);
+
+            yield return Routine.WaitForSeconds(_introLoadingSleepTime);
+
+            yield return Routine.WaitForSubroutine(_cover.HideRoutine(1f));
+
+            input.Enable();
+
+            yield return Routine.WaitUntil(() => input.Player.Z.WasPressedThisFrame());
+
+            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(1f));
+
+            yield return Routine.WaitForSeconds(_gameLoadingSleepTime);
+
+            asyncOperation.allowSceneActivation = true;
         }
 
         private IEnumerator<Routine> OnContinueButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
@@ -85,9 +119,8 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> OnExitButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
-#if UNITY_EDITOR
             Debug.Log("Quitting the appliaction.");
-#endif
+
             Application.Quit();
 
             yield break;
