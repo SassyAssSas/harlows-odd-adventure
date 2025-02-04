@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Violoncello.Extensions;
+using Zenject;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(Animator))]
@@ -17,8 +18,12 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private Queue<CharacterState> _states = new();
+        private readonly Queue<CharacterState> _states = new();
         private CharacterState currentState = new CharacterState(Vector2.zero, Vector2.down, 0f, 0f, false);
+
+        public void ClearStates() {
+            _states.Clear();
+        }
 
         public void AppendState(CharacterState characterState) {
             _states.Enqueue(characterState);

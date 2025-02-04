@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using UnityEngine;
-using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
@@ -11,34 +8,16 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private PartyFollower[] _partyFollowers = new PartyFollower[2];
 
-        private CancellationTokenSource cts;
-
-        private float movedDistance;
-
-        private SessionModel _playerData;
         private Player _player;
 
+        private float movedDistance;
+        private bool wasMovingLastFrame = false;
+
+        private const float MembersDistance = 1f;
+
         [Inject]
-        private void Construct(Player player, SessionModel playerData) {
+        private void Construct(Player player) {
             _player = player;
-            _playerData = playerData;
-        }
-
-        private void Awake() {
-            cts = new();
-        }
-
-        private void Start() {
-            foreach (var member in _partyFollowers) {
-                member.Position = _player.Position;
-            }
-
-            Routine.Run(MovePartyMembersRoutine(cts.Token));
-        }
-
-        private void OnDestroy() {
-            cts.Cancel();
-            cts.Dispose();
         }
 
         private void OnValidate() {
@@ -57,50 +36,39 @@ namespace Violoncello.Bluename {
             else {
                 display.gameObject.SetActive(true);
                 display.AnimatorController = character.AnimatorController;
-
-               
             }
         }
 
-        public void Warp(Vector2 position) {
-            _player.Position = position;
-
+        public void WarpToPlayer() {
             foreach (var member in _partyFollowers) {
-                member.Position = position;
+                member.ClearStates();
+                member.RawPosition = _player.RawPosition;
             }
 
             movedDistance = 0f;
         }
 
-        private IEnumerator<Routine> MovePartyMembersRoutine(CancellationToken cancellationToken) {
-            var membersDistance = 1f;
+        public void MovePartyMembers() {
+            if (_player.IsMoving) {
+                movedDistance += Time.deltaTime * _player.WalkingSpeed;
 
-            var wasMovingLastFrame = false;
+                var state = new CharacterState(_player.MovementDirection, _player.FacingDirection, _player.MovementSpeed, Time.deltaTime, _player.IsRunning);
 
-            while (!cancellationToken.IsCancellationRequested) {
-                if (_player.IsMoving) {
-                    movedDistance += Time.deltaTime * 4f;
+                for (int i = 0; i < _partyFollowers.Length; i++) {
+                    _partyFollowers[i].AppendState(state);
 
-                    var state = new CharacterState(_player.MovementDirection, _player.FacingDirection, _player.MovementSpeed, Time.deltaTime, _player.IsRunning);
-
-                    for (int i = 0; i < _partyFollowers.Length; i++) {
-                        _partyFollowers[i].AppendState(state);
-
-                        if (movedDistance >= membersDistance * (i + 1)) {
-                            _partyFollowers[i].NextState();
-                        }
+                    if (movedDistance >= MembersDistance * (i + 1)) {
+                        _partyFollowers[i].NextState();
                     }
                 }
-                else if (wasMovingLastFrame) {
-                    foreach (var member in _partyFollowers) {
-                        member.Idle();
-                    }
-                }
-
-                wasMovingLastFrame = _player.IsMoving;
-
-                yield return Routine.NextFrame();
             }
+            else if (wasMovingLastFrame) {
+                foreach (var member in _partyFollowers) {
+                    member.Idle();
+                }
+            }
+
+            wasMovingLastFrame = _player.IsMoving;
         }
     }
 }

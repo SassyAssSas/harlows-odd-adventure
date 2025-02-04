@@ -2,17 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
+    [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class Player : PixelPerfectMonobehaviour {
         [SerializeField, Min(0)]
         private float _walkingSpeed = 3;
+        public float WalkingSpeed => _walkingSpeed;
 
         [SerializeField, Min(0)]
         private float _runningSpeed = 6;
+        public float RunningSpeed => _runningSpeed;
 
         public bool AutoRun { get; set; } 
 
@@ -26,13 +27,12 @@ namespace Violoncello.Bluename {
 
         private Animator _animator;
         private SpriteRenderer _sr;
+        private BoxCollider2D _boxCollider;
 
         private InputService input;
         private CancellationTokenSource cts;
 
         private Vector2 previousAnimationDirection;
-
-        public event Action<Player, RoomExit> OnHitRoomExitObject;
 
         protected override void Awake() {
             base.Awake();
@@ -42,6 +42,7 @@ namespace Violoncello.Bluename {
 
             _animator = GetComponent<Animator>();
             _sr = GetComponent<SpriteRenderer>();
+            _boxCollider = GetComponent<BoxCollider2D>();
 
             cts = new();
 
@@ -61,15 +62,20 @@ namespace Violoncello.Bluename {
             cts.Dispose();
         }
 
-        public void OnTriggerEnter2D(Collider2D collision) {
-            if (collision.gameObject.layer == Layers.TriggerLayer) {
-                if (collision.gameObject.TryGetComponent(out RoomExit trigger)) {
-                    OnHitRoomExitObject?.Invoke(this, trigger);
+        public bool TryHitExitTrigger(out RoomExit trigger) {
+            var collider = Physics2D.OverlapBox(transform.position, _boxCollider.size, 0f, Layers.ExitLayerMask);
+
+            if (collider != null) {
+                if (collider.gameObject.TryGetComponent(out trigger)) {
+                    return true;
                 }
                 else {
-                    throw new MissingComponentException("GameObject on trigger layer is missing the RoomExit component.");
+                    throw new MissingComponentException("GameObject on Exit layer is missing the RoomExit component.");
                 }
             }
+
+            trigger = null;
+            return false;
         }
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
@@ -125,7 +131,7 @@ namespace Violoncello.Bluename {
             _animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, new(0.85f, 1.25f), Layers.WallLayerMask | Layers.InteractableLayerMask);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, _boxCollider.size, Layers.WallLayerMask | Layers.InteractableLayerMask);
 
             previousAnimationDirection = animationDirection;
 
@@ -157,11 +163,11 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> MonitorMovement(CancellationToken cancellationToken) {
-            var previousPosition = Position;
+            var previousPosition = RawPosition;
 
             while (!cancellationToken.IsCancellationRequested) {
                 var roundDirection = Vector2.zero;
-                var delta = Position - previousPosition;
+                var delta = RawPosition - previousPosition;
 
                 if (delta.x > 0) {
                     roundDirection.x = 1f;
@@ -182,7 +188,7 @@ namespace Violoncello.Bluename {
                 MovementDirection = roundDirection;
                 IsMoving = MovementDirection != Vector2.zero;
 
-                previousPosition = Position;
+                previousPosition = RawPosition;
 
                 yield return Routine.NextFrame();
             }

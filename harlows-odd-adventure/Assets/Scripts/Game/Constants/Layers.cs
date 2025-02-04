@@ -8,7 +8,7 @@ namespace Violoncello.Bluename {
         public const int InteractableLayer = 7;
         public static readonly LayerMask InteractableLayerMask = 1 << InteractableLayer;
 
-        public const int TriggerLayer = 8;
-        public static readonly LayerMask TriggerLayerMask = 1 << TriggerLayer;
+        public const int Exit = 8;
+        public static readonly LayerMask ExitLayerMask = 1 << Exit;
     }
 }

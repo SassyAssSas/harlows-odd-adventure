@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: mus-battle-clone
   _auidoClip: {fileID: 8300000, guid: 894e35ae398d23c469f7b030d8ab9bd7, type: 3}
-  _volume: 1
+  _volume: 0.2
+  <SoundType>k__BackingField: 0

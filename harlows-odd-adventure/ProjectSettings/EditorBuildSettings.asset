@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/bootstrap.unity
+    guid: cd75132dc21035d44b28c9ef25a7f5d0
+  - enabled: 1
+    path: Assets/Scenes/main-menu.unity
+    guid: 308872b711fced24c8af38d8d00ccccd
+  - enabled: 1
     path: Assets/Scenes/Gameplay/persistent-gameplay.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/room-test-0.unity
+    guid: 4407b8d7e4de6794a9d170360bf6be9f
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/room-test-1.unity
+    guid: 20f54608c36284e4394af06c7493bad2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4b4736291ddbf1e4aa9e15740df0cfdf, type: 3}
   m_UseUCBPForAssetBundles: 0

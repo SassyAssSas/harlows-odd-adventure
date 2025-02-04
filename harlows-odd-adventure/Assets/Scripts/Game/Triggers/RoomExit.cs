@@ -3,35 +3,35 @@ using UnityEngine;
 namespace Violoncello.Bluename {
     public class RoomExit : MonoBehaviour {
         [SerializeField]
-        private Vector2 _playerTargetPositionRelative;
+        private Vector2 _playerTargetPosition;
 
         [SerializeField]
-        private Vector2 _cameraTargetPositionRelative;
+        private Vector2 _cameraTargetPosition;
 
         [field: SerializeField]
-        public GameObject OwnRoom { get; private set; }
+        public Room OwnRoom { get; private set; }
 
         [field: SerializeField]
-        public GameObject TargetRoom { get; private set; }
+        public Room TargetRoom { get; private set; }
 
         public Vector3 GetPlayerTargetPosition() {
-            return transform.position + (Vector3)_playerTargetPositionRelative;
+            return (Vector3)_playerTargetPosition;
         }
 
         public Vector3 GetCameraTargetPosition() {
-            return transform.position + (Vector3)_cameraTargetPositionRelative;
+            return (Vector3)_cameraTargetPosition;
         }
 
         private void OnDrawGizmos() {
             var size = 0.2f;
-            var cameraTargetPosition = transform.position + (Vector3)_cameraTargetPositionRelative;
+            var cameraTargetPosition = (Vector3)_cameraTargetPosition;
 
             Gizmos.color = Color.yellow;
 
             Gizmos.DrawCube(cameraTargetPosition, new Vector3(size, size, size));
             Gizmos.DrawLine(transform.position, cameraTargetPosition);
 
-            var playerTargetPosition = transform.position + (Vector3)_playerTargetPositionRelative;
+            var playerTargetPosition = (Vector3)_playerTargetPosition;
 
             Gizmos.color = Color.magenta;
 

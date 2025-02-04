@@ -1799,7 +1799,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 16
-      m_TileSpriteIndex: 16
+      m_TileSpriteIndex: 27
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1809,7 +1809,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 13
-      m_TileSpriteIndex: 13
+      m_TileSpriteIndex: 26
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1939,7 +1939,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 17
-      m_TileSpriteIndex: 17
+      m_TileSpriteIndex: 25
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1949,7 +1949,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 14
-      m_TileSpriteIndex: 14
+      m_TileSpriteIndex: 24
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2079,7 +2079,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 18
-      m_TileSpriteIndex: 18
+      m_TileSpriteIndex: 23
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2089,7 +2089,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 15
-      m_TileSpriteIndex: 15
+      m_TileSpriteIndex: 22
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -2660,36 +2660,36 @@ Tilemap:
     m_Data: {fileID: 1843940273, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 626273509, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 1942000607, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 928412259, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 19459425, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -1158216503, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
+    m_Data: {fileID: 113375544, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 928412259, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1189045915, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 113375544, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+    m_Data: {fileID: 1942000607, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -1158216503, guid: 3108eabfb96617c4c80a55013d42f70a, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 132
     m_Data:
@@ -2809,7 +2809,7 @@ Transform:
   m_GameObject: {fileID: 1475893968}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -5.5, z: 0}
+  m_LocalPosition: {x: 0, y: -6.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2827,10 +2827,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce27abb02619594086df7cc8b442401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerTargetPositionRelative: {x: 0, y: 0.5}
-  _cameraTargetPositionRelative: {x: 0, y: 5.5}
-  <OwnRoom>k__BackingField: {fileID: 0}
-  <TargetRoom>k__BackingField: {fileID: 0}
+  _playerTargetPosition: {x: 0, y: -5}
+  _cameraTargetPosition: {x: 0, y: 0}
+  <OwnRoom>k__BackingField: {fileID: 11400000, guid: e17238575265d8f4da5d2c95bbd34320, type: 2}
+  <TargetRoom>k__BackingField: {fileID: 11400000, guid: cf3cdb6ad88ac7042a20526bfef9546a, type: 2}
 --- !u!61 &1475893971
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2875,7 +2875,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 1}
+  m_Size: {x: 2, y: 0.1}
   m_EdgeRadius: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

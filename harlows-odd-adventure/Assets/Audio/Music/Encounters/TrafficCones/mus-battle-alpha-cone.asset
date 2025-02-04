@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: mus-battle-alpha-cone
   _auidoClip: {fileID: 8300000, guid: af06d0e764d21814fa32f10dd7c1dee8, type: 3}
-  _volume: 0.5
+  _volume: 0.2
+  <SoundType>k__BackingField: 0

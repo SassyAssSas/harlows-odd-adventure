@@ -12,9 +12,6 @@ namespace Violoncello.Bluename {
         private Dictionary<SoundType, List<Sound>> _groupedSounds;
 
         [SerializeField, Min(0)]
-        private float _defaultVolume;
-
-        [SerializeField, Min(0)]
         private float _dialogueVolume;
 
         [SerializeField, Min(0)]
@@ -125,6 +122,14 @@ namespace Violoncello.Bluename {
             backgroundMusic?.Play();
         }
 
+        public void SoftPlayBackgroundMusic() {
+            if (backgroundMusic != null) {
+                backgroundMusic.Volume = 0;
+                backgroundMusic.Play();
+                Routine.Run(EaseBackgroundMusicVolumeToDefaultRoutine);
+            }
+        }
+
         public void PauseBackgroundMusic() {
             backgroundMusic?.Pause();
         }
@@ -160,7 +165,7 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultRoutine() {
-            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(_defaultVolume, _easeSpeed));
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(1f, _easeSpeed));
         }
 
         private bool TryGetSound(string soundName, out Sound sound) {

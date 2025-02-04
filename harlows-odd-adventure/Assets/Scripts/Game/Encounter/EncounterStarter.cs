@@ -49,15 +49,19 @@ namespace Violoncello.Bluename {
         }
 
         private void Start() {
-            playerPreviousPosition = _player.Position;
+            playerPreviousPosition = _player.RawPosition;
             encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+        }
+
+        public void ResetWalkedDistanceCounter() {
+            playerMovedDistance = 0f;
         }
 
         public IEnumerator<Routine> TryStartEncounterRoutine(CancellationToken cancellationToken) {
             if (_player.IsMoving) {
-                playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.Position);
+                playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.RawPosition);
 
-                playerPreviousPosition = _player.Position;
+                playerPreviousPosition = _player.RawPosition;
             }
 
             if (playerMovedDistance >= encounterDistanceThreshold) {
@@ -79,10 +83,10 @@ namespace Violoncello.Bluename {
             _cover.Show(0f);
             _encounterMark.SetActive(false);
 
-            _soul.transform.position = _player.Position;
+            _soul.transform.position = _player.RawPosition;
 
             _encounterHarlow.sprite = _player.Sprite;
-            _encounterHarlow.transform.position = _player.Position;
+            _encounterHarlow.transform.position = _player.RawPosition;
             _encounterHarlow.gameObject.SetActive(true);
 
             for (int i = 0; i < 3; i++) {

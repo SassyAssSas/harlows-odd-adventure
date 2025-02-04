@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: mus-location-main
   _auidoClip: {fileID: 8300000, guid: 664574d50b454524d8b6103d2ecb3010, type: 3}
-  _volume: 1
+  _volume: 0.2
+  <SoundType>k__BackingField: 0

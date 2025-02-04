@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: mus-battle-aegbgo
   _auidoClip: {fileID: 8300000, guid: 7b1da54939c0099449345f4bce0d9c52, type: 3}
-  _volume: 1
+  _volume: 0.2
+  <SoundType>k__BackingField: 0

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename.Saves {
@@ -10,21 +12,23 @@ namespace Violoncello.Bluename.Saves {
         private GameData _gameData;
         private SessionModel _sessionModel;
         private PartyManager _partyManger;
+        private RoomManager _roomManager;
 
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, GameData gameData, SessionModel sessionModel, PartyManager partyManager) {
+        private void Construct(Player player, AudioPlayer audioPlayer, GameData gameData, SessionModel sessionModel, PartyManager partyManager, RoomManager roomManager) {
             _player = player;
             _audioPlayer = audioPlayer;
             _gameData = gameData;
             _sessionModel = sessionModel;
             _partyManger = partyManager;
+            _roomManager = roomManager;
         }
 
         public SaveFile CreateSessionSaveFile() {
             return new SaveFile() {
                 Gold = _sessionModel.Gold,
-                PlayerPositionX = _player.Position.x,
-                PlayerPositionY = _player.Position.y,
+                PlayerPositionX = _player.RawPosition.x,
+                PlayerPositionY = _player.RawPosition.y,
                 RoomId = _sessionModel.CurrentRoom.Id,
                 PlaytimeMinutes = 0,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
@@ -39,7 +43,7 @@ namespace Violoncello.Bluename.Saves {
             };
         }
 
-        public void InitializeSessionFromSaveFile(int saveSlotId) {
+        public IEnumerator<Routine> InitializeSessionFromSaveFileRoutine(int saveSlotId) {
             var save = SaveService.LoadSaveFile(saveSlotId);
             var settings = SaveService.LoadSettingsFile();
 
@@ -47,6 +51,12 @@ namespace Violoncello.Bluename.Saves {
             InitializePlayer(save, settings);
             InitializePartyManager(save);
             InitializeAudioPlayer(settings);
+
+            yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
+        }
+
+        private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
+            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId]));
         }
 
         private void InitializePartyManager(SaveFile save) {
@@ -57,6 +67,8 @@ namespace Violoncello.Bluename.Saves {
 
                 _partyManger.AddFollower(character);
             }
+
+            _partyManger.WarpToPlayer();
         }
 
         private void InitializeAudioPlayer(SettingsFile settings) {
@@ -66,7 +78,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializePlayer(SaveFile save, SettingsFile settings) {
-            _player.Position = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
+            _player.RawPosition = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
             _player.AutoRun = settings.AutoRun;
         }
 

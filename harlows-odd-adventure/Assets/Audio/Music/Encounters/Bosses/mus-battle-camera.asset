@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: mus-battle-camera
   _auidoClip: {fileID: 8300000, guid: a418cbabac1026244805f590da225aa2, type: 3}
-  _volume: 1
+  _volume: 0.2
+  <SoundType>k__BackingField: 0

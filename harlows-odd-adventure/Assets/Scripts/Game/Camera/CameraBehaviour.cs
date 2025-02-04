@@ -13,7 +13,7 @@ namespace Violoncello.Bluename {
         }
 
         public void SetPosition(Vector2 position) {
-            Position = ((Vector3)position).But(z: -10);
+            RawPosition = ((Vector3)position).But(z: -10);
         }
 
         public void SwitchRoom(Room room) {

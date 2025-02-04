@@ -3,50 +3,59 @@ using Violoncello.Extensions;
 
 namespace Violoncello.Bluename {
     public class PixelPerfectMonobehaviour : MonoBehaviour {
-        public Vector3 Position {
-            get => _position;
+        private Vector3 _rawPosition;
+        private Vector3 _position;
+
+        public Vector3 RawPosition {
+            get => _rawPosition;
             set {
-                _position = value;
-                transform.position = _position.RoundToNearestMultiple(Constants.PixelWorldLength);
+                _rawPosition = value;
+                _position = value.RoundToNearestMultiple(Constants.PixelWorldLength);
+
+                transform.position = _position;
             }
         }
 
-        private Vector3 _position;
+        public Vector3 RoundPosition => _position;
 
         protected virtual void Awake() {
-            Position = transform.position;
+            RawPosition = transform.position;
+        }
+
+        private void OnValidate() {
+           // Position = _position;
         }
 
         public void PixelPerfectMove(Vector3 movement) {
-            Position += movement;
+            RawPosition += movement;
         }
 
         public void PixelPerfectMove(Vector3 movement, Vector2 colliderSize, LayerMask collidersLayerMask) {
-            var targetPosition = (_position + movement).RoundToNearestMultiple(Constants.PixelWorldLength);
+            var targetPosition = (_rawPosition + movement).RoundToNearestMultiple(Constants.PixelWorldLength);
             var hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
 
             if (!hit) {
-                Position += movement;
+                RawPosition += movement;
                 return;
             }
 
             var horizontalMovement = movement.But(y: 0f);
 
-            targetPosition = (_position + horizontalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
+            targetPosition = (_rawPosition + horizontalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
             hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
 
             if (!hit) {
-                Position += horizontalMovement;
+                RawPosition += horizontalMovement;
                 return;
             }
 
             var verticalMovement = movement.But(x: 0f);
 
-            targetPosition = (_position + verticalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
+            targetPosition = (_rawPosition + verticalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
             hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
 
             if (!hit) {
-                Position += verticalMovement;
+                RawPosition += verticalMovement;
             }
         }
     }
