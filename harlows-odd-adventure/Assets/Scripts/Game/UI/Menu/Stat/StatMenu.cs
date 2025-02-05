@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
@@ -16,7 +17,13 @@ namespace Violoncello.Bluename {
         private ButtonSelector _characterSelector2;
 
         [SerializeField]
+        private RawImage _characterSelector2Marker;
+
+        [SerializeField]
         private ButtonSelector _characterSelector3;
+
+        [SerializeField]
+        private RawImage _characterSelector3Marker;
 
         private InputService input;
 
@@ -44,15 +51,27 @@ namespace Violoncello.Bluename {
             _statsDisplay.Initialize(_playerData.PartyMembers[0]);
 
             if (_playerData.PartyMembers.Count > 1) {
+                var marker = _playerData.PartyMembers.Count == 2
+                    ? _characterSelector2Marker
+                    : _characterSelector3Marker;
+
                 var characterSelector = _playerData.PartyMembers.Count == 2
                     ? _characterSelector2
                     : _characterSelector3;
 
                 characterSelector.gameObject.SetActive(true);
 
-                characterSelector.SetButtonsContent(_playerData.PartyMembers.Count, (id, button) => ((ImageButton)button).Sprite = _playerData.PartyMembers[id].Character.Icon);
+                characterSelector.SetButtonsContent(_playerData.PartyMembers.Count, (id, button) => {
+                    var imageButton = (ImageButton)button;
 
-                var onSelectionSwitch = new Action<int, int>((previousId, currentId) => _statsDisplay.Initialize(_playerData.PartyMembers[currentId]));
+                    imageButton.Sprite = _playerData.PartyMembers[id].Character.Icon;
+                    imageButton.SelecterColor = _playerData.PartyMembers[id].Character.AssociatedColor;
+                });
+
+                var onSelectionSwitch = new Action<int, int>((previousId, currentId) => {
+                    _statsDisplay.Initialize(_playerData.PartyMembers[currentId]);
+                    marker.color = _playerData.PartyMembers[currentId].AssociatedColor;
+                });
 
                 var confirmedSelection = new HeapContainer<bool>();
                 var selectedId = new HeapContainer<int>();

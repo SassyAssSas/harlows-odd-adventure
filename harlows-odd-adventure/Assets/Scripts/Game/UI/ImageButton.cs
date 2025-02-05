@@ -7,9 +7,25 @@ namespace Violoncello.Bluename {
     public class ImageButton : MenuButton {
         [SerializeField]
         private Color _selectedColor;
+        public Color SelecterColor {
+            get => _selectedColor;
+            set {
+                _selectedColor = value;
+                
+                UpdateColor();
+            }
+        }
 
         [SerializeField]
         private Color _deselectedColor;
+        public Color DeselectedColor {
+            get => _deselectedColor;
+            set {
+                _deselectedColor = value;
+
+                UpdateColor();
+            }
+        }
 
         private Image _imageBuffer;
         private Image Image => this.GetComponentBuffer(ref _imageBuffer);
@@ -24,10 +40,14 @@ namespace Violoncello.Bluename {
             set {
                 _selected = value;
 
-                Image.color = value
+                UpdateColor();
+            }
+        }
+
+        private void UpdateColor() {
+            Image.color = _selected
                     ? _selectedColor
                     : _deselectedColor;
-            }
         }
     }
 }

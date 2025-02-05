@@ -1,0 +1,33 @@
+using TMPro;
+using UnityEngine;
+
+namespace Violoncello.Bluename {
+    public class StatSkillButton : MenuButton {
+        public override bool Selected { get; set; }
+
+        [SerializeField]
+        private PercentageValueDisplay _tpDisplay;
+        public int TP {
+            get => _tpDisplay.Value;
+            set => _tpDisplay.Value = value;
+        }
+
+        [SerializeField]
+        private PercentageValueDisplay _manaDisplay;
+        private int Mana {
+            get => _manaDisplay.Value;
+            set => _manaDisplay.Value = value;
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _nameDisplay;
+        public string Name {
+            get => _nameDisplay.text;
+            set => _nameDisplay.text = value;
+        }
+
+        public void Initialize() {
+            
+        }
+    }
+}

@@ -71,7 +71,6 @@ namespace Violoncello.Bluename {
             if (!setButtonContent) {
                 _contentSourceLength = _buttons.Length;
             }
-
         }
 
         public virtual void EnablePreview() {

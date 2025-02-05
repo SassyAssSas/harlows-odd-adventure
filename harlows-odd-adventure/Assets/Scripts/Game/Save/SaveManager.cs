@@ -125,6 +125,7 @@ namespace Violoncello.Bluename.Saves {
                         ShieldId = -1,
                         BoostId = -1,
                         Health = 20,
+                        Mana = 100,
                         Experience = 0
                     }
                 }

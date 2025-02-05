@@ -29,6 +29,10 @@ namespace Violoncello.Bluename {
         private Dialogue _dialogue;
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+            if (_sessionModel.PartyMembers.Count == 3) {
+                yield break;
+            }
+
             _textbox.Show();
 
             yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_dialogue, cancellationToken));

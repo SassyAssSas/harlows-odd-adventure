@@ -36,6 +36,9 @@ namespace Violoncello.Bluename.Saves {
             [JsonProperty("health")]
             public int Health { get; set; }
 
+            [JsonProperty("mana")]
+            public int Mana { get; set; }
+
             [JsonProperty("experience")]
             public int Experience { get; set; }
 
