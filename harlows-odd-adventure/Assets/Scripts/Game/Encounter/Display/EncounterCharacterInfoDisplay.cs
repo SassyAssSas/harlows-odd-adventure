@@ -16,6 +16,11 @@ namespace Violoncello.Bluename {
             set => _icon.sprite = value;
         }
 
+        private Color IconColor {
+            get => _icon.color;
+            set => _icon.color = value;
+        }
+
         [SerializeField]
         private SlashValueDisplay _healthValueDisplay;
 
@@ -53,7 +58,8 @@ namespace Violoncello.Bluename {
         }
 
         public void Initialize(CharacterModel data) {
-            Icon = data.Character.Icon;
+            Icon = data.Icon;
+            IconColor = data.AssociatedColor;
             MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;

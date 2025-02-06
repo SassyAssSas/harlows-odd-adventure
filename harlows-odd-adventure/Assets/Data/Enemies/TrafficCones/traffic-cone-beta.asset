@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: traffic-cone-beta
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone BETA
-  <MaxHealth>k__BackingField: 1
+  <MaxHealth>k__BackingField: 100
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}

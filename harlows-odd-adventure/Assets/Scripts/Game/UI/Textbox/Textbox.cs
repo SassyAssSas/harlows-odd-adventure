@@ -70,9 +70,9 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, skippable));
 
-            yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime);
+            yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime, cancellationToken);
 
-            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame, cancellationToken);
 
             if (line.HasSound) {
                 _audioPlayer.Stop(line.Sound.Name);
@@ -100,8 +100,8 @@ namespace Violoncello.Bluename {
             _textboxText.gameObject.SetActive(false);
         }
         
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, params TextboxPage[] pages) {
-            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, false, pages));
+        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
+            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, pages));
         }
 
         private IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {

@@ -11,11 +11,25 @@ namespace Violoncello.Routines {
             return new Routine(routine.Invoke());
         }
 
-        public static Routine WaitForSubroutines(params RoutineAwaiter[] awaiters) {
+        public static Routine WaitForAll(params RoutineAwaiter[] awaiters) {
+            return new Routine(WaitForSubroutinesRoutine(awaiters));
+        }
+
+        public static Routine WaitForAll(IEnumerable<RoutineAwaiter> awaiters) {
             return new Routine(WaitForSubroutinesRoutine(awaiters));
         }
 
         private static IEnumerator<Routine> WaitForSubroutinesRoutine(params RoutineAwaiter[] awaiters) {
+            var awaitersList = new List<RoutineAwaiter>(awaiters);
+
+            while (awaitersList.Count != 0) {
+                awaitersList.RemoveAll(r => r.IsComplete);
+
+                yield return WaitForPlayerLoopTiming(PlayerLoopTiming.PreUpdate);
+            }
+        }
+
+        private static IEnumerator<Routine> WaitForSubroutinesRoutine(IEnumerable<RoutineAwaiter> awaiters) {
             var awaitersList = new List<RoutineAwaiter>(awaiters);
 
             while (awaitersList.Count != 0) {

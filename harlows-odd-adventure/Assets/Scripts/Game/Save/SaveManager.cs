@@ -80,9 +80,9 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeAudioPlayer(SettingsFile settings) {
-            _audioPlayer.SetSoundTypeVolume(SoundType.Music, settings.MusicVolume);
-            _audioPlayer.SetSoundTypeVolume(SoundType.SFX, settings.SoundVolume);
-            _audioPlayer.SetSoundTypeVolume(SoundType.Voice, settings.VoiceVolume);
+            _audioPlayer.SetSoundTypeVolume(SoundType.Music, settings.MusicVolume / 100f);
+            _audioPlayer.SetSoundTypeVolume(SoundType.SFX, settings.SoundVolume / 100f);
+            _audioPlayer.SetSoundTypeVolume(SoundType.Voice, settings.VoiceVolume / 100f);
         }
 
         private void InitializePlayer(SaveFile save, SettingsFile settings) {

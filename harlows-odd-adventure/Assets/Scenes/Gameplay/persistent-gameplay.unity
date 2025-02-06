@@ -6483,7 +6483,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 99/99
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -13664,7 +13664,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 99/99
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -19566,7 +19566,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: nullow
+  m_text: n/a
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -23406,17 +23406,17 @@ MonoBehaviour:
   _textbox: {fileID: 965485428}
   _camera: {fileID: 1777866072}
   _cover: {fileID: 573689003}
+  _canvas: {fileID: 1461362523}
   _soul: {fileID: 889135552}
   _actionButtonSelector: {fileID: 2036830455}
   _fightButtonSelector: {fileID: 1576913285}
   _infoDisplay: {fileID: 1212209552}
-  _enemyPrefab: {fileID: 3694518813945942509, guid: 2def15ae83d76784bb3927958b515ca7, type: 3}
-  _ruinsEnemy: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
-  _snowdinEnemy: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
-  _waterfallEnemy: {fileID: 11400000, guid: e92ed4707d42ddc44a027e19bebec8dd, type: 2}
-  _hotlandEnemy: {fileID: 11400000, guid: 4c61b33110943854d9e68372ee6bad53, type: 2}
-  _coreEnemy: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+  _enemyPrefab: {fileID: 27399358832647615, guid: 2def15ae83d76784bb3927958b515ca7, type: 3}
+  _damageViewPrefab: {fileID: 7128752998748041351, guid: e3a1519802454eb4f88dec5bee0dac54, type: 3}
   _textSfx: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
+  _enemyDamageSfx: {fileID: 11400000, guid: 5864b91ac6c40c149b5205a532029487, type: 2}
+  _slashSfx: {fileID: 11400000, guid: ca213d786c2b9a84caa160148487ba9c, type: 2}
+  _dustingSfx: {fileID: 11400000, guid: 2fde628cb28e92d469f1d13fbca06cf6, type: 2}
 --- !u!4 &1088854917
 Transform:
   m_ObjectHideFlags: 0
@@ -23446,8 +23446,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minEncounterDistanceThreshold: 20
-  _maxEncounterDistanceThreshold: 25
+  _minEncounterDistanceThreshold: 5
+  _maxEncounterDistanceThreshold: 5
   _party: {fileID: 2055146067}
   _encounterHarlow: {fileID: 496942498}
   _soul: {fileID: 1224523663}
@@ -32068,7 +32068,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 99/99
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -34000,7 +34000,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100%
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -38879,7 +38879,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100%
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
@@ -44682,7 +44682,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100%
+  m_text: N/A
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}
   m_sharedMaterial: {fileID: -3699190249504317214, guid: 3aff8e178edb79d49bde9932e3254ce2, type: 2}

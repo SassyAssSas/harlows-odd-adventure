@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         private int _health;
         public int Health {
             get => _health;
-            set => _health = Mathf.Clamp(_health, 0, MaxHealth);
+            set => _health = value;
         }
 
         public EnemyData(Enemy config) {
