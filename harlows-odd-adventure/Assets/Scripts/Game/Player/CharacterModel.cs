@@ -49,7 +49,7 @@ namespace Violoncello.Bluename {
         public int NextExperience {
             get {
                 for (int i = 0; i < LevelExperienceChart.Length - 1; i++) {
-                    if (Experience >= LevelExperienceChart[i]) {
+                    if (Experience >= LevelExperienceChart[i] && Experience < LevelExperienceChart[i + 1]) {
                         return LevelExperienceChart[i + 1] - Experience;
                     }
                 }
@@ -81,23 +81,11 @@ namespace Violoncello.Bluename {
             99999   // 20
         };
 
-        [SerializeField]
-        private int _health;
-        public int Health {
-            get => _health;
-            set {
-                _health = Mathf.Clamp(value, 0, MaxHealth);
-            }
-        }
+        [field: SerializeField]
+        public int Health { get; set; }
 
         [SerializeField]
-        private int _mana;
-        public int Mana {
-            get => _mana;
-            set {
-                _mana = Mathf.Clamp(value, 0, 100);
-            }
-        }
+        public int Mana { get; set; }
 
         public CharacterModel(Character character) {
             Character = character;

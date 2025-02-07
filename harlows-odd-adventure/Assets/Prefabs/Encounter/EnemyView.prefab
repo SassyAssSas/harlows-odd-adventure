@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3681356905349325525}
   - component: {fileID: 753835032453585283}
   - component: {fileID: 2155961247411202411}
+  - component: {fileID: 5053101408321213260}
   m_Layer: 5
   m_Name: EnemyView
   m_TagString: Untagged
@@ -112,6 +113,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2b00ef55f451e64e866d4ad03ab45de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _disappearTimeSeconds: 0.3
+--- !u!225 &5053101408321213260
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876152320618740826}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2541904762878534835
 GameObject:
   m_ObjectHideFlags: 0

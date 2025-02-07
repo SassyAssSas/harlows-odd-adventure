@@ -15,3 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: Traffic Cone OMEGA
   <MaxHealth>k__BackingField: 100
   <Sprite>k__BackingField: {fileID: 21300000, guid: 1eb6432b3b8dd8d4ebea456ac9a64d10, type: 3}
+  <Gold>k__BackingField: 5
+  <Experience>k__BackingField: 10

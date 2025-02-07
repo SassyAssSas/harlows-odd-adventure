@@ -67,13 +67,18 @@ namespace Violoncello.Bluename {
                 IconDisplays[0].sprite = _gameData.Characters[0].Icon;
                 IconDisplays[0].color = _gameData.Characters[0].AssociatedColor;
 
-                var minLength = Math.Min(IconDisplays.Count, data.PartyMembers.Length + 1);
+                var minLength = IconDisplays.Count;
 
                 for (int i = 1; i < minLength; i++) {
-                    IconDisplays[i].gameObject.SetActive(data.PartyMembers != null);
+                    if (i < data.PartyMembers.Length) {
+                        IconDisplays[i].gameObject.SetActive(true);
 
-                    IconDisplays[i].sprite = _gameData.Characters[data.PartyMembers[i].CharacterId].Icon;
-                    IconDisplays[i].color = _gameData.Characters[data.PartyMembers[i].CharacterId].AssociatedColor;
+                        IconDisplays[i].sprite = _gameData.Characters[data.PartyMembers[i].CharacterId].Icon;
+                        IconDisplays[i].color = _gameData.Characters[data.PartyMembers[i].CharacterId].AssociatedColor;
+                    }
+                    else {
+                        IconDisplays[i].gameObject.SetActive(false);
+                    }
                 }
             }
             else {

@@ -60,6 +60,22 @@ namespace Violoncello.Bluename {
             }
         }
 
+        public void ResetBar() {
+            _healthBarView.FillingPercentage = 1f;
+        }
+
+        public void StackMissValue(Color color, float targetFilling) {
+            Routine.Run(AnimateValueJumpRoutine("miss", color, nextFreeId));
+
+            nextFreeId++;
+        }
+
+        public void StackBlockedValue(Color color, float targetFilling) {
+            Routine.Run(AnimateValueJumpRoutine("blocked", color, nextFreeId));
+
+            nextFreeId++;
+        }
+
         public void StackDamageValue(int damage, Color color, float targetFilling) {
             cts?.Cancel();
             cts?.Dispose();
@@ -67,7 +83,7 @@ namespace Violoncello.Bluename {
             cts = new();
 
             Routine.Run(AnimateBarSlideRoutine(targetFilling, cts.Token));
-            Routine.Run(AnimateValueJumpRoutine(damage, color, nextFreeId));
+            Routine.Run(AnimateValueJumpRoutine(damage.ToString(), color, nextFreeId));
 
             nextFreeId++;
         }
@@ -75,8 +91,6 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> AnimateBarSlideRoutine(float targetFilling, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
             var startFilling = _healthBarView.FillingPercentage;
-
-            Debug.Log(startFilling);
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _barSlideAnimationTimeSeconds);
@@ -89,9 +103,9 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> AnimateValueJumpRoutine(int damage, Color color, int viewId, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> AnimateValueJumpRoutine(string value, Color color, int viewId, CancellationToken cancellationToken = default) {
             _valueViews[viewId].gameObject.SetActive(true);
-            _valueViews[viewId].text = damage.ToString();
+            _valueViews[viewId].text = value;
             _valueViews[viewId].color = color;
 
             var elapsedTime = 0f;
@@ -125,7 +139,10 @@ namespace Violoncello.Bluename {
         }
 
         public class Pool : MonoMemoryPool<DamageView> {
-            
+            protected override void Reinitialize(DamageView item) {
+                item.ResetBar();
+                item.ResetValues();
+            }
         }
     }
 }

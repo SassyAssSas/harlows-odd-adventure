@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
+using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 namespace Violoncello.Bluename {
     public class EncounterRunner : MonoBehaviour {
@@ -45,7 +46,12 @@ namespace Violoncello.Bluename {
         private SoundConfig _slashSfx;
 
         [SerializeField]
-        private SoundConfig _dustingSfx;
+        private SoundConfig _levelUpSfx;
+
+        [SerializeField]
+        private SoundConfig[] _deathScreams;
+
+        private InputService input;
 
         private List<Enemy> enemies;
 
@@ -65,6 +71,15 @@ namespace Violoncello.Bluename {
             _damageViewPool = damageViewPool;
         }
 
+        private void Awake() {
+            input = new();
+        }
+
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
         public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
             _camera.enabled = true;
 
@@ -72,6 +87,78 @@ namespace Violoncello.Bluename {
 
             _audioPlayer.Play(encounter.Music.Name);
 
+            var battleResult = new HeapContainer<BattleResult>()
+;
+            yield return Routine.WaitForSubroutine(BattleRoutine(encounter, battleResult, cancellationToken));
+
+            _audioPlayer.Stop(encounter.Music.Name);
+
+            var displayTextCts = new CancellationTokenSource();
+
+            switch (battleResult.Value) {
+                case BattleResult.Won:
+                    var experience = 0;
+                    var gold = 0;
+
+                    foreach (var enemy in encounter.Enemies) {
+                        experience += enemy.EnemyConfig.Experience;
+                        gold += enemy.EnemyConfig.Gold;
+                    }
+
+                    _sessionModel.Gold += gold;
+
+                    var leveledUp = false;
+
+                    foreach (var member in _sessionModel.PartyMembers) {
+                        var level = member.Level;
+
+                        member.Experience += experience;
+
+                        if (member.Level != level) {
+                            leveledUp = true;
+                            member.Health = member.MaxHealth;
+                        }
+                    }
+
+                    var leveledUpText = leveledUp 
+                        ? "* Your party has leveled up!"
+                        : string.Empty;
+
+                    if (leveledUp) {
+                        _infoDisplay.UpdateContent();
+                        _audioPlayer.PlayOneShot(_levelUpSfx.Name);
+                    }
+
+                    Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine($"* YOU WON!\n* You earned {experience} EXP and {gold} gold.\n{leveledUpText}", 25, SoundMode.Repeat, _textSfx), displayTextCts.Token, false, false));
+
+                    input.Enable();
+
+                    yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+
+                    input.Disable();
+                    break;
+                case BattleResult.Died:
+                    break;
+                case BattleResult.Fled:
+                    break;
+            }
+
+            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+            yield return Routine.WaitForSeconds(0.2f);
+
+            displayTextCts.Cancel();
+            displayTextCts.Dispose();
+
+            foreach (var enemy in enemies) {
+                if (enemy != null) {
+                    Destroy(enemy.EnemyView.gameObject);
+                }
+            }
+
+            _camera.enabled = false;
+        }
+
+        private IEnumerator<Routine> BattleRoutine(Encounter encounter, HeapContainer<BattleResult> battleResult, CancellationToken cancellationToken) {
             SpawnEnemies(encounter);
 
             _infoDisplay.UpdateContent();
@@ -86,7 +173,7 @@ namespace Violoncello.Bluename {
 
                 CancellationTokenSource displayLineCts = null;
 
-                var selectedCharacterActions = new CharacterAction[3];
+                var selectedCharacterActions = new CharacterAction[_sessionModel.PartyMembers.Count];
 
                 while (!cancellationToken.IsCancellationRequested && charactersSelectedAction < _sessionModel.PartyMembers.Count) {
                     _infoDisplay.SetSelectedCharacter(charactersSelectedAction);
@@ -97,18 +184,18 @@ namespace Violoncello.Bluename {
 
                     yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
 
+                    displayLineCts.Cancel();
+                    displayLineCts.Dispose();
+                    displayLineCts = null;
+
                     if (!actionButtonConfirmedSelection) {
                         charactersSelectedAction--;
                         continue;
                     }
 
-                    displayLineCts.Cancel();
-                    displayLineCts.Dispose();
-                    displayLineCts = null;
-
                     var speficicActionSelectedId = new HeapContainer<int>();
                     var specificActionConfirmedSelection = new HeapContainer<bool>();
-                    
+
                     yield return actionButtonSelectedId.Value switch {
                         0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
                         1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
@@ -122,8 +209,9 @@ namespace Violoncello.Bluename {
                         continue;
                     }
 
-                    if (actionButtonSelectedId.Value == 4) { // Ugly ass mfer
+                    if (actionButtonSelectedId.Value == 4) {
                         finishEncounter = true;
+                        battleResult.Value = BattleResult.Fled;
                         break;
                     }
 
@@ -139,7 +227,7 @@ namespace Violoncello.Bluename {
                 }
 
                 var grouped = selectedCharacterActions.GroupBy(a => a.MainId);
-                
+
                 var awaiters = new List<RoutineAwaiter>();
 
                 foreach (var group in grouped) {
@@ -157,21 +245,13 @@ namespace Violoncello.Bluename {
 
                 yield return Routine.WaitForAll(awaiters.ToArray());
 
+                if (enemies.Count == 0) {
+                    finishEncounter = true;
+                    battleResult.Value = BattleResult.Won;
+                }
+
                 yield return Routine.NextFrame();
             }
-
-            _audioPlayer.Stop("mus-battle-alpha-cone");
-
-            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
-            yield return Routine.WaitForSeconds(0.2f);
-
-            foreach (var enemy in enemies) {
-                if (enemy != null) {
-                    Destroy(enemy.EnemyView.gameObject);
-                }
-            }
-
-            _camera.enabled = false;
         }
 
         private IEnumerator<Routine> PerformFightActionRoutine(CharacterAction[] actions, CancellationToken cancellationToken) {
@@ -215,6 +295,12 @@ namespace Violoncello.Bluename {
                 }
             }
 
+            if (enemiesToRemove.Count != 0 && _deathScreams.Length != 0) {
+                var screamId = UnityEngine.Random.Range(0, _deathScreams.Length);
+
+                _audioPlayer.PlayOneShot(_deathScreams[screamId].Name);
+            }
+
             yield return Routine.WaitForSeconds(0.75f);
 
             foreach (var enemy in enemies) {
@@ -255,7 +341,13 @@ namespace Violoncello.Bluename {
 
             enemies[enemyId].DamageView.Show();
 
-            enemies[enemyId].DamageView.StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+            if (accuracy.Value != 0) {
+                _audioPlayer.PlayOneShot(_enemyDamageSfx.Name);
+                enemies[enemyId].DamageView.StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+            }
+            else {
+                enemies[enemyId].DamageView.StackMissValue(characterModel.AssociatedColor, targetFilling);
+            }
 
             _slashViewPool.Despawn(slashView);
         }
@@ -327,11 +419,11 @@ namespace Violoncello.Bluename {
             enemies = new List<Enemy>(encounter.Enemies.Length);
 
             for (int i = 0; i < encounter.Enemies.Length; i++) {
-                var enemyModel = new EnemyModel(encounter.Enemies[i].Enemy);
+                var enemyModel = new EnemyModel(encounter.Enemies[i].EnemyConfig);
 
                 var enemyView = _enemyViewPool.Spawn();
                 enemyView.RectTransform.anchoredPosition = encounter.Enemies[i].Position3D;
-                enemyView.Sprite = encounter.Enemies[i].Enemy.Sprite;
+                enemyView.Sprite = encounter.Enemies[i].EnemyConfig.Sprite;
 
                 var damageView = _damageViewPool.Spawn();
                 damageView.RectTransform.anchoredPosition = encounter.Enemies[i].Position3D;
@@ -383,6 +475,12 @@ namespace Violoncello.Bluename {
                 MainId = mainId;
                 SpecificId = specificId;
             }
+        }
+
+        private enum BattleResult {
+            Won = 0,
+            Died,
+            Fled
         }
     }
 }

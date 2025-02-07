@@ -30,7 +30,7 @@ namespace Violoncello.Bluename {
             Animator.Play("slash");
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length - 0.5f);
         }
 
         public class Pool : MonoMemoryPool<SlashView> { 

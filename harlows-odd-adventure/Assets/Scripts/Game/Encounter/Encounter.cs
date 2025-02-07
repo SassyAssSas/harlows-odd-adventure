@@ -19,7 +19,7 @@ namespace Violoncello.Bluename {
         [Serializable]
         public class EnemyPositionPair {
             [field: SerializeField]
-            public Enemy Enemy { get; private set; }
+            public EnemyConfig EnemyConfig { get; private set; }
 
             [field: SerializeField]
             public Vector2 Position { get; private set; }

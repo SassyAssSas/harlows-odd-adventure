@@ -15,3 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: Traffic Cone FINAL
   <MaxHealth>k__BackingField: 100
   <Sprite>k__BackingField: {fileID: 21300000, guid: edb1c8f693e088642addea89ae8f6a84, type: 3}
+  <Gold>k__BackingField: 5
+  <Experience>k__BackingField: 10

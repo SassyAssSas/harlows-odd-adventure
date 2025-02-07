@@ -40,6 +40,7 @@ namespace Violoncello.Bluename.Saves {
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
                     CharacterId = characterModel.Character.Id,
                     Health = characterModel.Health,
+                    Mana = characterModel.Mana,
                     Experience = characterModel.Experience,
                     WeaponId = characterModel.Weapon != null ? characterModel.Weapon.Id : -1,
                     ArmorId = characterModel.Armor != null ? characterModel.Armor.Id : -1,
