@@ -11,6 +11,7 @@ namespace Violoncello.Bluename {
         private RectTransform _rectTransformBuffer;
         private RectTransform TextMeshPro => this.GetComponentBuffer(ref _rectTransformBuffer);
 
+        [SerializeField]
         private float _fillingPercentage;
         /// <summary>
         /// Values between 0.0 and 1.0
@@ -18,7 +19,7 @@ namespace Violoncello.Bluename {
         public float FillingPercentage {
             get => _fillingPercentage;
             set {
-                value = Mathf.Clamp01(value);
+                _fillingPercentage = Mathf.Clamp01(value);
 
                 var width = TextMeshPro.rect.width * value;
 

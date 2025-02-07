@@ -7,15 +7,13 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
+    [RequireComponent(typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
         [SerializeField]
         private BarDisplay _healthBarView;
 
         [SerializeField]
-        private TextMeshProUGUI _valueView;
-
-        [SerializeField]
-        private float _displayTimeAfterAnimation = 2f;
+        private TextMeshProUGUI[] _valueViews;
 
         [Header("Bar")]
         [SerializeField]
@@ -31,26 +29,54 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private float _valueJumpAnimationHeight = 20f;
 
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+
         private RectTransform _rectTransformBuffer;
         public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
-        public IEnumerator<Routine> DisplayDamageRoutine(int damage, float startFilling, float targetFilling, CancellationToken cancellationToken) {
-            gameObject.SetActive(true);
+        private CancellationTokenSource cts;
 
-            var awaiters = new RoutineAwaiter[] {
-                Routine.Run(AnimateBarSlideRoutine(startFilling, targetFilling, cancellationToken)),
-                Routine.Run(AnimateValueJumpRoutine(damage, cancellationToken))
-            };
+        private int nextFreeId;
 
-            yield return Routine.WaitForAll(awaiters);
-
-            yield return Routine.WaitForSeconds(_displayTimeAfterAnimation);
-
-            gameObject.SetActive(false);
+        private void OnDestroy() {
+            cts?.Cancel();
+            cts?.Dispose();
         }
 
-        private IEnumerator<Routine> AnimateBarSlideRoutine(float startFilling, float targetFilling, CancellationToken cancellationToken) {
+        public void Show() {
+            CanvasGroup.alpha = 1f;
+        }
+
+        public void Hide() {
+            CanvasGroup.alpha = 0f;
+        }
+
+        public void ResetValues() {
+            nextFreeId = 0;
+
+            foreach (var view in _valueViews) {
+                view.gameObject.SetActive(false);
+            }
+        }
+
+        public void StackDamageValue(int damage, Color color, float targetFilling) {
+            cts?.Cancel();
+            cts?.Dispose();
+
+            cts = new();
+
+            Routine.Run(AnimateBarSlideRoutine(targetFilling, cts.Token));
+            Routine.Run(AnimateValueJumpRoutine(damage, color, nextFreeId));
+
+            nextFreeId++;
+        }
+
+        private IEnumerator<Routine> AnimateBarSlideRoutine(float targetFilling, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
+            var startFilling = _healthBarView.FillingPercentage;
+
+            Debug.Log(startFilling);
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _barSlideAnimationTimeSeconds);
@@ -63,12 +89,14 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> AnimateValueJumpRoutine(int damage, CancellationToken cancellationToken) {
-            _valueView.text = damage.ToString();
+        private IEnumerator<Routine> AnimateValueJumpRoutine(int damage, Color color, int viewId, CancellationToken cancellationToken = default) {
+            _valueViews[viewId].gameObject.SetActive(true);
+            _valueViews[viewId].text = damage.ToString();
+            _valueViews[viewId].color = color;
 
             var elapsedTime = 0f;
 
-            var startY = 21;
+            var startY = 21 + viewId * 24;
             var targetY = startY + _valueJumpAnimationHeight;
 
             while (elapsedTime != 0.5f && !cancellationToken.IsCancellationRequested) {
@@ -77,7 +105,7 @@ namespace Violoncello.Bluename {
                 var t = Easing.OutSine(elapsedTime * 2);
                 var y = Mathf.Lerp(startY, targetY, t);
 
-                _valueView.rectTransform.anchoredPosition = _valueView.rectTransform.anchoredPosition.But(y: y);
+                _valueViews[viewId].rectTransform.anchoredPosition = _valueViews[viewId].rectTransform.anchoredPosition.But(y: y);
 
                 yield return Routine.NextFrame();
             }
@@ -90,7 +118,7 @@ namespace Violoncello.Bluename {
                 var t = Easing.OutBounce(elapsedTime * 2);
                 var y = Mathf.Lerp(targetY, startY, t);
 
-                _valueView.rectTransform.anchoredPosition = _valueView.rectTransform.anchoredPosition.But(y: y);
+                _valueViews[viewId].rectTransform.anchoredPosition = _valueViews[viewId].rectTransform.anchoredPosition.But(y: y);
 
                 yield return Routine.NextFrame();
             }

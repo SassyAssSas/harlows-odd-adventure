@@ -1,13 +1,22 @@
+using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(RectTransform), typeof(Image))]
+    [RequireComponent(typeof(RectTransform), typeof(Image), typeof(CanvasGroup))]
     public class EnemyView : MonoBehaviour {
+        [SerializeField]
+        private float _disappearTimeSeconds = 0.5f;
+
         private RectTransform _rectTransformBuffer;
         public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private Image _spriteRendererBuffer;
         private Image Image => this.GetComponentBuffer(ref _spriteRendererBuffer);
@@ -16,8 +25,28 @@ namespace Violoncello.Bluename {
             set => Image.sprite = value;
         }
 
+        public void ResetEnemy() {
+            CanvasGroup.alpha = 1f;
+        }
+
+        public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds);
+
+                CanvasGroup.alpha = 1f - elapsedTime;
+
+                yield return Routine.NextFrame();
+            }
+
+            gameObject.SetActive(false);
+        }
+
         public class Pool : MonoMemoryPool<EnemyView> {
-            
+            protected override void Reinitialize(EnemyView item) {
+                item.ResetEnemy();
+            }
         }
     }
 }

@@ -3118,7 +3118,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &141323518
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3194,6 +3194,7 @@ MonoBehaviour:
   _disappearSizeMultiplier: 1.5
   _halfSizePosition: {x: 0, y: 32.5}
   _thirdSizePosition: {x: 0, y: 43}
+  _size: 0
 --- !u!225 &141323522
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9311,7 +9312,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &378742963
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9387,6 +9388,7 @@ MonoBehaviour:
   _disappearSizeMultiplier: 1.5
   _halfSizePosition: {x: 0, y: -32.5}
   _thirdSizePosition: {x: 0, y: -43}
+  _size: 0
 --- !u!225 &378742967
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -14915,7 +14917,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &632355885
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14991,6 +14993,7 @@ MonoBehaviour:
   _disappearSizeMultiplier: 1.5
   _halfSizePosition: {x: 0, y: 0}
   _thirdSizePosition: {x: 0, y: 0}
+  _size: 0
 --- !u!225 &632355889
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -24265,7 +24268,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1094318446
 RectTransform:
   m_ObjectHideFlags: 0
@@ -32030,11 +32033,11 @@ RectTransform:
   - {fileID: 965485429}
   - {fileID: 1212209551}
   - {fileID: 2036830454}
+  - {fileID: 1677603704}
+  - {fileID: 105610426}
+  - {fileID: 1947218090}
   - {fileID: 145219903}
   - {fileID: 573688999}
-  - {fileID: 105610426}
-  - {fileID: 1677603704}
-  - {fileID: 1947218090}
   m_Father: {fileID: 1088854917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5352008180454556363
 RectTransform:
   m_ObjectHideFlags: 0
@@ -153,7 +153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8361935387056617896
 RectTransform:
   m_ObjectHideFlags: 0
@@ -170,7 +170,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 44.92502}
+  m_AnchoredPosition: {x: 0, y: 45}
   m_SizeDelta: {x: 500, y: 24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8270216034969901417
@@ -289,7 +289,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4722423407739983101
 RectTransform:
   m_ObjectHideFlags: 0
@@ -490,6 +490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 311424452571657263}
   - component: {fileID: 4218305442153702087}
+  - component: {fileID: 3417562180616870235}
   m_Layer: 0
   m_Name: DamageView
   m_TagString: Untagged
@@ -533,12 +534,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _healthBarView: {fileID: 5941867976042998295}
-  _valueView: {fileID: 3437599725262476427}
-  _displayTimeAfterAnimation: 0.1
+  _valueViews:
+  - {fileID: 3437599725262476427}
+  - {fileID: 4378133236034679986}
+  - {fileID: 6751309032179849836}
   _barSlideAnimationTimeSeconds: 1
   _valueJumpAnimationTimeSeconds: 0.5
   _valueFallAnimationTimeSeconds: 1.5
   _valueJumpAnimationHeight: 20
+--- !u!225 &3417562180616870235
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3861378767488948508}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &5577443335969495080
 GameObject:
   m_ObjectHideFlags: 0
@@ -663,6 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _filling: {fileID: 8140260964230798419}
+  _fillingPercentage: 1
 --- !u!1 &7937039465563742684
 GameObject:
   m_ObjectHideFlags: 0
