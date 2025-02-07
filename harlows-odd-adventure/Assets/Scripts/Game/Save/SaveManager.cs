@@ -106,6 +106,7 @@ namespace Violoncello.Bluename.Saves {
 
                 _sessionModel.AddPartyMember(new(character) {
                     Health = partyMember.Health,
+                    Mana = partyMember.Mana,
                     Experience = partyMember.Experience,
                     Weapon = partyMember.WeaponId != -1 ? _gameData.Equipment[partyMember.WeaponId] : null,
                     Armor = partyMember.ArmorId != -1 ? _gameData.Equipment[partyMember.ArmorId] : null,

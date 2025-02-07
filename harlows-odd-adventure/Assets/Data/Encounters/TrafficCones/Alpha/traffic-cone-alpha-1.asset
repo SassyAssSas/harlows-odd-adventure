@@ -17,6 +17,6 @@ MonoBehaviour:
   <TextPool>k__BackingField: []
   <Enemies>k__BackingField:
   - <Enemy>k__BackingField: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
-    <Position>k__BackingField: {x: -2, y: 2.6}
+    <Position>k__BackingField: {x: -80, y: 110}
   - <Enemy>k__BackingField: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
-    <Position>k__BackingField: {x: 2, y: 2.6}
+    <Position>k__BackingField: {x: 80, y: 110}

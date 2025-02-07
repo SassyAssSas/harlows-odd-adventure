@@ -103,6 +103,14 @@ namespace Violoncello.Bluename {
             Character = character;
         }
 
+        public int GetTotalAttack() {
+            return GetTotalEquipmentAttack() + Attack;
+        }
+
+        public int GetTotalDefense() {
+            return GetTotalEquipmentDefense() + Defense;
+        }
+
         public int GetTotalEquipmentAttack() {
             var value = 0;
 

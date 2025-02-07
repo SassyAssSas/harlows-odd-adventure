@@ -132,12 +132,12 @@ TextureImporter:
       name: slash_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 13
         y: 0
         width: 13
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -154,12 +154,12 @@ TextureImporter:
       name: slash_1
       rect:
         serializedVersion: 2
-        x: 13
+        x: 26
         y: 0
         width: 13
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -176,12 +176,12 @@ TextureImporter:
       name: slash_2
       rect:
         serializedVersion: 2
-        x: 26
+        x: 39
         y: 0
         width: 13
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -198,12 +198,12 @@ TextureImporter:
       name: slash_3
       rect:
         serializedVersion: 2
-        x: 39
+        x: 52
         y: 0
         width: 13
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,12 +220,12 @@ TextureImporter:
       name: slash_4
       rect:
         serializedVersion: 2
-        x: 52
+        x: 65
         y: 0
         width: 13
         height: 54
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -242,7 +242,29 @@ TextureImporter:
       name: slash_5
       rect:
         serializedVersion: 2
-        x: 65
+        x: 78
+        y: 0
+        width: 13
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd3cf5304adf1fd4b8f4c55494d0a4c6
+      internalID: 811240265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: none
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
         width: 13
         height: 54
@@ -254,8 +276,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fd3cf5304adf1fd4b8f4c55494d0a4c6
-      internalID: 811240265
+      spriteID: 1d2e8b6333fb4864d9f187be35a2847a
+      internalID: 2136220572
       vertices: []
       indices: 
       edges: []
@@ -274,6 +296,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      none: 2136220572
       slash_0: -6939695964637348897
       slash_1: 4408985956767555964
       slash_2: 286115945

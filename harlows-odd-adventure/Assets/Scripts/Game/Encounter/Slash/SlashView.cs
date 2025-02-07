@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using Violoncello.Extensions;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Bluename {
+    [RequireComponent(typeof(Animator), typeof(Image), typeof(RectTransform))]
+    public class SlashView : MonoBehaviour {
+        private Animator _animatorBuffer;
+        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
+
+        private Image _imageBuffer;
+        private Image Image => this.GetComponentBuffer(ref _imageBuffer);
+
+        private RectTransform _rectTransformBuffer;
+        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+
+        public Color Color {
+            get => Image.color;
+            set => Image.color = value;
+        }
+
+        public void PlaySlashAnimation() {
+            Animator.Play("slash");
+        }
+
+        public IEnumerator<Routine> PlaySlashAnimationRoutine() {
+            Animator.Play("slash");
+
+            yield return Routine.NextFrame();
+            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length);
+        }
+
+        public class Pool : MonoMemoryPool<SlashView> { 
+            
+        }
+    }
+}
