@@ -10,6 +10,15 @@ namespace Violoncello.Bluename {
         public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransormBuffer);
 
         [SerializeField]
+        private Vector2 _positionForFullSize;
+
+        [SerializeField]
+        private Vector2 _positionForHalfSize;
+
+        [SerializeField]
+        private Vector2 _positionForThirdSize;
+
+        [SerializeField]
         private Image _icon;
         public Sprite Icon {
             get => _icon.sprite;
@@ -57,12 +66,46 @@ namespace Violoncello.Bluename {
             }
         }
 
-        public void Initialize(CharacterModel data) {
+        private CharacterInfoDisplaySize _size;
+        public CharacterInfoDisplaySize Size {
+            get => _size;
+            set {
+                _size = value;
+
+                RectTransform.sizeDelta = CharacterInfoDisplaySizeToVector2(value);
+                RectTransform.anchoredPosition = GetPositionForSize(value);
+
+                _healthBar.UpdateFilling();
+                _manaBar.UpdateFilling();
+            }
+        }
+
+        public void Initialize(CharacterModel data, CharacterInfoDisplaySize size) {
             Icon = data.Icon;
             IconColor = data.AssociatedColor;
             MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;
+
+            Size = size;
+        }
+
+        private Vector2 CharacterInfoDisplaySizeToVector2(CharacterInfoDisplaySize size) {
+            return size switch {
+                CharacterInfoDisplaySize.Full => new Vector2(180f, 31f),
+                CharacterInfoDisplaySize.Half => new Vector2(180f, 31f),
+                CharacterInfoDisplaySize.Third => new Vector2(138f, 31f),
+                _ => throw new System.NotImplementedException($"Unhandled size: {size}"),
+            };
+        }
+
+        private Vector2 GetPositionForSize(CharacterInfoDisplaySize size) {
+            return size switch {
+                CharacterInfoDisplaySize.Full => _positionForFullSize,
+                CharacterInfoDisplaySize.Half => _positionForHalfSize,
+                CharacterInfoDisplaySize.Third => _positionForThirdSize,
+                _ => throw new System.NotImplementedException($"Unhandled size: {size}"),
+            };
         }
     }
 }

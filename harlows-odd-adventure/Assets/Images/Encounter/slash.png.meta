@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 20
+  spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -132,10 +132,10 @@ TextureImporter:
       name: slash_0
       rect:
         serializedVersion: 2
-        x: 13
+        x: 26
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,10 +154,10 @@ TextureImporter:
       name: slash_1
       rect:
         serializedVersion: 2
-        x: 26
-        y: 0
-        width: 13
-        height: 54
+        x: 52
+        y: 1
+        width: 26
+        height: 107
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -176,10 +176,10 @@ TextureImporter:
       name: slash_2
       rect:
         serializedVersion: 2
-        x: 39
+        x: 78
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -198,10 +198,10 @@ TextureImporter:
       name: slash_3
       rect:
         serializedVersion: 2
-        x: 52
+        x: 104
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -220,10 +220,10 @@ TextureImporter:
       name: slash_4
       rect:
         serializedVersion: 2
-        x: 65
+        x: 130
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -242,10 +242,10 @@ TextureImporter:
       name: slash_5
       rect:
         serializedVersion: 2
-        x: 78
+        x: 156
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -266,10 +266,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 13
-        height: 54
+        width: 26
+        height: 108
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

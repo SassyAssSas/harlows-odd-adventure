@@ -1,12 +1,11 @@
-using ModestTree;
 using System.Collections.Generic;
 using System.Threading;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
+using TMPro;
 
 namespace Violoncello.Bluename {
     public class EncounterInfoDisplay : MonoBehaviour {
@@ -21,6 +20,9 @@ namespace Violoncello.Bluename {
                 _nameDisplay.text = value;
             }
         }
+
+        [SerializeField]
+        private RectTransform _levelDisplayContainer;
 
         [SerializeField]
         private TextMeshProUGUI _levelDisplay;
@@ -61,9 +63,25 @@ namespace Violoncello.Bluename {
         private int selectedCharacterId;
 
         public void UpdateContent() {
-            for (int i = 0; i < _playerData.PartyMembers.Count; i++) {
-                _characterInfoDisplays[i].Initialize(_playerData.PartyMembers[i]);
+            Name = _playerData.PartyMembers[selectedCharacterId].Name;
+            Level = _playerData.PartyMembers[selectedCharacterId].Level;
+
+            _levelDisplayContainer.anchoredPosition = _playerData.PartyMembers.Count != 3
+                ? new Vector2(-132f, 0f)
+                : new Vector2(-146f, 0f);
+
+            for (int i = 0; i < _characterInfoDisplays.Length; i++) {
+                if (i < _playerData.PartyMembers.Count) {
+                    _characterInfoDisplays[i].gameObject.SetActive(true);
+                    _characterInfoDisplays[i].Initialize(_playerData.PartyMembers[i], (CharacterInfoDisplaySize)_playerData.PartyMembers.Count);
+                }
+                else {
+                    _characterInfoDisplays[i].gameObject.SetActive(false);
+                    break;
+                }
             }
+
+            _selectionMarker.rectTransform.sizeDelta = _selectionMarker.rectTransform.sizeDelta.But(x: _characterInfoDisplays[0].RectTransform.sizeDelta.x);
         }
 
         public void SetSelectedCharacter(int id) {

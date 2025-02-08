@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
+using static UnityEngine.Rendering.DebugUI;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(RectTransform))]
@@ -21,10 +22,14 @@ namespace Violoncello.Bluename {
             set {
                 _fillingPercentage = Mathf.Clamp01(value);
 
-                var width = TextMeshPro.rect.width * value;
-
-                _filling.sizeDelta = _filling.sizeDelta.But(x: width);
+                UpdateFilling();
             }
+        }
+
+        public void UpdateFilling() {
+            var width = TextMeshPro.rect.width * _fillingPercentage;
+
+            _filling.sizeDelta = _filling.sizeDelta.But(x: width);
         }
     }
 }

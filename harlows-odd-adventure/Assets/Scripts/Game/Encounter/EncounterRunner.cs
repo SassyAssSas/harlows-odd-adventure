@@ -226,6 +226,8 @@ namespace Violoncello.Bluename {
                     break;
                 }
 
+                _infoDisplay.SetSelectedCharacter(0);
+
                 var grouped = selectedCharacterActions.GroupBy(a => a.MainId);
 
                 var awaiters = new List<RoutineAwaiter>();
