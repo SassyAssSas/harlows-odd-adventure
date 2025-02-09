@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: test-0
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 0
+  <Scene>k__BackingField: {fileID: 102900000, guid: 4407b8d7e4de6794a9d170360bf6be9f, type: 3}
   <Center>k__BackingField: {x: 0, y: 0}
   <Size>k__BackingField: {x: 0, y: 0}
   <Difficulty>k__BackingField: 1
   <Encounters>k__BackingField:
+  - {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}
   - {fileID: 11400000, guid: e3ff127daf3c0824f88b7a6595c7c299, type: 2}
-  <Scene>k__BackingField: {fileID: 102900000, guid: 4407b8d7e4de6794a9d170360bf6be9f, type: 3}
+  - {fileID: 11400000, guid: 15b3f7cf4d6339c4a977ce260bb82a50, type: 2}
+  <EncounterBackground>k__BackingField: {fileID: 21300000, guid: 0f7566bbd2060de4492f183110148f43, type: 3}

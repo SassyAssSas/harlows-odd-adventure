@@ -2,17 +2,32 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
+using Violoncello.Extensions;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterTextbox : Textbox {
+        [SerializeField]
+        private float _changeSizeTimeSeconds;
+
         [SerializeField]
         private EncounterTarget _encounterTarget;
         public EncounterTarget EncounterTarget => _encounterTarget;
 
-        public IEnumerator<Routine> ChangeWidthRoutine(CancellationToken cancellationToken) {
-            
+        private RectTransform _rectTransformBuffer;
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
-            while (!cancellationToken.IsCancellationRequested) {
+        public IEnumerator<Routine> ChangeSizeRoutine(Vector2 targetSize, CancellationToken cancellationToken) {
+            var startSize = RectTransform.sizeDelta;
+
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _changeSizeTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _changeSizeTimeSeconds)
+                    : 1f;
+
+                RectTransform.sizeDelta = Vector2.Lerp(startSize, targetSize, elapsedTime);
+
                 yield return Routine.NextFrame();
             }
         }

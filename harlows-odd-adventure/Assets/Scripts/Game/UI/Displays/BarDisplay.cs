@@ -10,7 +10,7 @@ namespace Violoncello.Bluename {
         private RectTransform _filling;
 
         private RectTransform _rectTransformBuffer;
-        private RectTransform TextMeshPro => this.GetComponentBuffer(ref _rectTransformBuffer);
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         [SerializeField]
         private float _fillingPercentage;
@@ -27,7 +27,7 @@ namespace Violoncello.Bluename {
         }
 
         public void UpdateFilling() {
-            var width = TextMeshPro.rect.width * _fillingPercentage;
+            var width = RectTransform.rect.width * _fillingPercentage;
 
             _filling.sizeDelta = _filling.sizeDelta.But(x: width);
         }

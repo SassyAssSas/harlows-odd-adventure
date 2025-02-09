@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterRunner : MonoBehaviour {
         [SerializeField]
         private EncounterTextbox _textbox;
@@ -20,7 +20,10 @@ namespace Violoncello.Bluename {
         private Cover _cover;
 
         [SerializeField]
-        private Canvas _canvas;
+        private Image _background;
+
+        [SerializeField]
+        private DodgeBox _dodgebox;
 
         [SerializeField]
         private RectTransform _soul;
@@ -43,10 +46,16 @@ namespace Violoncello.Bluename {
         private SoundConfig _enemyDamageSfx;
 
         [SerializeField]
+        private SoundConfig _enemyHitSfx;
+
+        [SerializeField]
         private SoundConfig _slashSfx;
 
         [SerializeField]
         private SoundConfig _levelUpSfx;
+
+        [SerializeField]
+        private SoundConfig _hitBlockedSfx;
 
         [SerializeField]
         private SoundConfig[] _deathScreams;
@@ -83,6 +92,9 @@ namespace Violoncello.Bluename {
         public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
             _camera.enabled = true;
 
+            _background.sprite = encounter.Background;
+            _infoDisplay.UpdateContent();
+
             _cover.Hide(0.5f);
 
             _audioPlayer.Play(encounter.Music.Name);
@@ -92,8 +104,6 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(BattleRoutine(encounter, battleResult, cancellationToken));
 
             _audioPlayer.Stop(encounter.Music.Name);
-
-            var displayTextCts = new CancellationTokenSource();
 
             switch (battleResult.Value) {
                 case BattleResult.Won:
@@ -120,22 +130,22 @@ namespace Violoncello.Bluename {
                         }
                     }
 
-                    var leveledUpText = leveledUp 
-                        ? "* Your party has leveled up!"
-                        : string.Empty;
-
                     if (leveledUp) {
                         _infoDisplay.UpdateContent();
                         _audioPlayer.PlayOneShot(_levelUpSfx.Name);
                     }
 
-                    Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine($"* YOU WON!\n* You earned {experience} EXP and {gold} gold.\n{leveledUpText}", 25, SoundMode.Repeat, _textSfx), displayTextCts.Token, false, false));
+                    var line = new DialogueLine(
+                        text: $"* YOU WON!\n" +
+                              $"* You earned {experience} EXP and {gold} gold.\n" +
+                              (leveledUp ? "* Your party has leveled up!" : string.Empty),
+                        charactersPerSecond: 25,
+                        soundMode: SoundMode.Repeat,
+                        sound: _textSfx
+                    );
 
-                    input.Enable();
+                    yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
 
-                    yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
-
-                    input.Disable();
                     break;
                 case BattleResult.Died:
                     break;
@@ -145,9 +155,6 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
             yield return Routine.WaitForSeconds(0.2f);
-
-            displayTextCts.Cancel();
-            displayTextCts.Dispose();
 
             foreach (var enemy in enemies) {
                 if (enemy != null) {
@@ -161,99 +168,160 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> BattleRoutine(Encounter encounter, HeapContainer<BattleResult> battleResult, CancellationToken cancellationToken) {
             SpawnEnemies(encounter);
 
-            _infoDisplay.UpdateContent();
+            var didFlee = new HeapContainer<bool>();
 
-            var finishEncounter = false;
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(PlayerTurnRoutine(didFlee, encounter, cancellationToken));            
 
-            while (!cancellationToken.IsCancellationRequested && !finishEncounter) {
-                var charactersSelectedAction = 0;
-
-                var actionButtonConfirmedSelection = new HeapContainer<bool>();
-                var actionButtonSelectedId = new HeapContainer<int>();
-
-                CancellationTokenSource displayLineCts = null;
-
-                var selectedCharacterActions = new CharacterAction[_sessionModel.PartyMembers.Count];
-
-                while (!cancellationToken.IsCancellationRequested && charactersSelectedAction < _sessionModel.PartyMembers.Count) {
-                    _infoDisplay.SetSelectedCharacter(charactersSelectedAction);
-
-                    displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-                    Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _textSfx), displayLineCts.Token, false, false));
-
-                    yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
-
-                    displayLineCts.Cancel();
-                    displayLineCts.Dispose();
-                    displayLineCts = null;
-
-                    if (!actionButtonConfirmedSelection) {
-                        charactersSelectedAction--;
-                        continue;
-                    }
-
-                    var speficicActionSelectedId = new HeapContainer<int>();
-                    var specificActionConfirmedSelection = new HeapContainer<bool>();
-
-                    yield return actionButtonSelectedId.Value switch {
-                        0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                        1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                        2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                        3 => Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                        4 => Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                        _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
-                    };
-
-                    if (!specificActionConfirmedSelection) {
-                        continue;
-                    }
-
-                    if (actionButtonSelectedId.Value == 4) {
-                        finishEncounter = true;
-                        battleResult.Value = BattleResult.Fled;
-                        break;
-                    }
-
-                    selectedCharacterActions[charactersSelectedAction] = new(_sessionModel.PartyMembers[charactersSelectedAction], actionButtonSelectedId.Value, speficicActionSelectedId.Value);
-
-                    charactersSelectedAction++;
-
-                    yield return Routine.NextFrame();
+                if (didFlee) {
+                    battleResult.Value = BattleResult.Fled;
+                    yield break;
                 }
-
-                if (finishEncounter) {
-                    break;
-                }
-
-                _infoDisplay.SetSelectedCharacter(0);
-
-                var grouped = selectedCharacterActions.GroupBy(a => a.MainId);
-
-                var awaiters = new List<RoutineAwaiter>();
-
-                foreach (var group in grouped) {
-                    var awaiter = group.Key switch {
-                        0 => Routine.Run(PerformFightActionRoutine(group.ToArray(), cancellationToken)),
-                        1 => Routine.Run(PerformSkillActionRoutine(group.ToArray(), cancellationToken)),
-                        2 => Routine.Run(PerformItemActionRoutine(group.ToArray(), cancellationToken)),
-                        3 => Routine.Run(PerformDefendActionRoutine(group.ToArray(), cancellationToken)),
-                        4 => Routine.Run(PerformFleeActionRoutine(group.ToArray(), cancellationToken)),
-                        _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
-                    };
-
-                    awaiters.Add(awaiter);
-                }
-
-                yield return Routine.WaitForAll(awaiters.ToArray());
 
                 if (enemies.Count == 0) {
-                    finishEncounter = true;
                     battleResult.Value = BattleResult.Won;
+                    yield break;
                 }
+
+                yield return Routine.WaitForSubroutine(EnemyTurnRoutine(encounter, cancellationToken));
+                
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> EnemyTurnRoutine(Encounter encounter, CancellationToken cancellationToken) {
+            var selectedCharacters = new Dictionary<CharacterModel, List<Enemy>>();
+            var aliveCharacters = _sessionModel.PartyMembers.Where(c => c.Health > 0).ToList();
+
+            foreach (var enemy in enemies) {
+                var id = UnityEngine.Random.Range(0, aliveCharacters.Count);
+                var character = aliveCharacters[id];
+
+                if (selectedCharacters.TryGetValue(character, out List<Enemy> list)) {
+                    list.Add(enemy);
+                }
+                else {
+                    selectedCharacters.Add(character, new() { enemy });
+                }
+            }
+
+            foreach (var pair in selectedCharacters) {
+                var character = pair.Key;
+                var attackers = pair.Value;
+
+                var damage = 0;
+
+                foreach (var enemy in attackers) {
+                    damage += UnityEngine.Random.Range(enemy.EnemyModel.MinAttack, enemy.EnemyModel.MaxAttack + 1); 
+                }
+
+                damage = Mathf.Max(damage - character.Defense, 1);
+
+                character.Health = Mathf.Max(character.Health - damage, 0);
+            }
+
+            _infoDisplay.UpdateContent();
+            _audioPlayer.PlayOneShot(_enemyHitSfx.Name);
+
+            var attackStrategyId = UnityEngine.Random.Range(0, enemies[0].EnemyModel.Config.Attacks.Length);
+            var attackStrategy = enemies[0].EnemyModel.Config.Attacks[attackStrategyId];
+
+            yield return Routine.WaitForSubroutine(PeformProjectileAttack(attackStrategy, cancellationToken));
+        }
+
+        private IEnumerator<Routine> PlayerTurnRoutine(HeapContainer<bool> didFlee, Encounter encounter, CancellationToken cancellationToken) {
+            var charactersSelectedAction = 0;
+
+            var actionButtonConfirmedSelection = new HeapContainer<bool>();
+            var actionButtonSelectedId = new HeapContainer<int>();
+
+            CancellationTokenSource displayLineCts = null;
+
+            var selectedCharacterActions = new CharacterAction[_sessionModel.PartyMembers.Count];
+
+            while (!cancellationToken.IsCancellationRequested && charactersSelectedAction < _sessionModel.PartyMembers.Count) {
+                _infoDisplay.SetSelectedCharacter(charactersSelectedAction);
+
+                displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+                Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _textSfx), displayLineCts.Token, false, false));
+
+                yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
+
+                displayLineCts.Cancel();
+                displayLineCts.Dispose();
+                displayLineCts = null;
+
+                if (!actionButtonConfirmedSelection) {
+                    charactersSelectedAction--;
+                    continue;
+                }
+
+                var speficicActionSelectedId = new HeapContainer<int>();
+                var specificActionConfirmedSelection = new HeapContainer<bool>();
+
+                yield return actionButtonSelectedId.Value switch {
+                    0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    3 => Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    4 => Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
+                };
+
+                if (!specificActionConfirmedSelection) {
+                    continue;
+                }
+
+                if (actionButtonSelectedId.Value == 4) {
+                    didFlee.Value = true;
+
+                    yield break;
+                }
+
+                selectedCharacterActions[charactersSelectedAction] = new(_sessionModel.PartyMembers[charactersSelectedAction], actionButtonSelectedId.Value, speficicActionSelectedId.Value);
+
+                charactersSelectedAction++;
 
                 yield return Routine.NextFrame();
             }
+
+            _infoDisplay.SetSelectedCharacter(0);
+
+            var grouped = selectedCharacterActions.GroupBy(a => a.MainId);
+
+            var awaiters = new List<RoutineAwaiter>();
+
+            foreach (var group in grouped) {
+                var awaiter = group.Key switch {
+                    0 => Routine.Run(PerformFightActionRoutine(group.ToArray(), cancellationToken)),
+                    1 => Routine.Run(PerformSkillActionRoutine(group.ToArray(), cancellationToken)),
+                    2 => Routine.Run(PerformItemActionRoutine(group.ToArray(), cancellationToken)),
+                    3 => Routine.Run(PerformDefendActionRoutine(group.ToArray(), cancellationToken)),
+                    4 => Routine.Run(PerformFleeActionRoutine(group.ToArray(), cancellationToken)),
+                    _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
+                };
+
+                awaiters.Add(awaiter);
+            }
+
+            yield return Routine.WaitForAll(awaiters.ToArray());
+        }
+
+        private IEnumerator<Routine> PeformProjectileAttack(AttackStrategy attack, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(_textbox.ChangeSizeRoutine(attack.BoxSize * 40f, cancellationToken));
+
+            _textbox.Hide();
+
+            var onHit = new Action<Bullet>((bullet) => {
+                
+            });
+
+            yield return Routine.WaitForSubroutine(_dodgebox.PerformProjectileAttack(attack, onHit, cancellationToken));
+
+            _textbox.Show();
+
+            yield return Routine.WaitForSubroutine(_textbox.ChangeSizeRoutine(new Vector2(578f, 140f), cancellationToken));
         }
 
         private IEnumerator<Routine> PerformFightActionRoutine(CharacterAction[] actions, CancellationToken cancellationToken) {
@@ -319,7 +387,6 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_textbox.EncounterTarget.ShirnkBackgroundRoutine(cancellationToken));
 
             _textbox.EncounterTarget.Hide();
-
         }
 
         private IEnumerator<Routine> HitEnemyRoutine(CharacterModel characterModel, int enemyId, ReticleType reticleType, ReticleSize reticleSize, ReticleSpawnSide spawnSide, Color reticleColor, CancellationToken cancellationToken) {
@@ -335,7 +402,11 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(slashView.PlaySlashAnimationRoutine());
 
-            var damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy.Value);
+            const int damageBonus = 10;
+            var damage = Mathf.RoundToInt(((characterModel.GetTotalAttack() + damageBonus) * accuracy.Value) - enemies[enemyId].EnemyModel.Defense);
+            if (damage < 0) {
+                damage = 0;
+            }
 
             enemies[enemyId].EnemyModel.Health = Mathf.Max(enemies[enemyId].EnemyModel.Health - damage, 0);
 
@@ -343,12 +414,16 @@ namespace Violoncello.Bluename {
 
             enemies[enemyId].DamageView.Show();
 
-            if (accuracy.Value != 0) {
-                _audioPlayer.PlayOneShot(_enemyDamageSfx.Name);
-                enemies[enemyId].DamageView.StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+            if (accuracy.Value == 0) {
+                enemies[enemyId].DamageView.StackMissValue(characterModel.AssociatedColor, targetFilling);
+            }
+            else if (damage == 0) {
+                _audioPlayer.PlayOneShot(_hitBlockedSfx.Name);
+                enemies[enemyId].DamageView.StackBlockedValue(characterModel.AssociatedColor, targetFilling);
             }
             else {
-                enemies[enemyId].DamageView.StackMissValue(characterModel.AssociatedColor, targetFilling);
+                _audioPlayer.PlayOneShot(_enemyDamageSfx.Name);
+                enemies[enemyId].DamageView.StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
             }
 
             _slashViewPool.Despawn(slashView);

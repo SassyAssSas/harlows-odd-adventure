@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     [RequireComponent(typeof(Image), typeof(CanvasGroup))]
     public class ReticleView : MonoBehaviour {
         [SerializeField]
@@ -66,8 +66,9 @@ namespace Violoncello.Bluename {
             var targetSize = startSize * _disappearSizeMultiplier;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds);
-
+                elapsedTime = _disappearTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
+                    : 1f;
                 CanvasGroup.alpha = 1f - elapsedTime;
                 RectTransform.sizeDelta = Vector2.Lerp(startSize, targetSize, elapsedTime);
 

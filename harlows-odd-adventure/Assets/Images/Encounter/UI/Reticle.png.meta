@@ -126,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Normal
+      name: Inside
       rect:
         serializedVersion: 2
         x: 0
@@ -148,7 +148,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Inverted
+      name: Outline
       rect:
         serializedVersion: 2
         x: 14
@@ -183,8 +183,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Inverted: 1870476834
-      Normal: 3737897332693287829
+      Inside: 3737897332693287829
+      Outline: 1870476834
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

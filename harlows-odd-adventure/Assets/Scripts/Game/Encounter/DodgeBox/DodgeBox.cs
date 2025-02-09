@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Bluename.Encounters {
+    public class DodgeBox : PixelPerfectMonobehaviour {
+        [SerializeField]
+        private Soul _soul;
+
+        private AudioPlayer _audioPlayer;
+
+        [SerializeField]
+        private SoundConfig _hurtSfx;
+
+        [Inject]
+        private void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
+
+        public IEnumerator<Routine> PerformProjectileAttack(AttackStrategy attack, Action<Bullet> onHit = null, CancellationToken cancellationToken = default) {
+            gameObject.SetActive(true);
+            _soul.gameObject.SetActive(true);
+
+            _soul.RawPosition = RawPosition;
+
+            var awaiter = Routine.Run(attack.PerformAttackRoutine(_soul, cancellationToken));
+
+            while (!awaiter.IsComplete && !cancellationToken.IsCancellationRequested) {
+                _soul.Move();
+
+                if (!_soul.IsInvincible && _soul.TryGetTouchingBullet(out Bullet bullet)) {
+                    Routine.Run(_soul.InvincibilityRoutine(cancellationToken));
+                    _audioPlayer.PlayOneShot(_hurtSfx.Name);
+
+                    onHit?.Invoke(bullet);
+                }
+
+                yield return Routine.NextFrame();
+            }
+
+            _soul.gameObject.SetActive(false);
+            gameObject.SetActive(false);
+        }
+    }
+}

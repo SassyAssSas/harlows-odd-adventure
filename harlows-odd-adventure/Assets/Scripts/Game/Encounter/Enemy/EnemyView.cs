@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(Image), typeof(CanvasGroup))]
     public class EnemyView : MonoBehaviour {
         [SerializeField]
@@ -33,7 +33,9 @@ namespace Violoncello.Bluename {
             var elapsedTime = 0f;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds);
+                elapsedTime = _disappearTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
+                    : 1f;
 
                 CanvasGroup.alpha = 1f - elapsedTime;
 

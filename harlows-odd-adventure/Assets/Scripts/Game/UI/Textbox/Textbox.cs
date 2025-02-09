@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using UnityEditor;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
@@ -11,18 +10,22 @@ namespace Violoncello.Bluename {
     public class Textbox : MonoBehaviour {
         [Inject]
         private AudioPlayer _audioPlayer;
+        protected AudioPlayer AudioPlayer => _audioPlayer;
 
         [SerializeField]
         private TextboxText _textboxText;
+        protected TextboxText Text => _textboxText;
 
         [SerializeField]
         private TextboxButtons _textboxButtons;
+        protected TextboxButtons Buttons => _textboxButtons;
 
         private InputService input;
+        protected InputService Input => input;
 
-        private const float ThirtyFPSDeltaTime = 1f / 30f;
+        protected const float ThirtyFPSDeltaTime = 1f / 30f;
 
-        private void Awake() {
+        protected virtual void Awake() {
             input = new();
             input.Enable();
         }
@@ -61,7 +64,7 @@ namespace Violoncello.Bluename {
             _textboxText.gameObject.SetActive(false);
         }
 
-        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true, bool skippable = true) {
+        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true, bool skippable = true, bool hideTextAfterwards = true) {
             _textboxText.gameObject.SetActive(true);
 
             if (adjustBackgroundMusicVolume) {
@@ -82,7 +85,9 @@ namespace Violoncello.Bluename {
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
             }
 
-            _textboxText.gameObject.SetActive(false);
+            if (hideTextAfterwards) {
+                _textboxText.gameObject.SetActive(false);
+            }
         }
         
         public IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken = default) {
@@ -104,7 +109,7 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, pages));
         }
 
-        private IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {
+        protected IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {
             if (line.HasSound) {
                 if (line.SoundMode == SoundMode.Repeat) {
                     var onProgress = new Action<string>((delta) => {

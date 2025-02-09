@@ -131,7 +131,7 @@ namespace Violoncello.Bluename {
             _animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, _boxCollider.size, Layers.WallLayerMask | Layers.InteractableLayerMask);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, _boxCollider.size, Layers.WallLayerMask | Layers.InteractableLayerMask, Constants.HalfResolutionPixelLength);
 
             previousAnimationDirection = animationDirection;
 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Zenject;
 using Violoncello.Bluename.Saves;
+using Violoncello.Bluename.Encounters;
 
 namespace Violoncello.Bluename {
     public class GameplayRoot : MonoBehaviour {

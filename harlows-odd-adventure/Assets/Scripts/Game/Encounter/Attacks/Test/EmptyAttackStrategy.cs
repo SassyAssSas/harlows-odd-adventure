@@ -1,0 +1,13 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+
+namespace Violoncello.Bluename.Encounters {
+    [CreateAssetMenu(fileName = "EmptyAttackStrategy", menuName = "Project/Attacks/Empty")]
+    public class EmptyAttackStrategy : AttackStrategy {
+        public override IEnumerator<Routine> PerformAttackRoutine(Soul soul, CancellationToken cancellationToken = default) {
+            yield return Routine.WaitForSeconds(1f, cancellationToken);
+        }
+    }
+}

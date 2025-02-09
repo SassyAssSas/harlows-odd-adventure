@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: sfx-deathscream-5
   _auidoClip: {fileID: 8300000, guid: b13b77f6115d43747ae4f57d456cab9c, type: 3}
-  _volume: 0.3
+  _volume: 0.25
   <SoundType>k__BackingField: 1

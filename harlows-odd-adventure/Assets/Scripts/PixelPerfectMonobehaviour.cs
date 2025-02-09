@@ -10,7 +10,7 @@ namespace Violoncello.Bluename {
             get => _rawPosition;
             set {
                 _rawPosition = value;
-                _position = value.RoundToNearestMultiple(Constants.PixelWorldLength);
+                _position = value.RoundToNearestMultiple(Constants.FullResolutionPixelLength);
 
                 transform.position = _position;
             }
@@ -30,10 +30,10 @@ namespace Violoncello.Bluename {
             RawPosition += movement;
         }
 
-        public void PixelPerfectMove(Vector3 movement, Vector2 colliderSize, LayerMask collidersLayerMask) {
-            var targetPosition = (_rawPosition + movement).RoundToNearestMultiple(Constants.PixelWorldLength);
+        public void PixelPerfectMove(Vector3 movement, Vector2 colliderSize, LayerMask collidersLayerMask, float pixelLength) {
+            var targetPosition = (_rawPosition + movement).RoundToNearestMultiple(pixelLength);
             var hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
-
+            
             if (!hit) {
                 RawPosition += movement;
                 return;
@@ -41,7 +41,7 @@ namespace Violoncello.Bluename {
 
             var horizontalMovement = movement.But(y: 0f);
 
-            targetPosition = (_rawPosition + horizontalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
+            targetPosition = (_rawPosition + horizontalMovement).RoundToNearestMultiple(pixelLength);
             hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
 
             if (!hit) {
@@ -51,7 +51,7 @@ namespace Violoncello.Bluename {
 
             var verticalMovement = movement.But(x: 0f);
 
-            targetPosition = (_rawPosition + verticalMovement).RoundToNearestMultiple(Constants.PixelWorldLength);
+            targetPosition = (_rawPosition + verticalMovement).RoundToNearestMultiple(pixelLength);
             hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
 
             if (!hit) {

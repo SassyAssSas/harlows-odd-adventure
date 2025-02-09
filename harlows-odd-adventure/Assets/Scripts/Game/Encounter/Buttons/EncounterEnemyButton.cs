@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterEnemyButton : TextButton {
         [SerializeField]
         private BarDisplay _healthBar;

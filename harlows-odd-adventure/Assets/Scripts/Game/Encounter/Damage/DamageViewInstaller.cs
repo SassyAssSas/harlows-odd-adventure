@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class DamageViewInstaller : MonoInstaller {
         [SerializeField]
         private DamageView _prefab;

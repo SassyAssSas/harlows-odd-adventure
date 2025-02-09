@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterTarget : MonoBehaviour {
         [SerializeField]
         private RectTransform _background;
@@ -92,7 +91,9 @@ namespace Violoncello.Bluename {
             var elapsedTime = 0f;
 
             while (elapsedTime != 1 && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _backgroundShrinkTimeSeconds);
+                elapsedTime = _backgroundShrinkTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _backgroundShrinkTimeSeconds)
+                    : 1f;
 
                 _background.sizeDelta = _background.sizeDelta.But(x: backgroundDefaultWidth * (1f - elapsedTime));
 

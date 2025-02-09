@@ -1,4 +1,5 @@
 using UnityEngine;
+using Violoncello.Bluename.Encounters;
 
 namespace Violoncello.Bluename {
     [CreateAssetMenu(fileName = "New Room", menuName = "Project/Room")]

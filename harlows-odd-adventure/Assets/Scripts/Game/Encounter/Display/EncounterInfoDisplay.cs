@@ -7,7 +7,7 @@ using Violoncello.Routines;
 using Zenject;
 using TMPro;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterInfoDisplay : MonoBehaviour {
         [Inject]
         private SessionModel _playerData;

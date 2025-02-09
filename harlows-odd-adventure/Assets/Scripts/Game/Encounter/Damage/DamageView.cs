@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     [RequireComponent(typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
         [SerializeField]
@@ -93,7 +93,9 @@ namespace Violoncello.Bluename {
             var startFilling = _healthBarView.FillingPercentage;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / _barSlideAnimationTimeSeconds);
+                elapsedTime = _barSlideAnimationTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _barSlideAnimationTimeSeconds)
+                    : 1f;
 
                 var t = Easing.OutExpo(elapsedTime);
 
@@ -114,7 +116,9 @@ namespace Violoncello.Bluename {
             var targetY = startY + _valueJumpAnimationHeight;
 
             while (elapsedTime != 0.5f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueJumpAnimationTimeSeconds / 2), 0, 0.5f);
+                elapsedTime = _valueJumpAnimationTimeSeconds > 0
+                    ? Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueJumpAnimationTimeSeconds / 2), 0, 0.5f)
+                    : 1f;
 
                 var t = Easing.OutSine(elapsedTime * 2);
                 var y = Mathf.Lerp(startY, targetY, t);
@@ -127,7 +131,9 @@ namespace Violoncello.Bluename {
             elapsedTime = 0f;
 
             while (elapsedTime != 0.5f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueFallAnimationTimeSeconds / 2), 0, 0.5f);
+                elapsedTime = _valueFallAnimationTimeSeconds > 0
+                   ? Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueFallAnimationTimeSeconds / 2), 0, 0.5f)
+                   : 1f;
 
                 var t = Easing.OutBounce(elapsedTime * 2);
                 var y = Mathf.Lerp(targetY, startY, t);
