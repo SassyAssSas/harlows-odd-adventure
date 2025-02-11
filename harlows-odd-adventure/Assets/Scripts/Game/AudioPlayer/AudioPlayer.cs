@@ -110,6 +110,22 @@ namespace Violoncello.Bluename {
             sound.Volume = value;
         }
 
+        public IEnumerator<Routine> EaseSoundVolumeByPercentPerSecondRoutine(string soundName, float volume, float percentagePerSecond) {
+            if (!TryGetSound(soundName, out Sound sound)) {
+                yield break;
+            }
+
+            yield return Routine.WaitForSubroutine(sound.EaseVolumeByPercentPerSecondRoutine(volume, percentagePerSecond));
+        }
+        
+        public IEnumerator<Routine> EaseSoundVolumeOverTimeRoutine(string soundName, float volume, float timeSeconds) {
+            if (!TryGetSound(soundName, out Sound sound)) {
+                yield break;
+            }
+
+            yield return Routine.WaitForSubroutine(sound.EaseVolumeOverTimeRoutine(volume, timeSeconds));
+        }
+
         public void SetBackgroundMusic(string soundName) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 return;
@@ -157,15 +173,15 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine() {
-            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(0f, _easeSpeed));
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(0f, _easeSpeed));
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDialogueRoutine() {
-            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(_dialogueVolume, _easeSpeed));
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(_dialogueVolume, _easeSpeed));
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultRoutine() {
-            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeRoutine(1f, _easeSpeed));
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(1f, _easeSpeed));
         }
 
         private bool TryGetSound(string soundName, out Sound sound) {

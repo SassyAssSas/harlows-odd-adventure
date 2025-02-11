@@ -39,6 +39,9 @@ namespace Violoncello.Bluename {
         private void OnDestroy() {
             cts.Cancel();
             cts.Dispose();
+
+            input.Disable();
+            input.Dispose();
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {

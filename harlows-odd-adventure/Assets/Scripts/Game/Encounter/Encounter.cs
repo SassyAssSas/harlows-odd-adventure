@@ -7,7 +7,7 @@ namespace Violoncello.Bluename.Encounters {
         [field: SerializeField]
         public SoundConfig Music { get; private set; }
 
-        [field: SerializeField, TextArea]
+        [field: SerializeField]
         public Dialogue IntroDialogue { get; private set; }
 
         [field: SerializeField, TextArea]

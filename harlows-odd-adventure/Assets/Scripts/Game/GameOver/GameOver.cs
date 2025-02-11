@@ -1,0 +1,78 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Bluename {
+    public class GameOver : MonoBehaviour {
+        [SerializeField]
+        private Camera _camera;
+
+        [SerializeField]
+        private Cover _cover;
+
+        [SerializeField]
+        private TextTyper _textTyper;
+
+        [SerializeField]
+        private SoundConfig _gameoverMusic;
+
+        [SerializeField]
+        private SoundConfig _jevilTextSfx;
+
+        private InputService input;
+
+        private AudioPlayer _audioPlayer;
+
+        [Inject]
+        private void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
+
+        private void Awake() {
+            input = new();
+        }
+
+        private void OnEnable() {
+            input.Enable();
+        }
+
+        private void OnDisable() {
+            input.Disable();
+        }
+
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
+        public IEnumerator<Routine> ShowRoutine(CancellationToken cancellationToken) {
+            var previousCamera = Camera.current;
+
+            _camera.enabled = true;
+            Camera.SetupCurrent(_camera);
+            _audioPlayer.Play(_gameoverMusic.Name);
+            _audioPlayer.SetSoundVolume(_gameoverMusic.Name, 1f);
+
+            yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
+
+            yield return Routine.WaitForSeconds(1f);
+
+            yield return Routine.WaitForSubroutine(_textTyper.TypeTextWithSoundRoutine("You fucked up.", 25, _jevilTextSfx.Name, SoundMode.Repeat, false, cancellationToken));
+
+            yield return Routine.NextFrame();
+
+            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+
+            yield return Routine.WaitForAll(
+                Routine.Run(_cover.ShowRoutine(2f)),
+                Routine.Run(_audioPlayer.EaseSoundVolumeOverTimeRoutine(_gameoverMusic.Name, 0f, 2f))
+            );
+
+            Camera.SetupCurrent(previousCamera);
+            _audioPlayer.Stop(_gameoverMusic.Name);
+            _camera.enabled = false;
+        }
+    }
+}

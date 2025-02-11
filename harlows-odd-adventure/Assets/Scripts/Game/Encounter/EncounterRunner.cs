@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -27,6 +27,12 @@ namespace Violoncello.Bluename.Encounters {
 
         [SerializeField]
         private RectTransform _soul;
+
+        [SerializeField]
+        private SoulExplosionView _soulExplosionView;
+
+        [SerializeField]
+        private GameOver _gameOver;
 
         [Header("Button Selectors")]
         [SerializeField]
@@ -89,7 +95,7 @@ namespace Violoncello.Bluename.Encounters {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> RunEncounterRoutine(HeapContainer<bool> survivedEncounter, Encounter encounter, CancellationToken cancellationToken) {
             _camera.enabled = true;
 
             _background.sprite = encounter.Background;
@@ -146,10 +152,20 @@ namespace Violoncello.Bluename.Encounters {
 
                     yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
 
+                    survivedEncounter.Value = true;
                     break;
                 case BattleResult.Died:
-                    break;
+                    _cover.Show(0f);
+
+                    yield return Routine.WaitForSubroutine(_soulExplosionView.ShowRoutine());
+
+                    yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
+
+                    survivedEncounter.Value = false;
+                    yield break;
                 case BattleResult.Fled:
+
+                    survivedEncounter.Value = true;
                     break;
             }
 
@@ -169,6 +185,7 @@ namespace Violoncello.Bluename.Encounters {
             SpawnEnemies(encounter);
 
             var didFlee = new HeapContainer<bool>();
+            var didPartyDie = new HeapContainer<bool>();
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(PlayerTurnRoutine(didFlee, encounter, cancellationToken));            
@@ -183,13 +200,18 @@ namespace Violoncello.Bluename.Encounters {
                     yield break;
                 }
 
-                yield return Routine.WaitForSubroutine(EnemyTurnRoutine(encounter, cancellationToken));
-                
+                yield return Routine.WaitForSubroutine(EnemyTurnRoutine(didPartyDie, encounter, cancellationToken));
+
+                if (didPartyDie) {
+                    battleResult.Value = BattleResult.Died;
+                    yield break;
+                }
+
                 yield return Routine.NextFrame();
             }
         }
 
-        private IEnumerator<Routine> EnemyTurnRoutine(Encounter encounter, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> EnemyTurnRoutine(HeapContainer<bool> didPartyDie, Encounter encounter, CancellationToken cancellationToken) {
             var selectedCharacters = new Dictionary<CharacterModel, List<Enemy>>();
             var aliveCharacters = _sessionModel.PartyMembers.Where(c => c.Health > 0).ToList();
 
@@ -204,24 +226,27 @@ namespace Violoncello.Bluename.Encounters {
                     selectedCharacters.Add(character, new() { enemy });
                 }
             }
-
+            
             foreach (var pair in selectedCharacters) {
                 var character = pair.Key;
                 var attackers = pair.Value;
 
-                var damage = 0;
-
                 foreach (var enemy in attackers) {
-                    damage += UnityEngine.Random.Range(enemy.EnemyModel.MinAttack, enemy.EnemyModel.MaxAttack + 1); 
+                    var damage = UnityEngine.Random.Range(enemy.EnemyModel.MinAttack, enemy.EnemyModel.MaxAttack + 1);
+
+                    damage = Mathf.Max(damage - character.GetTotalDefense(), 1);
+
+                    character.Health = Mathf.Max(character.Health - damage, 0);
                 }
-
-                damage = Mathf.Max(damage - character.Defense, 1);
-
-                character.Health = Mathf.Max(character.Health - damage, 0);
             }
 
             _infoDisplay.UpdateContent();
             _audioPlayer.PlayOneShot(_enemyHitSfx.Name);
+
+            if (!aliveCharacters.Any(c => c.Health != 0)) {
+                didPartyDie.Value = true;
+                yield break;
+            }
 
             var attackStrategyId = UnityEngine.Random.Range(0, enemies[0].EnemyModel.Config.Attacks.Length);
             var attackStrategy = enemies[0].EnemyModel.Config.Attacks[attackStrategyId];

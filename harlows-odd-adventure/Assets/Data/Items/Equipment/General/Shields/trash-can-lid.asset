@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
-  m_Name: shield
+  m_Name: trash-can-lid
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Trash Can Lid
   <ShortName>k__BackingField: Trash Can Lid

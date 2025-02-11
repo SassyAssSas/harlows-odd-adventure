@@ -26,6 +26,11 @@ namespace Violoncello.Bluename {
             gameObject.SetActive(false);
         }
 
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
             gameObject.SetActive(true);
 

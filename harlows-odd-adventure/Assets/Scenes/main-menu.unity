@@ -1685,8 +1685,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 270.44}
+  m_AnchoredPosition: {x: 0, y: -0.0000019073486}
+  m_SizeDelta: {x: 490, y: 334.44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1969876945
 MonoBehaviour:
@@ -1709,8 +1709,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Harlow enters the simulation to have \na hardcore night of genocides.\n\nHe
-    will need your help to fuck up all the cameras to avoid getting caught by his
-    dad.\n\n\n[Press Z/ENTER to continue]"
+    will need your help to git gud\nand fuck up all the cameras to avoid getting
+    caught by his dad.\n\n\n[Press Z/ENTER to continue]"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}

@@ -73,6 +73,11 @@ namespace Violoncello.Bluename {
             }
         }
 
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
         public virtual void EnablePreview() {
             CanvasGroup.alpha = 0.25f;
         }

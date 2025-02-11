@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: sfx-enemy-hit
   _auidoClip: {fileID: 8300000, guid: 4a8c2ee689fddfc4dadb2a9c1abc7fbe, type: 3}
-  _volume: 0.5
+  _volume: 0.1
   <SoundType>k__BackingField: 1

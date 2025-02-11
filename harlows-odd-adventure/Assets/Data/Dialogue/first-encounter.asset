@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a01ce9f056e238f45bf78b30f13909b6, type: 3}
-  m_Name: Intro
+  m_Name: first-encounter
   m_EditorClassIdentifier: 
   <Lines>k__BackingField:
-  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Are you ready\n  for Harlow?"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 240555a47021cd841b13ef2736cd1b28, type: 2}
+  - <Avatar>k__BackingField: {fileID: 0}
+    <Text>k__BackingField: "* Finally it's my change to do\n  some genocides!"
+    <CharactersPerSecond>k__BackingField: 0
+    <Sound>k__BackingField: {fileID: 0}
     <SoundMode>k__BackingField: 0

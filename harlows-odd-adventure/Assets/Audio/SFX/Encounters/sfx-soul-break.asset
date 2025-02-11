@@ -9,7 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b027af3fb24581d4ea8a174aeee917f7, type: 3}
-  m_Name: EmptyAttackStrategy
+  m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
+  m_Name: sfx-soul-break
   m_EditorClassIdentifier: 
-  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  _name: sfx-soul-break
+  _auidoClip: {fileID: 8300000, guid: 734a35918dce0184697349a717af6e41, type: 3}
+  _volume: 0.8
+  <SoundType>k__BackingField: 1

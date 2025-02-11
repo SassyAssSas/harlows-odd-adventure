@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
@@ -59,24 +60,49 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitWhile(() => _audioSource.isPlaying);
         }
 
-        public IEnumerator<Routine> EaseVolumeRoutine(float targetVolume, float easeSpeed) {
+        public IEnumerator<Routine> EaseVolumeByPercentPerSecondRoutine(float targetVolume, float easeSpeed) {
             cts?.Cancel();
             cts?.Dispose();
             cts = new();
 
-            yield return Routine.WaitForSubroutine(EaseVolumeRoutine(cts.Token, targetVolume, easeSpeed));
+            yield return Routine.WaitForSubroutine(EaseVolumeByPercectPerSecondRoutine(cts.Token, targetVolume, easeSpeed));
         }
 
-        private IEnumerator<Routine> EaseVolumeRoutine(CancellationToken cancellationToken, float targetVolume, float easeSpeed) {
+        public IEnumerator<Routine> EaseVolumeOverTimeRoutine(float targetVolume, float timeSeconds) {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = new();
+
+            yield return Routine.WaitForSubroutine(EaseVolumeOverTimeRoutine(cts.Token, targetVolume, timeSeconds));
+        }
+
+        private IEnumerator<Routine> EaseVolumeOverTimeRoutine(CancellationToken cancellationToken, float targetVolume, float timeSeconds) {
+            var startVolume = Volume;
             targetVolume = Mathf.Clamp01(targetVolume);
 
-            if (easeSpeed == 0) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = timeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds) 
+                    : 1f;
+
+                Volume = Mathf.Lerp(startVolume, targetVolume, elapsedTime);
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> EaseVolumeByPercectPerSecondRoutine(CancellationToken cancellationToken, float targetVolume, float easeSpeed) {
+            targetVolume = Mathf.Clamp01(targetVolume);
+
+            if (easeSpeed <= 0) {
                 Volume = targetVolume;
 
                 yield break;
             }
 
-            while (!cancellationToken.IsCancellationRequested && Volume != targetVolume) {
+            while (Volume != targetVolume && !cancellationToken.IsCancellationRequested) {
                 var delta = Time.deltaTime * easeSpeed;
 
                 if (Volume < targetVolume) {

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -40,12 +42,14 @@ namespace Violoncello.Bluename.Encounters {
         private Player _player;
         private SessionModel _playerData;
         private AudioPlayer _audioPlayer;
+        private SessionModel _sessionModel;
 
         [Inject]
-        private void Construct(Player player, SessionModel playerData, AudioPlayer audioPlayer) {
+        private void Construct(Player player, SessionModel playerData, AudioPlayer audioPlayer, SessionModel sessionModel) {
             _player = player;
             _playerData = playerData;
             _audioPlayer = audioPlayer;
+            _sessionModel = sessionModel;
         }
 
         private void Start() {
@@ -123,7 +127,16 @@ namespace Violoncello.Bluename.Encounters {
 
             var encounterId = Random.Range(0, _playerData.CurrentRoom.Encounters.Length);
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(_playerData.CurrentRoom.Encounters[encounterId], cancellationToken));
+            var survivedEncounter = new HeapContainer<bool>();
+
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(survivedEncounter, _playerData.CurrentRoom.Encounters[encounterId], cancellationToken));
+
+            if (!survivedEncounter) {
+                yield return Routine.WaitForAsyncOperation(SceneManager.UnloadSceneAsync(_sessionModel.CurrentRoom.SceneName));
+
+                SceneManager.LoadScene("persistent-gameplay");
+                yield break;
+            }
 
             _mainCamera.enabled = true;
 

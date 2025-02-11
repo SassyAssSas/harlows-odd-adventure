@@ -56,8 +56,6 @@ namespace Violoncello.Bluename {
 
         private PageDisplay _pageDisplay;
 
-        private InputService input;
-
         public void SetButtonsContent(int horizontalSourceLength, int verticalSourceLength, Action<int, int, MenuButton> bindItem) {
             _contentSourceHorizontalLength = horizontalSourceLength;
             _contentSourceVerticalLength = verticalSourceLength;

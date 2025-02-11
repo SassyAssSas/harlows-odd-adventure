@@ -105,7 +105,8 @@ namespace Violoncello.Bluename {
                 _itemSelector.gameObject.SetActive(true);
 
                 var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _playerData.Equipment.Where(p => _playerData.Equipment.Any((p) => EquipmentFilter(p.Item, selectedSlot, data.Character))).ToArray();
+                var filteredEquipment = _playerData.Equipment.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Character)).ToArray();
+
 
                 _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
                     var name = filteredEquipment[id].Item.ShortName;

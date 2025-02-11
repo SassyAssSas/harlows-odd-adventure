@@ -30,6 +30,11 @@ namespace Violoncello.Bluename {
             input.Enable();
         }
 
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
         public void Show() {
             gameObject.SetActive(true);
         }

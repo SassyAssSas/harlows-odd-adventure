@@ -105,6 +105,7 @@ namespace Violoncello.Bluename {
 
             _cover.Hide(1.5f);
 
+            _audioPlayer.Stop(_backgroundMusic.Name);
             _audioPlayer.SetBackgroundMusic(_backgroundMusic.Name);
             _audioPlayer.SetBackgroundMusicVolume(0f);
 
