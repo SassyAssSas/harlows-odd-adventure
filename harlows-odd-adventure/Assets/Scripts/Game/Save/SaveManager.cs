@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Violoncello.Bluename.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
@@ -13,15 +14,27 @@ namespace Violoncello.Bluename.Saves {
         private SessionModel _sessionModel;
         private PartyManager _partyManger;
         private RoomManager _roomManager;
+        private EncounterStarter _encounterStarter;
+
+        public int LastLoadedSaveFile { get; private set; } = -1;
 
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, GameData gameData, SessionModel sessionModel, PartyManager partyManager, RoomManager roomManager) {
+        private void Construct(
+            Player player,
+            AudioPlayer audioPlayer,
+            GameData gameData,
+            SessionModel sessionModel,
+            PartyManager partyManager,
+            RoomManager roomManager,
+            EncounterStarter encounterStarter
+        ) {
             _player = player;
             _audioPlayer = audioPlayer;
             _gameData = gameData;
             _sessionModel = sessionModel;
             _partyManger = partyManager;
             _roomManager = roomManager;
+            _encounterStarter = encounterStarter;
         }
 
         public SaveFile CreateSessionSaveFile() {
@@ -50,16 +63,24 @@ namespace Violoncello.Bluename.Saves {
             };
         }
 
-        public IEnumerator<Routine> InitializeSession(int saveFileId) {
+        public IEnumerator<Routine> ReinitializeSession() {
+            yield return Routine.WaitForSubroutine(InitializeSessionRoutine(LastLoadedSaveFile));
+        }
+
+        public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId) {
             var settings = SaveService.LoadSettingsFile();
             var save = saveFileId != -1
                 ? SaveService.LoadSaveFile(saveFileId)
                 : CreateNewSaveFile();
 
+            LastLoadedSaveFile = saveFileId;
+
             InitializeSessionModel(save);
             InitializePlayer(save, settings);
             InitializePartyManager(save);
             InitializeAudioPlayer(settings);
+
+            _encounterStarter.ResetWalkedDistanceCounter();
 
             yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
         }
@@ -69,6 +90,8 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializePartyManager(SaveFile save) {
+            _partyManger.RemoveFollowers();
+
             var length = Math.Min(3, save.PartyMembers.Length);
 
             for (int i = 1; i < length; i++) {
@@ -81,6 +104,8 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeAudioPlayer(SettingsFile settings) {
+            _audioPlayer.StopAllSounds();
+
             _audioPlayer.SetSoundTypeVolume(SoundType.Music, settings.MusicVolume / 100f);
             _audioPlayer.SetSoundTypeVolume(SoundType.SFX, settings.SoundVolume / 100f);
             _audioPlayer.SetSoundTypeVolume(SoundType.Voice, settings.VoiceVolume / 100f);
@@ -92,6 +117,8 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeSessionModel(SaveFile save) {
+            _sessionModel.Reset();
+
             _sessionModel.PreSessionPlaytimeMinutes = save.PlaytimeMinutes;
             _sessionModel.PreSessionPlaytimeSeconds = save.PlaytimeSeconds;
             _sessionModel.SessionStartDateTime = DateTime.UtcNow;
@@ -119,6 +146,11 @@ namespace Violoncello.Bluename.Saves {
 
         private SaveFile CreateNewSaveFile() {
             return new SaveFile() {
+                Gold = 0,
+                PlayerPositionX = 0,
+                PlayerPositionY = 0f,
+                PlaytimeMinutes = 0,
+                RoomId = 0,
                 PartyMembers = new SaveFile.PartyMember[] {
                     new() {
                         CharacterId = 0,

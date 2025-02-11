@@ -53,6 +53,15 @@ namespace Violoncello.Bluename {
 
         public void PlayOneShot() => _audioSource.PlayOneShot(_audioSource.clip);
 
+        public void PlayOrResume() {
+            if (_audioSource.time != 0f) {
+                _audioSource.UnPause();
+            }
+            else {
+                _audioSource.Play();
+            }
+        }
+
         public IEnumerator<Routine> PlayOneShotRoutine() {
             _audioSource.PlayOneShot(_audioSource.clip);
 

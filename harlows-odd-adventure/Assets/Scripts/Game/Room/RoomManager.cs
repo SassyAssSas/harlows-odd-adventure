@@ -8,7 +8,7 @@ namespace Violoncello.Bluename {
         private Room activeRoom;
 
         public IEnumerator<Routine> SetActiveRoomRoutine(Room room) {
-            if (activeRoom != null) {
+            if (activeRoom != null && SceneManager.GetSceneByName(activeRoom.SceneName).isLoaded) {
                 yield return Routine.WaitForAsyncOperation(SceneManager.UnloadSceneAsync(activeRoom.SceneName));
             }
 

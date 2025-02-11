@@ -5,6 +5,7 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Violoncello.Bluename.Saves;
 using Violoncello.Routines;
 using Zenject;
 
@@ -76,14 +77,16 @@ namespace Violoncello.Bluename.Encounters {
 
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
+        private SaveManager _saveManager;
 
         [Inject]
-        private void Construct(AudioPlayer audioPlayer, SessionModel sessionModel, EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
+        private void Construct(AudioPlayer audioPlayer, SessionModel sessionModel, SaveManager saveManager, EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
             _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
             _damageViewPool = damageViewPool;
+            _saveManager = saveManager;
         }
 
         private void Awake() {
@@ -95,8 +98,10 @@ namespace Violoncello.Bluename.Encounters {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(HeapContainer<bool> survivedEncounter, Encounter encounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+            var previousCamera = Camera.current;
             _camera.enabled = true;
+            Camera.SetupCurrent(_camera);
 
             _background.sprite = encounter.Background;
             _infoDisplay.UpdateContent();
@@ -152,7 +157,8 @@ namespace Violoncello.Bluename.Encounters {
 
                     yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
 
-                    survivedEncounter.Value = true;
+                    yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+                    yield return Routine.WaitForSeconds(0.2f);
                     break;
                 case BattleResult.Died:
                     _cover.Show(0f);
@@ -161,23 +167,22 @@ namespace Violoncello.Bluename.Encounters {
 
                     yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
 
-                    survivedEncounter.Value = false;
-                    yield break;
-                case BattleResult.Fled:
+                    yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
 
-                    survivedEncounter.Value = true;
+                    break;
+                case BattleResult.Fled:
+                    yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+                    yield return Routine.WaitForSeconds(0.2f);
                     break;
             }
 
-            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
-            yield return Routine.WaitForSeconds(0.2f);
-
             foreach (var enemy in enemies) {
                 if (enemy != null) {
-                    Destroy(enemy.EnemyView.gameObject);
+                    _enemyViewPool.Despawn(enemy.EnemyView);
                 }
             }
 
+            Camera.SetupCurrent(previousCamera);
             _camera.enabled = false;
         }
 

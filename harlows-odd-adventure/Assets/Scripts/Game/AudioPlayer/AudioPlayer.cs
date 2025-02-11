@@ -46,6 +46,12 @@ namespace Violoncello.Bluename {
             }
         }
 
+        public void StopAllSounds() {
+            foreach (var sound in _sounds) {
+                sound.Value.Stop();
+            }
+        }
+
         public void SetSoundTypeVolume(SoundType soundType, float value) {
             if (_groupedSounds.TryGetValue(soundType, out List<Sound> sounds)) {
                 foreach (var sound in sounds) {
@@ -117,7 +123,7 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(sound.EaseVolumeByPercentPerSecondRoutine(volume, percentagePerSecond));
         }
-        
+
         public IEnumerator<Routine> EaseSoundVolumeOverTimeRoutine(string soundName, float volume, float timeSeconds) {
             if (!TryGetSound(soundName, out Sound sound)) {
                 yield break;
@@ -136,6 +142,14 @@ namespace Violoncello.Bluename {
 
         public void PlayBackgroundMusic() {
             backgroundMusic?.Play();
+        }
+
+        public void PlayOrResumeBackgroundMusic() {
+            if (backgroundMusic == null) {
+                return;
+            }
+
+            backgroundMusic.PlayOrResume();
         }
 
         public void SoftPlayBackgroundMusic() {

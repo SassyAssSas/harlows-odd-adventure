@@ -40,6 +40,18 @@ namespace Violoncello.Bluename {
         public int PreSessionPlaytimeMinutes { get; set; }
         public int PreSessionPlaytimeSeconds { get; set; }
 
+        public void Reset() {
+            Gold = 0;
+            CurrentRoom = null;
+            foodItems.Clear();
+            equipment.Clear();
+            keyItems.Clear();
+            partyMembers.Clear();
+            SessionStartDateTime = default;
+            PreSessionPlaytimeMinutes = 0;
+            PreSessionPlaytimeSeconds = 0;
+        }
+
         public void AddPartyMember(CharacterModel characterModel) {
             partyMembers.Add(characterModel);
         }

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: sfx-jevil-text
   _auidoClip: {fileID: 8300000, guid: c065bc51351602842b1268575ab46d26, type: 3}
-  _volume: 0.5
+  _volume: 1
   <SoundType>k__BackingField: 1

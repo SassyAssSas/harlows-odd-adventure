@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -40,24 +38,23 @@ namespace Violoncello.Bluename.Encounters {
         private float encounterDistanceThreshold;
 
         private Player _player;
-        private SessionModel _playerData;
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
         [Inject]
-        private void Construct(Player player, SessionModel playerData, AudioPlayer audioPlayer, SessionModel sessionModel) {
+        private void Construct(Player player, SessionModel sessionModel, AudioPlayer audioPlayer) {
             _player = player;
-            _playerData = playerData;
-            _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
+            _audioPlayer = audioPlayer;
         }
 
         private void Start() {
             playerPreviousPosition = _player.RawPosition;
             encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
         }
-
+        
         public void ResetWalkedDistanceCounter() {
+            playerPreviousPosition = _player.RawPosition;
             playerMovedDistance = 0f;
         }
 
@@ -123,29 +120,16 @@ namespace Violoncello.Bluename.Encounters {
 
             yield return Routine.WaitForSeconds(0.1f);
 
-            _mainCamera.enabled = false;
+            var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
 
-            var encounterId = Random.Range(0, _playerData.CurrentRoom.Encounters.Length);
-
-            var survivedEncounter = new HeapContainer<bool>();
-
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(survivedEncounter, _playerData.CurrentRoom.Encounters[encounterId], cancellationToken));
-
-            if (!survivedEncounter) {
-                yield return Routine.WaitForAsyncOperation(SceneManager.UnloadSceneAsync(_sessionModel.CurrentRoom.SceneName));
-
-                SceneManager.LoadScene("persistent-gameplay");
-                yield break;
-            }
-
-            _mainCamera.enabled = true;
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(_sessionModel.CurrentRoom.Encounters[encounterId], cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);
 
             _cover.Hide(0.5f);
 
-            _audioPlayer.ResumeBackgroundMusic();
+            _audioPlayer.PlayOrResumeBackgroundMusic();
             _audioPlayer.SetBackgroundMusicVolume(0f);
 
             Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());

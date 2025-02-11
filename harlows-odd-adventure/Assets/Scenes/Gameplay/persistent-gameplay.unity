@@ -1042,7 +1042,7 @@ Transform:
   m_GameObject: {fileID: 30424415}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: -0, z: -0}
+  m_LocalPosition: {x: 0, y: 2.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33481,6 +33481,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1237391765}
   - component: {fileID: 1237391764}
+  - component: {fileID: 1237391775}
   - component: {fileID: 1237391774}
   - component: {fileID: 1237391773}
   - component: {fileID: 1237391771}
@@ -33520,6 +33521,7 @@ MonoBehaviour:
   - {fileID: 1237391771}
   - {fileID: 1237391773}
   - {fileID: 1237391774}
+  - {fileID: 1237391775}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -33677,6 +33679,19 @@ MonoBehaviour:
   _prefab: {fileID: 4218305442153702087, guid: e3a1519802454eb4f88dec5bee0dac54, type: 3}
   _parent: {fileID: 1947218090}
   _initialPoolSize: 6
+--- !u!114 &1237391775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237391763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5953ccae3d182442a99cb1475ea32ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _encounterStarter: {fileID: 1088854918}
 --- !u!1 &1248270773
 GameObject:
   m_ObjectHideFlags: 0
@@ -41723,7 +41738,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1599612795
 RectTransform:
   m_ObjectHideFlags: 0
@@ -48304,6 +48319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e988b057823aabc4681356913d6ead07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _cover: {fileID: 694301869}
   _navigationButtonSelector: {fileID: 1294463059}
   _saveSlotButtonSelector: {fileID: 1600347830}
   _saveActionButtonSelector: {fileID: 1647691749}

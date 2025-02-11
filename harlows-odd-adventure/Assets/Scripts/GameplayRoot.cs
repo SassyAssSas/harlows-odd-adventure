@@ -64,7 +64,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(_saveManager.InitializeSession(_projectModel.CurrentSaveFileID));
+            yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID));
 
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 

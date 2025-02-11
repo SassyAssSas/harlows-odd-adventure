@@ -49,13 +49,15 @@ namespace Violoncello.Bluename {
 
         public IEnumerator<Routine> ShowRoutine(CancellationToken cancellationToken) {
             var previousCamera = Camera.current;
-
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
+
+            _textTyper.Clear();
+
             _audioPlayer.Play(_gameoverMusic.Name);
             _audioPlayer.SetSoundVolume(_gameoverMusic.Name, 1f);
 
-            yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
+            yield return Routine.WaitForSubroutine(_cover.HideRoutine(1f));
 
             yield return Routine.WaitForSeconds(1f);
 

@@ -5,9 +5,13 @@ using Violoncello.Routines;
 using Violoncello.Bluename.Saves;
 using System;
 using Zenject;
+using UnityEngine.SceneManagement;
 
 namespace Violoncello.Bluename {
     public class CellMenu : Menu {
+        [SerializeField]
+        private Cover _cover;
+
         [SerializeField]
         private ButtonSelector _navigationButtonSelector;
 
@@ -32,14 +36,16 @@ namespace Violoncello.Bluename {
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
         private SaveManager _saveManager;
-       
+        private SessionModel _sessionModel;
+
         [Inject]
-        private void Construct(Player player, ProjectModel projectModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
+        private void Construct(Player player, ProjectModel projectModel, SessionModel sessionModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
             _player = player;
             _projectModel = projectModel;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
             _saveManager = saveManager;
+            _sessionModel = sessionModel;
         }
 
         private void Awake() {
@@ -137,6 +143,8 @@ namespace Violoncello.Bluename {
             var slotSelectedId = new HeapContainer<int>(defaultSelectedId);
 
             while (!cancellationToken.IsCancellationRequested) {
+                _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
+
                 yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken));
 
                 if (!slotConfirmedSelection) {
@@ -156,11 +164,9 @@ namespace Violoncello.Bluename {
 
                 yield return actionSelectedId.Value switch {
                     0 => Routine.WaitForSubroutine(WriteSaveFile(slotSelectedId.Value, cancellationToken)),
-                    1 => Routine.WaitForSubroutine(LoadSaveFile(cancellationToken)),
+                    1 => Routine.WaitForSubroutine(LoadSaveFile(slotSelectedId.Value, cancellationToken)),
                     _ => throw new NotImplementedException($"Unhandled selection value: {actionSelectedId.Value}"),
                 };
-
-                _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 
                 yield return Routine.NextFrame();
             }
@@ -170,11 +176,25 @@ namespace Violoncello.Bluename {
             _saveActionButtonSelector.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> LoadSaveFile(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> LoadSaveFile(int slotId, CancellationToken cancellationToken) {
             var selectedId = new HeapContainer<int>();
             var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "Yes", "No");
-            
+
             yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
+
+            if (selectedId == 0) {
+                yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+
+                _projectModel.CurrentSaveFileID = slotId;
+
+                yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(slotId));
+
+                yield return Routine.WaitForSecondsRealtime(0.5f);
+
+                _audioPlayer.SoftPlayBackgroundMusic();
+
+                yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
+            }
         }
 
         private IEnumerator<Routine> WriteSaveFile(int slotId, CancellationToken cancellationToken) {

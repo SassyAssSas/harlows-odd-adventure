@@ -39,6 +39,12 @@ namespace Violoncello.Bluename {
             }
         }
 
+        public void RemoveFollowers() {
+            foreach (var follower in _partyFollowers) {
+                follower.gameObject.SetActive(false);
+            }
+        }
+
         public void WarpToPlayer() {
             foreach (var member in _partyFollowers) {
                 member.ClearStates();
