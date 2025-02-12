@@ -20,6 +20,10 @@ namespace Violoncello.Bluename {
         private TextboxButtons _textboxButtons;
         protected TextboxButtons Buttons => _textboxButtons;
 
+        [SerializeField]
+        private GridButtonSelector _gridButtons;
+        public GridButtonSelector GridButtons => _gridButtons;
+
         private InputService input;
         protected InputService Input => input;
 
@@ -109,7 +113,23 @@ namespace Violoncello.Bluename {
 
             _textboxText.gameObject.SetActive(false);
         }
-        
+
+        public IEnumerator<Routine> SelectGridButtonRoutine(
+            HeapContainer<bool> confirmedSelection,
+            HeapContainer<int> selectedContentId,
+            CancellationToken cancellationToken = default,
+            Action<int, int> onButtonSwitch = null,
+            Func<int, bool> blockSelectionCondition = null,
+            bool canBeCancelled = true,
+            bool hideMarkerAfterSelection = true
+        ) {
+            _gridButtons.gameObject.SetActive(true);
+
+            yield return Routine.WaitForSubroutine(_gridButtons.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, onButtonSwitch, blockSelectionCondition, canBeCancelled, hideMarkerAfterSelection));
+
+            _gridButtons.gameObject.SetActive(false);
+        }
+
         public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
             yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, pages));
         }

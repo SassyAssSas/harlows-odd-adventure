@@ -9,6 +9,9 @@ namespace Violoncello.Bluename {
         public string ShortName { get; private set; }
 
         [field: SerializeField]
+        public string ShortestName { get; private set; }
+
+        [field: SerializeField]
         public DialogueLine Description { get; private set; }
     }
 }

@@ -262,6 +262,14 @@ namespace Violoncello.Bluename.Encounters {
         private IEnumerator<Routine> PlayerTurnRoutine(HeapContainer<bool> didFlee, Encounter encounter, CancellationToken cancellationToken) {
             var charactersSelectedAction = 0;
 
+            var actionButtonBlockSelectionCondition = new Func<int, bool>((id) => {
+                if (id == 2) { // ITEM
+                    return _sessionModel.FoodItems.Count == 0;
+                }
+
+                return false;
+            });
+
             var actionButtonConfirmedSelection = new HeapContainer<bool>();
             var actionButtonSelectedId = new HeapContainer<int>();
 
@@ -276,7 +284,7 @@ namespace Violoncello.Bluename.Encounters {
 
                 Routine.Run(_textbox.DisplayLineRoutine(new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _textSfx), displayLineCts.Token, false, false));
 
-                yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, canBeCancelled: charactersSelectedAction != 0));
+                yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionButtonConfirmedSelection, actionButtonSelectedId, cancellationToken, blockSelectionCondition: actionButtonBlockSelectionCondition, canBeCancelled: charactersSelectedAction != 0));
 
                 displayLineCts.Cancel();
                 displayLineCts.Dispose();
@@ -495,11 +503,16 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            var selectedId = new HeapContainer<Vector2Int>();
+            var items = _sessionModel.FoodItems.Select(p => new SessionModel.ItemAmountPair<FoodItem>(p)).ToArray();
 
-            var page = new TextboxPage(tl: "Button");
+            _textbox.GridButtons.SetButtonsContent(items.Length, GridButtonSelector.Navigation.Horizontal, (id, button) => {
+                var itemName = items[id].Item.ShortestName;
+                var itemAmount = items[id].Amount > 1 ? $"(x{items[id].Amount})" : string.Empty;
 
-            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, true, page));
+                ((TextButton)button).Text = string.Join(' ', itemName, itemAmount);
+            });
+
+            yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken));
         }
 
         private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {

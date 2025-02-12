@@ -109,6 +109,11 @@ namespace Violoncello.Bluename {
                 Item = item;
                 Amount = amount;
             }
+
+            public ItemAmountPair(ItemAmountPair<T> obj) {
+                Item = obj.Item;
+                Amount = obj.Amount;
+            }
         }
     }
 }

@@ -172,7 +172,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
 
                 // Cancel
-                if (canBeCancelled && ((_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) || (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame()))) {
+                if (canBeCancelled && WasCancelButtonPressedThisFrame()) {
                     confirmedSelection.Value = false;
 
                     if (_pageDisplay != null) {
@@ -258,7 +258,24 @@ namespace Violoncello.Bluename {
             input.Disable();
         }
 
+        private bool WasCancelButtonPressedThisFrame() {
+            if (!input.Player.enabled) {
+                Debug.LogWarning("Called WasCancelButtonPressedThisFrame() but input is disabled.");
+
+                return false;
+            }
+
+            return (_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) ||
+                   (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame());
+        }
+
         private bool WasForwardButtonPressedThisFrame() {
+            if (!input.Player.enabled) {
+                Debug.LogWarning("Called WasForwardButtonPressedThisFrame() but input is disabled.");
+
+                return false;
+            }
+
             return _navigation switch {
                 Navigation.Horizontal => input.Player.MoveRight.WasPressedThisFrame(),
                 Navigation.Vertical => input.Player.MoveDown.WasPressedThisFrame(),
@@ -267,6 +284,12 @@ namespace Violoncello.Bluename {
         }
 
         private bool WasBackwardButtonPressedThisFrame() {
+            if (!input.Player.enabled) {
+                Debug.LogWarning("Called WasBackwardButtonPressedThisFrame() but input is disabled.");
+
+                return false;
+            }
+
             return _navigation switch {
                 Navigation.Horizontal => input.Player.MoveLeft.WasPressedThisFrame(),
                 Navigation.Vertical => input.Player.MoveUp.WasPressedThisFrame(),

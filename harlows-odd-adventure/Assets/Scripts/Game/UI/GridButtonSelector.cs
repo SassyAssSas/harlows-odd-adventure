@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
@@ -8,11 +12,13 @@ namespace Violoncello.Bluename {
         private AudioPlayer _audioPlayer;
 
         [SerializeField]
-        private MenuButton[][] _buttons;
+        private Vector2Int _gridSize;
 
         [SerializeField]
-        private Navigation _navigation;
+        private MenuButton[] _buttons;
 
+        [SerializeField]
+        private Key _cancelKey;
 
         [SerializeField]
         private Vector2 _selectionMarkerOffset;
@@ -27,64 +33,81 @@ namespace Violoncello.Bluename {
         private PageDisplay _verticalPageDisplay;
 
         [SerializeField]
-        private string _selectSoundName = "sfx-menu-select";
-        public string SelectSoundName {
-            get => _selectSoundName;
-            set => _selectSoundName = value;
+        private SoundConfig _selectSound;
+        public SoundConfig SelectSound {
+            get => _selectSound;
+            set => _selectSound = value;
         }
 
         [SerializeField]
-        private string _moveSoundName = "sfx-menu-move";
-        public string MoveSoundName {
-            get => _moveSoundName;
-            set => _moveSoundName = value;
+        private SoundConfig _moveSound;
+        public SoundConfig MoveSound {
+            get => _moveSound;
+            set => _moveSound = value;
         }
 
         [SerializeField]
-        private string _blockSoundName = "sfx-hurt";
-        public string BlockSoundName {
-            get => _blockSoundName;
-            set => _blockSoundName = value;
+        private SoundConfig _blockSound;
+        public SoundConfig BlockSound {
+            get => _blockSound;
+            set => _blockSound = value;
         }
 
-        private int _contentSourceHorizontalLength;
-        private int _contentSourceVerticalLength;
+        private int Area => _gridSize.x * _gridSize.y;
 
-        private int PageDirectionContentLength => _navigation == Navigation.Horizontal ? _contentSourceHorizontalLength : _contentSourceVerticalLength;
+        private InputService input;
 
-        private Action<int, int, MenuButton> _bindItem;
+        private PageDisplay pageDisplay;
 
-        private PageDisplay _pageDisplay;
+        private MenuButton[][] gridButtons;
 
-        public void SetButtonsContent(int horizontalSourceLength, int verticalSourceLength, Action<int, int, MenuButton> bindItem) {
-            _contentSourceHorizontalLength = horizontalSourceLength;
-            _contentSourceVerticalLength = verticalSourceLength;
+        private int _contentSourceLength;
+        private Action<int, MenuButton> _bindItem;
+        private Navigation _navigation;
 
+        private void Awake() {
+            input = new();
+
+            gridButtons = new MenuButton[_gridSize.x][];
+
+            for (int x = 0; x < _gridSize.x; x++) {
+                gridButtons[x] = new MenuButton[_gridSize.y];
+            }
+
+            for (int i = 0; i < _buttons.Length; i++) {
+                var pair = ContentIdToPageIdButtonIdPair(i);
+
+                gridButtons[pair.ButtonId.x][pair.ButtonId.y] = _buttons[i];
+            }
+        }
+
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
+        private void OnValidate() {
+            Array.Resize(ref _buttons, Area);
+        }
+
+        public void SetButtonsContent(int sourceLength, Navigation navigation, Action<int, MenuButton> bindItem) {
+            _navigation = navigation;
+            _contentSourceLength = sourceLength;
             _bindItem = bindItem;
 
             BindButtonsContent(0);
 
-            if (horizontalSourceLength > _buttons.Length && _navigation != Navigation.Horizontal) {
-                throw new Exception("Horizontal source length was greater than buttons grid width when selected navigation mode wasn't horizontal.");
-            }
-
-            if (verticalSourceLength > _buttons[0].Length && _navigation != Navigation.Vertical) {
-                throw new Exception("Vertical source length was greater than buttons grid height when selected navigation mode wasn't vertical.");
-            }
-
-            _pageDisplay = _navigation == Navigation.Horizontal
+            pageDisplay = navigation == Navigation.Horizontal
                 ? _horizontalPageDisplay
                 : _verticalPageDisplay;
 
-            if (_pageDisplay != null) {
-                if (PageDirectionContentLength > _buttons.Length) {
-                    _pageDisplay.gameObject.SetActive(true);
+            if (_contentSourceLength > Area) {
+                pageDisplay.gameObject.SetActive(true);
 
-                    _pageDisplay.SetDotsAmount(PageDirectionContentLength / _buttons.Length);
-                }
-                else {
-                    _pageDisplay.gameObject.SetActive(false);
-                }
+                pageDisplay.SetDotsAmount(Mathf.CeilToInt((float)_contentSourceLength / Area));
+            }
+            else {
+                pageDisplay.gameObject.SetActive(false);
             }
         }
 
@@ -93,26 +116,316 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            (int x, int y) offset = _navigation == Navigation.Horizontal
-                ? (page * _buttons.Length, 0)
-                : (0, page * _buttons.Length);
+            var offset = _navigation == Navigation.Horizontal
+                ? page * Area
+                : page * Area;
 
-            for (int x = 0; x < _buttons.Length; x++) {
-                for (int y = 0; y < _buttons[0].Length; y++) {
-                    if (x + offset.x < _contentSourceHorizontalLength && y + offset.y < _contentSourceVerticalLength) {
-                        _buttons[x][y].gameObject.SetActive(true);
-                        _bindItem.Invoke(x + offset.x, y + offset.y, _buttons[x][y]);
-                    }
-                    else {
-                        _buttons[x][y].gameObject.SetActive(false);
-                    }
+            for (int i = 0; i < Area; i++) {
+                var contentId = offset + i;
+                var pair = ContentIdToPageIdButtonIdPair(contentId);
+
+                if (contentId < _contentSourceLength) {
+                    gridButtons[pair.ButtonId.x][pair.ButtonId.y].gameObject.SetActive(true);
+                    _bindItem.Invoke(contentId, gridButtons[pair.ButtonId.x][pair.ButtonId.y]);
+                }
+                else {
+                    gridButtons[pair.ButtonId.x][pair.ButtonId.y].gameObject.SetActive(false);
                 }
             }
         }
 
+        public IEnumerator<Routine> SelectButtonRoutine(
+            HeapContainer<bool> confirmedSelection,
+            HeapContainer<int> selectedContentId,
+            CancellationToken cancellationToken = default,
+            Action<int, int> onButtonSwitch = null,
+            Func<int, bool> blockSelectionCondition = null,
+            bool canBeCancelled = true,
+            bool hideMarkerAfterSelection = true
+        ) {
+            var currentContentId = selectedContentId.Value;
+            var previousContentId = currentContentId;
 
+            var currentPageButtonId = ContentIdToPageIdButtonIdPair(currentContentId);
+            var previousPageButtonId = currentPageButtonId;
 
-        private enum Navigation {
+            BindButtonsContent(currentPageButtonId.PageId);
+
+            _selectionMarker.gameObject.SetActive(true);
+
+            _selectionMarker.anchoredPosition = gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].RectTransform.anchoredPosition + _selectionMarkerOffset;
+            gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = true;
+
+            input.Enable();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                // Cancel
+                if (canBeCancelled && WasCancelButtonPressedThisFrame()) {
+                    confirmedSelection.Value = false;
+
+                    if (pageDisplay != null) {
+                        pageDisplay.SelectDot(0);
+                    }
+
+                    break;
+                }
+
+                // Select
+                if (input.Player.Z.WasPressedThisFrame()) {
+                    if (blockSelectionCondition?.Invoke(currentContentId) ?? false) {
+                        _audioPlayer.PlayOneShot(BlockSound.Name);
+                    }
+                    else {
+                        confirmedSelection.Value = true;
+                        selectedContentId.Value = currentContentId;
+
+                        _audioPlayer.PlayOneShot(SelectSound.Name);
+                        break;
+                    }
+                }
+
+                // Move
+                if (input.Player.MoveRight.WasPressedThisFrame()) {
+                    currentPageButtonId = GetHorizontalMovementId(currentPageButtonId, true);
+                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
+                }
+
+                if (input.Player.MoveLeft.WasPressedThisFrame()) {
+                    currentPageButtonId = GetHorizontalMovementId(currentPageButtonId, false);
+                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
+                }
+
+                if (input.Player.MoveUp.WasPressedThisFrame()) {
+                    currentPageButtonId = GetVerticalMovementId(currentPageButtonId, true);
+                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
+                }
+
+                if (input.Player.MoveDown.WasPressedThisFrame()) {
+                    currentPageButtonId = GetVerticalMovementId(currentPageButtonId, false);
+                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
+                }
+
+                if (currentPageButtonId != previousPageButtonId) {
+                    gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = true;
+                    gridButtons[previousPageButtonId.ButtonId.x][previousPageButtonId.ButtonId.y].Selected = false;
+
+                    if (currentPageButtonId.PageId != previousPageButtonId.PageId) {
+                        if (pageDisplay != null) {
+                            pageDisplay.SelectDot(currentPageButtonId.PageId);
+                        }
+
+                        BindButtonsContent(currentPageButtonId.PageId);
+                    }
+
+                    _audioPlayer.PlayOneShot(MoveSound.Name);
+
+                    onButtonSwitch?.Invoke(previousContentId, currentContentId);
+
+                    _selectionMarker.anchoredPosition = gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].RectTransform.anchoredPosition + _selectionMarkerOffset;
+
+                    previousPageButtonId = currentPageButtonId;
+                }
+
+                previousContentId = currentContentId;
+
+                yield return Routine.NextFrame();
+            }
+
+            gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = false;
+
+            if (hideMarkerAfterSelection) {
+                _selectionMarker.gameObject.SetActive(false);
+            }
+
+            input.Disable();
+        }
+
+        private int PageIdButtonIdPairToContentId(PageIdButtonIdPair pair) {
+            return pair.PageId * Area +pair.ButtonId.x + pair.ButtonId.y * _gridSize.x;
+        }
+
+        private PageIdButtonIdPair ContentIdToPageIdButtonIdPair(int contentId) {
+            return new PageIdButtonIdPair(contentId / Area, new(contentId % _gridSize.x, Mathf.FloorToInt(contentId % Area / _gridSize.x)));
+        }
+
+        private bool WasCancelButtonPressedThisFrame() {
+            if (!input.Player.enabled) {
+                Debug.LogWarning("Called WasCancelButtonPressedThisFrame() but input is disabled.");
+
+                return false;
+            }
+
+            return (_cancelKey.HasFlag(Key.X) && input.Player.X.WasPressedThisFrame()) ||
+                   (_cancelKey.HasFlag(Key.C) && input.Player.C.WasPressedThisFrame());
+        }
+
+        private PageIdButtonIdPair GetHorizontalMovementId(PageIdButtonIdPair currentPageButtonId, bool moveRight) {
+            var direction = moveRight ? Vector2Int.right : Vector2Int.left;
+
+            var targetPageButtonId = MovePageIdButtonIdPair(currentPageButtonId, direction);
+            var targetContentId = PageIdButtonIdPairToContentId(targetPageButtonId);
+
+            if (targetContentId < 0) {
+                return currentPageButtonId;
+            }
+
+            if (targetContentId < _contentSourceLength) {
+                return targetPageButtonId;
+            }
+            else if (_navigation == Navigation.Horizontal) {
+                var options = new List<PageIdButtonIdPair>(_gridSize.y);
+
+                for (int y = 0; y < _gridSize.y; y++) {
+                    var optionPageButtonId = targetPageButtonId;
+                    optionPageButtonId.ButtonId = optionPageButtonId.ButtonId.But(y: y);
+
+                    var optionContentId = PageIdButtonIdPairToContentId(optionPageButtonId);
+
+                    if (optionContentId < _contentSourceLength) {
+                        options.Add(optionPageButtonId);
+                    }
+                }
+
+                if (options.Count > 0) {
+                    var closestOption = options[0];
+                    var shortestVerticalDistance = float.PositiveInfinity;
+
+                    foreach (var option in options) {
+                        var verticalDistance = Mathf.Abs(currentPageButtonId.ButtonId.y - option.ButtonId.y);
+
+                        if (verticalDistance < shortestVerticalDistance) {
+                            closestOption = option;
+                            shortestVerticalDistance = verticalDistance;
+                        }
+                    }
+
+                    return closestOption;
+                }
+            }
+
+            return currentPageButtonId;
+        }
+
+        private PageIdButtonIdPair GetVerticalMovementId(PageIdButtonIdPair currentPageButtonId, bool moveUp) {
+            var direction = moveUp ? Vector2Int.down : Vector2Int.up; // Inversed since greater Y values are lower on the grid
+
+            var targetPageButtonId = MovePageIdButtonIdPair(currentPageButtonId, direction);
+            var targetContentId = PageIdButtonIdPairToContentId(targetPageButtonId);
+
+            if (targetContentId < 0) {
+                return currentPageButtonId;
+            }
+
+            if (targetContentId < _contentSourceLength) {
+                return targetPageButtonId;
+            }
+            else if (_navigation == Navigation.Vertical) {
+                var options = new List<PageIdButtonIdPair>(_gridSize.x);
+
+                for (int x = 0; x < _gridSize.x; x++) {
+                    var optionPageButtonId = targetPageButtonId;
+                    optionPageButtonId.ButtonId = optionPageButtonId.ButtonId.But(x: x);
+
+                    var optionContentId = PageIdButtonIdPairToContentId(optionPageButtonId);
+
+                    if (optionContentId < _contentSourceLength) {
+                        options.Add(optionPageButtonId);
+                    }
+                }
+
+                if (options.Count > 0) {
+                    var closestOption = options[0];
+                    var shortestHorizontalDistance = float.PositiveInfinity;
+
+                    foreach (var option in options) {
+                        var horizontalDistance = Mathf.Abs(currentPageButtonId.ButtonId.x - option.ButtonId.x);
+
+                        if (horizontalDistance < shortestHorizontalDistance) {
+                            closestOption = option;
+                            shortestHorizontalDistance = horizontalDistance;
+                        }
+                    }
+
+                    return closestOption;
+                }
+            }
+
+            return currentPageButtonId;
+        }
+
+        private PageIdButtonIdPair MovePageIdButtonIdPair(PageIdButtonIdPair pageButtonIdPair, Vector2Int direction) {
+            var newPair = pageButtonIdPair;
+            var targetButtonId = pageButtonIdPair.ButtonId + direction;
+
+            if (_navigation == Navigation.Horizontal) {
+                if (targetButtonId.x >= _gridSize.x) {
+                    newPair.PageId++;
+                    newPair.ButtonId = newPair.ButtonId.But(x: 0);
+                }
+                else if (targetButtonId.x < 0) {
+                    newPair.PageId--;
+                    newPair.ButtonId = newPair.ButtonId.But(x: _gridSize.x - 1);
+                }
+                else {
+                    newPair.ButtonId = newPair.ButtonId.But(x: targetButtonId.x);
+                }
+
+                if (targetButtonId.y >= 0 && targetButtonId.y < _gridSize.y) {
+                    newPair.ButtonId = newPair.ButtonId.But(y: targetButtonId.y);
+                }
+            }
+            else {
+                if (targetButtonId.y >= _gridSize.y) {
+                    newPair.PageId++;
+                    newPair.ButtonId = newPair.ButtonId.But(y: 0);
+                }
+                else if (targetButtonId.y < 0) {
+                    newPair.PageId--;
+                    newPair.ButtonId = newPair.ButtonId.But(y: _gridSize.y - 1);
+                }
+                else {
+                    newPair.ButtonId = newPair.ButtonId.But(y: targetButtonId.y);
+                }
+
+                if (targetButtonId.x >= 0 && targetButtonId.x < _gridSize.x) {
+                    newPair.ButtonId = newPair.ButtonId.But(x: targetButtonId.x);
+                }
+            }
+
+            return newPair;
+        }
+
+        private struct PageIdButtonIdPair {
+            public int PageId { get; set; }
+            public Vector2Int ButtonId { get; set; }
+
+            public PageIdButtonIdPair(int pageId, Vector2Int buttonId) {
+                PageId = pageId;
+                ButtonId = buttonId;
+            }
+
+            public static bool operator ==(PageIdButtonIdPair a, PageIdButtonIdPair b) {
+                return a.PageId == b.PageId && a.ButtonId == b.ButtonId;
+            }
+
+            public static bool operator !=(PageIdButtonIdPair a, PageIdButtonIdPair b) {
+                return !(a == b);
+            }
+
+            public override readonly bool Equals(object obj) {
+                return obj is PageIdButtonIdPair unboxed && unboxed == this;
+            }
+
+            public override readonly int GetHashCode() {
+                return HashCode.Combine(PageId.GetHashCode(), ButtonId.GetHashCode());
+            }
+
+            public override readonly string ToString() {
+                return $"PageId: {PageId} | ButtonId: {ButtonId}";
+            }
+        }
+
+        public enum Navigation {
             Horizontal = 0,
             Vertical
         }

@@ -117,7 +117,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeSessionModel(SaveFile save) {
-            _sessionModel.Reset();
+         //   _sessionModel.Reset();
 
             _sessionModel.PreSessionPlaytimeMinutes = save.PlaytimeMinutes;
             _sessionModel.PreSessionPlaytimeSeconds = save.PlaytimeSeconds;

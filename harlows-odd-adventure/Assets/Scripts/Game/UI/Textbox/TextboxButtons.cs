@@ -74,7 +74,7 @@ namespace Violoncello.Bluename {
         
             if (pages.Length > 1) {
                 pageDisplay.gameObject.SetActive(true);
-                pageDisplay.SetDotsAmount(pages.Length - 1);
+                pageDisplay.SetDotsAmount(pages.Length);
 
                 pageDisplay.SelectDot(0);
             }
@@ -281,7 +281,7 @@ namespace Violoncello.Bluename {
             else if (pages[targetPageId][targetButtonId.x, targetButtonId.y] == null) { // Disabled button
                 var options = new List<int>(2);
 
-                for (int y = Height - 1; y > 0; y--) {
+                for (int y = 0; y < Height; y++) {
                     if (pages[targetPageId][targetButtonId.x, y] != null) {
                         options.Add(y);
                     }
@@ -324,6 +324,7 @@ namespace Violoncello.Bluename {
                         options.Add(y);
                     }
                 }
+
                 if (options.Count > 0) {
                     var shortestDistance = float.PositiveInfinity;
                     var closestOption = 0;

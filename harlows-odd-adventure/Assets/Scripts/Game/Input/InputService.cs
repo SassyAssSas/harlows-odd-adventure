@@ -30,6 +30,15 @@ namespace Violoncello.Bluename
             ""id"": ""3505a9a5-9e9d-48b2-88fb-6b2530d44652"",
             ""actions"": [
                 {
+                    ""name"": ""Move"",
+                    ""type"": ""Value"",
+                    ""id"": ""cb1cc970-ad87-4274-a6e0-295a25896baf"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
                     ""name"": ""MoveUp"",
                     ""type"": ""Button"",
                     ""id"": ""4a86c77a-5522-44ff-8298-b435fc69cf48"",
@@ -214,6 +223,61 @@ namespace Violoncello.Bluename
                     ""action"": ""C"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""2D Vector"",
+                    ""id"": ""27a44e6a-6f36-4f93-abce-645591da31cc"",
+                    ""path"": ""2DVector"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""up"",
+                    ""id"": ""c65fca20-55dc-41a9-a8d4-308512f236af"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""down"",
+                    ""id"": ""6aab9864-ecd2-4b2c-8424-1e37eaf413b3"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""left"",
+                    ""id"": ""8277fead-010d-4819-837f-dbf673e9ce76"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""right"",
+                    ""id"": ""d6f52b07-a437-486f-9606-072641979871"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         },
@@ -799,6 +863,7 @@ namespace Violoncello.Bluename
 }");
             // Player
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
+            m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
             m_Player_MoveUp = m_Player.FindAction("MoveUp", throwIfNotFound: true);
             m_Player_MoveDown = m_Player.FindAction("MoveDown", throwIfNotFound: true);
             m_Player_MoveRight = m_Player.FindAction("MoveRight", throwIfNotFound: true);
@@ -885,6 +950,7 @@ namespace Violoncello.Bluename
         // Player
         private readonly InputActionMap m_Player;
         private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
+        private readonly InputAction m_Player_Move;
         private readonly InputAction m_Player_MoveUp;
         private readonly InputAction m_Player_MoveDown;
         private readonly InputAction m_Player_MoveRight;
@@ -896,6 +962,7 @@ namespace Violoncello.Bluename
         {
             private @InputService m_Wrapper;
             public PlayerActions(@InputService wrapper) { m_Wrapper = wrapper; }
+            public InputAction @Move => m_Wrapper.m_Player_Move;
             public InputAction @MoveUp => m_Wrapper.m_Player_MoveUp;
             public InputAction @MoveDown => m_Wrapper.m_Player_MoveDown;
             public InputAction @MoveRight => m_Wrapper.m_Player_MoveRight;
@@ -912,6 +979,9 @@ namespace Violoncello.Bluename
             {
                 if (instance == null || m_Wrapper.m_PlayerActionsCallbackInterfaces.Contains(instance)) return;
                 m_Wrapper.m_PlayerActionsCallbackInterfaces.Add(instance);
+                @Move.started += instance.OnMove;
+                @Move.performed += instance.OnMove;
+                @Move.canceled += instance.OnMove;
                 @MoveUp.started += instance.OnMoveUp;
                 @MoveUp.performed += instance.OnMoveUp;
                 @MoveUp.canceled += instance.OnMoveUp;
@@ -937,6 +1007,9 @@ namespace Violoncello.Bluename
 
             private void UnregisterCallbacks(IPlayerActions instance)
             {
+                @Move.started -= instance.OnMove;
+                @Move.performed -= instance.OnMove;
+                @Move.canceled -= instance.OnMove;
                 @MoveUp.started -= instance.OnMoveUp;
                 @MoveUp.performed -= instance.OnMoveUp;
                 @MoveUp.canceled -= instance.OnMoveUp;
@@ -1140,6 +1213,7 @@ namespace Violoncello.Bluename
         }
         public interface IPlayerActions
         {
+            void OnMove(InputAction.CallbackContext context);
             void OnMoveUp(InputAction.CallbackContext context);
             void OnMoveDown(InputAction.CallbackContext context);
             void OnMoveRight(InputAction.CallbackContext context);
