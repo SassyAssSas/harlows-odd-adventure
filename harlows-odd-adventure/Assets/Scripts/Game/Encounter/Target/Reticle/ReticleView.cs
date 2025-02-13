@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename.Encounters {
     [RequireComponent(typeof(Image), typeof(CanvasGroup))]
@@ -94,6 +95,10 @@ namespace Violoncello.Bluename.Encounters {
                 ReticleSize.Third => _thirdSizePosition,
                 _ => throw new System.NotImplementedException()
             };
+        }
+
+        public class Pool : MonoMemoryPool<ReticleView> { 
+            
         }
     }
 }

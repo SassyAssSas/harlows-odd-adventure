@@ -35,8 +35,6 @@ namespace Violoncello.Bluename.Encounters {
 
         private InputService input;
 
-        private ReticleView[] reticles;
-
         private Queue<ReticleView> hitsQueue;
 
         private float backgroundDefaultWidth;
@@ -47,12 +45,6 @@ namespace Violoncello.Bluename.Encounters {
             backgroundDefaultWidth = _background.sizeDelta.x;
 
             hitsQueue = new();
-
-            reticles = new ReticleView[] {
-                _topReticle,
-                _middleReticle,
-                _bottomReticle
-            };
         }
 
         private void OnEnable() {

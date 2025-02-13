@@ -282,6 +282,8 @@ namespace Violoncello.Bluename.Encounters {
             var selectedCharacterActions = new CharacterAction[_sessionModel.PartyMembers.Count];
 
             while (!cancellationToken.IsCancellationRequested && charactersSelectedAction < _sessionModel.PartyMembers.Count) {
+                selectedCharacterActions[charactersSelectedAction] = null;
+
                 _infoDisplay.SetSelectedCharacter(charactersSelectedAction);
 
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -301,28 +303,39 @@ namespace Violoncello.Bluename.Encounters {
 
                 var speficicActionSelectedId = new HeapContainer<int>();
                 var specificActionConfirmedSelection = new HeapContainer<bool>();
-
-                var itemsActions = selectedCharacterActions.Where(a => a != null && a.MainId == 2)
+                
+                switch (actionButtonSelectedId.Value) {
+                    case 0:
+                        yield return Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
+                        break;
+                    case 1:
+                        yield return Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
+                        break;
+                    case 2:
+                        var itemsActions = selectedCharacterActions.Where(a => a != null && a.MainId == 2)
                                                            .Select(a => a.SpecificId)
                                                            .ToList();
 
-                yield return actionButtonSelectedId.Value switch {
-                    0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                    1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                    2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, itemsActions, cancellationToken)),
-                    3 => Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                    4 => Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                    _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
-                };
+                        yield return Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, itemsActions, cancellationToken));
+                        break;
+                    case 3:
+                        yield return Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
+                        break;
+                    case 4:
+                        yield return Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
+
+                        if (specificActionConfirmedSelection) {
+                            didFlee.Value = true;
+                            yield break;
+                        }
+
+                        break;
+                    default:
+                        throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}");
+                }
 
                 if (!specificActionConfirmedSelection) {
                     continue;
-                }
-
-                if (actionButtonSelectedId.Value == 4) {
-                    didFlee.Value = true;
-
-                    yield break;
                 }
 
                 selectedCharacterActions[charactersSelectedAction] = new(_sessionModel.PartyMembers[charactersSelectedAction], actionButtonSelectedId.Value, speficicActionSelectedId.Value);
@@ -480,6 +493,15 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> PerformItemActionRoutine(CharacterAction[] actions, CancellationToken cancellationToken) {
+            foreach (var action in actions) {
+                var itemId = action.SpecificId;
+                var item = _sessionModel.FoodItems[itemId].Item;
+
+                
+
+                _sessionModel.FoodItems.RemoveAt(itemId, 1);
+            }
+
             yield return Routine.NextFrame();
         }
 
@@ -530,6 +552,8 @@ namespace Violoncello.Bluename.Encounters {
                 
                 _bottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
             });
+
+            onSelectionSwitch.Invoke(0, 0);
 
             _textbox.GridButtons.SetButtonsContent(items.Count, GridButtonSelector.Navigation.Horizontal, (id, button) => {
                 var itemName = items[id].Item.ShortestName;
