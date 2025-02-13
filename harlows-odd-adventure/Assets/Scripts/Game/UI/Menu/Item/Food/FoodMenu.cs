@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
         private Textbox _textbox;
 
         [Inject]
-        private SessionModel _playerData;
+        private SessionModel _sessionModel;
 
         [SerializeField]
         private MiniatureStatsDisplay _miniatureStatsDisplay;
@@ -72,8 +72,8 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 UpdateFoodItemsButtonsContent();
 
-                if (itemSelectedButtonId.Value >= _playerData.FoodItems.Count) {
-                    itemSelectedButtonId.Value = _playerData.FoodItems.Count - 1;
+                if (itemSelectedButtonId.Value >= _sessionModel.FoodItems.Count) {
+                    itemSelectedButtonId.Value = _sessionModel.FoodItems.Count - 1;
                 }
                 yield return Routine.WaitForSubroutine(_itemButtonSelector.SelectButtonRoutine(itemConfirmedSelection, itemSelectedButtonId, cancellationToken));
 
@@ -92,16 +92,20 @@ namespace Violoncello.Bluename {
 
                 switch (actionSelectedButtonId.Value) {
                     case 0:
-                        yield return Routine.WaitForSubroutine(FeedCharacterRoutine(_playerData.FoodItems[itemSelectedButtonId.Value], cancellationToken));
+                        yield return Routine.WaitForSubroutine(FeedCharacterRoutine(itemSelectedButtonId.Value, cancellationToken));
                         break;
                     case 1:
-                        yield return Routine.WaitForSubroutine(DisplayInfoRoutine(_playerData.FoodItems[itemSelectedButtonId.Value].Item, cancellationToken));
+                        yield return Routine.WaitForSubroutine(DisplayInfoRoutine(_sessionModel.FoodItems[itemSelectedButtonId.Value].Item, cancellationToken));
                         break;
                     case 2:
-                        DropItem(_playerData.FoodItems[itemSelectedButtonId.Value]);
+                        _sessionModel.FoodItems.RemoveAt(itemSelectedButtonId.Value, 1);
                         break;
                     default:
                         throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}");
+                }
+
+                if (_sessionModel.FoodItems.Count == 0) {
+                    break;
                 }
             }
 
@@ -109,15 +113,8 @@ namespace Violoncello.Bluename {
             _actionSelector.gameObject.SetActive(false);
         }
 
-        private void DropItem(SessionModel.ItemAmountPair<FoodItem> itemAmountPair) {
-            itemAmountPair.Amount--;
 
-            if (itemAmountPair.Amount < 1) {
-                _playerData.RemoveFoodItem(itemAmountPair.Item);
-            }
-        }
-
-        private IEnumerator<Routine> FeedCharacterRoutine(SessionModel.ItemAmountPair<FoodItem> itemAmountPair, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> FeedCharacterRoutine(int itemId, CancellationToken cancellationToken) {
             _actionSelector.gameObject.SetActive(false);    
             _itemButtonSelector.gameObject.SetActive(false);
             _feedCharacterSelector.gameObject.SetActive(true);
@@ -125,7 +122,8 @@ namespace Violoncello.Bluename {
             var characterConfirmedSelection = new HeapContainer<bool>();
             var characterSelectedButtonId = new HeapContainer<int>();
 
-            var characterBlockSelectionCondition = new Func<int, bool>((id) => itemAmountPair.Amount < 1); 
+            var pair = _sessionModel.FoodItems[itemId];
+            var characterBlockSelectionCondition = new Func<int, bool>((id) => pair.Amount < 1); 
 
             while (!cancellationToken.IsCancellationRequested) {
                 UpdateFeedCharactersButtonsContent();
@@ -136,18 +134,16 @@ namespace Violoncello.Bluename {
                     break;
                 }
 
-                _playerData.PartyMembers[characterSelectedButtonId.Value].Health += itemAmountPair.Item.RestoreHealth;
-                _playerData.PartyMembers[characterSelectedButtonId.Value].Mana += itemAmountPair.Item.RestoreMana;
+                var characterModel = _sessionModel.PartyMembers[characterSelectedButtonId.Value];
+
+                characterModel.Health = Mathf.Min(characterModel.Health + pair.Item.RestoreHealth, characterModel.MaxHealth);
+                characterModel.Mana = Mathf.Min(characterModel.Mana + pair.Item.RestoreMana, 100);
+
+                _sessionModel.FoodItems.RemoveAt(itemId, 1);
 
                 if (characterSelectedButtonId.Value == 0) {
-                    _miniatureStatsDisplay.Health = _playerData.PartyMembers[0].Health;
+                    _miniatureStatsDisplay.Health = _sessionModel.PartyMembers[0].Health;
                 }
-                
-                itemAmountPair.Amount--;
-            }
-
-            if (itemAmountPair.Amount < 1) {
-                _playerData.RemoveFoodItem(itemAmountPair.Item);
             }
 
             _actionSelector.gameObject.SetActive(true);
@@ -161,7 +157,7 @@ namespace Violoncello.Bluename {
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, cancellationToken, true, false));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, cancellationToken, true));
 
             _textbox.Hide();
 
@@ -171,11 +167,11 @@ namespace Violoncello.Bluename {
 
         private void UpdateFoodItemsButtonsContent() {
             _itemButtonSelector.SetButtonsContent(
-                sourceLength: _playerData.FoodItems.Count,
+                sourceLength: _sessionModel.FoodItems.Count,
                 bindItem: (id, button) => {
-                    var name = _playerData.FoodItems[id].Item.ShortName;
-                    var amount = _playerData.FoodItems[id].Amount > 1
-                        ? $"(x{_playerData.FoodItems[id].Amount})"
+                    var name = _sessionModel.FoodItems[id].Item.ShortName;
+                    var amount = _sessionModel.FoodItems[id].Amount > 1
+                        ? $"(x{_sessionModel.FoodItems[id].Amount})"
                         : string.Empty;
 
                     ((TextButton)button).Text = $"{name} {amount}";
@@ -185,8 +181,8 @@ namespace Violoncello.Bluename {
 
         private void UpdateFeedCharactersButtonsContent() {
             _feedCharacterSelector.SetButtonsContent(
-                sourceLength: _playerData.PartyMembers.Count,
-                bindItem: (id, button) => ((CharacterFeedButton)button).Initialize(_playerData.PartyMembers[id])
+                sourceLength: _sessionModel.PartyMembers.Count,
+                bindItem: (id, button) => ((CharacterFeedButton)button).Initialize(_sessionModel.PartyMembers[id])
             );
         }
     }

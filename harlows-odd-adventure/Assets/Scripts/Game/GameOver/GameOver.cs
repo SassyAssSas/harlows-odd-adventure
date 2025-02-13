@@ -59,7 +59,7 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(1f));
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(0.75f);
 
             yield return Routine.WaitForSubroutine(_textTyper.TypeTextWithSoundRoutine("You fucked up.", 25, _jevilTextSfx.Name, SoundMode.Repeat, false, cancellationToken));
 

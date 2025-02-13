@@ -187,22 +187,18 @@ namespace Violoncello.Bluename {
                 // Move
                 if (input.Player.MoveRight.WasPressedThisFrame()) {
                     currentPageButtonId = GetHorizontalMovementId(currentPageButtonId, true);
-                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
                 }
 
                 if (input.Player.MoveLeft.WasPressedThisFrame()) {
                     currentPageButtonId = GetHorizontalMovementId(currentPageButtonId, false);
-                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
                 }
 
                 if (input.Player.MoveUp.WasPressedThisFrame()) {
                     currentPageButtonId = GetVerticalMovementId(currentPageButtonId, true);
-                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
                 }
 
                 if (input.Player.MoveDown.WasPressedThisFrame()) {
                     currentPageButtonId = GetVerticalMovementId(currentPageButtonId, false);
-                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
                 }
 
                 if (currentPageButtonId != previousPageButtonId) {
@@ -218,6 +214,8 @@ namespace Violoncello.Bluename {
                     }
 
                     _audioPlayer.PlayOneShot(MoveSound.Name);
+
+                    currentContentId = PageIdButtonIdPairToContentId(currentPageButtonId);
 
                     onButtonSwitch?.Invoke(previousContentId, currentContentId);
 

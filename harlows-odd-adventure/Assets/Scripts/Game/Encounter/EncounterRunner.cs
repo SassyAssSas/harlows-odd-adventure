@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -44,6 +45,9 @@ namespace Violoncello.Bluename.Encounters {
 
         [SerializeField]
         private EncounterInfoDisplay _infoDisplay;
+
+        [SerializeField]
+        private TextMeshProUGUI _bottomDescription;
 
         [Header("Sounds")]
         [SerializeField]
@@ -298,10 +302,14 @@ namespace Violoncello.Bluename.Encounters {
                 var speficicActionSelectedId = new HeapContainer<int>();
                 var specificActionConfirmedSelection = new HeapContainer<bool>();
 
+                var itemsActions = selectedCharacterActions.Where(a => a != null && a.MainId == 2)
+                                                           .Select(a => a.SpecificId)
+                                                           .ToList();
+
                 yield return actionButtonSelectedId.Value switch {
                     0 => Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
                     1 => Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
-                    2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
+                    2 => Routine.WaitForSubroutine(SelectItemActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, itemsActions, cancellationToken)),
                     3 => Routine.WaitForSubroutine(SelectDefendActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
                     4 => Routine.WaitForSubroutine(SelectFleeActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken)),
                     _ => throw new NotImplementedException($"Unhandled action button id: {actionButtonSelectedId.Value}")
@@ -502,37 +510,55 @@ namespace Violoncello.Bluename.Encounters {
             yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, true, page));
         }
 
-        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            var items = _sessionModel.FoodItems.Select(p => new SessionModel.ItemAmountPair<FoodItem>(p)).ToArray();
+        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, List<int> takenItems, CancellationToken cancellationToken) {
+            var items = _sessionModel.FoodItems.Clone();
 
-            _textbox.GridButtons.SetButtonsContent(items.Length, GridButtonSelector.Navigation.Horizontal, (id, button) => {
+            foreach (var actionId in takenItems) {
+                items.RemoveAt(actionId, 1);
+            }
+
+            var onSelectionSwitch = new Action<int, int>((previousId, currentId) => {
+                var textItems = new List<string>(2);
+
+                if (items[currentId].Item.RestoreHealth != 0) {
+                    textItems.Add($"{items[currentId].Item.RestoreHealth} HP");
+                }
+
+                if (items[currentId].Item.RestoreMana != 0) {
+                    textItems.Add($"{items[currentId].Item.RestoreMana} MANA");
+                }
+                
+                _bottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
+            });
+
+            _textbox.GridButtons.SetButtonsContent(items.Count, GridButtonSelector.Navigation.Horizontal, (id, button) => {
                 var itemName = items[id].Item.ShortestName;
                 var itemAmount = items[id].Amount > 1 ? $"(x{items[id].Amount})" : string.Empty;
 
                 ((TextButton)button).Text = string.Join(' ', itemName, itemAmount);
             });
 
-            yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken));
+            _bottomDescription.gameObject.SetActive(true);
+
+            yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken, onSelectionSwitch));
+
+            _bottomDescription.gameObject.SetActive(false);
         }
 
         private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            var selectedId = new HeapContainer<Vector2Int>();
+            _textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, GridButtonSelector.Navigation.Vertical, (id, button) => {
+                ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
+            });
 
-            var page = new TextboxPage();
-
-            for (int i = 0; i < _sessionModel.PartyMembers.Count; i++) {
-                page[0, i] = _sessionModel.PartyMembers[i].Name;
-            }
-
-            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, true, page));
+            yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken));
         }
 
         private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            var selectedId = new HeapContainer<Vector2Int>();
+            _textbox.GridButtons.SetButtonsContent(1, GridButtonSelector.Navigation.Horizontal, (id, button) => {
+                ((TextButton)button).Text = "Flee";
+            });
 
-            var page = new TextboxPage(tl: "Flee");
-
-            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, true, page));
+            yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken));
         }
 
         private void SpawnEnemies(Encounter encounter) {

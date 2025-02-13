@@ -92,7 +92,7 @@ namespace Violoncello.Bluename {
 
             InitializePieceSelectionMenu(data);
 
-            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.Equipment.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Character)));
+            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Character)));
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition));
@@ -105,7 +105,7 @@ namespace Violoncello.Bluename {
                 _itemSelector.gameObject.SetActive(true);
 
                 var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _playerData.Equipment.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Character)).ToArray();
+                var filteredEquipment = _playerData.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Character)).ToArray();
 
 
                 _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
@@ -133,11 +133,11 @@ namespace Violoncello.Bluename {
                     filteredEquipment[itemSelectedContentId.Value].Amount--;
                 }
                 else {
-                    _playerData.RemoveEquipmentItem(filteredEquipment[itemSelectedContentId.Value].Item);
+                    _playerData.EquipmentItems.Remove(filteredEquipment[itemSelectedContentId.Value].Item, 1);
                 }
 
                 if (data.Equipment[pieceSelectedContentId.Value] != null) {
-                    _playerData.AddEquipmentItem(data.Equipment[pieceSelectedContentId.Value]);
+                    _playerData.EquipmentItems.Add(data.Equipment[pieceSelectedContentId.Value], 1);
                 }
 
                 data.ReplaceEquipmentInSlot(selectedSlot, filteredEquipment[itemSelectedContentId.Value].Item);

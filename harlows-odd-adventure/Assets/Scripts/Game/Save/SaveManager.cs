@@ -132,7 +132,7 @@ namespace Violoncello.Bluename.Saves {
                 var character = _gameData.Characters[save.PartyMembers[i].CharacterId];
                 var partyMember = save.PartyMembers[i];
 
-                _sessionModel.AddPartyMember(new(character) {
+                _sessionModel.PartyMembers.Add(new(character) {
                     Health = partyMember.Health,
                     Mana = partyMember.Mana,
                     Experience = partyMember.Experience,

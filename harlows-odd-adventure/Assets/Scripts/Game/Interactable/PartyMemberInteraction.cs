@@ -45,7 +45,7 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
 
-            _sessionModel.AddPartyMember(new(_character) { Health = 20, Mana = 100 });
+            _sessionModel.PartyMembers.Add(new(_character) { Health = 20, Mana = 100 });
             _partyManager.AddFollower(_character);
 
             yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);

@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
-using System.Linq;
 
 namespace Violoncello.Bluename {
     public class SessionModel : MonoBehaviour {
@@ -19,101 +18,40 @@ namespace Violoncello.Bluename {
             set => _currentRoom = value;
         }
 
-        [SerializeField] 
-        private List<ItemAmountPair<FoodItem>> foodItems = new();
-        public IReadOnlyList<ItemAmountPair<FoodItem>> FoodItems => foodItems;
+        [field: SerializeField] 
+        public ItemList<FoodItem> FoodItems { get; private set; }
 
-        [SerializeField]
-        private List<ItemAmountPair<Equipment>> equipment = new();
-        public IReadOnlyList<ItemAmountPair<Equipment>> Equipment => equipment;
+        [field: SerializeField]
+        public ItemList<Equipment> EquipmentItems { get; private set; }
 
-        [SerializeField]
-        private List<ItemAmountPair<KeyItem>> keyItems = new();
-        public IReadOnlyList<ItemAmountPair<KeyItem>> KeyItems => keyItems;
+        [field: SerializeField]
+        public ItemList<KeyItem> KeyItems { get; private set; }
 
-        [SerializeField]
-        private List<CharacterModel> partyMembers = new();
-        public IReadOnlyList<CharacterModel> PartyMembers => partyMembers;
+        [field: SerializeField]
+        public List<CharacterModel> PartyMembers { get; private set; }
 
         public DateTime SessionStartDateTime { get; set; }
 
         public int PreSessionPlaytimeMinutes { get; set; }
         public int PreSessionPlaytimeSeconds { get; set; }
 
+        private void Awake() {
+            FoodItems ??= new();
+            EquipmentItems ??= new();
+            KeyItems ??= new();
+            PartyMembers ??= new();
+        }
+
         public void Reset() {
             Gold = 0;
             CurrentRoom = null;
-            foodItems.Clear();
-            equipment.Clear();
-            keyItems.Clear();
-            partyMembers.Clear();
+            FoodItems.Clear();
+            EquipmentItems.Clear();
+            KeyItems.Clear();
+            PartyMembers.Clear();
             SessionStartDateTime = default;
             PreSessionPlaytimeMinutes = 0;
             PreSessionPlaytimeSeconds = 0;
-        }
-
-        public void AddPartyMember(CharacterModel characterModel) {
-            partyMembers.Add(characterModel);
-        }
-
-        public void AddFoodItem(FoodItem item) {
-            var pair = foodItems.FirstOrDefault(p => p.Item.Id == item.Id);
-
-            if (pair != null) {
-                pair.Amount++;
-            }
-            else {
-                foodItems.Add(new(item, 1));
-            }
-        }
-
-        public void RemoveFoodItem(FoodItem item) {
-            foodItems.RemoveAll(p => p.Item == item);
-        }
-
-        public void AddEquipmentItem(Equipment item) {
-            var pair = equipment.FirstOrDefault(p => p.Item.Id == item.Id);
-
-            if (pair != null) {
-                pair.Amount++;
-            }
-            else {
-                equipment.Add(new(item, 1));
-            }
-        }
-
-        public void RemoveEquipmentItem(Equipment item) {
-            equipment.RemoveAll(p => p.Item == item);
-        }
-
-        public void AddKeyItem(KeyItem item) {
-            var pair = keyItems.FirstOrDefault(p => p.Item.Id == item.Id);
-
-            if (pair != null) {
-                pair.Amount++;
-            }
-            else {
-                keyItems.Add(new(item, 1));
-            }
-        }
-
-        [Serializable]
-        public class ItemAmountPair<T> where T : Item {
-            [field: SerializeField]
-            public T Item { get; set; }
-
-            [field: SerializeField, Min(1)]
-            public int Amount { get; set; }
-
-            public ItemAmountPair(T item, int amount) {
-                Item = item;
-                Amount = amount;
-            }
-
-            public ItemAmountPair(ItemAmountPair<T> obj) {
-                Item = obj.Item;
-                Amount = obj.Amount;
-            }
         }
     }
 }
