@@ -1,9 +1,6 @@
-using System.Collections.Generic;
-using Violoncello.Bluename.Encounters;
-
-namespace Violoncello.Bluename {
+namespace Violoncello.Bluename.Encounters {
     public class EncounterModel {
-        public Dictionary<int, EnemyModel> Enemies { get; set; }
+        public DoubleIdCollection<EnemyModel> Enemies { get; set; }
 
         public EncounterModel() {
             Enemies = new();

@@ -8,12 +8,16 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private EncounterPresenter _presenter;
 
+        [SerializeField]
+        private EncounterView _view;
+
         public override void InstallBindings() {
             Container.BindInterfacesAndSelfTo<EncounterPresenter>()
                      .FromInstance(_presenter)
                      .AsSingle();
 
             Container.BindInterfacesAndSelfTo<EncounterView>()
+                     .FromInstance(_view)
                      .AsSingle();
 
             Container.BindInterfacesAndSelfTo<EncounterModel>()

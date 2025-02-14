@@ -17,13 +17,13 @@ namespace Violoncello.Bluename {
         [field: SerializeField]
         public string ShortDescription { get; private set; }
 
-        protected EncounterTextbox EncounterTextbox { get; private set; }
-        protected EnemyModel[] Enemies { get; private set; }
+        protected EncounterView EncounterView { get; private set; }
+        protected EncounterModel EncounterModel { get; private set; }
         protected CharacterModel[] PartyMembers { get; private set; }
 
-        public void Initialize(EncounterTextbox textbox, EnemyModel[] enemies, CharacterModel[] partyMembers) {
-            EncounterTextbox = textbox;
-            Enemies = enemies;
+        public void Initialize(EncounterView encounterView, EncounterModel encounterModel, CharacterModel[] partyMembers) {
+            EncounterView = encounterView;
+            EncounterModel = encounterModel;
             PartyMembers = partyMembers;
         }
 

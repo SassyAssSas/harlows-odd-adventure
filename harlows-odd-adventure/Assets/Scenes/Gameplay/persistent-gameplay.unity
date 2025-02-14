@@ -30247,6 +30247,7 @@ GameObject:
   - component: {fileID: 1088854917}
   - component: {fileID: 1088854918}
   - component: {fileID: 1088854916}
+  - component: {fileID: 1088854919}
   m_Layer: 0
   m_Name: Encounter
   m_TagString: Untagged
@@ -30266,16 +30267,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2990ff086459be443bffb25a664d6524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _textbox: {fileID: 965485432}
   _camera: {fileID: 1777866072}
-  _cover: {fileID: 573689003}
-  _background: {fileID: 823957074}
   _dodgebox: {fileID: 406355064}
   _soul: {fileID: 889135552}
-  _soulExplosionView: {fileID: 265285724}
   _gameOver: {fileID: 495738464}
   _actionButtonSelector: {fileID: 2036830455}
-  _infoDisplay: {fileID: 1212209552}
   _textSfx: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
   _enemyDamageSfx: {fileID: 11400000, guid: 5864b91ac6c40c149b5205a532029487, type: 2}
   _enemyHitSfx: {fileID: 11400000, guid: edf3c82ff44b5024885bbc654b63c01f, type: 2}
@@ -30333,6 +30329,23 @@ MonoBehaviour:
   _cover: {fileID: 694301869}
   _mainCamera: {fileID: 1191524821}
   _encounterRunner: {fileID: 1088854916}
+--- !u!114 &1088854919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088854915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6882b81c312bfa0488565f18f123e187, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Cover>k__BackingField: {fileID: 573689003}
+  <Background>k__BackingField: {fileID: 823957074}
+  <Textbox>k__BackingField: {fileID: 965485432}
+  <Stats>k__BackingField: {fileID: 1212209552}
+  <SoulExplosion>k__BackingField: {fileID: 265285724}
 --- !u!1 &1090298514
 GameObject:
   m_ObjectHideFlags: 0
@@ -33742,6 +33755,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _presenter: {fileID: 1088854916}
+  _view: {fileID: 1088854919}
 --- !u!114 &1237391777
 MonoBehaviour:
   m_ObjectHideFlags: 0

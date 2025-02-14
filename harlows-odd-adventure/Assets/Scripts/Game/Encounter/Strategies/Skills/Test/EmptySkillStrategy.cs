@@ -9,7 +9,7 @@ namespace Violoncello.Bluename {
         private int selectedEnemyIndex;
 
         public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection) {
-            EncounterTextbox.EnemyButtonSelector.SetButtonsContent(Enemies.Length, (id, button) => ((EncounterEnemyButton)button).Text = Enemies[id].Name);
+           // EncounterView.Textbox.EnemyButtonSelector.SetButtonsContent(EncounterModel.Enemies.Count, (id, button) => ((EncounterEnemyButton)button).Text = Enemies[id].Name);
 
             yield break;
 

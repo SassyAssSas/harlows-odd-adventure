@@ -1,28 +1,42 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
-    public class EncounterView {
-        private Dictionary<int, EnemyView> spawnedEnemyViews;
-        public IReadOnlyDictionary<int, EnemyView> EnemyViews => spawnedEnemyViews;
+namespace Violoncello.Bluename.Encounters {
+    public class EncounterView : MonoBehaviour {
+        [field: SerializeField]
+        public Cover Cover { get; private set; }
 
-        private Dictionary<int, SlashView> spawnedSlashViews;
-        public IReadOnlyDictionary<int, SlashView> SlashViews => spawnedSlashViews;
+        [field: SerializeField]
+        public Image Background { get; private set; }
 
-        private Dictionary<int, DamageView> spawnedDamageViews;
-        public IReadOnlyDictionary<int, DamageView> DamageViews => spawnedDamageViews;
+        [field: SerializeField]
+        public EncounterTextbox Textbox { get; private set; }
 
-        private EncounterTextbox _textbox;
+        [field: SerializeField]
+        public EncounterInfoDisplay Stats { get; private set; }
+
+        [field: SerializeField]
+        public SoulExplosionView SoulExplosion { get; private set; }
+
+        private DoubleIdCollection<EnemyView> spawnedEnemyViews;
+        public IReadOnlyDoubleIdCollection<EnemyView> EnemyViews => spawnedEnemyViews;
+
+        private DoubleIdCollection<SlashView> spawnedSlashViews;
+        public IReadOnlyDoubleIdCollection<SlashView> SlashViews => spawnedSlashViews;
+
+        private DoubleIdCollection<DamageView> spawnedDamageViews;
+        public IReadOnlyDoubleIdCollection<DamageView> DamageViews => spawnedDamageViews;
+
         private EnemyView.Pool _enemyViewPool;
         private SlashView.Pool _slashViewPool;
         private DamageView.Pool _damageViewPool;
-
+        
         [Inject]
-        public EncounterView(EncounterTextbox textbox, EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
-            _textbox = textbox;
+        public void Construct(EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
             _damageViewPool = damageViewPool;
@@ -32,52 +46,62 @@ namespace Violoncello.Bluename {
             spawnedDamageViews = new();
         }
 
-        public void SpawnEnemy(int id, Vector2 position, Sprite sprite) {
+        public EnemyView SpawnEnemy(int fixedId, Vector2 position, Sprite sprite) {
             var view = _enemyViewPool.Spawn(position, sprite);
 
-            spawnedEnemyViews.Add(id, view);
+            spawnedEnemyViews.Add(fixedId, view);
+
+            return view;
         }
 
-        public void DespawnEnemy(int id) {
-            _enemyViewPool.Despawn(spawnedEnemyViews[id]);
-            spawnedEnemyViews.Remove(id);
+        public void DespawnEnemy(int fixedId) {
+            _enemyViewPool.Despawn(spawnedEnemyViews.GetAtFixedId(fixedId));
+            spawnedEnemyViews.RemoveAtFixedId(fixedId);
         }
 
         public void DespawnAllEnemies() {
-            foreach (var pair in spawnedEnemyViews) {
-                _enemyViewPool.Despawn(pair.Value);
+            foreach (var view in spawnedEnemyViews) {
+                _enemyViewPool.Despawn(view.Item);
             }
 
             spawnedEnemyViews.Clear();
         }
 
-        public IEnumerator<Routine> DespawnEnemyAnimatedRoutine(int id) {
-            yield return Routine.WaitForSubroutine(spawnedEnemyViews[id].DisappearRoutine());
+        public IEnumerator<Routine> DespawnEnemyAnimatedRoutine(int fixedId) {
+            yield return Routine.WaitForSubroutine(spawnedEnemyViews.GetAtFixedId(fixedId).DisappearRoutine());
 
-            DespawnEnemy(id);
+            DespawnEnemy(fixedId);
         }
 
-        public void SpawnSlash(int id, Vector2 position, Color color) {
+        public void SpawnSlash(int fixedId, Vector2 position, Color color) {
             var view = _slashViewPool.Spawn(position, color);
 
-            spawnedSlashViews.Add(id, view);
+            spawnedSlashViews.Add(fixedId, view);
         }
 
-        public void SpawnSlashOnEnemyId(int id, int enemyId, Color color) {
-            var view = _slashViewPool.Spawn(spawnedEnemyViews[enemyId].RectTransform.anchoredPosition, color);
+        public void SpawnSlashOnEnemyId(int fixedId, int enemyFixedId, Color color) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
+            var slashView = _slashViewPool.Spawn(enemyView.RectTransform.anchoredPosition, color);
 
-            spawnedSlashViews.Add(id, view);
+            spawnedSlashViews.Add(fixedId, slashView);
         }
 
-        public void DespawnSlash(int id) {
-            _slashViewPool.Despawn(spawnedSlashViews[id]);
-            spawnedSlashViews.Remove(id);
+        public void SpawnSlashOnEnemyOrderId(int fixedId, int enemyOrderId, Color color) {
+            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+            var slashView = _slashViewPool.Spawn(enemyView.RectTransform.anchoredPosition, color);
+
+            spawnedSlashViews.Add(fixedId, slashView);
         }
 
-        public IEnumerator<Routine> SlashAnimateAndDespawnRoutine(int id) {
-            yield return Routine.WaitForSubroutine(spawnedSlashViews[id].PlaySlashAnimationRoutine());
+        public void DespawnSlash(int fixedId) {
+            _slashViewPool.Despawn(spawnedSlashViews.GetAtFixedId(fixedId));
+            spawnedSlashViews.RemoveAtFixedId(fixedId);
+        }
 
-            DespawnSlash(id);
+        public IEnumerator<Routine> SlashAnimateAndDespawnRoutine(int fixedId) {
+            yield return Routine.WaitForSubroutine(spawnedSlashViews.GetAtFixedId(fixedId).PlaySlashAnimationRoutine());
+
+            DespawnSlash(fixedId);
         }
 
         public void SpawnDamageDisplay(int id, Vector2 position) {
@@ -86,23 +110,31 @@ namespace Violoncello.Bluename {
             spawnedDamageViews.Add(id, view);
         }
 
-        public void SpawnDamageDisplayOnEnemyId(int id, int enemyId) {
-            var view = _damageViewPool.Spawn(spawnedEnemyViews[enemyId].RectTransform.anchoredPosition);
+        public void SpawnDamageDisplayOnEnemyId(int id, int enemyFixedId) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
+            var view = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition);
 
             spawnedDamageViews.Add(id, view);
         }
 
+        public void SpawnDamageDisplayOnEnemyOrderId(int id, int enemyOrderId) {
+            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+            var damageView = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition);
+
+            spawnedDamageViews.Add(id, damageView);
+        }
+
         public void DespawnAllDamageDisplays() {
-            foreach (var pair in spawnedDamageViews) {
-                _damageViewPool.Despawn(pair.Value);
+            foreach (var view in spawnedDamageViews) {
+                _damageViewPool.Despawn(view.Item);
             }
 
             spawnedDamageViews.Clear();
         }
 
-        public void DespawnDamageDisplay(int id) {
-            _damageViewPool.Despawn(spawnedDamageViews[id]);
-            spawnedDamageViews.Remove(id);
+        public void DespawnDamageDisplay(int fixedId) {
+            _damageViewPool.Despawn(spawnedDamageViews.GetAtFixedId(fixedId));
+            spawnedDamageViews.RemoveAtFixedId(fixedId);
         }
     }
 }
