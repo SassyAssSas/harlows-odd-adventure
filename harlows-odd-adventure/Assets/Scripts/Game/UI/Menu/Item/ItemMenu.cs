@@ -14,7 +14,7 @@ namespace Violoncello.Bluename {
         private Menu[] submenus;
 
         [SerializeField]
-        private ButtonSelector _navigationButtonSelector;
+        private ListButtonSelector _navigationButtonSelector;
 
         private InputService input;
 

@@ -7,7 +7,8 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
-    public class GridButtonSelector : MonoBehaviour {
+    [RequireComponent(typeof(CanvasGroup))]
+    public class GridButtonSelector : MonoBehaviour, IButtonSelector {
         [Inject]
         private AudioPlayer _audioPlayer;
 
@@ -53,6 +54,9 @@ namespace Violoncello.Bluename {
             set => _blockSound = value;
         }
 
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+
         private int Area => _gridSize.x * _gridSize.y;
 
         private InputService input;
@@ -90,25 +94,27 @@ namespace Violoncello.Bluename {
             Array.Resize(ref _buttons, Area);
         }
 
-        public void SetButtonsContent(int sourceLength, Navigation navigation, Action<int, MenuButton> bindItem) {
+        public virtual void EnablePreview() {
+            CanvasGroup.alpha = 0.25f;
+        }
+
+        public virtual void DisablePreview() {
+            CanvasGroup.alpha = 1f;
+        }
+
+        public void SetNavigation(Navigation navigation) {
             _navigation = navigation;
+
+            UpdatePageDisplay();
+        }
+
+        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
             _contentSourceLength = sourceLength;
             _bindItem = bindItem;
 
             BindButtonsContent(0);
 
-            pageDisplay = navigation == Navigation.Horizontal
-                ? _horizontalPageDisplay
-                : _verticalPageDisplay;
-
-            if (_contentSourceLength > Area) {
-                pageDisplay.gameObject.SetActive(true);
-
-                pageDisplay.SetDotsAmount(Mathf.CeilToInt((float)_contentSourceLength / Area));
-            }
-            else {
-                pageDisplay.gameObject.SetActive(false);
-            }
+            UpdatePageDisplay();
         }
 
         private void BindButtonsContent(int page) {
@@ -116,12 +122,8 @@ namespace Violoncello.Bluename {
                 return;
             }
 
-            var offset = _navigation == Navigation.Horizontal
-                ? page * Area
-                : page * Area;
-
             for (int i = 0; i < Area; i++) {
-                var contentId = offset + i;
+                var contentId = page * Area + i;
                 var pair = ContentIdToPageIdButtonIdPair(contentId);
 
                 if (contentId < _contentSourceLength) {
@@ -131,6 +133,21 @@ namespace Violoncello.Bluename {
                 else {
                     gridButtons[pair.ButtonId.x][pair.ButtonId.y].gameObject.SetActive(false);
                 }
+            }
+        }
+
+        private void UpdatePageDisplay() {
+            pageDisplay = _navigation == Navigation.Horizontal
+               ? _horizontalPageDisplay
+               : _verticalPageDisplay;
+
+            if (_contentSourceLength > Area) {
+                pageDisplay.gameObject.SetActive(true);
+
+                pageDisplay.SetDotsAmount(Mathf.CeilToInt((float)_contentSourceLength / Area));
+            }
+            else {
+                pageDisplay.gameObject.SetActive(false);
             }
         }
 

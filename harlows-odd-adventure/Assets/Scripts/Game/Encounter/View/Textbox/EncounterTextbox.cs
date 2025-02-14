@@ -3,6 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Extensions;
+using TMPro;
 
 namespace Violoncello.Bluename.Encounters {
     public class EncounterTextbox : Textbox {
@@ -12,6 +13,14 @@ namespace Violoncello.Bluename.Encounters {
         [SerializeField]
         private EncounterTarget _encounterTarget;
         public EncounterTarget EncounterTarget => _encounterTarget;
+
+        [SerializeField]
+        private ListButtonSelector _enemyButtonSelector;
+        public ListButtonSelector EnemyButtonSelector => _enemyButtonSelector;
+
+        [SerializeField]
+        private TextMeshProUGUI _bottomDescription;
+        public TextMeshProUGUI BottomDescription => _bottomDescription;
 
         private RectTransform _rectTransformBuffer;
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);

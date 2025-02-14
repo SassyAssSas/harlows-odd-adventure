@@ -14,10 +14,10 @@ namespace Violoncello.Bluename {
         private SessionModel _playerData;
 
         [SerializeField]
-        private ButtonSelector _itemButtonSelector;
+        private ListButtonSelector _itemButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _actionButtonSelector;
+        private ListButtonSelector _actionButtonSelector;
 
         private bool inPreviewMode;
 

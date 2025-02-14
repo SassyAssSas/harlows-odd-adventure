@@ -31,7 +31,7 @@ namespace Violoncello.Bluename.Encounters {
         private CameraBehaviour _mainCamera;
 
         [SerializeField]
-        private EncounterRunner _encounterRunner;
+        private EncounterPresenter _encounterRunner;
 
         private Vector2 playerPreviousPosition;
         private float playerMovedDistance;

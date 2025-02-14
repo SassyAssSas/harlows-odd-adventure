@@ -8,10 +8,10 @@ using Violoncello.Routines;
 namespace Violoncello.Bluename {
     public class SaveMenu : Menu {
         [SerializeField]
-        private ButtonSelector _navigationButtonSelector;
+        private ListButtonSelector _navigationButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _slotButtonSelector;
+        private ListButtonSelector _slotButtonSelector;
 
         private InputService input;
 

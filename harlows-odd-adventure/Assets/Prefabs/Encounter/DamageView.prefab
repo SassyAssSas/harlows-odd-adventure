@@ -490,7 +490,6 @@ GameObject:
   m_Component:
   - component: {fileID: 311424452571657263}
   - component: {fileID: 4218305442153702087}
-  - component: {fileID: 3417562180616870235}
   m_Layer: 0
   m_Name: DamageView
   m_TagString: Untagged
@@ -542,18 +541,6 @@ MonoBehaviour:
   _valueJumpAnimationTimeSeconds: 0.5
   _valueFallAnimationTimeSeconds: 1.5
   _valueJumpAnimationHeight: 20
---- !u!225 &3417562180616870235
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3861378767488948508}
-  m_Enabled: 1
-  m_Alpha: 0
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &5577443335969495080
 GameObject:
   m_ObjectHideFlags: 0

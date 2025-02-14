@@ -12,16 +12,16 @@ namespace Violoncello.Bluename {
         private SessionModel _playerData;
 
         [SerializeField]
-        private ButtonSelector _characterSelector;
+        private ListButtonSelector _characterSelector;
 
         [SerializeField]
-        private ButtonSelector _pieceSelector;
+        private ListButtonSelector _pieceSelector;
 
         [SerializeField]
         private EquipPieceSelectionMenuInfoDisplay _pieceSelectionMenuInfo;
 
         [SerializeField]
-        private ButtonSelector _itemSelector;
+        private ListButtonSelector _itemSelector;
 
         private bool inPreviewMode;
 
@@ -92,7 +92,7 @@ namespace Violoncello.Bluename {
 
             InitializePieceSelectionMenu(data);
 
-            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Character)));
+            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Config)));
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition));
@@ -105,7 +105,7 @@ namespace Violoncello.Bluename {
                 _itemSelector.gameObject.SetActive(true);
 
                 var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _playerData.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Character)).ToArray();
+                var filteredEquipment = _playerData.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Config)).ToArray();
 
 
                 _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {

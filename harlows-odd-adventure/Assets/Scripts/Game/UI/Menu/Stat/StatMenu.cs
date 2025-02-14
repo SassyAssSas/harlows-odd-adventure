@@ -14,13 +14,13 @@ namespace Violoncello.Bluename {
         private CharacterStatsDisplay _statsDisplay;
 
         [SerializeField]
-        private ButtonSelector _characterSelector2;
+        private ListButtonSelector _characterSelector2;
 
         [SerializeField]
         private RawImage _characterSelector2Marker;
 
         [SerializeField]
-        private ButtonSelector _characterSelector3;
+        private ListButtonSelector _characterSelector3;
 
         [SerializeField]
         private RawImage _characterSelector3Marker;
@@ -69,8 +69,8 @@ namespace Violoncello.Bluename {
                 characterSelector.SetButtonsContent(_playerData.PartyMembers.Count, (id, button) => {
                     var imageButton = (ImageButton)button;
 
-                    imageButton.Sprite = _playerData.PartyMembers[id].Character.Icon;
-                    imageButton.SelecterColor = _playerData.PartyMembers[id].Character.AssociatedColor;
+                    imageButton.Sprite = _playerData.PartyMembers[id].Config.Icon;
+                    imageButton.SelecterColor = _playerData.PartyMembers[id].Config.AssociatedColor;
                 });
 
                 var onSelectionSwitch = new Action<int, int>((previousId, currentId) => {

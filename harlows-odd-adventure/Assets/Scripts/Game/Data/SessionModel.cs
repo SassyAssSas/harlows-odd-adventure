@@ -45,9 +45,9 @@ namespace Violoncello.Bluename {
         public void Reset() {
             Gold = 0;
             CurrentRoom = null;
-            FoodItems.Clear();
-            EquipmentItems.Clear();
-            KeyItems.Clear();
+         //   FoodItems.Clear();
+         //   EquipmentItems.Clear();
+         //   KeyItems.Clear();
             PartyMembers.Clear();
             SessionStartDateTime = default;
             PreSessionPlaytimeMinutes = 0;

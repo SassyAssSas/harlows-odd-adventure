@@ -51,8 +51,8 @@ namespace Violoncello.Bluename {
         public void Initialize(CharacterModel data) {
             const string ItemMissingText = "(None)";
 
-            Avatar = data.Character.MenuAvatar;
-            Name = data.Character.Name;
+            Avatar = data.Config.MenuAvatar;
+            Name = data.Config.Name;
 
             if (data.Weapon != null) {
                 var weaponStatsText = data.Weapon.Attack > 0

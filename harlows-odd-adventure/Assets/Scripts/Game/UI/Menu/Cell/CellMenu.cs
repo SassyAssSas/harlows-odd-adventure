@@ -13,20 +13,20 @@ namespace Violoncello.Bluename {
         private Cover _cover;
 
         [SerializeField]
-        private ButtonSelector _navigationButtonSelector;
+        private ListButtonSelector _navigationButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _saveSlotButtonSelector;
+        private ListButtonSelector _saveSlotButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _saveActionButtonSelector;
+        private ListButtonSelector _saveActionButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _settingsButtonSelector;
+        private ListButtonSelector _settingsButtonSelector;
 
         private InputService input;
 
-        private ButtonSelector[] navigationSubselectors;
+        private ListButtonSelector[] navigationSubselectors;
 
         private SaveFile[] saveFiles;
         private SettingsFile settings;
@@ -52,7 +52,7 @@ namespace Violoncello.Bluename {
             input = new();
             input.Enable();
 
-            navigationSubselectors = new ButtonSelector[] {
+            navigationSubselectors = new ListButtonSelector[] {
                 _saveSlotButtonSelector,
                 _settingsButtonSelector
             };

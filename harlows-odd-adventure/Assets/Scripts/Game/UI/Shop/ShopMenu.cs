@@ -7,7 +7,7 @@ using Violoncello.Routines;
 namespace Violoncello.Bluename {
     public class ShopMenu : Menu {
         [SerializeField]
-        private ButtonSelector _categorySelector;
+        private ListButtonSelector _categorySelector;
 
         public void Start() {
             gameObject.SetActive(false);

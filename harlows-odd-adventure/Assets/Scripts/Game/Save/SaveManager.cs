@@ -51,7 +51,7 @@ namespace Violoncello.Bluename.Saves {
                 PlaytimeMinutes = minutes,
                 PlaytimeSeconds = seconds,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
-                    CharacterId = characterModel.Character.Id,
+                    CharacterId = characterModel.Config.Id,
                     Health = characterModel.Health,
                     Mana = characterModel.Mana,
                     Experience = characterModel.Experience,
@@ -117,7 +117,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializeSessionModel(SaveFile save) {
-         //   _sessionModel.Reset();
+            _sessionModel.Reset();
 
             _sessionModel.PreSessionPlaytimeMinutes = save.PlaytimeMinutes;
             _sessionModel.PreSessionPlaytimeSeconds = save.PlaytimeSeconds;

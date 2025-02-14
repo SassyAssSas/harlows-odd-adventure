@@ -33,8 +33,11 @@ namespace Violoncello.Bluename.Encounters {
             yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length - 0.5f);
         }
 
-        public class Pool : MonoMemoryPool<SlashView> { 
-            
+        public class Pool : MonoMemoryPool<Vector2, Color, SlashView> {
+            protected override void Reinitialize(Vector2 position, Color color, SlashView view) {
+                view.RectTransform.anchoredPosition = position;
+                view.Color = color;
+            }
         }
     }
 }

@@ -17,13 +17,13 @@ namespace Violoncello.Bluename {
         private MiniatureStatsDisplay _miniatureStatsDisplay;
 
         [SerializeField]
-        private ButtonSelector _itemButtonSelector;
+        private ListButtonSelector _itemButtonSelector;
 
         [SerializeField]
-        private ButtonSelector _actionSelector;
+        private ListButtonSelector _actionSelector;
 
         [SerializeField]
-        private ButtonSelector _feedCharacterSelector;
+        private ListButtonSelector _feedCharacterSelector;
 
         private bool inPreviewMode;
 

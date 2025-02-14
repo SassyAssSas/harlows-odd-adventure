@@ -25,10 +25,6 @@ namespace Violoncello.Bluename.Encounters {
             set => Image.sprite = value;
         }
 
-        public void ResetEnemy() {
-            CanvasGroup.alpha = 1f;
-        }
-
         public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
             var elapsedTime = 0f;
 
@@ -43,11 +39,14 @@ namespace Violoncello.Bluename.Encounters {
             }
 
             gameObject.SetActive(false);
+
+            CanvasGroup.alpha = 1f;
         }
 
-        public class Pool : MonoMemoryPool<EnemyView> {
-            protected override void Reinitialize(EnemyView item) {
-                item.ResetEnemy();
+        public class Pool : MonoMemoryPool<Vector2, Sprite, EnemyView> {
+            protected override void Reinitialize(Vector2 position, Sprite sprite, EnemyView view) {
+                view.RectTransform.anchoredPosition = position;
+                view.Sprite = sprite;
             }
         }
     }

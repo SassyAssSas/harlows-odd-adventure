@@ -5,7 +5,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(ButtonSelector))]
+    [RequireComponent(typeof(ListButtonSelector))]
     public class NavigationMenu : Menu {
         [Inject]
         private AudioPlayer _audioPlayer;
@@ -17,7 +17,7 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private Menu[] submenus;
 
-        private ButtonSelector _buttonSelector;
+        private ListButtonSelector _buttonSelector;
 
         private InputService input;
 
@@ -27,7 +27,7 @@ namespace Violoncello.Bluename {
             input = new();
             input.Enable();
         
-            _buttonSelector = GetComponent<ButtonSelector>();
+            _buttonSelector = GetComponent<ListButtonSelector>();
 
             cts = new();
         }

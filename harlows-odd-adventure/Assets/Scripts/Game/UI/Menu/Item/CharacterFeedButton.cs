@@ -57,8 +57,8 @@ namespace Violoncello.Bluename {
         }
 
         public void Initialize(CharacterModel data) {
-            Avatar = data.Character.MenuAvatar;
-            Name = data.Character.Name;
+            Avatar = data.Config.MenuAvatar;
+            Name = data.Config.Name;
             MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;

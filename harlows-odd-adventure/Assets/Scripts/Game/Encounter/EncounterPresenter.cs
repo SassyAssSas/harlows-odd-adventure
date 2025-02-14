@@ -11,7 +11,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename.Encounters {
-    public class EncounterRunner : MonoBehaviour {
+    public class EncounterPresenter : MonoBehaviour {
         [SerializeField]
         private EncounterTextbox _textbox;
 
@@ -38,16 +38,10 @@ namespace Violoncello.Bluename.Encounters {
 
         [Header("Button Selectors")]
         [SerializeField]
-        private ButtonSelector _actionButtonSelector;
-
-        [SerializeField]
-        private ButtonSelector _fightButtonSelector;
+        private ListButtonSelector _actionButtonSelector;        
 
         [SerializeField]
         private EncounterInfoDisplay _infoDisplay;
-
-        [SerializeField]
-        private TextMeshProUGUI _bottomDescription;
 
         [Header("Sounds")]
         [SerializeField]
@@ -73,23 +67,20 @@ namespace Violoncello.Bluename.Encounters {
 
         private InputService input;
 
-        private List<Enemy> enemies;
-
-        private EnemyView.Pool _enemyViewPool;
-        private SlashView.Pool _slashViewPool;
-        private DamageView.Pool _damageViewPool;
-
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
         private SaveManager _saveManager;
 
+        private EncounterView _view;
+        private EncounterModel _model;
+
         [Inject]
-        private void Construct(AudioPlayer audioPlayer, SessionModel sessionModel, SaveManager saveManager, EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
+        private void Construct(EncounterView view, EncounterModel model, AudioPlayer audioPlayer, SessionModel sessionModel, SaveManager saveManager) {
+            _view = view;
+            _model = model;
+
             _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
-            _enemyViewPool = enemyViewPool;
-            _slashViewPool = slashViewPool;
-            _damageViewPool = damageViewPool;
             _saveManager = saveManager;
         }
 
@@ -163,6 +154,8 @@ namespace Violoncello.Bluename.Encounters {
 
                     yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
                     yield return Routine.WaitForSeconds(0.2f);
+
+                    _view.DespawnAllEnemies();
                     break;
                 case BattleResult.Died:
                     _cover.Show(0f);
@@ -171,19 +164,16 @@ namespace Violoncello.Bluename.Encounters {
 
                     yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
 
-                    yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
+                    _view.DespawnAllEnemies();
 
+                    yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
                     break;
                 case BattleResult.Fled:
                     yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
                     yield return Routine.WaitForSeconds(0.2f);
-                    break;
-            }
 
-            foreach (var enemy in enemies) {
-                if (enemy != null) {
-                    _enemyViewPool.Despawn(enemy.EnemyView);
-                }
+                    _view.DespawnAllEnemies();
+                    break;
             }
 
             Camera.SetupCurrent(previousCamera);
@@ -191,7 +181,14 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> BattleRoutine(Encounter encounter, HeapContainer<BattleResult> battleResult, CancellationToken cancellationToken) {
-            SpawnEnemies(encounter);
+            _model.Clear();
+
+            for (int i = 0; i < encounter.Enemies.Length; i++) {
+                var enemy = encounter.Enemies[i];
+
+                _view.SpawnEnemy(i, enemy.Position, enemy.EnemyConfig.Sprite);
+                _model.Enemies.Add(i, new(enemy.EnemyConfig));
+            }
 
             var didFlee = new HeapContainer<bool>();
             var didPartyDie = new HeapContainer<bool>();
@@ -204,7 +201,7 @@ namespace Violoncello.Bluename.Encounters {
                     yield break;
                 }
 
-                if (enemies.Count == 0) {
+                if (_model.Enemies.Count == 0) {
                     battleResult.Value = BattleResult.Won;
                     yield break;
                 }
@@ -221,18 +218,18 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> EnemyTurnRoutine(HeapContainer<bool> didPartyDie, Encounter encounter, CancellationToken cancellationToken) {
-            var selectedCharacters = new Dictionary<CharacterModel, List<Enemy>>();
+            var selectedCharacters = new Dictionary<CharacterModel, List<int>>();
             var aliveCharacters = _sessionModel.PartyMembers.Where(c => c.Health > 0).ToList();
 
-            foreach (var enemy in enemies) {
+            foreach (var enemy in _model.Enemies) {
                 var id = UnityEngine.Random.Range(0, aliveCharacters.Count);
                 var character = aliveCharacters[id];
 
-                if (selectedCharacters.TryGetValue(character, out List<Enemy> list)) {
-                    list.Add(enemy);
+                if (selectedCharacters.TryGetValue(character, out List<int> list)) {
+                    list.Add(enemy.Key);
                 }
                 else {
-                    selectedCharacters.Add(character, new() { enemy });
+                    selectedCharacters.Add(character, new() { enemy.Key });
                 }
             }
             
@@ -240,8 +237,10 @@ namespace Violoncello.Bluename.Encounters {
                 var character = pair.Key;
                 var attackers = pair.Value;
 
-                foreach (var enemy in attackers) {
-                    var damage = UnityEngine.Random.Range(enemy.EnemyModel.MinAttack, enemy.EnemyModel.MaxAttack + 1);
+                foreach (var enemyId in attackers) {
+                    var enemyModel = _model.Enemies[enemyId];
+
+                    var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
 
                     damage = Mathf.Max(damage - character.GetTotalDefense(), 1);
 
@@ -257,8 +256,8 @@ namespace Violoncello.Bluename.Encounters {
                 yield break;
             }
 
-            var attackStrategyId = UnityEngine.Random.Range(0, enemies[0].EnemyModel.Config.Attacks.Length);
-            var attackStrategy = enemies[0].EnemyModel.Config.Attacks[attackStrategyId];
+            var attackStrategyId = UnityEngine.Random.Range(0, _model.Enemies[0].Config.Attacks.Length);
+            var attackStrategy = _model.Enemies[0].Config.Attacks[attackStrategyId];
 
             yield return Routine.WaitForSubroutine(PeformProjectileAttack(attackStrategy, cancellationToken));
         }
@@ -309,7 +308,9 @@ namespace Violoncello.Bluename.Encounters {
                         yield return Routine.WaitForSubroutine(SelectFightActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
                         break;
                     case 1:
-                        yield return Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, cancellationToken));
+                        var character = _sessionModel.PartyMembers[charactersSelectedAction];
+
+                        yield return Routine.WaitForSubroutine(SelectSkillActionRoutine(specificActionConfirmedSelection, speficicActionSelectedId, character, cancellationToken));
                         break;
                     case 2:
                         var itemsActions = selectedCharacterActions.Where(a => a != null && a.MainId == 2)
@@ -405,7 +406,7 @@ namespace Violoncello.Bluename.Encounters {
                     ? ReticleSpawnSide.Left
                     : ReticleSpawnSide.Right;
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(actions[i].CharacterModel, actions[i].SpecificId, reticleType, reticleSize, spawnSide, actions[i].CharacterModel.AssociatedColor, cancellationToken));
+                awaiters[i] = Routine.Run(HitEnemyRoutine(id, actions[id].CharacterModel, actions[id].SpecificId, reticleType, reticleSize, spawnSide, actions[id].CharacterModel.AssociatedColor, cancellationToken));
 
                 yield return Routine.WaitForSeconds(UnityEngine.Random.Range(0.25f, 0.5f));
             }
@@ -414,14 +415,20 @@ namespace Violoncello.Bluename.Encounters {
 
             yield return Routine.WaitForSeconds(0.5f);
 
-            var enemiesToRemove = new List<Enemy>();
+            var enemiesToRemove = new List<int>();
 
-            foreach (var enemy in enemies) {
-                if (enemy.EnemyModel.Health <= 0) {
-                    enemiesToRemove.Add(enemy);
+            foreach (var pair in _model.Enemies) {
+                var id = pair.Key;
+                var enemyModel = pair.Value;
 
-                    Routine.Run(enemy.EnemyView.DisappearRoutine());
+                if (enemyModel.Health <= 0) {
+                    enemiesToRemove.Add(id);
                 }
+            }
+
+            foreach (var id in enemiesToRemove) {
+                _model.Enemies.Remove(id);
+                Routine.Run(_view.DespawnEnemyAnimatedRoutine(id));
             }
 
             if (enemiesToRemove.Count != 0 && _deathScreams.Length != 0) {
@@ -432,60 +439,50 @@ namespace Violoncello.Bluename.Encounters {
 
             yield return Routine.WaitForSeconds(0.75f);
 
-            foreach (var enemy in enemies) {
-                enemy.DamageView.ResetValues();
-                enemy.DamageView.Hide();
-            }
-
-            foreach (var enemy in enemiesToRemove) {
-                _damageViewPool.Despawn(enemy.DamageView);
-                _enemyViewPool.Despawn(enemy.EnemyView);
-                enemies.Remove(enemy);
-            }
+            _view.DespawnAllDamageDisplays();
 
             yield return Routine.WaitForSubroutine(_textbox.EncounterTarget.ShirnkBackgroundRoutine(cancellationToken));
 
             _textbox.EncounterTarget.Hide();
         }
 
-        private IEnumerator<Routine> HitEnemyRoutine(CharacterModel characterModel, int enemyId, ReticleType reticleType, ReticleSize reticleSize, ReticleSpawnSide spawnSide, Color reticleColor, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> HitEnemyRoutine(int actionId, CharacterModel characterModel, int enemyId, ReticleType reticleType, ReticleSize reticleSize, ReticleSpawnSide spawnSide, Color reticleColor, CancellationToken cancellationToken) {
             var accuracy = new HeapContainer<float>();
             
             yield return Routine.WaitForSubroutine(_textbox.EncounterTarget.HitRoutine(accuracy, reticleType, reticleSize, spawnSide, reticleColor, cancellationToken));
 
-            var slashView = _slashViewPool.Spawn();
-            slashView.Color = characterModel.AssociatedColor;
-            slashView.RectTransform.anchoredPosition = enemies[enemyId].EnemyView.RectTransform.anchoredPosition;
+            _view.SpawnSlashOnEnemyId(actionId, enemyId, characterModel.AssociatedColor);
 
             _audioPlayer.PlayOneShot(_slashSfx.Name);
 
-            yield return Routine.WaitForSubroutine(slashView.PlaySlashAnimationRoutine());
+            yield return Routine.WaitForSubroutine(_view.SlashAnimateAndDespawnRoutine(actionId));
 
             const int damageBonus = 10;
-            var damage = Mathf.RoundToInt(((characterModel.GetTotalAttack() + damageBonus) * accuracy.Value) - enemies[enemyId].EnemyModel.Defense);
+
+            var damage = Mathf.RoundToInt(((characterModel.GetTotalAttack() + damageBonus) * accuracy.Value) - _model.Enemies[enemyId].Defense);
             if (damage < 0) {
                 damage = 0;
             }
 
-            enemies[enemyId].EnemyModel.Health = Mathf.Max(enemies[enemyId].EnemyModel.Health - damage, 0);
+            _model.Enemies[enemyId].Health = Mathf.Max(_model.Enemies[enemyId].Health - damage, 0);
 
-            var targetFilling = (float)enemies[enemyId].EnemyModel.Health / enemies[enemyId].EnemyModel.MaxHealth;
+            var targetFilling = (float)_model.Enemies[enemyId].Health / _model.Enemies[enemyId].MaxHealth;
 
-            enemies[enemyId].DamageView.Show();
-
+            if (!_view.DamageViews.ContainsKey(enemyId)) {
+                _view.SpawnDamageDisplayOnEnemyId(enemyId, enemyId);
+            }
+           
             if (accuracy.Value == 0) {
-                enemies[enemyId].DamageView.StackMissValue(characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews[enemyId].StackMissValue(characterModel.AssociatedColor, targetFilling);
             }
             else if (damage == 0) {
                 _audioPlayer.PlayOneShot(_hitBlockedSfx.Name);
-                enemies[enemyId].DamageView.StackBlockedValue(characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews[enemyId].StackBlockedValue(characterModel.AssociatedColor, targetFilling);
             }
             else {
                 _audioPlayer.PlayOneShot(_enemyDamageSfx.Name);
-                enemies[enemyId].DamageView.StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews[enemyId].StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
             }
-
-            _slashViewPool.Despawn(slashView);
         }
 
         private IEnumerator<Routine> PerformSkillActionRoutine(CharacterAction[] actions, CancellationToken cancellationToken) {
@@ -514,22 +511,45 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            _fightButtonSelector.SetButtonsContent(enemies.Count, (id, button) =>
-                 ((EncounterEnemyButton)button).Initialize(enemies[id].EnemyModel.Name, (float)enemies[id].EnemyModel.Health / enemies[id].EnemyModel.MaxHealth));
-            
-            _fightButtonSelector.gameObject.SetActive(true);
-            
-            yield return Routine.WaitForSubroutine(_fightButtonSelector.SelectButtonRoutine(confirmed, selectedContentId, cancellationToken));
+            _textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) =>
+                 ((EncounterEnemyButton)button).Initialize(_model.Enemies[id].Name, (float)_model.Enemies[id].Health / _model.Enemies[id].MaxHealth));
 
-            _fightButtonSelector.gameObject.SetActive(false);
+            _textbox.EnemyButtonSelector.gameObject.SetActive(true);
+            
+            yield return Routine.WaitForSubroutine(_textbox.EnemyButtonSelector.SelectButtonRoutine(confirmed, selectedContentId, cancellationToken));
+
+            _textbox.EnemyButtonSelector.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            var selectedId = new HeapContainer<Vector2Int>();
+        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CharacterModel character, CancellationToken cancellationToken) {
+            var onSelectionSwitch = new Action<int, int>((previousId, currentId) => _textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
 
-            var page = new TextboxPage(tl: "Button");
+            onSelectionSwitch.Invoke(0, 0);
 
-            yield return Routine.WaitForSubroutine(_textbox.SelectButtonRoutine(confirmed, selectedId, PageMode.Horizontal, cancellationToken, true, page));
+            _textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+            _textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
+
+            var skillConfirmedSelection = new HeapContainer<bool>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(skillConfirmedSelection, selectedContentId, cancellationToken, onSelectionSwitch));
+
+                if (!skillConfirmedSelection) {
+                    confirmed.Value = false;
+                    break;
+                }
+
+                var skillTargetConfirmedSelection = new HeapContainer<bool>();
+
+                yield return Routine.WaitForSubroutine(character.Skills[selectedContentId.Value].SelectTargetRoutine(skillTargetConfirmedSelection));
+
+                if (skillTargetConfirmedSelection) {
+                    confirmed.Value = true;
+                    break;
+                }
+
+                yield return Routine.NextFrame();
+            }
         }
 
         private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, List<int> takenItems, CancellationToken cancellationToken) {
@@ -550,27 +570,31 @@ namespace Violoncello.Bluename.Encounters {
                     textItems.Add($"{items[currentId].Item.RestoreMana} MANA");
                 }
                 
-                _bottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
+                _textbox.BottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
             });
 
             onSelectionSwitch.Invoke(0, 0);
 
-            _textbox.GridButtons.SetButtonsContent(items.Count, GridButtonSelector.Navigation.Horizontal, (id, button) => {
+            _textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+
+            _textbox.GridButtons.SetButtonsContent(items.Count, (id, button) => {
                 var itemName = items[id].Item.ShortestName;
                 var itemAmount = items[id].Amount > 1 ? $"(x{items[id].Amount})" : string.Empty;
 
                 ((TextButton)button).Text = string.Join(' ', itemName, itemAmount);
             });
 
-            _bottomDescription.gameObject.SetActive(true);
+            _textbox.BottomDescription.gameObject.SetActive(true);
 
             yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken, onSelectionSwitch));
 
-            _bottomDescription.gameObject.SetActive(false);
+            _textbox.BottomDescription.gameObject.SetActive(false);
         }
 
         private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            _textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, GridButtonSelector.Navigation.Vertical, (id, button) => {
+            _textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
+
+            _textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
                 ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
             });
 
@@ -578,29 +602,15 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmed, HeapContainer<int> selectedContentId, CancellationToken cancellationToken) {
-            _textbox.GridButtons.SetButtonsContent(1, GridButtonSelector.Navigation.Horizontal, (id, button) => {
+            _textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+
+            _textbox.GridButtons.SetButtonsContent(1, (id, button) => {
                 ((TextButton)button).Text = "Flee";
             });
 
             yield return Routine.WaitForSubroutine(_textbox.SelectGridButtonRoutine(confirmed, selectedContentId, cancellationToken));
         }
 
-        private void SpawnEnemies(Encounter encounter) {
-            enemies = new List<Enemy>(encounter.Enemies.Length);
-
-            for (int i = 0; i < encounter.Enemies.Length; i++) {
-                var enemyModel = new EnemyModel(encounter.Enemies[i].EnemyConfig);
-
-                var enemyView = _enemyViewPool.Spawn();
-                enemyView.RectTransform.anchoredPosition = encounter.Enemies[i].Position3D;
-                enemyView.Sprite = encounter.Enemies[i].EnemyConfig.Sprite;
-
-                var damageView = _damageViewPool.Spawn();
-                damageView.RectTransform.anchoredPosition = encounter.Enemies[i].Position3D;
-
-                enemies.Add(new(enemyModel, enemyView, damageView));
-            }
-        }
 
         private int[] CreateShuffledIdsArray(int length) {
             var shuffledIds = new int[length];
@@ -620,18 +630,6 @@ namespace Violoncello.Bluename.Encounters {
                 var b = UnityEngine.Random.Range(0, array.Length);
 
                 (array[a], array[b]) = (array[b], array[a]);
-            }
-        }
-
-        private class Enemy {
-            public EnemyModel EnemyModel { get; set; }
-            public EnemyView EnemyView { get; set; }
-            public DamageView DamageView { get; set; }
-
-            public Enemy(EnemyModel enemyModel, EnemyView enemyView, DamageView damageView) {
-                EnemyModel = enemyModel;
-                EnemyView = enemyView;
-                DamageView = damageView;
             }
         }
 

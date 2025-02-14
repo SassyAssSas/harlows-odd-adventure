@@ -100,8 +100,8 @@ namespace Violoncello.Bluename.Encounters {
             var startX = _characterInfoDisplays[selectedCharacterId].RectTransform.anchoredPosition.x;
             var targetX = _characterInfoDisplays[id].RectTransform.anchoredPosition.x + _markerOffset;
 
-            var startColor = _playerData.PartyMembers[selectedCharacterId].Character.AssociatedColor;
-            var targetColor = _playerData.PartyMembers[id].Character.AssociatedColor;
+            var startColor = _playerData.PartyMembers[selectedCharacterId].Config.AssociatedColor;
+            var targetColor = _playerData.PartyMembers[id].Config.AssociatedColor;
 
             var t = Mathf.InverseLerp(startX, targetX, _selectionMarker.rectTransform.anchoredPosition.x);
 

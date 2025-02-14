@@ -65,8 +65,8 @@ namespace Violoncello.Bluename {
         }
 
         public void Initialize(CharacterModel data) {
-            Avatar = data.Character.MenuAvatar;
-            Name = data.Character.Name;
+            Avatar = data.Config.MenuAvatar;
+            Name = data.Config.Name;
 
             SetCharacterAndEquipmentAttackValues(data.Attack, data.GetTotalEquipmentAttack());
             SetCharacterAndEquipmentDefenseValues(data.Defense, data.GetTotalEquipmentDefense());

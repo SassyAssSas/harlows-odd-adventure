@@ -22,7 +22,7 @@ namespace Violoncello.Bluename {
         private float _gameLoadingSleepTime;
 
         [SerializeField]
-        private ButtonSelector _navigationButtonsSelector;
+        private ListButtonSelector _navigationButtonsSelector;
 
         private AudioPlayer _audioPlayer;
         private ProjectModel _projectModel;

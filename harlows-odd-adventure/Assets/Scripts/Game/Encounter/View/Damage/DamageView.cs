@@ -7,7 +7,6 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename.Encounters {
-    [RequireComponent(typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
         [SerializeField]
         private BarDisplay _healthBarView;
@@ -29,9 +28,6 @@ namespace Violoncello.Bluename.Encounters {
         [SerializeField]
         private float _valueJumpAnimationHeight = 20f;
 
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
         private RectTransform _rectTransformBuffer;
         public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
@@ -42,14 +38,6 @@ namespace Violoncello.Bluename.Encounters {
         private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
-        }
-
-        public void Show() {
-            CanvasGroup.alpha = 1f;
-        }
-
-        public void Hide() {
-            CanvasGroup.alpha = 0f;
         }
 
         public void ResetValues() {
@@ -144,10 +132,12 @@ namespace Violoncello.Bluename.Encounters {
             }
         }
 
-        public class Pool : MonoMemoryPool<DamageView> {
-            protected override void Reinitialize(DamageView item) {
-                item.ResetBar();
-                item.ResetValues();
+        public class Pool : MonoMemoryPool<Vector2, DamageView> {
+            protected override void Reinitialize(Vector2 position, DamageView view) {
+                view.RectTransform.anchoredPosition = position;
+                
+                view.ResetBar();
+                view.ResetValues();
             }
         }
     }

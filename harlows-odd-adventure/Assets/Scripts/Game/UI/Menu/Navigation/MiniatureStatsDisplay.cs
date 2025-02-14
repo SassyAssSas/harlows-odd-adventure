@@ -55,7 +55,7 @@ namespace Violoncello.Bluename {
         }
 
         public void UpdateStats() {
-            Name = _playerData.PartyMembers[0].Character.Name;
+            Name = _playerData.PartyMembers[0].Config.Name;
             Level = _playerData.PartyMembers[0].Level;
             MaxHealth = _playerData.PartyMembers[0].MaxHealth;
             Health = _playerData.PartyMembers[0].Health;

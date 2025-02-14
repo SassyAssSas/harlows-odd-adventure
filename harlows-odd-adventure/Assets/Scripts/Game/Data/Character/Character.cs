@@ -23,5 +23,8 @@ namespace Violoncello.Bluename {
 
         [field: SerializeField]
         public Color AssociatedColor { get; private set; }
+
+        [field: SerializeField]
+        public SkillStrategy[] Skills { get; private set; }
     }
 }

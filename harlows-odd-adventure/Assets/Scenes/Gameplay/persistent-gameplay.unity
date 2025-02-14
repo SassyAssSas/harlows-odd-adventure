@@ -1349,6 +1349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 41677381}
   - component: {fileID: 41677382}
+  - component: {fileID: 41677383}
   m_Layer: 0
   m_Name: GridButtons
   m_TagString: Untagged
@@ -1405,6 +1406,18 @@ MonoBehaviour:
   _selectSound: {fileID: 11400000, guid: d8ceb4ad758b664459b0effd099dabea, type: 2}
   _moveSound: {fileID: 11400000, guid: d337b4a5778e69f4b9de9f0b058317c0, type: 2}
   _blockSound: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+--- !u!225 &41677383
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41677379}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &43017267
 GameObject:
   m_ObjectHideFlags: 0
@@ -27469,6 +27482,8 @@ MonoBehaviour:
   _gridButtons: {fileID: 41677382}
   _changeSizeTimeSeconds: 0.5
   _encounterTarget: {fileID: 1094318447}
+  _enemyButtonSelector: {fileID: 1576913285}
+  _bottomDescription: {fileID: 1003671597}
 --- !u!114 &965485433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30230,8 +30245,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1088854917}
-  - component: {fileID: 1088854916}
   - component: {fileID: 1088854918}
+  - component: {fileID: 1088854916}
   m_Layer: 0
   m_Name: Encounter
   m_TagString: Untagged
@@ -30260,9 +30275,7 @@ MonoBehaviour:
   _soulExplosionView: {fileID: 265285724}
   _gameOver: {fileID: 495738464}
   _actionButtonSelector: {fileID: 2036830455}
-  _fightButtonSelector: {fileID: 1576913285}
   _infoDisplay: {fileID: 1212209552}
-  _bottomDescription: {fileID: 1003671597}
   _textSfx: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
   _enemyDamageSfx: {fileID: 11400000, guid: 5864b91ac6c40c149b5205a532029487, type: 2}
   _enemyHitSfx: {fileID: 11400000, guid: edf3c82ff44b5024885bbc654b63c01f, type: 2}
@@ -33501,6 +33514,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1237391765}
   - component: {fileID: 1237391764}
+  - component: {fileID: 1237391777}
+  - component: {fileID: 1237391776}
   - component: {fileID: 1237391775}
   - component: {fileID: 1237391774}
   - component: {fileID: 1237391773}
@@ -33542,6 +33557,8 @@ MonoBehaviour:
   - {fileID: 1237391773}
   - {fileID: 1237391774}
   - {fileID: 1237391775}
+  - {fileID: 1237391776}
+  - {fileID: 1237391777}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -33712,6 +33729,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _encounterStarter: {fileID: 1088854918}
+--- !u!114 &1237391776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237391763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c094e1afea1a5e4ab2e5f7d0a33e2d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _presenter: {fileID: 1088854916}
+--- !u!114 &1237391777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237391763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7406cd414aaec4cb46ae4e8364da21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _textbox: {fileID: 965485432}
 --- !u!1 &1248270773
 GameObject:
   m_ObjectHideFlags: 0
@@ -41455,7 +41498,7 @@ GameObject:
   - component: {fileID: 1576913286}
   - component: {fileID: 1576913285}
   m_Layer: 0
-  m_Name: FightButtons
+  m_Name: EnemyButtons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

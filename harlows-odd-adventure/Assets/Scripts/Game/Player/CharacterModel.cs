@@ -7,13 +7,14 @@ namespace Violoncello.Bluename {
     public class CharacterModel {
         [field: Header("Static")]
         [field: SerializeField]
-        public Character Character { get; private set; }
+        public Character Config { get; private set; }
 
-        public string Name => Character.Name;
-        public Sprite MenuAvatar => Character.MenuAvatar;
-        public Sprite Icon => Character.Icon;
-        public SoulType Soul => Character.Soul;
-        public Color AssociatedColor => Character.AssociatedColor;
+        public string Name => Config.Name;
+        public Sprite MenuAvatar => Config.MenuAvatar;
+        public Sprite Icon => Config.Icon;
+        public SoulType Soul => Config.Soul;
+        public Color AssociatedColor => Config.AssociatedColor;
+        public SkillStrategy[] Skills => Config.Skills;
 
         [field: Header("Equipment")]
         [field: SerializeField]
@@ -88,7 +89,7 @@ namespace Violoncello.Bluename {
         public int Mana { get; set; }
 
         public CharacterModel(Character character) {
-            Character = character;
+            Config = character;
         }
 
         public int GetTotalAttack() {

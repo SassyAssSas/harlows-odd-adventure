@@ -8,7 +8,7 @@ using Zenject;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(CanvasGroup))]
-    public class ButtonSelector : MonoBehaviour {
+    public class ListButtonSelector : MonoBehaviour, IButtonSelector {
         [Inject]
         private AudioPlayer _audioPlayer;
 
