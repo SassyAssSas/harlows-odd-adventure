@@ -11,7 +11,20 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private EncounterView _view;
 
+        [SerializeField]
+        private EncounterAudioConfig _audioConfig;
+
         public override void InstallBindings() {
+            Container.BindInterfacesAndSelfTo<EncounterEnemyTurnState>()
+                    .AsTransient();
+
+            Container.BindInterfacesAndSelfTo<EncounterPlayerTurnState>()
+                     .AsTransient();
+
+            Container.BindInterfacesAndSelfTo<EncounterAudioConfig>()
+                     .FromInstance(_audioConfig)
+                     .AsSingle();
+
             Container.BindInterfacesAndSelfTo<EncounterPresenter>()
                      .FromInstance(_presenter)
                      .AsSingle();

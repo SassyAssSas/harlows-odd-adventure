@@ -8,6 +8,13 @@ using Zenject;
 namespace Violoncello.Bluename.Encounters {
     public class EncounterView : MonoBehaviour {
         [field: SerializeField]
+        public DodgeBox Dodgebox { get; private set; }
+
+        [field: SerializeField]
+        public GameOver GameOver { get; private set; }
+
+
+        [field: SerializeField]
         public Cover Cover { get; private set; }
 
         [field: SerializeField]
@@ -15,6 +22,12 @@ namespace Violoncello.Bluename.Encounters {
 
         [field: SerializeField]
         public EncounterTextbox Textbox { get; private set; }
+
+        [field: SerializeField]
+        public ListButtonSelector MainActionButtonSelector { get; private set; }
+
+        [field: SerializeField]
+        public EncounterTarget ReticleTarget { get; private set; }
 
         [field: SerializeField]
         public EncounterInfoDisplay Stats { get; private set; }

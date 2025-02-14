@@ -11,10 +11,6 @@ namespace Violoncello.Bluename.Encounters {
         private float _changeSizeTimeSeconds;
 
         [SerializeField]
-        private EncounterTarget _encounterTarget;
-        public EncounterTarget EncounterTarget => _encounterTarget;
-
-        [SerializeField]
         private ListButtonSelector _enemyButtonSelector;
         public ListButtonSelector EnemyButtonSelector => _enemyButtonSelector;
 

@@ -18,6 +18,7 @@ namespace Violoncello.Bluename {
         private float _easeSpeed;
 
         private Sound backgroundMusic;
+        public string CurrentBackgroundMusicName => backgroundMusic.Name;
 
         private void Awake() {
             _sounds = new();
