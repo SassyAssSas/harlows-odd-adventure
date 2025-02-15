@@ -41,29 +41,10 @@ namespace Violoncello.Bluename.Encounters {
             set => Image.color = value;
         }
 
-        [SerializeField]
-        private ReticleSize _size;
-        public ReticleSize Size {
-            get => _size;
-            set {
-                _size = value;
-
-                var position = GetPositionForReticleSize(value);
-
-                RectTransform.anchoredPosition = position;
-                RectTransform.sizeDelta = ReticleSizeToVector2(value);
-            }
-        }
-
-        public void ResetReticle() {
-            CanvasGroup.alpha = 1f;
-            RectTransform.sizeDelta = ReticleSizeToVector2(_size);
-        }
-
         public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken) {
             var elapsedTime = 0f;
 
-            var startSize = ReticleSizeToVector2(_size);
+            var startSize = RectTransform.sizeDelta;
             var targetSize = startSize * _disappearSizeMultiplier;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
@@ -79,26 +60,14 @@ namespace Violoncello.Bluename.Encounters {
             gameObject.SetActive(false);
         }
 
-        private Vector2 ReticleSizeToVector2(ReticleSize reticleSize) {
-            return reticleSize switch {
-                ReticleSize.Full => new Vector2(14f, 130f),
-                ReticleSize.Half => new Vector2(14f, 63f),
-                ReticleSize.Third => new Vector2(14f, 42f),
-                _ => throw new System.NotImplementedException()
-            };
-        }
+        public class Pool : MonoMemoryPool<Vector2, Vector2, Color, ReticleView> {
+            protected override void Reinitialize(Vector2 position, Vector2 size, Color color, ReticleView view) {
+                view.RectTransform.anchoredPosition = position;
+                view.RectTransform.sizeDelta = size;
+                view.Color = color;
 
-        private Vector2 GetPositionForReticleSize(ReticleSize reticleSize) {
-            return reticleSize switch {
-                ReticleSize.Full => new Vector2(),
-                ReticleSize.Half => _halfSizePosition,
-                ReticleSize.Third => _thirdSizePosition,
-                _ => throw new System.NotImplementedException()
-            };
-        }
-
-        public class Pool : MonoMemoryPool<ReticleView> { 
-            
+                view.CanvasGroup.alpha = 1f;
+            }
         }
     }
 }

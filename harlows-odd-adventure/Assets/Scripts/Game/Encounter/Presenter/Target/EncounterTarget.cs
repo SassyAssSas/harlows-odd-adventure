@@ -1,22 +1,15 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename.Encounters {
     public class EncounterTarget : MonoBehaviour {
         [SerializeField]
         private RectTransform _background;
-
-        [SerializeField]
-        private ReticleView _topReticle;
-
-        [SerializeField]
-        private ReticleView _middleReticle;
-
-        [SerializeField]
-        private ReticleView _bottomReticle;
 
         [SerializeField]
         private float _backgroundShrinkTimeSeconds = 0.5f;
@@ -33,18 +26,43 @@ namespace Violoncello.Bluename.Encounters {
         [SerializeField]
         private float _centerBorderDistance;
 
+        [SerializeField]
+        private Vector2 _fullSize;
+
+        [SerializeField]
+        private Vector2 _halfSize;
+
+        [SerializeField]
+        private Vector2 _thirdSize;
+
+        [SerializeField]
+        private float _fullSizeHeight;
+
+        [SerializeField]
+        private float[] _halfSizeHeights;
+
+        [SerializeField]
+        private float[] _thirdSizeHeights;
+
         private InputService input;
 
-        private Queue<ReticleView> hitsQueue;
+        private LinkedList<ReticleView> allReticles;
 
         private float backgroundDefaultWidth;
+
+        private ReticleView.Pool _reticlePool;
+
+        [Inject]
+        private void Construct(ReticleView.Pool reticlePool) {
+            _reticlePool = reticlePool;
+        }
 
         private void Awake() {
             input = new();
 
             backgroundDefaultWidth = _background.sizeDelta.x;
 
-            hitsQueue = new();
+            allReticles = new();
         }
 
         private void OnEnable() {
@@ -93,60 +111,107 @@ namespace Violoncello.Bluename.Encounters {
             }
         }
 
-        public IEnumerator<Routine> HitRoutine(HeapContainer<float> accuracy, ReticleType reticleType, ReticleSize reticleSize, ReticleSpawnSide spawnSide, Color reticleColor, CancellationToken cancellationToken) {
-            var reticle = GetReticleViewByReticleType(reticleType);
+        public IEnumerator<Routine> HitRoutine(HeapContainer<float> accuracyContainer, ReticleQueueSettings reticleQueueSettings, CancellationToken cancellationToken) {
+            var accuracy = 0f;
+            var accuracyWeight = 1f / reticleQueueSettings.Amount;
 
-            reticle.ResetReticle();
-            reticle.gameObject.SetActive(true);
-            reticle.Color = reticleColor;
-            reticle.Size = reticleSize;
-            reticle.RectTransform.anchoredPosition = spawnSide == ReticleSpawnSide.Left
-                ? reticle.RectTransform.anchoredPosition.But(x: _leftStartPointX)
-                : reticle.RectTransform.anchoredPosition.But(x: _rightStartPointX);
+            var localReticles = new LinkedList<ReticleView>();
+            
+            Routine.Run(SpawnReticles(localReticles, reticleQueueSettings, cancellationToken));
 
-            var movementDirection = spawnSide == ReticleSpawnSide.Left
+            var movementDirection = reticleQueueSettings.SpawnSide == ReticleSpawnSide.Left
                 ? Vector2.right
                 : Vector2.left;
 
-            hitsQueue.Enqueue(reticle);
+            var hits = 0;
 
-            while (!cancellationToken.IsCancellationRequested) {
-                if (input.Player.Z.WasPressedThisFrame() && reticle == hitsQueue.Peek()) {
-                    yield return Routine.NextFrame();
+            while (hits != reticleQueueSettings.Amount && !cancellationToken.IsCancellationRequested) {
+                if (localReticles.Count > 0) {
+                    var closestLocalReticle = localReticles.First.Value;
+                    var closestReticle = allReticles.First.Value;
 
-                    hitsQueue.Dequeue();
+                    foreach (var reticle in localReticles) {
+                        reticle.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
+                    }
 
-                    accuracy.Value = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(reticle.RectTransform.anchoredPosition.x));
+                    if (Mathf.Abs(closestLocalReticle.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
+                        yield return Routine.NextFrame();
 
-                    Routine.Run(reticle.DisappearRoutine(cancellationToken));
-                    break;
-                }
+                        allReticles.RemoveFirst();
+                        localReticles.RemoveFirst();
 
-                reticle.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
+                        hits++;
 
-                if (Mathf.Abs(reticle.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
-                    yield return Routine.NextFrame();
+                        Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle, cancellationToken));
 
-                    hitsQueue.Dequeue();
+                        continue;
+                    }
 
-                    accuracy.Value = 0f;
+                    if (input.Player.Z.WasPressedThisFrame()) {
+                        if (closestLocalReticle == closestReticle) {
+                            yield return Routine.NextFrame();
 
-                    Routine.Run(reticle.DisappearRoutine(cancellationToken));
-                    break;
+                            allReticles.RemoveFirst();
+                            localReticles.RemoveFirst();
+
+                            accuracy += accuracyWeight * Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.RectTransform.anchoredPosition.x));
+
+                            hits++;
+
+                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle, cancellationToken));
+
+                            continue;
+                        }
+                    }
                 }
 
                 yield return Routine.NextFrame();
             }
 
+            accuracyContainer.Value = accuracy;
         }
 
-        private ReticleView GetReticleViewByReticleType(ReticleType type) {
-            return type switch {
-                ReticleType.Top => _topReticle,
-                ReticleType.Middle => _middleReticle,
-                ReticleType.Bottom => _bottomReticle,
+        private IEnumerator<Routine> SpawnReticles(LinkedList<ReticleView> reticles, ReticleQueueSettings settings, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSeconds(settings.FirstSpawnDelaySeconds);
+
+            var size = settings.TotalRowsAmount switch {
+                1 => _fullSize,
+                2 => _halfSize,
+                3 => _thirdSize,
                 _ => throw new System.NotImplementedException(),
             };
+
+            var spawnY = settings.TotalRowsAmount switch {
+                1 => _fullSizeHeight,
+                2 => _halfSizeHeights[settings.RowOrderId],
+                3 => _thirdSizeHeights[settings.RowOrderId],
+                _ => throw new System.NotImplementedException(),
+            };
+
+            var spawnX = settings.SpawnSide == ReticleSpawnSide.Left
+                ? _leftStartPointX
+                : _rightStartPointX;
+
+            var position = new Vector2(spawnX, spawnY);
+
+            for (int i = 0; i < settings.Amount; i++) {
+                if (cancellationToken.IsCancellationRequested) {
+                    break;
+                }
+
+                var reticle = _reticlePool.Spawn(position, size, settings.Color);
+
+                reticles.AddLast(reticle);
+                allReticles.AddLast(reticle);
+
+                yield return Routine.WaitForSeconds(settings.SpawnDelaySeconds);
+            }
+        }
+
+        private IEnumerator<Routine> ReticleDisappearAndDespawn(ReticleView reticle, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(reticle.DisappearRoutine(cancellationToken));
+
+            _reticlePool.Despawn(reticle);
         }
     }
 }

@@ -82,19 +82,20 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> SelectActionsRoutine(HeapContainer<bool> didFlee, CancellationToken cancellationToken) {
             var partyMembersAmount = _sessionModel.PartyMembers.Count;
             playerActions = new();
-            
+
+            var currentCharacterOrderId = 0;
+
             var mainConfirmedSelection = new HeapContainer<bool>();
             var mainSelectedId = new HeapContainer<int>();
 
             var mainBlockSelectionCondition = new Func<int, bool>((id) => id switch {
+                SkillMainActionId => _sessionModel.PartyMembers[currentCharacterOrderId].Skills.Length == 0,
                 ItemMainActionId => _sessionModel.FoodItems.Count == 0,
                 _ => false,
             });
 
             CancellationTokenSource displayLineCts = null;
-
-            var currentCharacterOrderId = 0;
-
+            
             while (currentCharacterOrderId < partyMembersAmount && !cancellationToken.IsCancellationRequested) {
                 _view.Stats.SetSelectedCharacter(currentCharacterOrderId);
 
@@ -142,6 +143,8 @@ namespace Violoncello.Bluename {
 
                 currentCharacterOrderId++;
             }
+
+            _view.Stats.SetSelectedCharacter(0);
         }
 
         // Select
@@ -279,22 +282,21 @@ namespace Violoncello.Bluename {
             for (int i = 0; i < fightActions.Length; i++) {
                 var id = shuffledIds[i];
 
-                (ReticleType reticleType, ReticleSize reticleSize) = fightActions.Length switch {
-                    1 => (ReticleType.Middle, ReticleSize.Full),
-                    2 => (id == 0 ? ReticleType.Top : ReticleType.Bottom, ReticleSize.Half),
-                    3 => ((ReticleType)id, ReticleSize.Third),
-                    _ => throw new NotImplementedException($"Unhandled case: {fightActions.Length}")
-                };
-
                 var spawnSide = UnityEngine.Random.Range(0, 2) == 0
                     ? ReticleSpawnSide.Left
                     : ReticleSpawnSide.Right;
 
                 var characterModel = _sessionModel.PartyMembers[fightActions[id].CharacterId];
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(id, characterModel, fightActions[id].SecondaryActionId, reticleType, reticleSize, spawnSide, cancellationToken));
+                var reticlesAmount = UnityEngine.Random.Range(1, 3);
+                var spawnDelay = 0.2f * UnityEngine.Random.Range(3, 6);
+                var firstSpawnDelay = i == 0
+                    ? 0f
+                    : 0.2f * UnityEngine.Random.Range(0, 3);
 
-                yield return Routine.WaitForSeconds(UnityEngine.Random.Range(0.25f, 0.5f));
+                var reticleQueueSettings = new ReticleQueueSettings(reticlesAmount, i, fightActions.Length, firstSpawnDelay, spawnDelay, spawnSide, characterModel.AssociatedColor);
+
+                awaiters[i] = Routine.Run(HitEnemyRoutine(id, fightActions[id].SecondaryActionId, characterModel, reticleQueueSettings, cancellationToken));
             }
 
             yield return Routine.WaitForAll(awaiters);
@@ -337,22 +339,22 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSeconds(0.5f);
         }
 
-        private IEnumerator<Routine> HitEnemyRoutine(int actionId, CharacterModel characterModel, int enemyOrderId, ReticleType reticleType, ReticleSize reticleSize, ReticleSpawnSide spawnSide, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, CharacterModel characterModel, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
             var accuracy = new HeapContainer<float>();
 
-            yield return Routine.WaitForSubroutine(_view.ReticleTarget.HitRoutine(accuracy, reticleType, reticleSize, spawnSide, characterModel.AssociatedColor, cancellationToken));
-
-            _view.SpawnSlashOnEnemyOrderId(actionId, enemyOrderId, characterModel.AssociatedColor);
+            yield return Routine.WaitForSubroutine(_view.ReticleTarget.HitRoutine(accuracy, reticlesQueueSettings, cancellationToken));
+        
+            _view.SpawnSlashOnEnemyOrderId(id, enemyOrderId, characterModel.AssociatedColor);
 
             _audioPlayer.PlayOneShot(_audioConfig.SlashSfx.Name);
 
-            yield return Routine.WaitForSubroutine(_view.SlashAnimateAndDespawnRoutine(actionId));
+            yield return Routine.WaitForSubroutine(_view.SlashAnimateAndDespawnRoutine(id));
 
             const int damageBonus = 10;
 
             var enemyModel = _model.Enemies.GetAtOrderId(enemyOrderId);
 
-            var damage = Mathf.RoundToInt(((characterModel.GetTotalAttack() + damageBonus) * accuracy.Value) - enemyModel.Defense);
+            var damage = Mathf.RoundToInt(((characterModel.GetTotalAttack() + damageBonus) * accuracy) - enemyModel.Defense);
             if (damage < 0) {
                 damage = 0;
             }
@@ -365,16 +367,16 @@ namespace Violoncello.Bluename {
                 _view.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, enemyOrderId);
             }
 
-            if (accuracy.Value == 0) {
-                _view.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
+            if (accuracy == 0) {
+                _view.DamageViews.GetAtOrderId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
             }
             else if (damage == 0) {
                 _audioPlayer.PlayOneShot(_audioConfig.HitBlockedSfx.Name);
-                _view.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews.GetAtOrderId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
             }
             else {
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
-                _view.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews.GetAtOrderId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
             }
         }
 
