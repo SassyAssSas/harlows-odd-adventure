@@ -289,10 +289,10 @@ namespace Violoncello.Bluename {
                 var characterModel = _sessionModel.PartyMembers[fightActions[id].CharacterId];
 
                 var reticlesAmount = UnityEngine.Random.Range(1, 3);
-                var spawnDelay = 0.2f * UnityEngine.Random.Range(3, 6);
+                var spawnDelay = 0.15f * UnityEngine.Random.Range(4, 8);
                 var firstSpawnDelay = i == 0
                     ? 0f
-                    : 0.2f * UnityEngine.Random.Range(0, 3);
+                    : 0.15f * UnityEngine.Random.Range(0, 5);
 
                 var reticleQueueSettings = new ReticleQueueSettings(reticlesAmount, i, fightActions.Length, firstSpawnDelay, spawnDelay, spawnSide, characterModel.AssociatedColor);
 

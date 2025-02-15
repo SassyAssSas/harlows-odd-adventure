@@ -30853,9 +30853,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _background: {fileID: 2099111938}
-  _topReticle: {fileID: 141323521}
-  _middleReticle: {fileID: 632355888}
-  _bottomReticle: {fileID: 378742966}
   _backgroundShrinkTimeSeconds: 0.5
   _leftStartPointX: -250
   _rightStartPointX: 250
@@ -40227,13 +40224,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _background: {fileID: 965581442}
-  _topReticle: {fileID: 0}
-  _middleReticle: {fileID: 0}
-  _bottomReticle: {fileID: 0}
   _backgroundShrinkTimeSeconds: 0.5
   _leftStartPointX: -250
   _rightStartPointX: 250
-  _reticleMovementSpeed: 300
+  _reticleMovementSpeed: 350
   _centerBorderDistance: 277
   _fullSize: {x: 14, y: 130}
   _halfSize: {x: 14, y: 63}

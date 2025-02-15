@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -46,7 +47,7 @@ namespace Violoncello.Bluename.Encounters {
 
         private InputService input;
 
-        private LinkedList<ReticleView> allReticles;
+        private LinkedList<ReticleMetadata> allReticles;
 
         private float backgroundDefaultWidth;
 
@@ -111,11 +112,11 @@ namespace Violoncello.Bluename.Encounters {
             }
         }
 
-        public IEnumerator<Routine> HitRoutine(HeapContainer<float> accuracyContainer, ReticleQueueSettings reticleQueueSettings, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> HitRoutine(HeapContainer<float> accuracyContainer, ReticleQueueSettings reticleQueueSettings, CancellationToken cancellationToken, Action<int, float> OnHit = null) {
             var accuracy = 0f;
-            var accuracyWeight = 1f / reticleQueueSettings.Amount;
+            var accuracyWeightPerReticle = 1f / reticleQueueSettings.Amount;
 
-            var localReticles = new LinkedList<ReticleView>();
+            var localReticles = new LinkedList<ReticleMetadata>();
             
             Routine.Run(SpawnReticles(localReticles, reticleQueueSettings, cancellationToken));
 
@@ -131,10 +132,10 @@ namespace Violoncello.Bluename.Encounters {
                     var closestReticle = allReticles.First.Value;
 
                     foreach (var reticle in localReticles) {
-                        reticle.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
+                        reticle.View.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
                     }
 
-                    if (Mathf.Abs(closestLocalReticle.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
+                    if (Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
                         yield return Routine.NextFrame();
 
                         allReticles.RemoveFirst();
@@ -142,23 +143,57 @@ namespace Violoncello.Bluename.Encounters {
 
                         hits++;
 
-                        Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle, cancellationToken));
+                        OnHit?.Invoke(hits, 0f);
+
+                        Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
 
                         continue;
                     }
 
                     if (input.Player.Z.WasPressedThisFrame()) {
-                        if (closestLocalReticle == closestReticle) {
+                        if (closestLocalReticle.View == closestReticle.View) {
                             yield return Routine.NextFrame();
 
                             allReticles.RemoveFirst();
                             localReticles.RemoveFirst();
 
-                            accuracy += accuracyWeight * Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.RectTransform.anchoredPosition.x));
+                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x));
+
+                            accuracy += accuracyWeightPerReticle * reticleAccuracy;
 
                             hits++;
 
-                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle, cancellationToken));
+                            OnHit?.Invoke(hits, reticleAccuracy);
+
+                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
+
+                            continue;
+                        }
+
+                        const float middleWidth = 20f;
+
+                        var closestLocalReticleX = closestLocalReticle.View.RectTransform.anchoredPosition.x;
+                        var closestReticleX = closestReticle.View.RectTransform.anchoredPosition.x;
+
+                        var distanceFromEachOther = Mathf.Abs(closestReticleX - closestLocalReticleX);
+                        var closeToMiddle = Mathf.Abs(closestReticleX) < middleWidth / 2 || Mathf.Abs(closestLocalReticleX) < middleWidth / 2;
+                        var followingSameDirection = closestLocalReticle.SpawnSide == closestReticle.SpawnSide;
+
+                        if (distanceFromEachOther < middleWidth && (closeToMiddle || followingSameDirection)) {
+                            yield return Routine.NextFrame();
+
+                            allReticles.Remove(closestLocalReticle);
+                            localReticles.RemoveFirst();
+
+                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x));
+
+                            accuracy += accuracyWeightPerReticle * reticleAccuracy;
+
+                            OnHit?.Invoke(hits, reticleAccuracy);
+
+                            hits++;
+
+                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
 
                             continue;
                         }
@@ -171,7 +206,7 @@ namespace Violoncello.Bluename.Encounters {
             accuracyContainer.Value = accuracy;
         }
 
-        private IEnumerator<Routine> SpawnReticles(LinkedList<ReticleView> reticles, ReticleQueueSettings settings, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SpawnReticles(LinkedList<ReticleMetadata> reticles, ReticleQueueSettings settings, CancellationToken cancellationToken) {
             yield return Routine.WaitForSeconds(settings.FirstSpawnDelaySeconds);
 
             var size = settings.TotalRowsAmount switch {
@@ -200,9 +235,10 @@ namespace Violoncello.Bluename.Encounters {
                 }
 
                 var reticle = _reticlePool.Spawn(position, size, settings.Color);
+                var metadata = new ReticleMetadata(reticle, settings.SpawnSide);
 
-                reticles.AddLast(reticle);
-                allReticles.AddLast(reticle);
+                reticles.AddLast(metadata);
+                allReticles.AddLast(metadata);
 
                 yield return Routine.WaitForSeconds(settings.SpawnDelaySeconds);
             }
@@ -212,6 +248,16 @@ namespace Violoncello.Bluename.Encounters {
             yield return Routine.WaitForSubroutine(reticle.DisappearRoutine(cancellationToken));
 
             _reticlePool.Despawn(reticle);
+        }
+
+        private readonly struct ReticleMetadata {
+            public readonly ReticleView View { get; }
+            public readonly ReticleSpawnSide SpawnSide { get; }
+
+            public ReticleMetadata(ReticleView view, ReticleSpawnSide spawnSide) {
+                View = view;
+                SpawnSide = spawnSide;
+            }
         }
     }
 }
