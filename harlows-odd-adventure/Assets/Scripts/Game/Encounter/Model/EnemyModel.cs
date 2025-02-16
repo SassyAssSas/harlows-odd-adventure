@@ -13,15 +13,13 @@ namespace Violoncello.Bluename.Encounters {
         public int ProjectileDamage => _config.ProjectileDamage;
         public Sprite Sprite => _config.Sprite;
 
-        private int _health;
-        public int Health {
-            get => _health;
-            set => _health = value;
-        }
+        public int Health { get; set; }
+        public StatusEffect StatusEffects { get; set; }
 
         public EnemyModel(EnemyConfig config) {
             _config = config;
             Health = config.MaxHealth;
+            StatusEffects = StatusEffect.None;
         }
     }
 }

@@ -71,7 +71,7 @@ namespace Violoncello.Bluename {
 
             // Perform Fight and Skill
 
-            yield return Routine.WaitForSubroutine(PerformFightAndSkill(cancellationToken));
+            yield return Routine.WaitForSubroutine(PerformFightAndEnemyTargettedSkill(cancellationToken));
 
             if (_model.Enemies.Count == 0) {
                 finishEncounter.Value = true;
@@ -114,20 +114,20 @@ namespace Violoncello.Bluename {
                     continue;
                 }
 
-                var secondaryConfirmedSelection = new HeapContainer<bool>();
-                var secondarySelectedId = new HeapContainer<int>();
+                var subActionsConfirmedSelection = new HeapContainer<bool>();
+                var selectedSubActionsIds = new HeapContainer<int[]>();
 
                 yield return mainSelectedId.Value switch {
-                    FightMainActionId   => Routine.WaitForSubroutine(SelectFightActionRoutine(secondaryConfirmedSelection, secondarySelectedId, cancellationToken)),
-                    SkillMainActionId   => Routine.WaitForSubroutine(SelectSkillActionRoutine(secondaryConfirmedSelection, secondarySelectedId, currentCharacterOrderId, cancellationToken)),
-                    ItemMainActionId    => Routine.WaitForSubroutine(SelectItemActionRoutine(secondaryConfirmedSelection, secondarySelectedId, cancellationToken)),
-                    DefendMainActionId  => Routine.WaitForSubroutine(SelectDefendActionRoutine(secondaryConfirmedSelection, secondarySelectedId, cancellationToken)),
-                    FleeActionId        => Routine.WaitForSubroutine(SelectFleeActionRoutine(secondaryConfirmedSelection, secondarySelectedId, cancellationToken)),
+                    FightMainActionId   => Routine.WaitForSubroutine(SelectFightActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
+                    SkillMainActionId   => Routine.WaitForSubroutine(SelectSkillActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, currentCharacterOrderId, cancellationToken)),
+                    ItemMainActionId    => Routine.WaitForSubroutine(SelectItemActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
+                    DefendMainActionId  => Routine.WaitForSubroutine(SelectDefendActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
+                    FleeActionId        => Routine.WaitForSubroutine(SelectFleeActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
 
                     _ => throw new NotImplementedException($"Unhandled case: {mainSelectedId.Value}"),
                 };
 
-                if (!secondaryConfirmedSelection) {
+                if (!subActionsConfirmedSelection) {
                     continue;
                 }
 
@@ -136,7 +136,7 @@ namespace Violoncello.Bluename {
                     break;
                 }
 
-                var playerAction = new PlayerAction(currentCharacterOrderId, mainSelectedId.Value, secondarySelectedId.Value);
+                var playerAction = new PlayerAction(currentCharacterOrderId, mainSelectedId.Value, selectedSubActionsIds.Value);
                 var linkedListNode = new LinkedListNode<PlayerAction>(playerAction);
 
                 playerActions.AddLast(linkedListNode);
@@ -149,21 +149,17 @@ namespace Violoncello.Bluename {
 
         // Select
 
-        private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
-            _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
-                var enemyModel = _model.Enemies.GetAtOrderId(id);
+        private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
+            var enemySelectedId = new HeapContainer<int>();
+            
+            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, enemySelectedId, cancellationToken));
 
-                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
-            });
-
-            _view.Textbox.EnemyButtonSelector.gameObject.SetActive(true);
-
-            yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken));
-
-            _view.Textbox.EnemyButtonSelector.gameObject.SetActive(false);
+            if (confirmedSelection) {
+                selectedId.Value = new int[] { enemySelectedId.Value };
+            }    
         }
 
-        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, int characterId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, int characterId, CancellationToken cancellationToken) {
             var character = _sessionModel.PartyMembers[characterId];
 
             var onSelectionSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
@@ -172,22 +168,44 @@ namespace Violoncello.Bluename {
 
             _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
             _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
+
             var skillConfirmedSelection = new HeapContainer<bool>();
+            var skillSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(skillConfirmedSelection, selectedId, cancellationToken, onSelectionSwitch));
+                yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(skillConfirmedSelection, skillSelectedId, cancellationToken, onSelectionSwitch));
 
                 if (!skillConfirmedSelection) {
                     confirmedSelection.Value = false;
                     break;
                 }
 
+                var skillTargetSelectedId = new HeapContainer<int>();
                 var skillTargetConfirmedSelection = new HeapContainer<bool>();
 
-                yield return Routine.WaitForSubroutine(character.Skills[selectedId.Value].SelectTargetRoutine(skillTargetConfirmedSelection));
-
+                switch (character.Skills[skillSelectedId.Value].Target) {
+                    case SkillTarget.Teammate:
+                        yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
+                        break;
+                    case SkillTarget.Enemy:
+                        yield return Routine.WaitForSubroutine(SelectEnemyRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
+                        break;
+                    case SkillTarget.AllTeammates:
+                        skillTargetConfirmedSelection.Value = true;
+                        break;
+                    case SkillTarget.AllEnemies:
+                        skillTargetConfirmedSelection.Value = true;
+                        break;
+                    default:
+                        throw new NotImplementedException();
+                }
+                
                 if (skillTargetConfirmedSelection) {
                     confirmedSelection.Value = true;
+                    selectedId.Value = new int[] {
+                        skillSelectedId.Value,
+                        skillTargetSelectedId.Value
+                    };
                     break;
                 }
 
@@ -195,12 +213,12 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
             var items = _sessionModel.FoodItems.Clone();
 
             foreach (var action in playerActions) {
                 if (action.MainActionId == ItemMainActionId) {
-                    items.RemoveAt(action.SecondaryActionId, 1);
+                    items.RemoveAt(action.SubActionsIds[0], 1);
                 }
             }
 
@@ -229,24 +247,30 @@ namespace Violoncello.Bluename {
                 ((TextButton)button).Text = string.Join(' ', itemName, itemAmount);
             });
 
+            var itemSelectedId = new HeapContainer<int>();
+
             _view.Textbox.BottomDescription.gameObject.SetActive(true);
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, selectedId, cancellationToken, onSelectionSwitch));
+            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, itemSelectedId, cancellationToken, onSelectionSwitch));
 
             _view.Textbox.BottomDescription.gameObject.SetActive(false);
+
+            if (confirmedSelection) {
+                selectedId.Value = new int[] { itemSelectedId.Value };
+            }
         }
 
-        private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
-            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
+        private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
+            var characterSelectedId = new HeapContainer<int>();
 
-            _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
-                ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
-            });
+            yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(confirmedSelection, characterSelectedId, cancellationToken));
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, selectedId, cancellationToken));
+            if (confirmedSelection) {
+                selectedId.Value = new int[] { characterSelectedId.Value };
+            }
         }
 
-        private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
             _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
 
             _view.Textbox.GridButtons.SetButtonsContent(1, (id, button) => {
@@ -255,20 +279,30 @@ namespace Violoncello.Bluename {
 
             _view.Textbox.BottomDescription.text = "(All your turns will be skipped)";
 
+            var buttonSelectedId = new HeapContainer<int>();
+
             _view.Textbox.BottomDescription.gameObject.SetActive(true);
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, selectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, buttonSelectedId, cancellationToken));
 
             _view.Textbox.BottomDescription.gameObject.SetActive(false);
+
+            if (confirmedSelection) {
+                selectedId.Value = new int[] { buttonSelectedId.Value };
+            }
         }
 
         // Perform
 
-        private IEnumerator<Routine> PerformFightAndSkill(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> PerformFightAndEnemyTargettedSkill(CancellationToken cancellationToken) {
             var fightActions = playerActions.Where(a => a.MainActionId == FightMainActionId).ToArray();
-            var skillActions = playerActions.Where(a => a.MainActionId == SkillMainActionId).ToArray();
+            var skillActions = playerActions.Where(a => a.MainActionId == SkillMainActionId)
+                                            .Where(a => _sessionModel.PartyMembers[a.CharacterId].Skills[a.SubActionsIds[0]].Target == SkillTarget.Enemy)
+                                            .ToArray();
 
-            if (fightActions.Length == 0 && skillActions.Length == 0) {
+            var totalActionsAmount = fightActions.Length + skillActions.Length;
+
+            if (totalActionsAmount == 0) {
                 yield break;
             }
 
@@ -277,31 +311,36 @@ namespace Violoncello.Bluename {
 
             var awaiters = new RoutineAwaiter[fightActions.Length];
 
-            var shuffledIds = CreateShuffledIdsArray(fightActions.Length);
+            var fixedId = 0;
 
             for (int i = 0; i < fightActions.Length; i++) {
-                var id = shuffledIds[i];
+                var characterModel = _sessionModel.PartyMembers[fightActions[i].CharacterId];
+                var firstSpawnDelay = 0.5f * i;
+                var spawnSide = (ReticleSpawnSide)UnityEngine.Random.Range(0, 2);
 
-                var spawnSide = UnityEngine.Random.Range(0, 2) == 0
-                    ? ReticleSpawnSide.Left
-                    : ReticleSpawnSide.Right;
+                var reticleQueueSettings = new ReticleQueueSettings(1, i, totalActionsAmount, firstSpawnDelay, 0, spawnSide, characterModel.AssociatedColor, string.Empty);
 
-                var characterModel = _sessionModel.PartyMembers[fightActions[id].CharacterId];
+                awaiters[i] = Routine.Run(HitEnemyRoutine(fixedId, fightActions[i].SubActionsIds[0], characterModel, reticleQueueSettings, cancellationToken));
 
-                var reticlesAmount = UnityEngine.Random.Range(1, 3);
-                var spawnDelay = 0.15f * UnityEngine.Random.Range(4, 8);
-                var firstSpawnDelay = i == 0
-                    ? 0f
-                    : 0.15f * UnityEngine.Random.Range(0, 5);
+                fixedId++;
+            }
 
-                var reticleQueueSettings = new ReticleQueueSettings(reticlesAmount, i, fightActions.Length, firstSpawnDelay, spawnDelay, spawnSide, characterModel.AssociatedColor);
+            for (int i = 0; i < skillActions.Length; i++) {
+                var characterModel = _sessionModel.PartyMembers[skillActions[i].CharacterId];
+                var skill = characterModel.Skills[skillActions[i].SubActionsIds[0]];
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(id, fightActions[id].SecondaryActionId, characterModel, reticleQueueSettings, cancellationToken));
+                var spawnSide = (ReticleSpawnSide)UnityEngine.Random.Range(0, 2);
+
+                var reticleQueueSettings = new ReticleQueueSettings(skill.ReticlesAmount, fixedId, totalActionsAmount, 0, skill.ReticleSpawnDelaySecond, spawnSide, characterModel.AssociatedColor, skill.ReticleHitSound.Name);
+
+                awaiters[i] = Routine.Run(SkillEnemyRoutine(skillActions[i].SubActionsIds[1], skill, reticleQueueSettings, cancellationToken));
+
+                fixedId++;
             }
 
             yield return Routine.WaitForAll(awaiters);
 
-            yield return Routine.WaitForSeconds(0.5f);
+            yield return Routine.WaitForSeconds(0.3f);
 
             var enemiesToRemoveFixedIds = new List<int>();
 
@@ -322,9 +361,8 @@ namespace Violoncello.Bluename {
                 _audioPlayer.PlayOneShot(_audioConfig.DeathScreams[screamId].Name);
             }
             
-            yield return Routine.WaitForSeconds(0.75f);
-
-            _view.DespawnAllDamageDisplays();
+            Routine.Run(_view.AnimateAndDespawnAllDamageDisplaysRoutine());
+            Routine.Run(_view.AnimateAndDespawnAllEffectPopups());
 
             yield return Routine.WaitForSubroutine(_view.ReticleTarget.ShirnkBackgroundRoutine(cancellationToken));
 
@@ -367,16 +405,36 @@ namespace Violoncello.Bluename {
                 _view.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, enemyOrderId);
             }
 
-            if (accuracy == 0) {
-                _view.DamageViews.GetAtOrderId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
+            if (accuracy == null) {
+                _view.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
             }
             else if (damage == 0) {
                 _audioPlayer.PlayOneShot(_audioConfig.HitBlockedSfx.Name);
-                _view.DamageViews.GetAtOrderId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
             }
             else {
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
-                _view.DamageViews.GetAtOrderId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+                _view.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+            }
+        }
+
+        private IEnumerator<Routine> SkillEnemyRoutine(int enemyOrderId, Skill skill, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
+            var accuracy = new HeapContainer<float>();
+
+            yield return Routine.WaitForSubroutine(_view.ReticleTarget.HitRoutine(accuracy, reticlesQueueSettings, cancellationToken));
+
+            var success = UnityEngine.Random.value <= accuracy * skill.StatusEffectChance;
+
+            if (!_view.EffectPopupViews.ContainsFixedId(enemyOrderId)) {
+                _view.SpawnEffectPopupOnEnemyOrderId(enemyOrderId, enemyOrderId, skill.EffectIcon);
+            }
+
+            if (success) {
+                _audioPlayer.PlayOneShot(skill.EffectSound.Name);
+                yield return Routine.WaitForSubroutine(_view.EffectPopupViews.GetAtFixedId(enemyOrderId).StackEffectRoutine(skill.EffectIcon, cancellationToken));
+            }
+            else {
+                yield return Routine.WaitForSubroutine(_view.EffectPopupViews.GetAtFixedId(enemyOrderId).StackEffectRoutine(skill.NoEffectIcon, cancellationToken));
             }
         }
 
@@ -423,6 +481,26 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_view.Textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
         }
 
+        private IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
+
+            _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
+            });
+
+            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, selectedId, cancellationToken));
+        }
+
+        private IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
+                var enemyModel = _model.Enemies.GetAtOrderId(id);
+
+                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
+            });
+            
+            yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken, hideSelfAfterSelection: true));
+        }
+
         private int[] CreateShuffledIdsArray(int length) {
             var shuffledIds = new int[length];
 
@@ -447,12 +525,12 @@ namespace Violoncello.Bluename {
         private readonly struct PlayerAction {
             public readonly int CharacterId { get; }
             public readonly int MainActionId { get; }
-            public readonly int SecondaryActionId { get; }
+            public readonly int[] SubActionsIds { get; }
 
-            public PlayerAction(int characterId, int mainActionId, int secondaryActionId) {
+            public PlayerAction(int characterId, int mainActionId, int[] subActinonsIds) {
                 CharacterId = characterId;
                 MainActionId = mainActionId;
-                SecondaryActionId = secondaryActionId;
+                SubActionsIds = subActinonsIds;
             }
         }
     }

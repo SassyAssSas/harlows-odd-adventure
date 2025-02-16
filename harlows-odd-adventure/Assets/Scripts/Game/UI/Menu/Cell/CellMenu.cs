@@ -97,14 +97,14 @@ namespace Violoncello.Bluename {
 
             var onNavigationButtonSelectionSwitch = new Action<int, int>((previousId, currentId) => {
                 navigationSubselectors[previousId].gameObject.SetActive(false);
-                navigationSubselectors[previousId].DisablePreview();
+                navigationSubselectors[previousId].Show();
 
                 navigationSubselectors[currentId].gameObject.SetActive(true);
-                navigationSubselectors[currentId].EnablePreview();
+                navigationSubselectors[currentId].ShowPreview();
             });
 
             navigationSubselectors[navigationSelectedId.Value].gameObject.SetActive(true);
-            navigationSubselectors[navigationSelectedId.Value].EnablePreview();
+            navigationSubselectors[navigationSelectedId.Value].ShowPreview();
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, onNavigationButtonSelectionSwitch));
@@ -123,7 +123,7 @@ namespace Violoncello.Bluename {
             }
 
             foreach (var selector in navigationSubselectors) {
-                selector.DisablePreview();
+                selector.Show();
                 selector.gameObject.SetActive(false);
             }
 
@@ -131,7 +131,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> SelectSaveSlotRoutine(CancellationToken cancellationToken) {
-            _saveSlotButtonSelector.DisablePreview();
+            _saveSlotButtonSelector.Show();
 
             _saveActionButtonSelector.gameObject.SetActive(true);
 
@@ -171,7 +171,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
 
-            _saveSlotButtonSelector.EnablePreview();
+            _saveSlotButtonSelector.ShowPreview();
 
             _saveActionButtonSelector.gameObject.SetActive(false);
         }
@@ -231,7 +231,7 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> ConfigureSettingsRoutine(CancellationToken cancellationToken) {
-            _settingsButtonSelector.DisablePreview();
+            _settingsButtonSelector.Show();
 
             var settingConfirmedSelection = new HeapContainer<bool>();
             var settingSelectedId = new HeapContainer<int>();
@@ -271,7 +271,7 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(SaveService.SaveSettingsRoutine(settings));
 
-            _settingsButtonSelector.EnablePreview();
+            _settingsButtonSelector.ShowPreview();
         }
 
         private int GetNextVolumeValue(int current) {

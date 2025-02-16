@@ -52,10 +52,12 @@ namespace Violoncello.Bluename.Encounters {
         private float backgroundDefaultWidth;
 
         private ReticleView.Pool _reticlePool;
+        private AudioPlayer _audioPlayer;
 
         [Inject]
-        private void Construct(ReticleView.Pool reticlePool) {
+        private void Construct(AudioPlayer audioPlayer, ReticleView.Pool reticlePool) {
             _reticlePool = reticlePool;
+            _audioPlayer = audioPlayer;
         }
 
         private void Awake() {
@@ -165,6 +167,10 @@ namespace Violoncello.Bluename.Encounters {
 
                             OnHit?.Invoke(hits, reticleAccuracy);
 
+                            if (!string.IsNullOrEmpty(reticleQueueSettings.HitSoundName)) {
+                                _audioPlayer.PlayOneShot(reticleQueueSettings.HitSoundName);
+                            }
+                            
                             Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
 
                             continue;
@@ -190,6 +196,10 @@ namespace Violoncello.Bluename.Encounters {
                             accuracy += accuracyWeightPerReticle * reticleAccuracy;
 
                             OnHit?.Invoke(hits, reticleAccuracy);
+
+                            if (!string.IsNullOrEmpty(reticleQueueSettings.HitSoundName)) {
+                                _audioPlayer.PlayOneShot(reticleQueueSettings.HitSoundName);
+                            }
 
                             hits++;
 

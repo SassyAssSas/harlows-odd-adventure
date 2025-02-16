@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
+using UnityEngine.U2D;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -44,19 +46,26 @@ namespace Violoncello.Bluename.Encounters {
         private DoubleIdCollection<DamageView> spawnedDamageViews;
         public IReadOnlyDoubleIdCollection<DamageView> DamageViews => spawnedDamageViews;
 
+
+        private DoubleIdCollection<EffectPopupView> spawnedEffectPopupViews;
+        public IReadOnlyDoubleIdCollection<EffectPopupView> EffectPopupViews => spawnedEffectPopupViews;
+
         private EnemyView.Pool _enemyViewPool;
         private SlashView.Pool _slashViewPool;
         private DamageView.Pool _damageViewPool;
-        
+        private EffectPopupView.Pool _effectPopupView;
+
         [Inject]
-        public void Construct(EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool) {
+        public void Construct(EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool, EffectPopupView.Pool effectPopupView) {
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
             _damageViewPool = damageViewPool;
+            _effectPopupView = effectPopupView;
 
             spawnedEnemyViews = new();
             spawnedSlashViews = new();
             spawnedDamageViews = new();
+            spawnedEffectPopupViews = new();
         }
 
         public EnemyView SpawnEnemy(int fixedId, Vector2 position, Sprite sprite) {
@@ -137,7 +146,15 @@ namespace Violoncello.Bluename.Encounters {
             spawnedDamageViews.Add(id, damageView);
         }
 
-        public void DespawnAllDamageDisplays() {
+        public IEnumerator<Routine> AnimateAndDespawnAllDamageDisplaysRoutine() {
+            var awaiters = new List<RoutineAwaiter>(spawnedDamageViews.Count);
+
+            foreach (var view in spawnedDamageViews) {
+                awaiters.Add(Routine.Run(view.Item.DisappearRoutine()));
+            }
+
+            yield return Routine.WaitForAll(awaiters);
+
             foreach (var view in spawnedDamageViews) {
                 _damageViewPool.Despawn(view.Item);
             }
@@ -148,6 +165,42 @@ namespace Violoncello.Bluename.Encounters {
         public void DespawnDamageDisplay(int fixedId) {
             _damageViewPool.Despawn(spawnedDamageViews.GetAtFixedId(fixedId));
             spawnedDamageViews.RemoveAtFixedId(fixedId);
+        }
+        
+        public void SpawnEffectPopupOnEnemyOrderId(int id, int enemyOrderId, Sprite sprite) {
+            var offset = new Vector2(0f, -25);
+
+            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+            var damageView = _effectPopupView.Spawn(enemyView.RectTransform.anchoredPosition + offset);
+
+            spawnedEffectPopupViews.Add(id, damageView);
+        }
+
+        public IEnumerator<Routine> EffectPopupAnimateAndDespawnRoutine(int fixedId) {
+            yield return Routine.WaitForSubroutine(spawnedEffectPopupViews.GetAtFixedId(fixedId).DisappearRoutine());
+
+            DespawnEffectPopup(fixedId);
+        }
+
+        public void DespawnEffectPopup(int fixedId) {
+            _effectPopupView.Despawn(spawnedEffectPopupViews.GetAtFixedId(fixedId));
+            spawnedEffectPopupViews.RemoveAtFixedId(fixedId);
+        }
+
+        public IEnumerator<Routine> AnimateAndDespawnAllEffectPopups() {
+            var awaiters = new List<RoutineAwaiter>(spawnedEffectPopupViews.Count);
+            
+            foreach (var view in spawnedEffectPopupViews) {
+                awaiters.Add(Routine.Run(view.Item.DisappearRoutine()));
+            }
+
+            yield return Routine.WaitForAll(awaiters);
+
+            foreach (var view in spawnedEffectPopupViews) {
+                _effectPopupView.Despawn(view.Item);
+            }
+
+            spawnedEffectPopupViews.Clear();
         }
     }
 }

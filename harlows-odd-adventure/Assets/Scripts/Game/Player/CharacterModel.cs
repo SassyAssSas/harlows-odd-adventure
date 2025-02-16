@@ -14,7 +14,7 @@ namespace Violoncello.Bluename {
         public Sprite Icon => Config.Icon;
         public SoulType Soul => Config.Soul;
         public Color AssociatedColor => Config.AssociatedColor;
-        public SkillStrategy[] Skills => Config.Skills;
+        public Skill[] Skills => Config.Skills;
 
         [field: Header("Equipment")]
         [field: SerializeField]

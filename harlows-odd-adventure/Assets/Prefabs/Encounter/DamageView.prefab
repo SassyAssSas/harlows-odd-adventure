@@ -538,8 +538,8 @@ MonoBehaviour:
   - {fileID: 4378133236034679986}
   - {fileID: 6751309032179849836}
   _barSlideAnimationTimeSeconds: 1
-  _valueJumpAnimationTimeSeconds: 0.5
-  _valueFallAnimationTimeSeconds: 1.5
+  _valueJumpAnimationTimeSeconds: 0.2
+  _valueFallAnimationTimeSeconds: 0.5
   _valueJumpAnimationHeight: 20
 --- !u!1 &5577443335969495080
 GameObject:

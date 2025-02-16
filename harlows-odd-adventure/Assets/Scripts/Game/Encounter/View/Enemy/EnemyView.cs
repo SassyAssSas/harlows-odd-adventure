@@ -47,6 +47,7 @@ namespace Violoncello.Bluename.Encounters {
             protected override void Reinitialize(Vector2 position, Sprite sprite, EnemyView view) {
                 view.RectTransform.anchoredPosition = position;
                 view.Sprite = sprite;
+                view.Image.SetNativeSize();
             }
         }
     }

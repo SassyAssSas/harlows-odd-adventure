@@ -4,19 +4,27 @@ using Violoncello.Bluename.Encounters;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
-    [CreateAssetMenu(fileName = "empty-skill-strategy", menuName = "Project/Empty Skill Strategy")]
+    [CreateAssetMenu(fileName = "empty-skill-strategy", menuName = "Project/Skills/Empty")]
     public class EmptySkillStrategy : EnemyTargetSkillStragegy {
         private int selectedEnemyIndex;
+        public override int SelectedEnemyOrderId => selectedEnemyIndex;
 
         public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection) {
-           // EncounterView.Textbox.EnemyButtonSelector.SetButtonsContent(EncounterModel.Enemies.Count, (id, button) => ((EncounterEnemyButton)button).Text = Enemies[id].Name);
+            View.Textbox.EnemyButtonSelector.SetButtonsContent(Model.Enemies.Count, (id, button)
+                => ((EncounterEnemyButton)button).Text = Model.Enemies.GetAtOrderId(id).Name);
 
-            yield break;
+            var selectedId = new HeapContainer<int>();
 
-          //  yield return Routine.WaitForSubroutine(EncounterTextbox.EnemyButtonSelector.SelectButtonRoutine(confirmedSelection, ));
+            yield return Routine.WaitForSubroutine(View.Textbox.EnemyButtonSelector.SelectButtonRoutine(confirmedSelection, selectedId, hideSelfAfterSelection: true));
+
+            if (!confirmedSelection) {
+                yield break;
+            }
+
+            selectedEnemyIndex = selectedId.Value;
         }
 
-        public override IEnumerator<Routine> PerformSkillRoutine() {
+        public override IEnumerator<Routine> PerformSkillAnimationRoutine() {
             yield break;
         }
     }

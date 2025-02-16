@@ -8,8 +8,14 @@ namespace Violoncello.Bluename {
         [field: SerializeField]
         public Sprite EffectIcon { get; private set; }
 
-        [field: SerializeField, Range(0f, 1f)]
+        [field: SerializeField]
         public int ReticlesAmount { get; private set; }
+
+        [field: SerializeField]
+        public float FirstReticleSpawnDelaySecond { get; private set; }
+
+        [field: SerializeField]
+        public float ReticleSpawnDelaySecond { get; private set; }
 
         [field: SerializeField, Range(0f, 1f)]
         public float Chance { get; private set; }
@@ -23,6 +29,8 @@ namespace Violoncello.Bluename {
             set {
                 _accuracy = Mathf.Clamp01(value);   
             }
-        } 
+        }
+
+        public abstract int SelectedEnemyOrderId { get; }
     }
 }

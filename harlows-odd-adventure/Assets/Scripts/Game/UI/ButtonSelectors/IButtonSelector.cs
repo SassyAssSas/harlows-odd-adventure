@@ -5,9 +5,11 @@ using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
     public interface IButtonSelector {
-        public void EnablePreview();
+        public void Hide();
 
-        public void DisablePreview();
+        public void ShowPreview();
+
+        public void Show();
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem);
 
@@ -18,7 +20,8 @@ namespace Violoncello.Bluename {
             Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
-            bool hideMarkerAfterSelection = true
+            bool hideMarkerAfterSelection = true,
+            bool hideSelfAfterSelection = false
         );
     }
 }

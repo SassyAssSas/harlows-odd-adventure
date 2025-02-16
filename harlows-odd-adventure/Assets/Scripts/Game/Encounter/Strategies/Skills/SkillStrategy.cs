@@ -17,17 +17,17 @@ namespace Violoncello.Bluename {
         [field: SerializeField]
         public string ShortDescription { get; private set; }
 
-        protected EncounterView EncounterView { get; private set; }
-        protected EncounterModel EncounterModel { get; private set; }
+        protected EncounterView View { get; private set; }
+        protected EncounterModel Model { get; private set; }
         protected CharacterModel[] PartyMembers { get; private set; }
 
         public void Initialize(EncounterView encounterView, EncounterModel encounterModel, CharacterModel[] partyMembers) {
-            EncounterView = encounterView;
-            EncounterModel = encounterModel;
+            View = encounterView;
+            Model = encounterModel;
             PartyMembers = partyMembers;
         }
 
         public abstract IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection);
-        public abstract IEnumerator<Routine> PerformSkillRoutine();
+        public abstract IEnumerator<Routine> PerformSkillAnimationRoutine();
     }
 }

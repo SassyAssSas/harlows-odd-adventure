@@ -41,7 +41,7 @@ namespace Violoncello.Bluename {
 
             UpdateContent();
 
-            _characterSelector.EnablePreview();
+            _characterSelector.ShowPreview();
             _characterSelector.gameObject.SetActive(true);
         }
 
@@ -52,7 +52,7 @@ namespace Violoncello.Bluename {
 
             inPreviewMode = false;
 
-            _characterSelector.DisablePreview();
+            _characterSelector.Show();
             _characterSelector.gameObject.SetActive(false);
         }
 

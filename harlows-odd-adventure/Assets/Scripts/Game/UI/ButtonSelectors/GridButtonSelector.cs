@@ -94,11 +94,15 @@ namespace Violoncello.Bluename {
             Array.Resize(ref _buttons, Area);
         }
 
-        public virtual void EnablePreview() {
+        public void Hide() {
+            CanvasGroup.alpha = 0f;
+        }
+
+        public void ShowPreview() {
             CanvasGroup.alpha = 0.25f;
         }
 
-        public virtual void DisablePreview() {
+        public void Show() {
             CanvasGroup.alpha = 1f;
         }
 
@@ -158,7 +162,8 @@ namespace Violoncello.Bluename {
             Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
-            bool hideMarkerAfterSelection = true
+            bool hideMarkerAfterSelection = true,
+            bool hideSelfAfterSelection = false
         ) {
             var currentContentId = selectedContentId.Value;
             var previousContentId = currentContentId;
@@ -250,6 +255,10 @@ namespace Violoncello.Bluename {
 
             if (hideMarkerAfterSelection) {
                 _selectionMarker.gameObject.SetActive(false);
+            }
+
+            if (hideSelfAfterSelection) {
+                Hide();
             }
 
             input.Disable();

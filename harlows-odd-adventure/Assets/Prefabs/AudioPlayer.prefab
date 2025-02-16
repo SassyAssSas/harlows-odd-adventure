@@ -94,6 +94,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 79ca17c685e6d9a44b574fafe9e455a4, type: 2}
   - {fileID: 11400000, guid: 64419d5ed70d2ae40ba22c28bcea5732, type: 2}
   - {fileID: 11400000, guid: 9bf4b8edb9fc2f24680f74e90fbbaae1, type: 2}
+  - {fileID: 11400000, guid: 109dd3532ec8b864c903cb5ea134672b, type: 2}
+  - {fileID: 11400000, guid: 9366f97cd854aa4458effe1196123d2a, type: 2}
   _dialogueVolume: 0.5
   _easeSpeed: 0.5
 --- !u!81 &6021252346615942919

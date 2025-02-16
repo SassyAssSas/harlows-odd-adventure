@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91fd64c178f9a684498d6b2078fb166a, type: 3}
+  m_Name: empty-skill-strategy
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Knock Out
+  <ShortName>k__BackingField: Knock Out
+  <Description>k__BackingField: 
+  <ShortDescription>k__BackingField: Has a chance to knock out the enemy.
+  <NoEffectIcon>k__BackingField: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  <EffectIcon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  <ReticlesAmount>k__BackingField: 4
+  <FirstReticleSpawnDelaySecond>k__BackingField: 0
+  <ReticleSpawnDelaySecond>k__BackingField: 0.25
+  <Chance>k__BackingField: 0.5

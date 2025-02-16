@@ -7,6 +7,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename.Encounters {
+    [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
         [SerializeField]
         private BarDisplay _healthBarView;
@@ -28,8 +29,15 @@ namespace Violoncello.Bluename.Encounters {
         [SerializeField]
         private float _valueJumpAnimationHeight = 20f;
 
+        [SerializeField]
+        private float _disappearTimeSeconds = 0.5f;
+
         private RectTransform _rectTransformBuffer;
         public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+
+
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private CancellationTokenSource cts;
 
@@ -38,18 +46,6 @@ namespace Violoncello.Bluename.Encounters {
         private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
-        }
-
-        public void ResetValues() {
-            nextFreeId = 0;
-
-            foreach (var view in _valueViews) {
-                view.gameObject.SetActive(false);
-            }
-        }
-
-        public void ResetBar() {
-            _healthBarView.FillingPercentage = 1f;
         }
 
         public void StackMissValue(Color color, float targetFilling) {
@@ -103,12 +99,12 @@ namespace Violoncello.Bluename.Encounters {
             var startY = 21 + viewId * 24;
             var targetY = startY + _valueJumpAnimationHeight;
 
-            while (elapsedTime != 0.5f && !cancellationToken.IsCancellationRequested) {
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _valueJumpAnimationTimeSeconds > 0
-                    ? Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueJumpAnimationTimeSeconds / 2), 0, 0.5f)
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _valueJumpAnimationTimeSeconds)
                     : 1f;
 
-                var t = Easing.OutSine(elapsedTime * 2);
+                var t = Easing.OutSine(elapsedTime);
                 var y = Mathf.Lerp(startY, targetY, t);
 
                 _valueViews[viewId].rectTransform.anchoredPosition = _valueViews[viewId].rectTransform.anchoredPosition.But(y: y);
@@ -118,12 +114,12 @@ namespace Violoncello.Bluename.Encounters {
 
             elapsedTime = 0f;
 
-            while (elapsedTime != 0.5f && !cancellationToken.IsCancellationRequested) {
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _valueFallAnimationTimeSeconds > 0
-                   ? Mathf.Clamp(elapsedTime + Time.deltaTime / (_valueFallAnimationTimeSeconds / 2), 0, 0.5f)
+                   ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _valueFallAnimationTimeSeconds)
                    : 1f;
 
-                var t = Easing.OutBounce(elapsedTime * 2);
+                var t = Easing.OutBounce(elapsedTime);
                 var y = Mathf.Lerp(targetY, startY, t);
 
                 _valueViews[viewId].rectTransform.anchoredPosition = _valueViews[viewId].rectTransform.anchoredPosition.But(y: y);
@@ -132,12 +128,31 @@ namespace Violoncello.Bluename.Encounters {
             }
         }
 
+        public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _disappearTimeSeconds != 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
+                    : 1f;
+
+                CanvasGroup.alpha = 1f - elapsedTime;
+
+                yield return Routine.NextFrame();
+            }
+        }
+
         public class Pool : MonoMemoryPool<Vector2, DamageView> {
             protected override void Reinitialize(Vector2 position, DamageView view) {
                 view.RectTransform.anchoredPosition = position;
-                
-                view.ResetBar();
-                view.ResetValues();
+                view.CanvasGroup.alpha = 1f;
+                view._healthBarView.FillingPercentage = 1f;
+
+                view.nextFreeId = 0;
+
+                foreach (var item in view._valueViews) {
+                    item.gameObject.SetActive(false);
+                }
             }
         }
     }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Violoncello.Bluename.Encounters;
 
@@ -8,8 +9,9 @@ namespace Violoncello.Bluename {
         public readonly int TotalRowsAmount { get; }
         public readonly float FirstSpawnDelaySeconds { get; }
         public readonly float SpawnDelaySeconds { get; }
-        public readonly ReticleSpawnSide SpawnSide;
+        public readonly ReticleSpawnSide SpawnSide { get; }
         public readonly Color Color { get; }
+        public readonly string HitSoundName { get; }
 
         public ReticleQueueSettings(
             int amount,
@@ -18,7 +20,8 @@ namespace Violoncello.Bluename {
             float firstSpawnDelaySeconds,
             float spawnDelaySeconds,
             ReticleSpawnSide spawnSide,
-            Color color
+            Color color,
+            string hitSoundName
         ) {
             Amount = amount;
             RowOrderId = rowOrderId;
@@ -27,6 +30,7 @@ namespace Violoncello.Bluename {
             SpawnDelaySeconds = spawnDelaySeconds;
             SpawnSide = spawnSide;
             Color = color;
+            HitSoundName = hitSoundName;
         }
     }
 }
