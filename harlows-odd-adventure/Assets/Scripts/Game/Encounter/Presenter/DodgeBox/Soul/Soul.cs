@@ -5,7 +5,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename.Encounters {
-    [RequireComponent(typeof(SpriteRenderer))]
+    [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class Soul : PixelPerfectMonobehaviour {
         [SerializeField]
         private float _movementSpeed;
@@ -24,6 +24,10 @@ namespace Violoncello.Bluename.Encounters {
 
         private SpriteRenderer _spriteRendererBuffer;
         private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
+
+
+        private BoxCollider2D _boxColliderBuffer;
+        private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
 
         private InputService input;
 
@@ -91,7 +95,7 @@ namespace Violoncello.Bluename.Encounters {
                 ? _preciseMovementSpeed
                 : _movementSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, boxHitboxSize, Layers.WallLayerMask, Constants.FullResolutionPixelLength);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask, Constants.FullResolutionPixelLength);
         }
 
         public IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {

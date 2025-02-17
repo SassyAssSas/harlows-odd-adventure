@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
@@ -23,11 +24,16 @@ namespace Violoncello.Bluename {
         public Vector2 MovementDirection { get; private set; }
         public float MovementSpeed { get; private set; }
 
-        public Sprite Sprite => _sr.sprite;
+        private BoxCollider2D _boxColliderBuffer;
+        private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
 
-        private Animator _animator;
-        private SpriteRenderer _sr;
-        private BoxCollider2D _boxCollider;
+        private Animator _animatorBuffer;
+        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
+
+        private SpriteRenderer _spriteRendererBuffer;
+        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
+
+        public Sprite Sprite => SpriteRenderer.sprite;
 
         private InputService input;
         private CancellationTokenSource cts;
@@ -39,10 +45,6 @@ namespace Violoncello.Bluename {
 
             input = new();
             input.Enable();
-
-            _animator = GetComponent<Animator>();
-            _sr = GetComponent<SpriteRenderer>();
-            _boxCollider = GetComponent<BoxCollider2D>();
 
             cts = new();
 
@@ -63,7 +65,7 @@ namespace Violoncello.Bluename {
         }
 
         public bool TryHitExitTrigger(out RoomExit trigger) {
-            var collider = Physics2D.OverlapBox(transform.position, _boxCollider.size, 0f, Layers.ExitLayerMask);
+            var collider = Physics2D.OverlapBox(transform.position, BoxCollider.size, 0f, Layers.ExitLayerMask);
 
             if (collider != null) {
                 if (collider.gameObject.TryGetComponent(out trigger)) {
@@ -128,10 +130,10 @@ namespace Violoncello.Bluename {
 
             var isRunning = (AutoRun && !input.Player.X.inProgress) || (!AutoRun && input.Player.X.inProgress);
 
-            _animator.speed = isRunning ? 1.6f : 1;
+            Animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, _boxCollider.size, Layers.WallLayerMask | Layers.InteractableLayerMask, Constants.HalfResolutionPixelLength);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableLayerMask, Constants.HalfResolutionPixelLength);
 
             previousAnimationDirection = animationDirection;
 
@@ -148,10 +150,10 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 if (FacingDirection != previousFacingDirection || MovementDirection != previousMovementDirection) {
                     if (MovementDirection == Vector2.zero) {
-                        _animator.Play($"idle-{GetDirectionName(FacingDirection)}");
+                        Animator.Play($"idle-{GetDirectionName(FacingDirection)}");
                     }
                     else {
-                        _animator.Play($"walk-{GetDirectionName(FacingDirection)}");
+                        Animator.Play($"walk-{GetDirectionName(FacingDirection)}");
                     }
 
                     previousFacingDirection = FacingDirection;

@@ -138,8 +138,12 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -5, y: -2}
+        - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -5, y: 10}
+      tessellationDetail: 0
       bones: []
       spriteID: 2183c36caf619c4b0800000000000000
       internalID: -5419775410240210926
@@ -160,7 +164,13 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -3, y: 10}
+        - {x: -10, y: 10}
+        - {x: -10, y: -2}
+        - {x: -4, y: -2}
+        - {x: -4, y: -10}
+        - {x: -3, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 0b60fcaa768f67240849ef39545b40a1
@@ -182,7 +192,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -1, y: -10}
+        - {x: 4, y: -10}
+        - {x: 4, y: -4}
+        - {x: -1, y: -4}
       tessellationDetail: 0
       bones: []
       spriteID: 912c004b60220ab498d9e7763945dff0
@@ -204,7 +218,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -3, y: 10}
+        - {x: -4, y: 10}
+        - {x: -4, y: -10}
+        - {x: -3, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: bc98d0794fbcb6242a6960586bb62b98
@@ -226,7 +244,13 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 4, y: 10}
+        - {x: -1, y: 10}
+        - {x: -1, y: 5}
+        - {x: 3, y: 5}
+        - {x: 3, y: -10}
+        - {x: 4, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 4648752bbc3864a45af78d38223ad9b0
@@ -248,7 +272,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -3, y: 10}
+        - {x: -4, y: 10}
+        - {x: -4, y: -10}
+        - {x: -3, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: a0269fde8e239584295ab40a2d451056
@@ -270,7 +298,13 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: -1}
+        - {x: 4, y: -1}
+        - {x: 4, y: 10}
+        - {x: 3, y: 10}
+        - {x: 3, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 305c22020c51a5548a887ca4b5976bc4
@@ -292,7 +326,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: abde8ce4fd560764ebcbf6f754de2c00
@@ -314,7 +352,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: bc7f2ad889faf544f9d3b22d4ac21919
@@ -336,7 +378,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 185ee67ba96823749bb407c56958de9c
@@ -358,7 +404,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 9dfa2edf7fcd6cd4b8711849ec172eda
@@ -380,7 +430,13 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -3, y: 10}
+        - {x: -4, y: 10}
+        - {x: -4, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: -3, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: fcd85b435954d2149a3018060677ca9c
@@ -398,11 +454,15 @@ TextureImporter:
         width: 20
         height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -2}
+        - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
       tessellationDetail: 0
       bones: []
       spriteID: edb511a87a63ade4cb25cb018af51813
@@ -420,11 +480,15 @@ TextureImporter:
         width: 20
         height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -2}
+        - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
       tessellationDetail: 0
       bones: []
       spriteID: ddaf9fdec1b6fcd448575aaee65713f4
@@ -442,11 +506,15 @@ TextureImporter:
         width: 20
         height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -2}
+        - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
       tessellationDetail: 0
       bones: []
       spriteID: 29f03d82e19c055459db94d58651932e
@@ -464,15 +532,311 @@ TextureImporter:
         width: 20
         height: 20
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -2}
+        - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: b70a6b6300d91f14e893d818d78dcc42
+      internalID: 1946499940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_16
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 60
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: 0}
+        - {x: -10, y: 0}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: a88bf4ec683a7c042b7e40a282bfe36e
+      internalID: 892700774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_17
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 60
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: 0}
+        - {x: -10, y: 0}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5042320d6502a264aa4f97dfe310c85a
+      internalID: 1499627571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_18
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 60
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: 0}
+        - {x: -10, y: 0}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60a181989bfd966459cb13a95e3705bd
+      internalID: 1131989987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_19
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 40
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b70a6b6300d91f14e893d818d78dcc42
-      internalID: 1946499940
+      spriteID: 082d18c918e64cf49837ddaace37401f
+      internalID: 2099911128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_20
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 40
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee4693a39f8af7459e512b4c8929026
+      internalID: 1065242903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_21
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 40
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44220b1b46a108f438308d1f8563965d
+      internalID: 1020907759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_22
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 20
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+        - {x: -10, y: -2}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43bdcda440b14c74a99a970f389ce5f5
+      internalID: -1954883343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_23
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 20
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+        - {x: -10, y: -2}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bee84d1df525b5418d8cf15c579547b
+      internalID: 677604561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_24
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 20
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: -2}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+        - {x: -10, y: -2}
+      tessellationDetail: 0
+      bones: []
+      spriteID: c609af51b45a7a448834cb21931b05d8
+      internalID: 1111198558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 60
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10, y: 0}
+        - {x: -10, y: 0}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1ecf9a57c827894ca6d76cfbf439c60
+      internalID: -1770840653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_26
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 40
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f47c9e74c5412d34c99bb109e15cb01a
+      internalID: 1141573789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pizzeria-furniture_27
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 20
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fce891d85075f947815603066aafe0b
+      internalID: 1338049298
       vertices: []
       indices: 
       edges: []
@@ -499,7 +863,19 @@ TextureImporter:
       pizzeria-furniture_13: 961414863
       pizzeria-furniture_14: -1367503787
       pizzeria-furniture_15: 1946499940
+      pizzeria-furniture_16: 892700774
+      pizzeria-furniture_17: 1499627571
+      pizzeria-furniture_18: 1131989987
+      pizzeria-furniture_19: 2099911128
       pizzeria-furniture_2: -1406421371
+      pizzeria-furniture_20: 1065242903
+      pizzeria-furniture_21: 1020907759
+      pizzeria-furniture_22: -1954883343
+      pizzeria-furniture_23: 677604561
+      pizzeria-furniture_24: 1111198558
+      pizzeria-furniture_25: -1770840653
+      pizzeria-furniture_26: 1141573789
+      pizzeria-furniture_27: 1338049298
       pizzeria-furniture_3: -2087251953
       pizzeria-furniture_4: -1864016932
       pizzeria-furniture_5: -1882122526

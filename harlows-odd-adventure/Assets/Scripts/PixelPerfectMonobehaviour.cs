@@ -30,9 +30,9 @@ namespace Violoncello.Bluename {
             RawPosition += movement;
         }
 
-        public void PixelPerfectMove(Vector3 movement, Vector2 colliderSize, LayerMask collidersLayerMask, float pixelLength) {
-            var targetPosition = (_rawPosition + movement).RoundToNearestMultiple(pixelLength);
-            var hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
+        public void PixelPerfectMove(Vector3 movement, BoxCollider2D boxCollider, LayerMask collidersLayerMask, float pixelLength) {
+            var targetPosition = (Vector2)(_rawPosition + movement).RoundToNearestMultiple(pixelLength);
+            var hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
             
             if (!hit) {
                 RawPosition += movement;
@@ -41,8 +41,8 @@ namespace Violoncello.Bluename {
 
             var horizontalMovement = movement.But(y: 0f);
 
-            targetPosition = (_rawPosition + horizontalMovement).RoundToNearestMultiple(pixelLength);
-            hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
+            targetPosition = (Vector2)(_rawPosition + horizontalMovement).RoundToNearestMultiple(pixelLength);
+            hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
 
             if (!hit) {
                 RawPosition += horizontalMovement;
@@ -51,8 +51,8 @@ namespace Violoncello.Bluename {
 
             var verticalMovement = movement.But(x: 0f);
 
-            targetPosition = (_rawPosition + verticalMovement).RoundToNearestMultiple(pixelLength);
-            hit = Physics2D.OverlapBox(targetPosition, colliderSize, 0f, collidersLayerMask);
+            targetPosition = (Vector2)(_rawPosition + verticalMovement).RoundToNearestMultiple(pixelLength);
+            hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
 
             if (!hit) {
                 RawPosition += verticalMovement;
