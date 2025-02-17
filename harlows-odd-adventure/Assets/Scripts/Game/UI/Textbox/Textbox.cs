@@ -10,15 +10,15 @@ namespace Violoncello.Bluename {
     public class Textbox : MonoBehaviour {
         [Inject]
         private AudioPlayer _audioPlayer;
-        protected AudioPlayer AudioPlayer => _audioPlayer;
+        public AudioPlayer AudioPlayer => _audioPlayer;
 
         [SerializeField]
         private TextboxText _textboxText;
-        protected TextboxText Text => _textboxText;
+        public TextboxText Text => _textboxText;
 
         [SerializeField]
         private TextboxButtons _textboxButtons;
-        protected TextboxButtons Buttons => _textboxButtons;
+        public TextboxButtons Buttons => _textboxButtons;
 
         [SerializeField]
         private GridButtonSelector _gridButtons;

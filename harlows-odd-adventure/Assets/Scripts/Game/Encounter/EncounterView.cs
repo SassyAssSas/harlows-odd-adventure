@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
 using UnityEngine;
-using UnityEngine.U2D;
 using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -15,6 +12,8 @@ namespace Violoncello.Bluename.Encounters {
         [field: SerializeField]
         public GameOver GameOver { get; private set; }
 
+        [field: SerializeField]
+        public SoulFlee SoulFlee { get; private set; }
 
         [field: SerializeField]
         public Cover Cover { get; private set; }

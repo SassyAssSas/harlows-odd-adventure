@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _name: sfx-punch-prelude
   _auidoClip: {fileID: 8300000, guid: 9c7df99282d904b4bba37aa60a95383d, type: 3}
-  _volume: 0.5
+  _volume: 1
   <SoundType>k__BackingField: 1

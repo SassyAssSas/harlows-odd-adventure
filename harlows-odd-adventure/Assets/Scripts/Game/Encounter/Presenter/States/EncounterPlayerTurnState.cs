@@ -40,6 +40,8 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<bool> finishEncounter, CancellationToken cancellationToken = default) {
+            UpdatePartyMembers();
+
             _currentEncounter = encounter;
             _currentTurn = turn;
 
@@ -47,35 +49,39 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(SelectActionsRoutine(didFlee, cancellationToken));
 
-            // Perform Flee
-
             if (didFlee) {
                 var fleeSucecssed = new HeapContainer<bool>();
 
                 yield return Routine.WaitForSubroutine(PerformFleeAction(fleeSucecssed, cancellationToken));
-                
-                if (fleeSucecssed) {
-                    finishEncounter.Value = true;
 
-                    yield break;
-                }
+                finishEncounter.Value = fleeSucecssed.Value;
+
+                yield break;
             }
 
-            // Perform Item
+            yield return Routine.WaitForSubroutine(PerformItemAction());
 
-
-
-            // Perform Defend
-
-
-
-            // Perform Fight and Skill
+            PerformDefendAction();
 
             yield return Routine.WaitForSubroutine(PerformFightAndEnemyTargettedSkill(cancellationToken));
 
             if (_model.Enemies.Count == 0) {
                 finishEncounter.Value = true;
                 yield return Routine.WaitForSubroutine(VictoryRoutine(cancellationToken));
+            }
+        }
+
+        private void UpdatePartyMembers() {
+            foreach (var element in _model.PartyMembers) {
+                element.Item.IsDefending = false;
+
+                for (int i = 0; i < element.Item.StatusEffects.Count; i++) {
+                    var effect = element.Item.StatusEffects[i];
+
+                    effect.TurnsLeft--;
+                }
+
+                element.Item.StatusEffects.RemoveAll(e => e.TurnsLeft <= 0);
             }
         }
 
@@ -261,13 +267,9 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
-            var characterSelectedId = new HeapContainer<int>();
+            confirmedSelection.Value = true;
 
-            yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(confirmedSelection, characterSelectedId, cancellationToken));
-
-            if (confirmedSelection) {
-                selectedId.Value = new int[] { characterSelectedId.Value };
-            }
+            yield break;
         }
 
         private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, CancellationToken cancellationToken) {
@@ -315,7 +317,7 @@ namespace Violoncello.Bluename {
 
             for (int i = 0; i < fightActions.Length; i++) {
                 var characterModel = _sessionModel.PartyMembers[fightActions[i].CharacterId];
-                var firstSpawnDelay = 0.5f * i;
+                var firstSpawnDelay = UnityEngine.Random.Range(0, 0.4f) * i;
                 var spawnSide = (ReticleSpawnSide)UnityEngine.Random.Range(0, 2);
 
                 var reticleQueueSettings = new ReticleQueueSettings(1, i, totalActionsAmount, firstSpawnDelay, 0, spawnSide, characterModel.AssociatedColor, string.Empty);
@@ -369,12 +371,52 @@ namespace Violoncello.Bluename {
             _view.ReticleTarget.Hide();
         }
 
+        private IEnumerator<Routine> PerformItemAction() {
+            var itemActions = playerActions.Where(a => a.MainActionId == ItemMainActionId).ToArray();
+
+            if (itemActions.Length == 0) {
+                yield break;
+            }
+
+            foreach (var action in itemActions) {
+                var character = _sessionModel.PartyMembers[action.CharacterId];
+                var item = _sessionModel.FoodItems[action.SubActionsIds[0]].Item;
+
+                character.Health = Mathf.Clamp(character.Health + item.RestoreHealth, 0, character.MaxHealth);
+                character.Mana = Mathf.Clamp(character.Mana + item.RestoreMana, 0, 100);
+
+                _sessionModel.FoodItems.RemoveAt(action.SubActionsIds[0], 1);
+
+                _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
+                _view.Stats.UpdateContent();
+
+                yield return Routine.WaitForSeconds(0.5f);
+            }
+        }
+
+        private void PerformDefendAction() {
+            foreach (var action in playerActions) {
+                if (action.MainActionId == DefendMainActionId) {
+                    _model.PartyMembers.GetAtFixedId(action.CharacterId).IsDefending = true;
+                }
+            }
+        }
+
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
-            fleeSuccessed.Value = true;
+            var chance = Mathf.Clamp01(0.5f + 0.1f * _model.FleeAttempts);
 
-            _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
+            fleeSuccessed.Value = UnityEngine.Random.value <= chance;
 
-            yield return Routine.WaitForSeconds(0.5f);
+            if (fleeSuccessed.Value) {
+                _view.Textbox.Text.gameObject.SetActive(true);
+                _view.Textbox.Text.SetButtonAlignedText("  Nigerundayooooo!");
+
+                _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
+                yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
+            }
+            else {
+                _model.FleeAttempts++;
+            }
         }
 
         private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, CharacterModel characterModel, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {

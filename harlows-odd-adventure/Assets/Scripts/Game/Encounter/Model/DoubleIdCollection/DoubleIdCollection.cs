@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 namespace Violoncello.Bluename {
-    public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdICollectiontem<T>> {
+    public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdICollectionItem<T>> {
         public int Count => _itemsList.Count;
 
         private Dictionary<int, T> _dictionary;
@@ -13,6 +13,18 @@ namespace Violoncello.Bluename {
             _dictionary = new();
             _itemsList = new();
             _fixedIdsList = new();
+        }
+
+        public DoubleIdCollection(IEnumerable<DoubleIdICollectionItem<T>> enumerable) {
+            _dictionary = new();
+            _itemsList = new();
+            _fixedIdsList = new();
+
+            foreach (var element in enumerable) {
+                _dictionary.Add(element.FixedId, element.Item);
+                _itemsList.Add(element.Item);
+                _fixedIdsList.Add(element.FixedId);
+            }
         }
 
         public void Clear() {
@@ -67,7 +79,7 @@ namespace Violoncello.Bluename {
             _dictionary[fixedId] = value;
         }
         
-        public IEnumerator<DoubleIdICollectiontem<T>> GetEnumerator() {
+        public IEnumerator<DoubleIdICollectionItem<T>> GetEnumerator() {
             for (int orderId = 0; orderId < Count; orderId++) {
                 var item = _itemsList[orderId];
                 var fixedId = _fixedIdsList[orderId];

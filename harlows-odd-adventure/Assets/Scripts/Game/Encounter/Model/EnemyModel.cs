@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Violoncello.Bluename.Encounters {
@@ -14,12 +15,12 @@ namespace Violoncello.Bluename.Encounters {
         public Sprite Sprite => _config.Sprite;
 
         public int Health { get; set; }
-        public StatusEffect StatusEffects { get; set; }
+        public List<StatusEffect> StatusEffects { get; private set; }
 
         public EnemyModel(EnemyConfig config) {
             _config = config;
             Health = config.MaxHealth;
-            StatusEffects = StatusEffect.None;
+            StatusEffects = new();
         }
     }
 }

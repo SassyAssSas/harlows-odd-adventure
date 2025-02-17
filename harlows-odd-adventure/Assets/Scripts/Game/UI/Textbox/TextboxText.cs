@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Routines;
-using Zenject;
 
 namespace Violoncello.Bluename {
     public class TextboxText : MonoBehaviour {
@@ -18,6 +17,9 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private TextMeshProUGUI _characterTextDisplay;
+
+        [SerializeField]
+        private TextMeshProUGUI _buttonAlignedTextDisplay;
 
         private InputService input;
 
@@ -46,6 +48,17 @@ namespace Violoncello.Bluename {
 
             _characterTextDisplay.text = string.Empty;
             _characterTextDisplay.gameObject.SetActive(false);
+
+            _buttonAlignedTextDisplay.text = string.Empty;
+            _buttonAlignedTextDisplay.gameObject.SetActive(false);
+        }
+
+        public void SetButtonAlignedText(string text) {
+            Clear();
+
+            _buttonAlignedTextDisplay.gameObject.SetActive(true);
+
+            _buttonAlignedTextDisplay.text = text;
         }
 
         public void SetNarrationText(string text) {

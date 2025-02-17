@@ -42,12 +42,12 @@ namespace Violoncello.Bluename {
         }
 
         private void DealGuaranteedDamage() {
-            var selectedCharacters = new Dictionary<CharacterModel, List<int>>();
-            var aliveCharacters = _sessionModel.PartyMembers.Where(c => c.Health > 0).ToList();
+            var selectedCharacters = new Dictionary<EncounterModel.CharacterModelWrapper, List<int>>();
+            var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health > 0).ToDoubleIdCollection();
 
             foreach (var pair in _model.Enemies) {
                 var characterId = UnityEngine.Random.Range(0, aliveCharacters.Count);
-                var character = aliveCharacters[characterId];
+                var character = aliveCharacters.GetAtOrderId(characterId);
 
                 if (selectedCharacters.TryGetValue(character, out List<int> list)) {
                     list.Add(pair.FixedId);
@@ -58,7 +58,7 @@ namespace Violoncello.Bluename {
             }
 
             foreach (var pair in selectedCharacters) {
-                var character = pair.Key;
+                var characterWrapper = pair.Key;
                 var attackers = pair.Value;
 
                 foreach (var enemyFixedId in attackers) {
@@ -66,9 +66,13 @@ namespace Violoncello.Bluename {
 
                     var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
 
-                    damage = Mathf.Max(damage - character.GetTotalDefense(), 1);
+                    var defense = characterWrapper.IsDefending
+                        ? Mathf.RoundToInt(characterWrapper.CharacterModel.GetTotalDefense() * 0.33f)
+                        : characterWrapper.CharacterModel.GetTotalDefense();
 
-                    character.Health = Mathf.Max(character.Health - damage, 0);
+                    damage = Mathf.Max(damage - defense, 1);
+
+                    characterWrapper.CharacterModel.Health = Mathf.Max(characterWrapper.CharacterModel.Health - damage, 0);
                 }
             }
 

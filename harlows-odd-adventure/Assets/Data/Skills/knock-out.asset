@@ -24,10 +24,11 @@ MonoBehaviour:
   <ReticleHitSound>k__BackingField: {fileID: 11400000, guid: 109dd3532ec8b864c903cb5ea134672b, type: 2}
   <LastReticleHitSound>k__BackingField: {fileID: 11400000, guid: 109dd3532ec8b864c903cb5ea134672b, type: 2}
   <EffectSound>k__BackingField: {fileID: 11400000, guid: 9366f97cd854aa4458effe1196123d2a, type: 2}
+  <Animator>k__BackingField: {fileID: 0}
   <NoEffectIcon>k__BackingField: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
   <EffectIcon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
   <Target>k__BackingField: 2
   <HealthAffector>k__BackingField: 0
   <ManaAffector>k__BackingField: 0
   <StatusEffects>k__BackingField: -1
-  <StatusEffectChance>k__BackingField: 0.25
+  <StatusEffectChance>k__BackingField: 1

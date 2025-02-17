@@ -19,6 +19,7 @@ MonoBehaviour:
   <LevelUpSfx>k__BackingField: {fileID: 11400000, guid: 61646ea375db89a49905120534e63831, type: 2}
   <HitBlockedSfx>k__BackingField: {fileID: 11400000, guid: 3e81af30793d12d45b3b68dcf9f2951a, type: 2}
   <FleeSfx>k__BackingField: {fileID: 11400000, guid: 59f15ced58f0c304dba8bb3a77a8f7eb, type: 2}
+  <HealSfx>k__BackingField: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}
   <DeathScreams>k__BackingField:
   - {fileID: 11400000, guid: bf1638049e79f724e91d9b4a01a86cdb, type: 2}
   - {fileID: 11400000, guid: 7558047951bfe02478da47bda5e75c81, type: 2}

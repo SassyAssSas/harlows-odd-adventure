@@ -76,6 +76,10 @@ namespace Violoncello.Bluename.Encounters {
                 _model.Enemies.Add(i, new(enemy.EnemyConfig));
             }
 
+            for (int i = 0; i < _sessionModel.PartyMembers.Count; i++) {
+                _model.PartyMembers.Add(i, new(_sessionModel.PartyMembers[i]));
+            }
+
             var turn = 0;
 
             while (!cancellationToken.IsCancellationRequested) {

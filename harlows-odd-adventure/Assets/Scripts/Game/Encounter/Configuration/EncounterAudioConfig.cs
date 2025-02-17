@@ -25,6 +25,9 @@ namespace Violoncello.Bluename {
         public SoundConfig FleeSfx { get; private set; }
 
         [field: SerializeField]
+        public SoundConfig HealSfx { get; private set; }
+
+        [field: SerializeField]
         public SoundConfig[] DeathScreams { get; private set; }
     }
 }
