@@ -105,7 +105,9 @@ namespace Violoncello.Bluename {
 
             var selectedIdVector = new HeapContainer<Vector2Int>();
 
-            var page = new TextboxPage(bl: question.OptionA, br: question.OptionB);
+            var page = new TextboxPage();
+            page[0, question.ButtonsRowId] = question.OptionA;
+            page[1, question.ButtonsRowId] = question.OptionB;
 
             yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(new HeapContainer<bool>(), selectedIdVector, PageMode.Horizontal, cancellationToken, false, page));
 

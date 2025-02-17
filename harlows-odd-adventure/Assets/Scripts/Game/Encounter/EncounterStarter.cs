@@ -49,13 +49,17 @@ namespace Violoncello.Bluename.Encounters {
         }
 
         private void Start() {
-            playerPreviousPosition = _player.RawPosition;
-            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+            ResetWalkedDistanceCounter();
+            RegenerateDistanceThreshold();
         }
         
         public void ResetWalkedDistanceCounter() {
             playerPreviousPosition = _player.RawPosition;
             playerMovedDistance = 0f;
+        }
+
+        public void RegenerateDistanceThreshold() {
+            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
         }
 
         public IEnumerator<Routine> TryStartEncounterRoutine(CancellationToken cancellationToken) {
@@ -66,14 +70,24 @@ namespace Violoncello.Bluename.Encounters {
             }
 
             if (playerMovedDistance >= encounterDistanceThreshold) {
-                playerMovedDistance = 0f;
-                encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+                ResetWalkedDistanceCounter();
+                RegenerateDistanceThreshold();
 
-                yield return Routine.WaitForSubroutine(StartEncounterRoutine(cancellationToken));
+                var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
+                var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
+
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken));
             }
         }
 
-        private IEnumerator<Routine> StartEncounterRoutine(CancellationToken cancellationToken) {
+        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+            ResetWalkedDistanceCounter();
+            RegenerateDistanceThreshold();
+
+            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken));
+        }
+
+        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -120,9 +134,9 @@ namespace Violoncello.Bluename.Encounters {
 
             yield return Routine.WaitForSeconds(0.1f);
 
-            var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
+            
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(_sessionModel.CurrentRoom.Encounters[encounterId], cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);

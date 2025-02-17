@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: first-encounter
   m_EditorClassIdentifier: 
   <Lines>k__BackingField:
-  - <Avatar>k__BackingField: {fileID: 0}
-    <Text>k__BackingField: "* Finally it's my change to do\n  some genocides!"
-    <CharactersPerSecond>k__BackingField: 0
-    <Sound>k__BackingField: {fileID: 0}
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Finally, it's my chance to do\n  some genocides!"
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 0b536c3e9da8e214c85bc43799d7f7cf, type: 2}
     <SoundMode>k__BackingField: 0

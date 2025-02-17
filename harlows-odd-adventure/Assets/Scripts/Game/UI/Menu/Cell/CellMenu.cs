@@ -178,7 +178,7 @@ namespace Violoncello.Bluename {
 
         private IEnumerator<Routine> LoadSaveFile(int slotId, CancellationToken cancellationToken) {
             var selectedId = new HeapContainer<int>();
-            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", "Yes", "No");
+            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", 2, "Yes", "No");
 
             yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
 
@@ -202,7 +202,7 @@ namespace Violoncello.Bluename {
 
             if (saveFiles[slotId] != null) {
                 var selectedId = new HeapContainer<int>();
-                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", "Yes", "No");
+                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", 2, "Yes", "No");
 
                 yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
 

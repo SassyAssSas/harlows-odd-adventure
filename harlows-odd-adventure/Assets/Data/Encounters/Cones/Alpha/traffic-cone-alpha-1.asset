@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Music>k__BackingField: {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
-  <IntroText>k__BackingField: "* Traffic Cone ALPHA blocked\n  your way!"
+  <IntroText>k__BackingField: "* Traffic Cone ALPHA blocks\n  your way!"
   <TextPool>k__BackingField: []
   <Background>k__BackingField: {fileID: 21300000, guid: 0f7566bbd2060de4492f183110148f43, type: 3}
   <Enemies>k__BackingField:

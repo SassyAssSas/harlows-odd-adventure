@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Bluename.Encounters;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Bluename {
+    public class EncounterInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField]
+        private bool _requireConfirmation;
+
+        [SerializeField]
+        private DialogueLine _confirmation;
+
+        [SerializeField]
+        private Dialogue _preenconterDialoague;
+
+        [SerializeField]
+        private Encounter _encounter;
+
+        private Textbox _textbox;
+        private EncounterStarter _encounterStarter;
+
+        [Inject]
+        private void Construct(Textbox textbox, EncounterStarter encounterStarter) {
+            _textbox = textbox;
+            _encounterStarter = encounterStarter;
+        }
+
+        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+            _textbox.Show();
+
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(_confirmation, cancellationToken));
+
+            var question = new DialogueQuestion(string.Empty, 1, "Yes", "No");
+            var selectedId = new HeapContainer<int>();
+
+            yield return Routine.NextFrame();
+
+            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken));
+
+            _textbox.Hide();
+
+            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, cancellationToken));
+        }
+    }
+}
