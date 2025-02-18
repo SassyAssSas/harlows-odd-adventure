@@ -25,6 +25,12 @@ namespace Violoncello.Bluename.Saves {
         [JsonProperty("party-members")]
         public PartyMember[] PartyMembers { get; set; }
 
+        [JsonProperty("killed-stage-traffic-cone")]
+        public bool KilledStageTrafficCone { get; set; }
+
+        [JsonProperty("killed-dining-room-trashcan")]
+        public bool KilledDiningRoomTrashcan { get; set; }
+
         public SaveFile() {
             PartyMembers = Array.Empty<PartyMember>();
         }

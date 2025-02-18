@@ -50,6 +50,8 @@ namespace Violoncello.Bluename.Saves {
                 RoomId = _sessionModel.CurrentRoom.Id,
                 PlaytimeMinutes = minutes,
                 PlaytimeSeconds = seconds,
+                KilledStageTrafficCone = _sessionModel.KilledStageTrafficCone,
+                KilledDiningRoomTrashcan = _sessionModel.KilledDiningRoomTrashcan,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
                     CharacterId = characterModel.Config.Id,
                     Health = characterModel.Health,
@@ -147,8 +149,8 @@ namespace Violoncello.Bluename.Saves {
         private SaveFile CreateNewSaveFile() {
             return new SaveFile() {
                 Gold = 0,
-                PlayerPositionX = 0,
-                PlayerPositionY = 0f,
+                PlayerPositionX = 0f,
+                PlayerPositionY = 2.3f,
                 PlaytimeMinutes = 0,
                 RoomId = 0,
                 PartyMembers = new SaveFile.PartyMember[] {

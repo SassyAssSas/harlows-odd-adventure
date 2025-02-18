@@ -52,7 +52,7 @@ namespace Violoncello.Bluename.Encounters {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
             var previousCamera = Camera.current;
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
@@ -86,12 +86,20 @@ namespace Violoncello.Bluename.Encounters {
                 yield return Routine.WaitForSubroutine(_playerTurnState.PerformRoutine(encounter, turn, finishEncounter, cancellationToken));
 
                 if (finishEncounter) {
+                    if (didWin != null) {
+                        didWin.Value = true;
+                    }
+
                     break; 
                 }
 
                 yield return Routine.WaitForSubroutine(_enemyTurnState.PerformRoutine(encounter, finishEncounter, cancellationToken));
 
                 if (finishEncounter) {
+                    if (didWin != null) {
+                        didWin.Value = false;
+                    }
+
                     break;
                 }
 

@@ -76,18 +76,18 @@ namespace Violoncello.Bluename.Encounters {
                 var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
                 var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
 
-                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken));
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken: cancellationToken));
             }
         }
 
-        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
             ResetWalkedDistanceCounter();
             RegenerateDistanceThreshold();
 
-            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken));
+            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, didWin, cancellationToken));
         }
 
-        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -132,11 +132,9 @@ namespace Violoncello.Bluename.Encounters {
                 yield return Routine.NextFrame();
             }
 
-            yield return Routine.WaitForSeconds(0.1f);
+            yield return Routine.WaitForSeconds(0.1f);   
 
-            
-
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, didWin, cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);

@@ -11,7 +11,6 @@ namespace Violoncello.Bluename {
             set => Mathf.Clamp(_gold + value, 0, 999999);
         }
 
-        [SerializeField]
         private Room _currentRoom;
         public Room CurrentRoom {
             get => _currentRoom;
@@ -34,6 +33,10 @@ namespace Violoncello.Bluename {
 
         public int PreSessionPlaytimeMinutes { get; set; }
         public int PreSessionPlaytimeSeconds { get; set; }
+
+        public bool KilledStageTrafficCone { get; set; }
+
+        public bool KilledDiningRoomTrashcan { get; set; }
 
         private void Awake() {
             FoodItems ??= new();
