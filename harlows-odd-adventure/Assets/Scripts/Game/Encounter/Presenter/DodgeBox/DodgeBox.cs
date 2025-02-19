@@ -24,7 +24,7 @@ namespace Violoncello.Bluename.Encounters {
             gameObject.SetActive(true);
             _soul.gameObject.SetActive(true);
 
-            _soul.RawPosition = RawPosition;
+            _soul.SetRawPosition(RawPosition);
 
             var awaiter = Routine.Run(attack.PerformAttackRoutine(_soul, cancellationToken));
 

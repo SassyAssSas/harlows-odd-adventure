@@ -21,9 +21,6 @@ namespace Violoncello.Bluename {
         private Dialogue _introDialogue;
 
         [SerializeField]
-        private CameraBehaviour _mainCamera;
-
-        [SerializeField]
         private EncounterStarter _encounterStarter;
 
         [SerializeField]
@@ -38,9 +35,10 @@ namespace Violoncello.Bluename {
         private ProjectModel _projectModel;
         private SaveManager _saveManager;
         private RoomManager _roomManager;
+        private CameraBehaviour _mainCamera;
 
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel, PartyManager partyManager, RoomManager roomManager) {
+        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel, PartyManager partyManager, RoomManager roomManager, CameraBehaviour mainCamera) {
             _player = player;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
@@ -48,6 +46,7 @@ namespace Violoncello.Bluename {
             _projectModel = projectModel;
             _partyManager = partyManager;
             _roomManager = roomManager;
+            _mainCamera = mainCamera;
         }
 
         private void Awake() {
@@ -69,14 +68,15 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             Routine.Run(UpdateRoutine(cancellationToken));
-            Routine.Run(SecondaryUpdateRoutine(cancellationToken));
+            Routine.Run(PartyUpdateRoutine(cancellationToken));
+            Routine.Run(CameraUpdateRoutine(cancellationToken));
         }
 
         private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
-                if (_player.TryHitExitTrigger(out RoomExit exit)) {
+                if (_player.WasRoomExitTriggerHitThisFrame(out RoomExit exit)) {
                     _encounterStarter.ResetWalkedDistanceCounter();
 
                     yield return Routine.WaitForSubroutine(RoomExitRoutine(exit));
@@ -92,9 +92,21 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> SecondaryUpdateRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> PartyUpdateRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _partyManager.MovePartyMembers();
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> CameraUpdateRoutine(CancellationToken cancellationToken) {
+            while (!cancellationToken.IsCancellationRequested) {
+                _mainCamera.FollowPlayer();
+
+                if (_player.WasCameraBoundsSwitchTriggerHitThisFrame(out CameraBoundsSwitchTrigger trigger)) {
+                    yield return Routine.WaitForSubroutine(trigger.PerformRoutine(cancellationToken));
+                }
 
                 yield return Routine.NextFrame();
             }
@@ -128,13 +140,14 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.25f));
 
             var playerTargetPosition = exit.GetPlayerTargetPosition(); // We need to save these because exit is going to be destroyed after switching rooms 
-            var cameraTargetPosition = exit.GetCameraTargetPosition();
+            var targetRoom = exit.TargetRoom;
 
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(exit.TargetRoom));
 
-            _player.RawPosition = playerTargetPosition;
+            _player.SetRawPosition(playerTargetPosition);
             _party.WarpToPlayer();
-            _mainCamera.SetPosition(cameraTargetPosition);
+            _mainCamera.Bounds = targetRoom.Bounds[0];
+            _mainCamera.FollowPlayer();
 
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.25f));
         }

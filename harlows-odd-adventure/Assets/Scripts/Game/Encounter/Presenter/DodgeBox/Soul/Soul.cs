@@ -95,7 +95,7 @@ namespace Violoncello.Bluename.Encounters {
                 ? _preciseMovementSpeed
                 : _movementSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask, Constants.FullResolutionPixelLength);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask);
         }
 
         public IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {

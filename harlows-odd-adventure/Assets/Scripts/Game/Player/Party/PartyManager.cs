@@ -48,7 +48,7 @@ namespace Violoncello.Bluename {
         public void WarpToPlayer() {
             foreach (var member in _partyFollowers) {
                 member.ClearStates();
-                member.RawPosition = _player.RawPosition;
+                member.SetRawPosition(_player.RawPosition);
             }
 
             movedDistance = 0f;

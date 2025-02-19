@@ -15,6 +15,7 @@ namespace Violoncello.Bluename.Saves {
         private PartyManager _partyManger;
         private RoomManager _roomManager;
         private EncounterStarter _encounterStarter;
+        private CameraBehaviour _camera;
 
         public int LastLoadedSaveFile { get; private set; } = -1;
 
@@ -26,7 +27,8 @@ namespace Violoncello.Bluename.Saves {
             SessionModel sessionModel,
             PartyManager partyManager,
             RoomManager roomManager,
-            EncounterStarter encounterStarter
+            EncounterStarter encounterStarter,
+            CameraBehaviour camera
         ) {
             _player = player;
             _audioPlayer = audioPlayer;
@@ -35,6 +37,7 @@ namespace Violoncello.Bluename.Saves {
             _partyManger = partyManager;
             _roomManager = roomManager;
             _encounterStarter = encounterStarter;
+            _camera = camera;
         }
 
         public SaveFile CreateSessionSaveFile() {
@@ -79,6 +82,7 @@ namespace Violoncello.Bluename.Saves {
 
             InitializeSessionModel(save);
             InitializePlayer(save, settings);
+            InitializeCamera(save);
             InitializePartyManager(save);
             InitializeAudioPlayer(settings);
 
@@ -89,6 +93,16 @@ namespace Violoncello.Bluename.Saves {
 
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId]));
+        }
+
+        private void InitializeCamera(SaveFile save) {
+            var playerPosition = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
+            var bounds = _gameData.Rooms[save.RoomId].Bounds
+                                                     .Where(b => b.Contains(playerPosition))
+                                                     .Last();
+
+            _camera.Bounds = bounds;
+            _camera.SetPosition(playerPosition);
         }
 
         private void InitializePartyManager(SaveFile save) {
@@ -114,7 +128,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private void InitializePlayer(SaveFile save, SettingsFile settings) {
-            _player.RawPosition = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
+            _player.SetRawPosition(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
             _player.AutoRun = settings.AutoRun;
         }
 

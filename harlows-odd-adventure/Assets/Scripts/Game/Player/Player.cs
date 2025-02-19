@@ -35,6 +35,9 @@ namespace Violoncello.Bluename {
 
         public Sprite Sprite => SpriteRenderer.sprite;
 
+        private RoomExit currentFrameHitRoomExit;
+        private CameraBoundsSwitchTrigger currentFrameHitCameraBoundsSwitchTrigger;
+
         private InputService input;
         private CancellationTokenSource cts;
 
@@ -54,6 +57,7 @@ namespace Violoncello.Bluename {
 
             Routine.Run(MonitorMovement(cts.Token));
             Routine.Run(PlayAnimation(cts.Token));
+            Routine.Run(UpdateCurrentFrameTriggerHits(cts.Token));
         }
 
         private void OnDestroy() {
@@ -64,20 +68,37 @@ namespace Violoncello.Bluename {
             cts.Dispose();
         }
 
-        public bool TryHitExitTrigger(out RoomExit trigger) {
-            var collider = Physics2D.OverlapBox(transform.position, BoxCollider.size, 0f, Layers.ExitLayerMask);
-
-            if (collider != null) {
-                if (collider.gameObject.TryGetComponent(out trigger)) {
-                    return true;
-                }
-                else {
-                    throw new MissingComponentException("GameObject on Exit layer is missing the RoomExit component.");
-                }
+        private void OnTriggerEnter2D(Collider2D collision) {
+            switch (collision.gameObject.layer) {
+                case Layers.Exit:
+                    if (collision.gameObject.TryGetComponent(out RoomExit exit)) {
+                        currentFrameHitRoomExit = exit;
+                    }
+                    else {
+                        throw new MissingComponentException("GameObject on Exit layer is missing the RoomExit component.");
+                    }
+                    break;
+                case Layers.Trigger:
+                    if (collision.gameObject.TryGetComponent(out CameraBoundsSwitchTrigger trigger)) {
+                        currentFrameHitCameraBoundsSwitchTrigger = trigger;
+                    }
+                    else {
+                        throw new MissingComponentException("GameObject on Trigger layer is missing the Trigger component.");
+                    }
+                    break;
             }
+        }
 
-            trigger = null;
-            return false;
+        public bool WasRoomExitTriggerHitThisFrame(out RoomExit exit) {
+            exit = currentFrameHitRoomExit;
+
+            return exit != null;
+        }
+
+        public bool WasCameraBoundsSwitchTriggerHitThisFrame(out CameraBoundsSwitchTrigger trigger) {
+            trigger = currentFrameHitCameraBoundsSwitchTrigger;
+
+            return trigger != null;
         }
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
@@ -133,7 +154,7 @@ namespace Violoncello.Bluename {
             Animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableLayerMask, Constants.HalfResolutionPixelLength);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableLayerMask);
 
             previousAnimationDirection = animationDirection;
 
@@ -142,10 +163,18 @@ namespace Violoncello.Bluename {
             IsRunning = isRunning;
         }
 
+        private IEnumerator<Routine> UpdateCurrentFrameTriggerHits(CancellationToken cancellationToken) {
+            while (!cancellationToken.IsCancellationRequested) {
+                currentFrameHitRoomExit = null;
+                currentFrameHitCameraBoundsSwitchTrigger = null;
+
+                yield return Routine.WaitForPlayerLoopTiming(PlayerLoopTiming.PostLateUpdate);
+            }
+        }
+
         private IEnumerator<Routine> PlayAnimation(CancellationToken cancellationToken) {
             var previousMovementDirection = Vector2.zero;
             var previousFacingDirection = Vector2.down;
-
 
             while (!cancellationToken.IsCancellationRequested) {
                 if (FacingDirection != previousFacingDirection || MovementDirection != previousMovementDirection) {

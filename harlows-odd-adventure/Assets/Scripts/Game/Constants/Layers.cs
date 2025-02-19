@@ -13,5 +13,8 @@ namespace Violoncello.Bluename {
 
         public const int Bullet = 9;
         public static readonly LayerMask BulletLayerMask = 1 << Bullet;
+
+        public const int Trigger = 10;
+        public static readonly LayerMask TriggerLayerMask = 1 << Trigger;
     }
 }

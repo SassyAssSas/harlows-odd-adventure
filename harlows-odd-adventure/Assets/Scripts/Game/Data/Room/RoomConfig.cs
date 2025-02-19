@@ -12,10 +12,7 @@ namespace Violoncello.Bluename {
         public string SceneName { get; private set; }
 
         [field: SerializeField]
-        public Vector2 Center { get; private set; }
-
-        [field: SerializeField]
-        public Vector2 Size { get; private set; }
+        public Bounds[] Bounds { get; private set; }
 
         [field: SerializeField]
         public Difficulty Difficulty { get; private set; }
