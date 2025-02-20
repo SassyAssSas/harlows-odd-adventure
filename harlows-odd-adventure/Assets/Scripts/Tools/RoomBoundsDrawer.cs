@@ -6,7 +6,7 @@ namespace Violoncello.Bluename {
         private Room _room;
 
         private void OnDrawGizmos() {
-            if (_room == null && _room.Bounds != null) {
+            if (_room == null || _room.Bounds == null) {
                 return;
             }
 

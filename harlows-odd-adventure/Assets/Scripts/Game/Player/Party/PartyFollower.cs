@@ -19,7 +19,7 @@ namespace Violoncello.Bluename {
         }
 
         private readonly Queue<CharacterState> _states = new();
-        private CharacterState currentState = new CharacterState(Vector2.zero, Vector2.down, 0f, 0f, false);
+        private CharacterState currentState = new CharacterState(Vector2.zero, Vector2.down, false);
 
         public void ClearStates() {
             _states.Clear();
@@ -33,7 +33,7 @@ namespace Violoncello.Bluename {
             if (_states.TryDequeue(out CharacterState state)) {
                 currentState = state;
 
-                PixelPerfectMove(state.MovementSpeed * state.DeltaTime * state.MovementDirection);
+                SetRawPosition(state.Position);
 
                 if (AnimatorController != null) {
                     Animator.speed = state.IsRunning ? 1.6f : 1;

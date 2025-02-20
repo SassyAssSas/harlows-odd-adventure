@@ -16,8 +16,8 @@ MonoBehaviour:
   _scene: {fileID: 102900000, guid: 221132b69037e7f44a90995ad1196a3d, type: 3}
   <SceneName>k__BackingField: dining-room
   <Bounds>k__BackingField:
-  - m_Center: {x: 0, y: -9.5, z: 0}
-    m_Extent: {x: 8, y: 15.5, z: 0}
+  - m_Center: {x: 0, y: -8, z: 0}
+    m_Extent: {x: 8, y: 14, z: 0}
   - m_Center: {x: 2, y: -15.5, z: 0}
     m_Extent: {x: 10, y: 9.5, z: 0}
   <Difficulty>k__BackingField: 1

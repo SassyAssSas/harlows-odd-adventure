@@ -5,7 +5,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
-    public class DialogueInteraction : PixelPerfectMonobehaviour, IInteractable {
+    public class DialogueInteraction : MonoBehaviour, IInteractable {
         [Inject]
         private Textbox _textbox;
 

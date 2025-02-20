@@ -108,7 +108,7 @@ namespace Violoncello.Bluename {
                     yield return Routine.WaitForSubroutine(trigger.PerformRoutine(cancellationToken));
                 }
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForPlayerLoopTiming(PlayerLoopTiming.PreLateUpdate);
             }
         }
 
@@ -139,7 +139,7 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> RoomExitRoutine(RoomExit exit) {
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.25f));
 
-            var playerTargetPosition = exit.GetPlayerTargetPosition(); // We need to save these because exit is going to be destroyed after switching rooms 
+            var playerTargetPosition = exit.GetPlayerTargetPosition(_player.RawPosition); // We need to save these because exit is going to be destroyed after switching rooms 
             var targetRoom = exit.TargetRoom;
 
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(exit.TargetRoom));

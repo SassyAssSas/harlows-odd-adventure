@@ -58,7 +58,7 @@ namespace Violoncello.Bluename {
             if (_player.IsMoving) {
                 movedDistance += Time.deltaTime * _player.WalkingSpeed;
 
-                var state = new CharacterState(_player.MovementDirection, _player.FacingDirection, _player.MovementSpeed, Time.deltaTime, _player.IsRunning);
+                var state = new CharacterState(_player.RoundPosition, _player.FacingDirection, _player.IsRunning);
 
                 for (int i = 0; i < _partyFollowers.Length; i++) {
                     _partyFollowers[i].AppendState(state);
