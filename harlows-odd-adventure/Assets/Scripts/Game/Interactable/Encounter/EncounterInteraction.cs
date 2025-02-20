@@ -42,6 +42,10 @@ namespace Violoncello.Bluename {
 
             _textbox.Hide();
 
+            if (selectedId.Value == 1) {
+                yield break;
+            }
+
             var didWin = new HeapContainer<bool>();
 
             yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, didWin, cancellationToken));

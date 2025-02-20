@@ -103,10 +103,13 @@ namespace Violoncello.Bluename {
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
             if (input.Player.Z.WasPressedThisFrame()) {
-                var hit = Physics2D.Raycast(transform.position, FacingDirection, 0.7f, Layers.InteractableLayerMask);
+                var boxSize = new Vector2(0.5f, 0.5f);
+                var origin = RoundPosition + new Vector3(0f, 0.25f) + (Vector3)FacingDirection * 0.25f;
+
+                var hit = Physics2D.OverlapBox(origin, boxSize, 0f, Layers.InteractableWallLayerMask | Layers.InteractableLayerMask);
 
                 if (hit) {
-                    if (hit.collider.gameObject.TryGetComponent(out IInteractable interactable)) {
+                    if (hit.gameObject.TryGetComponent(out IInteractable interactable)) {
                         yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));
 
                         yield return Routine.NextFrame();
@@ -154,7 +157,7 @@ namespace Violoncello.Bluename {
             Animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableLayerMask);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
 
             previousAnimationDirection = animationDirection;
 

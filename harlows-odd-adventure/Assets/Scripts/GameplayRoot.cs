@@ -34,18 +34,18 @@ namespace Violoncello.Bluename {
         private PartyManager _partyManager;
         private ProjectModel _projectModel;
         private SaveManager _saveManager;
-        private RoomManager _roomManager;
+        private MapView _mapView;
         private CameraBehaviour _mainCamera;
 
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel, PartyManager partyManager, RoomManager roomManager, CameraBehaviour mainCamera) {
+        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel, PartyManager partyManager, MapView mapView, CameraBehaviour mainCamera) {
             _player = player;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
             _saveManager = saveManager;
             _projectModel = projectModel;
             _partyManager = partyManager;
-            _roomManager = roomManager;
+            _mapView = mapView;
             _mainCamera = mainCamera;
         }
 
@@ -65,6 +65,8 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID));
 
+            _mapView.UpdatePosition();
+
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             Routine.Run(UpdateRoutine(cancellationToken));
@@ -76,10 +78,12 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
+                _mapView.UpdatePosition();
+
                 if (_player.WasRoomExitTriggerHitThisFrame(out RoomExit exit)) {
                     _encounterStarter.ResetWalkedDistanceCounter();
 
-                    yield return Routine.WaitForSubroutine(RoomExitRoutine(exit));
+                    yield return Routine.WaitForSubroutine(exit.PerformRoomSwitchRoutine());
                 }
 
                 yield return Routine.WaitForSubroutine(_player.AttemptInteractRoutine(cancellationToken));
@@ -134,22 +138,6 @@ namespace Violoncello.Bluename {
             yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_introDialogue, cancellationToken));
 
             _textbox.Hide();
-        }
-
-        private IEnumerator<Routine> RoomExitRoutine(RoomExit exit) {
-            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.25f));
-
-            var playerTargetPosition = exit.GetPlayerTargetPosition(_player.RawPosition); // We need to save these because exit is going to be destroyed after switching rooms 
-            var targetRoom = exit.TargetRoom;
-
-            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(exit.TargetRoom));
-
-            _player.SetRawPosition(playerTargetPosition);
-            _party.WarpToPlayer();
-            _mainCamera.Bounds = targetRoom.Bounds[0];
-            _mainCamera.FollowPlayer();
-
-            yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.25f));
         }
     }
 }

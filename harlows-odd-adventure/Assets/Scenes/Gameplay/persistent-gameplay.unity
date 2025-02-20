@@ -28249,7 +28249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ccd848cab1275546a431353f6589c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _room: {fileID: 11400000, guid: 3ac8b78201e429347af88687a5bdcb24, type: 2}
+  _room: {fileID: 11400000, guid: cea1971390e1b074ca9761efa4ff18ee, type: 2}
 --- !u!1 &1003671595
 GameObject:
   m_ObjectHideFlags: 0
@@ -33774,6 +33774,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1237391765}
   - component: {fileID: 1237391764}
+  - component: {fileID: 1237391782}
   - component: {fileID: 1237391781}
   - component: {fileID: 1237391780}
   - component: {fileID: 1237391779}
@@ -33827,6 +33828,7 @@ MonoBehaviour:
   - {fileID: 1237391779}
   - {fileID: 1237391780}
   - {fileID: 1237391781}
+  - {fileID: 1237391782}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -34081,6 +34083,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _component: {fileID: 1191524821}
+--- !u!114 &1237391782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237391763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aaac5c27a707fd47b06f4e97dd0eed2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _component: {fileID: 1599612796}
 --- !u!1 &1248270773
 GameObject:
   m_ObjectHideFlags: 0
@@ -42215,11 +42230,11 @@ RectTransform:
   - {fileID: 1041231049}
   m_Father: {fileID: 1334365434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -32, y: 20}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -20, y: 146}
   m_SizeDelta: {x: 68, y: 74}
-  m_Pivot: {x: 1, y: 0}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1599612796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42232,28 +42247,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae7e6b31cafa4dd4ca3e93f298519140, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _topPosition: {x: -20, y: 146}
+  _bottomPosition: {x: -20, y: -146}
   _outlineDisplay: {fileID: 2090055725}
   _fillingDisplay: {fileID: 1041231050}
   _fillings:
-  - <Name>k__BackingField: arcade-corner
+  - <Room>k__BackingField: {fileID: 11400000, guid: 3ac8b78201e429347af88687a5bdcb24, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: f45cba934e8699847abbdd311e778b31, type: 3}
-  - <Name>k__BackingField: bone-zone
+  - <Room>k__BackingField: {fileID: 11400000, guid: a2899d483b3e86b4b9e7939f5fe7de7e, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 8d35a5d560e62054ca2914369535b7ad, type: 3}
-  - <Name>k__BackingField: dining-room
+  - <Room>k__BackingField: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 312185ad44585704f80200ef11886b59, type: 3}
-  - <Name>k__BackingField: female-restroom
+  - <Room>k__BackingField: {fileID: 11400000, guid: 44df217df4a87c44cae0441a64a59ce5, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 6eaae18836952c442ae9162e2e5fe535, type: 3}
-  - <Name>k__BackingField: kitchen
+  - <Room>k__BackingField: {fileID: 11400000, guid: 1a36062a9a504854d9000d639d355b17, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: fc49911452ad3934395741ff3dda5529, type: 3}
-  - <Name>k__BackingField: left-hallway
+  - <Room>k__BackingField: {fileID: 11400000, guid: cea1971390e1b074ca9761efa4ff18ee, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: d68c2e689dd61cc48b1211fb67ea4079, type: 3}
-  - <Name>k__BackingField: lobby
+  - <Room>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 58e321e9ade83e04e83c30f86ee2e3d8, type: 3}
-  - <Name>k__BackingField: male-restroom
+  - <Room>k__BackingField: {fileID: 11400000, guid: 81b9916195ffa82459162fbfda2a63a5, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 78a14a24a912d8a459d52b27fff8c3e8, type: 3}
-  - <Name>k__BackingField: office
-    <Sprite>k__BackingField: {fileID: 21300000, guid: 1cd9d8de9b185aa4bb31f695c41e6ed7, type: 3}
-  - <Name>k__BackingField: lobby
+  - <Room>k__BackingField: {fileID: 11400000, guid: 3eade0e872679804d991eac255fa123d, type: 2}
     <Sprite>k__BackingField: {fileID: 21300000, guid: 1cd9d8de9b185aa4bb31f695c41e6ed7, type: 3}
 --- !u!1 &1600347827
 GameObject:

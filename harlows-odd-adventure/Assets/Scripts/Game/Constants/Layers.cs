@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace Violoncello.Bluename {
     public static class Layers {
-        public const int WallLayer = 6;
-        public static readonly LayerMask WallLayerMask = 1 << WallLayer;
+        public const int Wall = 6;
+        public static readonly LayerMask WallLayerMask = 1 << Wall;
 
-        public const int InteractableLayer = 7;
-        public static readonly LayerMask InteractableLayerMask = 1 << InteractableLayer;
+        public const int InteractableWall = 7;
+        public static readonly LayerMask InteractableWallLayerMask = 1 << InteractableWall;
 
         public const int Exit = 8;
         public static readonly LayerMask ExitLayerMask = 1 << Exit;
@@ -16,5 +16,8 @@ namespace Violoncello.Bluename {
 
         public const int Trigger = 10;
         public static readonly LayerMask TriggerLayerMask = 1 << Trigger;
+
+        public const int Interactable = 11;
+        public static readonly LayerMask InteractableLayerMask = 1 << Interactable;
     }
 }

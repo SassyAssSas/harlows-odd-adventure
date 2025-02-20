@@ -12,11 +12,11 @@ TagManager:
   - Water
   - UI
   - Wall
-  - Interactable
+  - InteractableWall
   - Exit
   - Bullet
   - Trigger
-  - 
+  - Interactable
   - 
   - 
   - 
