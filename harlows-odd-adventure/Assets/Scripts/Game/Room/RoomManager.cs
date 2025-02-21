@@ -10,14 +10,16 @@ namespace Violoncello.Bluename {
 
         private SessionModel _sessionModel;
         private MapView _mapView;
+        private RoomNameView _roomNameView;
 
         [Inject]
-        private void Construct(SessionModel sessionModel, MapView mapView) {
+        private void Construct(SessionModel sessionModel, MapView mapView, RoomNameView roomNameView) {
             _sessionModel = sessionModel;
             _mapView = mapView;
+            _roomNameView = roomNameView;
         }
 
-        public IEnumerator<Routine> SetActiveRoomRoutine(Room room) {
+        public IEnumerator<Routine> SetActiveRoomRoutine(Room room, bool showRoomName) {
             if (activeRoom != null && SceneManager.GetSceneByName(activeRoom.SceneName).isLoaded) {
                 yield return Routine.WaitForAsyncOperation(SceneManager.UnloadSceneAsync(activeRoom.SceneName));
             }
@@ -26,6 +28,11 @@ namespace Violoncello.Bluename {
 
             _sessionModel.CurrentRoom = room;
             _mapView.SetActiveRoom(room);
+
+            if (showRoomName) {
+                Routine.Run(_roomNameView.ShowRoomRoutine(room.Name));
+            }
+            
 
             activeRoom = room;
         }

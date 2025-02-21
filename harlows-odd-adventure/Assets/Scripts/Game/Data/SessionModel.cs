@@ -38,6 +38,9 @@ namespace Violoncello.Bluename {
 
         public bool KilledDiningRoomTrashcan { get; set; }
 
+        public bool TalkedToChara { get; set; }
+        public bool TalkedToAsriel { get; set; }
+        
         private void Awake() {
             FoodItems ??= new();
             EquipmentItems ??= new();

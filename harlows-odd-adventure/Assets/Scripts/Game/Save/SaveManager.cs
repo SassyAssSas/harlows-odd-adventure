@@ -92,7 +92,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
-            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId]));
+            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId], false));
         }
 
         private void InitializeCamera(SaveFile save) {

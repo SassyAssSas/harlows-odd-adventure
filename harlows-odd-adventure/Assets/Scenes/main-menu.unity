@@ -1964,7 +1964,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2073018305}
   - component: {fileID: 2073018304}
-  - component: {fileID: 2073018303}
   - component: {fileID: 2073018302}
   - component: {fileID: 2073018301}
   m_Layer: 0
@@ -2042,18 +2041,6 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
---- !u!114 &2073018303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2073018300}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c0f734a94c32db4dad67f513bd6049f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!20 &2073018304
 Camera:
   m_ObjectHideFlags: 0

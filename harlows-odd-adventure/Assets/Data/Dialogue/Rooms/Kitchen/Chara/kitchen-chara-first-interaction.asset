@@ -53,7 +53,7 @@ MonoBehaviour:
     <Sound>k__BackingField: {fileID: 11400000, guid: fcd15b9bb00a2cb448908f64bfe96236, type: 2}
     <SoundMode>k__BackingField: 0
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Fine I'll look for your\n  knife."
+    <Text>k__BackingField: "* Fine I'll look for\n  your knife."
     <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 8271274a28ab0604ab448f9064ed7bb7, type: 2}
     <SoundMode>k__BackingField: 0

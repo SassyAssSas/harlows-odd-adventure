@@ -51,9 +51,7 @@ namespace Violoncello.Bluename {
             _camera.Bounds = bounds;
             _camera.FollowPlayer();
 
-            _mapView.UpdatePosition();
-
-            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(TargetRoom));
+            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(TargetRoom, true));
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.25f));
         }
 

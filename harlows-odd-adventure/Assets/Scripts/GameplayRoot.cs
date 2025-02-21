@@ -5,6 +5,7 @@ using System.Threading;
 using Zenject;
 using Violoncello.Bluename.Saves;
 using Violoncello.Bluename.Encounters;
+using UnityEngine.SceneManagement;
 
 namespace Violoncello.Bluename {
     public class GameplayRoot : MonoBehaviour {
@@ -65,8 +66,6 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID));
 
-            _mapView.UpdatePosition();
-
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
             Routine.Run(UpdateRoutine(cancellationToken));
@@ -78,7 +77,7 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
-                _mapView.UpdatePosition();
+                Routine.Run(_mapView.UpdateOpacityRoutine(cancellationToken));
 
                 if (_player.WasRoomExitTriggerHitThisFrame(out RoomExit exit)) {
                     _encounterStarter.ResetWalkedDistanceCounter();
@@ -99,7 +98,7 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> PartyUpdateRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _partyManager.MovePartyMembers();
-
+                
                 yield return Routine.NextFrame();
             }
         }
