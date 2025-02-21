@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01ce9f056e238f45bf78b30f13909b6, type: 3}
+  m_Name: kitchen-chara-first-interaction
+  m_EditorClassIdentifier: 
+  <Lines>k__BackingField:
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Chara, what are you\n  doing here?\n* Come help me."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: e80af23981f987c47b4786c533b79d31, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
+    <Text>k__BackingField: '* I can''t find my knife!
+
+      * It''s gone!'
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 0c1b092fccd82f549bedd55bb2c607f5, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* There are a lot of\n  knives. Just take one\n  and
+      let's go."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 4823b5d9cc82c4144babdafcbf849c0d, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
+    <Text>k__BackingField: "* No, they all suck!\n* I'm not going anywhere\n  without
+      mine!"
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: d1cc129875867d443924f4d99ab697ac, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: '* Chara I swear to god.'
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 1a0a3ae8a6fd1334b8d92b0e7755f202, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* You're so fucking\n  unbearable sometimes."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: d9908233efa354e4ea197db757ac27ac, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
+    <Text>k__BackingField: '* Harlow please...'
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: fcd15b9bb00a2cb448908f64bfe96236, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Fine I'll look for your\n  knife."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 8271274a28ab0604ab448f9064ed7bb7, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
+    <Text>k__BackingField: '* Thanks.'
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: ba8aba8bf231cb74f90bcbd2ab2109f9, type: 2}
+    <SoundMode>k__BackingField: 0
