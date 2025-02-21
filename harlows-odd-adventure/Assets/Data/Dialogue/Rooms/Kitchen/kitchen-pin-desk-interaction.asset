@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01ce9f056e238f45bf78b30f13909b6, type: 3}
+  m_Name: kitchen-pin-desk-interaction
+  m_EditorClassIdentifier: 
+  <Lines>k__BackingField:
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Notes say that a\n  customer has mixed up\n  \"Ham\"
+      and \"Jam\" and-"
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 6dd2789d4db8c294d93e3e33647682ec, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Ordered a shitton of\n  jamburgers for a party."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 026218c0881d3454f9e50853b6d7045e, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Nobody wanted to eat\n  that or at least take\n  it
+      out."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 2321d665b3a1208459320c4aca3d8712, type: 2}
+    <SoundMode>k__BackingField: 0
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* They had to throw it\n  all away."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: f4963ccb04213cc4e800d0ccf0bafedf, type: 2}
+    <SoundMode>k__BackingField: 0

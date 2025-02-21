@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01ce9f056e238f45bf78b30f13909b6, type: 3}
+  m_Name: kitchen-cutting-board-interaction
+  m_EditorClassIdentifier: 
+  <Lines>k__BackingField:
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* The cutting board\n  smells like apples."
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: dfbc0c5b663561c40aaf5137c26d9c9b, type: 2}
+    <SoundMode>k__BackingField: 0

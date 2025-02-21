@@ -140,8 +140,8 @@ TextureImporter:
       outline: []
       physicsShape:
       - - {x: 10, y: -4}
-        - {x: -10, y: -4}
-        - {x: -10, y: -10}
+        - {x: -6, y: -4}
+        - {x: -6, y: -10}
         - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
@@ -190,7 +190,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: 10}
+        - {x: -6, y: 10}
+        - {x: -6, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 6d1e8aba2b2154545b7220ee8eac642d
@@ -234,7 +238,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 10, y: 10}
+        - {x: -6, y: 10}
+        - {x: -6, y: -10}
+        - {x: 10, y: -10}
       tessellationDetail: 0
       bones: []
       spriteID: 36dd4028d3657f5428841a9df29e603d
@@ -284,8 +292,8 @@ TextureImporter:
         - {x: 10, y: -3}
       physicsShape:
       - - {x: 10, y: 10}
-        - {x: -10, y: 10}
-        - {x: -10, y: -3}
+        - {x: -6, y: 10}
+        - {x: -6, y: -3}
         - {x: 10, y: -3}
       tessellationDetail: 0
       bones: []
