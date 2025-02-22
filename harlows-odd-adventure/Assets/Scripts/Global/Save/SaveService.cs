@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using Violoncello.Routines;
 
@@ -69,7 +70,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         public static SettingsFile LoadSettingsFile() {
-            var path = GetSettingsFilePage();
+            var path = GetSettingsFilePath();
 
             SettingsFile settingsData;
 
@@ -77,7 +78,8 @@ namespace Violoncello.Bluename.Saves {
                 settingsData = JsonConvert.DeserializeObject<SettingsFile>(File.ReadAllText(path));
             }
             else {
-                settingsData = SettingsFile.CreateDefault();
+                settingsData = GetNewSettingsFile();
+
                 Routine.Run(SaveSettingsRoutine(settingsData));
             }
 
@@ -85,7 +87,7 @@ namespace Violoncello.Bluename.Saves {
         }
 
         public static IEnumerator<Routine> SaveSettingsRoutine(SettingsFile settingsData) {
-            var path = GetSettingsFilePage();
+            var path = GetSettingsFilePath();
 
             var text = JsonConvert.SerializeObject(settingsData);
 
@@ -96,12 +98,25 @@ namespace Violoncello.Bluename.Saves {
 
         private static string GetSaveFilePath(int id) => Path.Combine(SavesPath, $"slot-{id}.json");
 
-        private static string GetSettingsFilePage() => Path.Combine(Application.persistentDataPath, $"settings.json");
+        private static string GetSettingsFilePath() => Path.Combine(Application.persistentDataPath, $"settings.json");
 
         private static void EnsureSavesDirectoryExists() {
             if (!Directory.Exists(SavesPath)) {
                 Directory.CreateDirectory(SavesPath);
             }
+        }
+
+        private static SettingsFile GetNewSettingsFile() {
+            var highestNativeResolution = Screen.resolutions.Last();
+            var highestWindowScale = highestNativeResolution.height / 480;
+
+            return new() {
+                AutoRun = false,
+                MusicVolume = 100,
+                SfxVolume = 100,
+                VoiceVolume = 100,
+                WindowScale = highestWindowScale
+            };
         }
     }
 }

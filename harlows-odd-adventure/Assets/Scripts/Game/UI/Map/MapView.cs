@@ -20,6 +20,12 @@ namespace Violoncello.Bluename {
         [SerializeField, Range(0f, 1f)]
         private float _minAlpha;
 
+        [SerializeField, Min(0)]
+        private float _playerCameraHorizontalDistanceThreshold;
+
+        [SerializeField, Min(0)]
+        private float _playerCameraVerticalDistanceThreshold;
+
         [SerializeField]
         private Image _outlineDisplay;
 
@@ -49,7 +55,8 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> UpdateOpacityRoutine(CancellationToken cancellationToken = default) {
-            var playerClose = _player.RoundPosition.x > _camera.RoundPosition.x + 2.5f && _player.RoundPosition.y > _camera.RoundPosition.y + 0.8f;
+            var playerClose = _player.RoundPosition.x > _camera.RoundPosition.x + _playerCameraHorizontalDistanceThreshold &&
+                              _player.RoundPosition.y > _camera.RoundPosition.y + _playerCameraVerticalDistanceThreshold;
 
             if (playerClose != isPlayerCloseLastCheck ) {
                 cts?.Cancel();

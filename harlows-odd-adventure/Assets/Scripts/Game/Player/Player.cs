@@ -4,6 +4,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
     [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(BoxCollider2D))]
@@ -15,8 +16,6 @@ namespace Violoncello.Bluename {
         [SerializeField, Min(0)]
         private float _runningSpeed = 6;
         public float RunningSpeed => _runningSpeed;
-
-        public bool AutoRun { get; set; } 
 
         public bool IsMoving { get; private set; }
         public bool IsRunning { get; private set; }
@@ -42,6 +41,13 @@ namespace Violoncello.Bluename {
         private CancellationTokenSource cts;
 
         private Vector2 previousAnimationDirection;
+
+        private SettingsModel _settingsModel;
+
+        [Inject]
+        private void Construct(SettingsModel settingsModel) {
+            _settingsModel = settingsModel;
+        }
 
         protected override void Awake() {
             base.Awake();
@@ -152,7 +158,7 @@ namespace Violoncello.Bluename {
                 animationDirection = previousAnimationDirection;
             }
 
-            var isRunning = (AutoRun && !input.Player.X.inProgress) || (!AutoRun && input.Player.X.inProgress);
+            var isRunning = (_settingsModel.AutoRun.Value && !input.Player.X.inProgress) || (!_settingsModel.AutoRun.Value && input.Player.X.inProgress);
 
             Animator.speed = isRunning ? 1.6f : 1;
             var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;

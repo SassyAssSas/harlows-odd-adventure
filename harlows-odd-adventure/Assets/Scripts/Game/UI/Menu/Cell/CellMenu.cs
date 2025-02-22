@@ -6,6 +6,8 @@ using Violoncello.Bluename.Saves;
 using System;
 using Zenject;
 using UnityEngine.SceneManagement;
+using TMPro;
+using System.Linq;
 
 namespace Violoncello.Bluename {
     public class CellMenu : Menu {
@@ -24,28 +26,28 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private ListButtonSelector _settingsButtonSelector;
 
+        [SerializeField]
+        private TextMeshProUGUI _description;
+
         private InputService input;
 
         private ListButtonSelector[] navigationSubselectors;
 
         private SaveFile[] saveFiles;
-        private SettingsFile settings;
 
-        private Player _player;
         private ProjectModel _projectModel;
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
         private SaveManager _saveManager;
-        private SessionModel _sessionModel;
+        private SettingsModel _settingsModel;
 
         [Inject]
-        private void Construct(Player player, ProjectModel projectModel, SessionModel sessionModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
-            _player = player;
+        private void Construct(ProjectModel projectModel, SettingsModel settingsModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
             _projectModel = projectModel;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
             _saveManager = saveManager;
-            _sessionModel = sessionModel;
+            _settingsModel = settingsModel;
         }
 
         private void Awake() {
@@ -71,24 +73,8 @@ namespace Violoncello.Bluename {
             gameObject.SetActive(true);
 
             saveFiles = SaveService.LoadSaveFiles();
-            settings = SaveService.LoadSettingsFile();
 
-            _settingsButtonSelector.SetButtonsContent(4, (id, button) => { // ugly ass mfer
-                switch (id) {
-                    case 0:
-                        ((SettingsToggleButton)button).Value = settings.AutoRun;
-                        break;
-                    case 1:
-                        ((SettingsPercentageButton)button).Value = settings.MusicVolume;
-                        break;
-                    case 2:
-                        ((SettingsPercentageButton)button).Value = settings.SoundVolume;
-                        break;
-                    case 3:
-                        ((SettingsPercentageButton)button).Value = settings.VoiceVolume;
-                        break;
-                }
-            });
+            _settingsButtonSelector.SetButtonsContent(_settingsModel.SettingsCount, (id, button) => ((SettingsValueButton)button).SetTextAndValue(_settingsModel[id].Name, _settingsModel[id].GetValueString()));
 
             _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 
@@ -210,7 +196,7 @@ namespace Violoncello.Bluename {
             }
 
             if (save) {
-                var saveFile = _saveManager.CreateSessionSaveFile();
+                var saveFile = _saveManager.CreateSaveFileFromCurrentSession();
 
                 saveFiles[slotId] = saveFile;
 
@@ -233,49 +219,30 @@ namespace Violoncello.Bluename {
         private IEnumerator<Routine> ConfigureSettingsRoutine(CancellationToken cancellationToken) {
             _settingsButtonSelector.Show();
 
+            _description.gameObject.SetActive(true);
+
+            var onSelectionChanged = new Action<int, int>((previous, current) => {
+                _description.text = _settingsModel[current].Description;
+            });
+
             var settingConfirmedSelection = new HeapContainer<bool>();
             var settingSelectedId = new HeapContainer<int>();
-
+            
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_settingsButtonSelector.SelectButtonRoutine(settingConfirmedSelection, settingSelectedId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_settingsButtonSelector.SelectButtonRoutine(settingConfirmedSelection, settingSelectedId, cancellationToken, onSelectionChanged));
 
                 if (!settingConfirmedSelection) {
                     break;
                 }
 
-                switch (settingSelectedId.Value) {
-                    case 0:
-                        settings.AutoRun = !settings.AutoRun;
-                        _player.AutoRun = settings.AutoRun;
-                        break;
-
-                    case 1:
-                        settings.MusicVolume = GetNextVolumeValue(settings.MusicVolume);
-                        _audioPlayer.SetSoundTypeVolume(SoundType.Music, (float)settings.MusicVolume / 100);
-                        break;
-
-                    case 2:
-                        settings.SoundVolume = GetNextVolumeValue(settings.SoundVolume);
-                        _audioPlayer.SetSoundTypeVolume(SoundType.SFX, (float)settings.SoundVolume / 100);
-                        break;
-
-                    case 3:
-                        settings.VoiceVolume = GetNextVolumeValue(settings.VoiceVolume);
-                        _audioPlayer.SetSoundTypeVolume(SoundType.Voice, (float)settings.VoiceVolume / 100);
-                        break;
-
-                    default:
-                        throw new NotImplementedException($"Unhandled selection case: {settingSelectedId.Value}");
-                }
+                _settingsModel[settingSelectedId.Value].ToggleValue();
             }
 
-            yield return Routine.WaitForSubroutine(SaveService.SaveSettingsRoutine(settings));
+            yield return Routine.WaitForSubroutine(_saveManager.UpdateSettingsFileFromCurrentSettingsRoutine());
+
+            _description.gameObject.SetActive(false);
 
             _settingsButtonSelector.ShowPreview();
-        }
-
-        private int GetNextVolumeValue(int current) {
-            return current <= 9 ? 100 : current - 10;
         }
     }
 }

@@ -377,7 +377,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147497781}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -725,6 +725,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _menuTheme: {fileID: 11400000, guid: 1bb266c8afa48d7419a453bb9f9055ec, type: 2}
   _mainMenu: {fileID: 1622307667}
+  _cover: {fileID: 147497784}
 --- !u!1 &730567678
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,9 +2034,9 @@ MonoBehaviour:
   m_AssetsPPU: 40
   m_RefResolutionX: 640
   m_RefResolutionY: 480
-  m_CropFrame: 0
-  m_GridSnapping: 2
-  m_FilterMode: 0
+  m_CropFrame: 4
+  m_GridSnapping: 1
+  m_FilterMode: 1
   m_UpscaleRT: 0
   m_PixelSnapping: 0
   m_CropFrameX: 0

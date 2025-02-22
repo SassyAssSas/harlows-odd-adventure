@@ -10,10 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 3241148381925393748}
   - component: {fileID: 7069305722700836807}
+  - component: {fileID: 8872027295359994428}
   - component: {fileID: 8807555577735224362}
   - component: {fileID: 1768271754921382145}
   - component: {fileID: 7943051424787141539}
-  - component: {fileID: -5165010700154445801}
+  - component: {fileID: -2117821323252474119}
   m_Layer: 0
   m_Name: ProjectContext
   m_TagString: Untagged
@@ -54,6 +55,8 @@ MonoBehaviour:
   - {fileID: 1768271754921382145}
   - {fileID: 8807555577735224362}
   - {fileID: 7943051424787141539}
+  - {fileID: -2117821323252474119}
+  - {fileID: 8872027295359994428}
   _installerPrefabs: []
   _parentNewObjectsUnderContext: 1
   _editorReflectionBakingCoverageMode: 0
@@ -68,6 +71,18 @@ MonoBehaviour:
       _missingHandlerDefaultResponse: 2
       _requireStrictUnsubscribe: 0
       _defaultAsyncTickPriority: 1
+--- !u!114 &8872027295359994428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256766059431929949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d5943491afca1b409138720c36211b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8807555577735224362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _gameManager: {fileID: 3449896644005983066, guid: 5723d7636b373724e9b2b77e7fe95cf3, type: 3}
---- !u!114 &-5165010700154445801
+--- !u!114 &-2117821323252474119
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -116,10 +131,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 2256766059431929949}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 626bbc7981187024ab3284b7a19bc5e1, type: 3}
+  m_Script: {fileID: 11500000, guid: 6e4970b74035c8e4197dd16a83adbc92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _prefab: {fileID: 9057910343348593167, guid: 41fe33ae99e8f3843a60e512449717c4, type: 3}
+  _autoRunSetting: {fileID: 11400000, guid: c1c3190686cf8cf44b369f55c4a56ed0, type: 2}
+  _musicVolumeSetting: {fileID: 11400000, guid: 1359e0b98c8a9ce4781a98147cc1b585, type: 2}
+  _sfxVolumeSetting: {fileID: 11400000, guid: a2015df95da1b5f49a02e4f1c22e422f, type: 2}
+  _voiceVolumeSetting: {fileID: 11400000, guid: 2e27ff9e253237c4ab9c7efd6e53c9e9, type: 2}
+  _fullScreenSetting: {fileID: 11400000, guid: 673dcfb39636bf346bf143a7ce0e9fad, type: 2}
+  _windowScaleSetting: {fileID: 11400000, guid: d27fe4b21207d144a98424b2572e82ab, type: 2}
 --- !u!1 &7234202248113657187
 GameObject:
   m_ObjectHideFlags: 0

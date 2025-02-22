@@ -12,6 +12,9 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private MainMenu _mainMenu;
 
+        [SerializeField]
+        private Cover _cover;
+
         private CancellationTokenSource cts;
 
         private AudioPlayer _audioPlayer;
@@ -24,17 +27,25 @@ namespace Violoncello.Bluename {
         private void Awake() {
             cts = new();
         }
-
-        private void OnDestroy() {
-            cts.Cancel();
-            cts.Dispose();
+        
+        private void Start() {
+            Routine.Run(StartRoutine);
         }
 
-        private void Start() {
+        private IEnumerator<Routine> StartRoutine() {
+            yield return Routine.WaitForSeconds(0.1f);
+
+            _cover.Hide(0.65f);
+
             _audioPlayer.SetBackgroundMusic(_menuTheme.Name);
             _audioPlayer.SoftPlayBackgroundMusic();
 
             Routine.Run(_mainMenu.BrowseRoutine(cts.Token));
+        }
+
+        private void OnDestroy() {
+            cts.Cancel();
+            cts.Dispose();
         }
     }
 }

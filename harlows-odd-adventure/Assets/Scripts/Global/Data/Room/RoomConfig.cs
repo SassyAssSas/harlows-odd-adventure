@@ -7,6 +7,12 @@ namespace Violoncello.Bluename {
 #if UNITY_EDITOR
         [SerializeField]
         private UnityEditor.SceneAsset _scene;
+
+        public void OnValidate() {
+            if (_scene != null) {
+                SceneName = _scene.name;
+            }
+        }
 #endif
         [field: SerializeField]
         public string SceneName { get; private set; }
@@ -25,11 +31,5 @@ namespace Violoncello.Bluename {
 
         [field: SerializeField]
         public Sprite EncounterBackground { get; private set; }
-
-        public void OnValidate() {
-            if (_scene != null) {
-                SceneName = _scene.name;
-            }
-        }
     }
 }

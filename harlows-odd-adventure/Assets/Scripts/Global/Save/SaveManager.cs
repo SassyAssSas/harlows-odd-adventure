@@ -12,6 +12,7 @@ namespace Violoncello.Bluename.Saves {
         private AudioPlayer _audioPlayer;
         private GameData _gameData;
         private SessionModel _sessionModel;
+        private SettingsModel _settingsModel;
         private PartyManager _partyManger;
         private RoomManager _roomManager;
         private EncounterStarter _encounterStarter;
@@ -25,6 +26,7 @@ namespace Violoncello.Bluename.Saves {
             AudioPlayer audioPlayer,
             GameData gameData,
             SessionModel sessionModel,
+            SettingsModel settingsModel,
             PartyManager partyManager,
             RoomManager roomManager,
             EncounterStarter encounterStarter,
@@ -34,13 +36,36 @@ namespace Violoncello.Bluename.Saves {
             _audioPlayer = audioPlayer;
             _gameData = gameData;
             _sessionModel = sessionModel;
+            _settingsModel = settingsModel;
             _partyManger = partyManager;
             _roomManager = roomManager;
             _encounterStarter = encounterStarter;
             _camera = camera;
         }
 
-        public SaveFile CreateSessionSaveFile() {
+        public IEnumerator<Routine> UpdateSettingsFileFromCurrentSettingsRoutine() {
+            var settings = CreateSettingsFileFromCurrentSettings();
+
+            yield return Routine.WaitForSubroutine(SaveService.SaveSettingsRoutine(settings));
+        }
+
+        public SettingsFile CreateSettingsFileFromCurrentSettings() {
+            return new SettingsFile() { // Fullscreen isn't getting saved since the game tradinionally starts in windowed mode
+                AutoRun = _settingsModel.AutoRun.Value,
+                MusicVolume = _settingsModel.MusicVolume.Value,
+                SfxVolume = _settingsModel.SfxVolume.Value,
+                VoiceVolume = _settingsModel.VoiceVolume.Value,
+                WindowScale = _settingsModel.WindowScale.Value
+            };
+        }
+
+        public IEnumerator<Routine> UpdateSaveFileFromCurrentSessionRoutine(int slotId) {
+            var save = CreateSaveFileFromCurrentSession();
+
+            yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(save, slotId));
+        }
+
+        public SaveFile CreateSaveFileFromCurrentSession() {
             var timePlayed = DateTime.UtcNow - _sessionModel.SessionStartDateTime;
 
             var seconds = (int)timePlayed.TotalSeconds % 60;
@@ -76,12 +101,15 @@ namespace Violoncello.Bluename.Saves {
             var settings = SaveService.LoadSettingsFile();
             var save = saveFileId != -1
                 ? SaveService.LoadSaveFile(saveFileId)
-                : CreateNewSaveFile();
+                : GetNewSaveFile();
 
             LastLoadedSaveFile = saveFileId;
 
+            ValidateSettingsFile(settings);
+
+            InitializeSettingsModel(settings);
             InitializeSessionModel(save);
-            InitializePlayer(save, settings);
+            InitializePlayer(save);
             InitializeCamera(save);
             InitializePartyManager(save);
             InitializeAudioPlayer(settings);
@@ -91,8 +119,33 @@ namespace Violoncello.Bluename.Saves {
             yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
         }
 
+        private void InitializeSettingsModel(SettingsFile settings) {
+            _settingsModel.AutoRun.Value = settings.AutoRun;
+            _settingsModel.MusicVolume.Value = settings.MusicVolume;
+            _settingsModel.SfxVolume.Value = settings.SfxVolume;
+            _settingsModel.VoiceVolume.Value = settings.VoiceVolume;
+            _settingsModel.WindowScale.Value = settings.WindowScale;
+        }
+
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId], false));
+        }
+
+        private bool WasSaveFileManuallyEdited(SaveFile saveFile) {
+            return true; // TEMP
+        }
+
+        private void ValidateSettingsFile(SettingsFile settings) {
+            settings.MusicVolume = Mathf.Clamp(settings.MusicVolume, 0, 100);
+            settings.VoiceVolume = Mathf.Clamp(settings.VoiceVolume, 0, 100);
+            settings.SfxVolume = Mathf.Clamp(settings.SfxVolume, 0, 100);
+
+            var highestNativeResolution = Screen.resolutions.Last();
+            var resolutionsAmount = highestNativeResolution.height / 480;
+
+            settings.WindowScale = Mathf.Clamp(settings.WindowScale, 1, resolutionsAmount + 1);
+
+            settings.FpsMode = Mathf.Clamp(settings.FpsMode, 0, 2);
         }
 
         private void InitializeCamera(SaveFile save) {
@@ -123,13 +176,12 @@ namespace Violoncello.Bluename.Saves {
             _audioPlayer.StopAllSounds();
 
             _audioPlayer.SetSoundTypeVolume(SoundType.Music, settings.MusicVolume / 100f);
-            _audioPlayer.SetSoundTypeVolume(SoundType.SFX, settings.SoundVolume / 100f);
+            _audioPlayer.SetSoundTypeVolume(SoundType.SFX, settings.SfxVolume / 100f);
             _audioPlayer.SetSoundTypeVolume(SoundType.Voice, settings.VoiceVolume / 100f);
         }
 
-        private void InitializePlayer(SaveFile save, SettingsFile settings) {
+        private void InitializePlayer(SaveFile save) {
             _player.SetRawPosition(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
-            _player.AutoRun = settings.AutoRun;
         }
 
         private void InitializeSessionModel(SaveFile save) {
@@ -160,11 +212,11 @@ namespace Violoncello.Bluename.Saves {
             }
         }
 
-        private SaveFile CreateNewSaveFile() {
+        private SaveFile GetNewSaveFile() {
             return new SaveFile() {
                 Gold = 0,
                 PlayerPositionX = 0f,
-                PlayerPositionY = 2.3f,
+                PlayerPositionY = 1.5f,
                 PlaytimeMinutes = 0,
                 RoomId = 0,
                 PartyMembers = new SaveFile.PartyMember[] {

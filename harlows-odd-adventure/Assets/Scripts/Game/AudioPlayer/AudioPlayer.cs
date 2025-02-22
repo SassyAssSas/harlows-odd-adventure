@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Bluename {
-    public class AudioPlayer : MonoBehaviour {
+    public class AudioPlayer : MonoBehaviour, IDisposable {
         [SerializeField]
         private SoundConfig[] _soundConfigs;
 
@@ -19,6 +21,35 @@ namespace Violoncello.Bluename {
 
         private Sound backgroundMusic;
         public string CurrentBackgroundMusicName => backgroundMusic.Name;
+
+        private SettingsModel _settingsModel;
+
+        [Inject]
+        private void Construct(SettingsModel settingsModel) {
+            _settingsModel = settingsModel;
+
+            _settingsModel.MusicVolume.OnValueChanged += OnSettingsMusicVolumeChanged;
+            _settingsModel.SfxVolume.OnValueChanged += OnSettingsSFXVolumeChanged;
+            _settingsModel.VoiceVolume.OnValueChanged += OnSettingsVoiceVolumeChanged;
+        }
+
+        private void OnSettingsMusicVolumeChanged(int value) {
+            SetSoundTypeVolume(SoundType.Music, value / 100f);
+        }
+
+        private void OnSettingsSFXVolumeChanged(int value) {
+            SetSoundTypeVolume(SoundType.SFX, value / 100f);
+        }
+
+        private void OnSettingsVoiceVolumeChanged(int value) {
+            SetSoundTypeVolume(SoundType.Voice, value / 100f);
+        }
+
+        public void Dispose() {
+            _settingsModel.MusicVolume.OnValueChanged -= OnSettingsMusicVolumeChanged;
+            _settingsModel.SfxVolume.OnValueChanged -= OnSettingsSFXVolumeChanged;
+            _settingsModel.VoiceVolume.OnValueChanged -= OnSettingsVoiceVolumeChanged;
+        }
 
         private void Awake() {
             _sounds = new();

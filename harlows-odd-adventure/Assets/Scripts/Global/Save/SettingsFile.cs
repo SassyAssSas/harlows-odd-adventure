@@ -8,19 +8,16 @@ namespace Violoncello.Bluename {
         [JsonProperty("music-volume")]
         public int MusicVolume { get; set; }
 
-        [JsonProperty("sound-volume")]
-        public int SoundVolume { get; set; }
+        [JsonProperty("sfx-volume")]
+        public int SfxVolume { get; set; }
 
         [JsonProperty("voice-volume")]
         public int VoiceVolume { get; set; }
 
-        public static SettingsFile CreateDefault() {
-            return new() {
-                AutoRun = false,
-                MusicVolume = 100,
-                SoundVolume = 100,
-                VoiceVolume = 100
-            };
-        }
+        [JsonProperty("window-scale")]
+        public int WindowScale { get; set; }
+
+        [JsonProperty("fps-mode")]
+        public int FpsMode { get; set; }
     }
 }

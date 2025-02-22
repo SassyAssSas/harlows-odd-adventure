@@ -1,0 +1,49 @@
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Violoncello.Bluename.Saves;
+using Zenject;
+
+namespace Violoncello.Bluename {
+    public class Bootstrap : MonoBehaviour {
+        private SettingsModel _settingsModel;
+
+        [Inject]
+        private void Construct(SettingsModel settingsModel) {
+            _settingsModel = settingsModel;
+        }
+
+        private void Awake() {
+            var settings = SaveService.LoadSettingsFile();
+
+            ValidateSettingsFile(settings);
+
+            InitializeSettingsModel(settings);
+        }
+
+        private void Start() {
+            SceneManager.LoadScene("main-menu");
+        }
+
+        private void InitializeSettingsModel(SettingsFile settings) {
+            _settingsModel.AutoRun.Value = settings.AutoRun;
+            _settingsModel.MusicVolume.Value = settings.MusicVolume;
+            _settingsModel.SfxVolume.Value = settings.SfxVolume;
+            _settingsModel.VoiceVolume.Value = settings.VoiceVolume;
+            _settingsModel.WindowScale.Value = settings.WindowScale;
+        }
+
+        private void ValidateSettingsFile(SettingsFile settings) {
+            settings.MusicVolume = Mathf.Clamp(settings.MusicVolume, 0, 100);
+            settings.VoiceVolume = Mathf.Clamp(settings.VoiceVolume, 0, 100);
+            settings.SfxVolume = Mathf.Clamp(settings.SfxVolume, 0, 100);
+
+            var highestNativeResolution = Screen.resolutions.Last();
+            var resolutionsAmount = highestNativeResolution.height / 480;
+
+            settings.WindowScale = Mathf.Clamp(settings.WindowScale, 1, resolutionsAmount + 1);
+
+            settings.FpsMode = Mathf.Clamp(settings.FpsMode, 0, 2);
+        }
+    }
+}

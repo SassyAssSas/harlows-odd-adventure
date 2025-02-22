@@ -1,18 +1,15 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Bluename {
-    [RequireComponent(typeof(CanvasGroup))]
     public class Cover : MonoBehaviour {
-        private CanvasGroup _canvasGroup;
+        private CanvasGroup _canvasGroupBuffer;
+        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private CancellationTokenSource cts;
-
-        private void Awake() {
-            _canvasGroup = GetComponent<CanvasGroup>();
-        }
 
         private void OnDestroy() {
             cts?.Cancel();
@@ -56,18 +53,14 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> EaseAlpha(CancellationToken cancellationToken, float startAlpha, float targetAlpha, float timeSeconds) {
-            if (timeSeconds == 0) {
-                _canvasGroup.alpha = targetAlpha;
+            var elapsedTime = Mathf.InverseLerp(startAlpha, targetAlpha, CanvasGroup.alpha);
 
-                yield break;
-            }
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = timeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
+                    : 1f;
 
-            var elapsedTime = 0f;
-
-            while (!cancellationToken.IsCancellationRequested && elapsedTime <= 1f) {
-                elapsedTime += Time.deltaTime / timeSeconds;
-
-                _canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime);
+                CanvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime);
 
                 yield return Routine.NextFrame();
             }
