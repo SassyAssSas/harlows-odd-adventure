@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-location-main
   _auidoClip: {fileID: 8300000, guid: 664574d50b454524d8b6103d2ecb3010, type: 3}
-  _volume: 0.4
+  _volume: 0.3
   <SoundType>k__BackingField: 0
