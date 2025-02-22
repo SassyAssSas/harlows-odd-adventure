@@ -53,7 +53,7 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedButtonId, cancellationToken, onButtonSwitch, blockSelectionCondition));
+                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedButtonId, cancellationToken, onButtonSwitch, blockSelectionCondition, keepButtonSelectedOnConfirm: true));
 
                 if (!navigationConfirmedSelection) {
                     break;

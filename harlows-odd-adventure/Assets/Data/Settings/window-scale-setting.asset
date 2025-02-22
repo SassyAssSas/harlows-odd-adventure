@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: window-scale-setting
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Window Scale
-  <Description>k__BackingField: 'Toggles the window scale.
+  <Description>k__BackingField: 'Toggles the window scale. You can also use F5 key.
 
-    Each value stands
-    for additional 640x480 pixels.'
+    Each
+    value stands for additional 640x480 pixels.'

@@ -75,7 +75,7 @@ namespace Violoncello.Bluename {
                 if (itemSelectedButtonId.Value >= _sessionModel.FoodItems.Count) {
                     itemSelectedButtonId.Value = _sessionModel.FoodItems.Count - 1;
                 }
-                yield return Routine.WaitForSubroutine(_itemButtonSelector.SelectButtonRoutine(itemConfirmedSelection, itemSelectedButtonId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_itemButtonSelector.SelectButtonRoutine(itemConfirmedSelection, itemSelectedButtonId, cancellationToken, keepButtonSelectedOnConfirm: true));
 
                 if (!itemConfirmedSelection) {
                     break;

@@ -99,9 +99,11 @@ namespace Violoncello.Bluename {
             }
         }
         
-        public IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken = default, Func<int, CustomSound> customSounds = null) {
             _textboxText.gameObject.SetActive(true);
             _textboxText.SetNarrationText(question.Text);
+
+            var gridCustomSounds = new Func<Vector2Int, CustomSound>((gridPosition) => customSounds?.Invoke(gridPosition.x));
 
             var selectedIdVector = new HeapContainer<Vector2Int>();
 
@@ -109,7 +111,7 @@ namespace Violoncello.Bluename {
             page[0, question.ButtonsRowId] = question.OptionA;
             page[1, question.ButtonsRowId] = question.OptionB;
 
-            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(new HeapContainer<bool>(), selectedIdVector, PageMode.Horizontal, cancellationToken, false, page));
+            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(new HeapContainer<bool>(), selectedIdVector, PageMode.Horizontal, cancellationToken, false, gridCustomSounds, page));
 
             selectedId.Value = selectedIdVector.Value.x;
 
@@ -133,7 +135,7 @@ namespace Violoncello.Bluename {
         }
 
         public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
-            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, pages));
+            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, null, pages));
         }
 
         protected IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {

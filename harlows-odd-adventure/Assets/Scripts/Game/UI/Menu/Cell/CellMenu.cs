@@ -29,6 +29,12 @@ namespace Violoncello.Bluename {
         [SerializeField]
         private TextMeshProUGUI _description;
 
+        [SerializeField]
+        private SoundConfig _saveSoundConfig;
+
+        [SerializeField]
+        private SoundConfig _loadSoundConfig;
+
         private InputService input;
 
         private ListButtonSelector[] navigationSubselectors;
@@ -93,7 +99,7 @@ namespace Violoncello.Bluename {
             navigationSubselectors[navigationSelectedId.Value].ShowPreview();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, onNavigationButtonSelectionSwitch));
+                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, onNavigationButtonSelectionSwitch, keepButtonSelectedOnConfirm: true));
 
                 if (!navigationConfirmedSelection) {
                     break;
@@ -131,7 +137,7 @@ namespace Violoncello.Bluename {
             while (!cancellationToken.IsCancellationRequested) {
                 _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 
-                yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken));
+                yield return Routine.WaitForSubroutine(_saveSlotButtonSelector.SelectButtonRoutine(slotConfirmedSelection, slotSelectedId, cancellationToken, keepButtonSelectedOnConfirm: true));
 
                 if (!slotConfirmedSelection) {
                     break;
@@ -163,13 +169,18 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> LoadSaveFile(int slotId, CancellationToken cancellationToken) {
+            var customSounds = new Func<int, CustomSound>((id) => id == 0 ? new(_loadSoundConfig) : CustomSound.DefaultSound);
+
             var selectedId = new HeapContainer<int>();
             var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", 2, "Yes", "No");
 
-            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
             if (selectedId == 0) {
-                yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+                yield return Routine.WaitForAll(
+                    Routine.Run(_cover.ShowRoutine(0.5f)),
+                    Routine.Run(_audioPlayer.SoftStopBackgroundMusicRoutine())
+                );
 
                 _projectModel.CurrentSaveFileID = slotId;
 
@@ -187,12 +198,17 @@ namespace Violoncello.Bluename {
             var save = true;
 
             if (saveFiles[slotId] != null) {
+                var customSounds = new Func<int, CustomSound>((id) => id == 0 ? new(_saveSoundConfig) : CustomSound.DefaultSound);
+
                 var selectedId = new HeapContainer<int>();
                 var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", 2, "Yes", "No");
 
-                yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken));
+                yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
                 save = selectedId == 0;
+            }
+            else {
+                _audioPlayer.PlayOneShot(_saveSoundConfig.Name);
             }
 
             if (save) {
@@ -204,12 +220,12 @@ namespace Violoncello.Bluename {
             }
         }
 
-        private IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken, Func<int, CustomSound> customSounds = null) {
             Hide();
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
             _textbox.Hide();
 
@@ -220,6 +236,7 @@ namespace Violoncello.Bluename {
             _settingsButtonSelector.Show();
 
             _description.gameObject.SetActive(true);
+            _description.text = _settingsModel[0].Description;
 
             var onSelectionChanged = new Action<int, int>((previous, current) => {
                 _description.text = _settingsModel[current].Description;

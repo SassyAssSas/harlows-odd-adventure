@@ -212,6 +212,14 @@ namespace Violoncello.Bluename {
             backgroundMusic?.Stop();
         }
 
+        public IEnumerator<Routine> SoftStopBackgroundMusicRoutine() {
+            if (backgroundMusic != null) {
+                yield return Routine.WaitForSubroutine(EaseBackgroundMusicVolumeToDeafRoutine);
+
+                backgroundMusic.Stop();
+            }
+        }
+
         public void SetBackgroundMusicVolume(float value) {
             if (backgroundMusic != null) {
                 backgroundMusic.Volume = value;

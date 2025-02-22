@@ -11,7 +11,7 @@ namespace Violoncello.Bluename {
 
         public void Show();
 
-        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem);
+        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null);
 
         public IEnumerator<Routine> SelectButtonRoutine(
             HeapContainer<bool> confirmedSelection,
@@ -21,7 +21,8 @@ namespace Violoncello.Bluename {
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
             bool hideMarkerAfterSelection = true,
-            bool hideSelfAfterSelection = false
+            bool hideSelfAfterSelection = false,
+            bool keepButtonSelectedOnConfirm = false
         );
     }
 }

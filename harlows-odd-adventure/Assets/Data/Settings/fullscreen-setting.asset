@@ -15,5 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: Fullscreen
   <Description>k__BackingField: 'Toggles the fullscreen mode.
 
-    Use BORDERLESS
-    of you have more than 1 monitor.'
+    You can also use
+    the F4 key.'

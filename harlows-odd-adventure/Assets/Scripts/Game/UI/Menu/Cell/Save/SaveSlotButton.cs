@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Bluename.Saves;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Bluename {
@@ -16,6 +18,14 @@ namespace Violoncello.Bluename {
 
         [SerializeField]
         private GameObject _emptyMarker;
+
+        [SerializeField]
+        private RectTransform _selectionBorders;
+
+        [SerializeField]
+        private float _borderChangeSizeFullCycleTimeSeconds;
+
+        private CancellationTokenSource cts;
 
         [SerializeField]
         private TextMeshProUGUI _fileIdDisplay;
@@ -48,6 +58,19 @@ namespace Violoncello.Bluename {
         public override bool Selected {
             get => _selected;
             set {
+                if (_selected != value) {
+                    cts?.Cancel();
+                    cts?.Dispose();
+                    cts = new();
+
+                    if (value) {
+                        Routine.Run(ExpandSelectionBordersRoutine(cts.Token));
+                    }
+                    else {
+                        _selectionBorders.localScale = new Vector3(0f, 1f, 1f);
+                    }
+                }
+
                 _selected = value;
 
                 _asterisk.SetActive(!value);
@@ -88,6 +111,50 @@ namespace Violoncello.Bluename {
                 foreach (var iconDisplay in _iconDisplays) {
                     iconDisplay.gameObject.SetActive(false);
                 }
+            }
+        }
+
+        private IEnumerator<Routine> ShrinkSelectionBordersRoutine(CancellationToken cancellationToken) {
+            var elapsedTime = 1f - _selectionBorders.localScale.x;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _borderChangeSizeFullCycleTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _borderChangeSizeFullCycleTimeSeconds)
+                    : 1f;
+
+                var t = Easing.OutExpo(elapsedTime);
+
+                _selectionBorders.localScale = new Vector3(1f - t, 1f, 1f);
+
+                if (_selectionBorders.localScale.x < 10f) {
+                    break;
+                }
+
+                yield return Routine.NextFrame();
+            }   
+
+            if (!cancellationToken.IsCancellationRequested) {
+                _selectionBorders.localScale = new Vector3(0f, 1f, 1f);
+            }
+        }
+
+        private IEnumerator<Routine> ExpandSelectionBordersRoutine(CancellationToken cancellationToken) {
+            var elapsedTime = _selectionBorders.localScale.x;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _borderChangeSizeFullCycleTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _borderChangeSizeFullCycleTimeSeconds)
+                    : 1f;
+
+                var t = Easing.OutExpo(elapsedTime);
+
+                _selectionBorders.localScale = new Vector3(t, 1f, 1f);
+
+                yield return Routine.NextFrame();
+            }
+
+            if (!cancellationToken.IsCancellationRequested) {
+                _selectionBorders.localScale = new Vector3(1f, 1f, 1f);
             }
         }
 

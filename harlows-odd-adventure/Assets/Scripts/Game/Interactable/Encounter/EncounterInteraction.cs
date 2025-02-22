@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -33,12 +34,14 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(_confirmation, cancellationToken));
 
+            var customSounds = new Func<int, CustomSound>((id) => id == 0 ? CustomSound.NoSound : CustomSound.DefaultSound);
+            
             var question = new DialogueQuestion(string.Empty, 1, "Yes", "No");
             var selectedId = new HeapContainer<int>();
 
             yield return Routine.NextFrame();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
             _textbox.Hide();
 

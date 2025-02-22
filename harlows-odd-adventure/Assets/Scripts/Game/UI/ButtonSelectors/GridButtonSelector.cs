@@ -67,6 +67,7 @@ namespace Violoncello.Bluename {
 
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
+        private Func<int, CustomSound> _customSounds;
         private Navigation _navigation;
 
         private void Awake() {
@@ -112,9 +113,10 @@ namespace Violoncello.Bluename {
             UpdatePageDisplay();
         }
 
-        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem) {
+        public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {
             _contentSourceLength = sourceLength;
             _bindItem = bindItem;
+            _customSounds = customSounds;
 
             BindButtonsContent(0);
 
@@ -163,7 +165,8 @@ namespace Violoncello.Bluename {
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
             bool hideMarkerAfterSelection = true,
-            bool hideSelfAfterSelection = false
+            bool hideSelfAfterSelection = false,
+            bool keepButtonSelectedOnConfirm = false
         ) {
             var currentContentId = selectedContentId.Value;
             var previousContentId = currentContentId;
@@ -201,7 +204,7 @@ namespace Violoncello.Bluename {
                         confirmedSelection.Value = true;
                         selectedContentId.Value = currentContentId;
 
-                        _audioPlayer.PlayOneShot(SelectSound.Name);
+                        PlaySelectSound(currentContentId);
                         break;
                     }
                 }
@@ -251,7 +254,7 @@ namespace Violoncello.Bluename {
                 yield return Routine.NextFrame();
             }
 
-            gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = false;
+            gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = keepButtonSelectedOnConfirm && confirmedSelection.Value;
 
             if (hideMarkerAfterSelection) {
                 _selectionMarker.gameObject.SetActive(false);
@@ -262,6 +265,23 @@ namespace Violoncello.Bluename {
             }
 
             input.Disable();
+        }
+
+        private void PlaySelectSound(int contentId) {
+            if (_customSounds == null) {
+                _audioPlayer.PlayOneShot(SelectSound.Name);
+                return;
+            }
+
+            var customSound = _customSounds.Invoke(contentId);
+
+            if (customSound.HasSound) {
+                var soundName = customSound.PlayDefaultSound
+                    ? SelectSound.Name
+                    : customSound.SoundConfig.Name;
+
+                _audioPlayer.PlayOneShot(soundName);
+            }
         }
 
         private int PageIdButtonIdPairToContentId(PageIdButtonIdPair pair) {

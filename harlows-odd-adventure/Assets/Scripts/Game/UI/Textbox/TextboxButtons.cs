@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using TMPro;
@@ -64,12 +65,20 @@ namespace Violoncello.Bluename {
             input.Dispose();
         }
         
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canCancel = true, params TextboxPage[] pages) {
+        public IEnumerator<Routine> SelectButtonRoutine(
+            HeapContainer<bool> confirmedSelection,
+            HeapContainer<Vector2Int> selectedId,
+            PageMode pageMode,
+            CancellationToken cancellationToken = default,
+            bool canCancel = true,
+            Func<Vector2Int, CustomSound> customSounds = null,
+            params TextboxPage[] pages
+        ) {
             PageDisplay pageDisplay = pageMode switch {
                 PageMode.Horizontal => _horizontalPageDisplay,
                 PageMode.Vertical => _verticalPageDisplay,
 
-                _ => throw new System.NotImplementedException($"Unhandled case: {pageMode}")
+                _ => throw new NotImplementedException($"Unhandled case: {pageMode}")
             };
         
             if (pages.Length > 1) {
@@ -130,8 +139,7 @@ namespace Violoncello.Bluename {
                     confirmedSelection.Value = true;
                     selectedId.Value = currentButtonId;
 
-                    _audioPlayer.PlayOneShot("sfx-menu-select");
-
+                    PlaySelectSound(customSounds, currentButtonId);
                     break;
                 }
 
@@ -265,6 +273,23 @@ namespace Violoncello.Bluename {
 
             _soul.gameObject.SetActive(false);
             pageDisplay.gameObject.SetActive(false);
+        }
+
+        private void PlaySelectSound(Func<Vector2Int, CustomSound> customSounds, Vector2Int contentId) {
+            if (customSounds == null) {
+                _audioPlayer.PlayOneShot("sfx-menu-select");
+                return;
+            }
+
+            var customSound = customSounds.Invoke(contentId);
+
+            if (customSound.HasSound) {
+                var soundName = customSound.PlayDefaultSound
+                    ? "sfx-menu-select"
+                    : customSound.SoundConfig.Name;
+
+                _audioPlayer.PlayOneShot(soundName);
+            }
         }
 
         private (Vector2Int buttonId, int pageId) GetHorizontalMovementId(TextboxPage[] pages, Vector2Int currentButtonId, int currentPageId, bool moveRight) {

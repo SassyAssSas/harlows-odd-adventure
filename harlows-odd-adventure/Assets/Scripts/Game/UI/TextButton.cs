@@ -33,6 +33,39 @@ namespace Violoncello.Bluename {
             }
         }
 
+        [SerializeField]
+        private Color _defaultColor = Color.white;
+        public Color DefaultColor {
+            get => _defaultColor;
+            set {
+                _defaultColor = value;
+
+                UpdateColor();
+            }
+        }
+
+        [SerializeField]
+        private Color _selectedColor = new Color32(255, 255, 0, 255);
+        public Color SelectedColor {
+            get => _selectedColor;
+            set {
+                _selectedColor = value;
+
+                UpdateColor();
+            }
+        }
+
+        [SerializeField]
+        private bool _changeColorOnSelection;
+        public bool ChangeColorOnSelection {
+            get => _changeColorOnSelection;
+            set {
+                _changeColorOnSelection = value;
+
+                UpdateColor();
+            }
+        }
+
         private bool _selected;
         public override bool Selected {
             get => _selected;
@@ -40,10 +73,21 @@ namespace Violoncello.Bluename {
                 _selected = value;
 
                 UpdateDisplayText();
+                UpdateColor();
             }
+        }
+
+        private void UpdateColor() {
+            var color = Selected && ChangeColorOnSelection
+                ? SelectedColor
+                : DefaultColor;
+
+            TextMeshPro.color = color;
         }
         
         private void UpdateDisplayText() {
+            
+
             var prefix = PrependAsterisk
                 ? Selected
                     ? GetSpacePrefix()
