@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class ItemInfoView : MonoBehaviour {
         [SerializeField]
         private ItemInfoCharacterStatsDeltaView[] _charactersStatsDeltaViews;

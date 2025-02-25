@@ -7,7 +7,7 @@ using Violoncello.Routines;
 using Zenject;
 using TMPro;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterInfoDisplay : MonoBehaviour {
         [Inject]
         private SessionModel _playerData;

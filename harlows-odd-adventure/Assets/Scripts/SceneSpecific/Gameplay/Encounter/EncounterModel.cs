@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterModel {
         public DoubleIdCollection<EnemyModel> Enemies { get; set; }
         public DoubleIdCollection<CharacterModelWrapper> PartyMembers { get; set; }

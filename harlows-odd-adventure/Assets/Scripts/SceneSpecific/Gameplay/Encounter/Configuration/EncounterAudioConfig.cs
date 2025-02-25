@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "encounter-audio-config", menuName = "Project/Encounters/Audio Config")]
     public class EncounterAudioConfig : ScriptableObject {
         [field: SerializeField]

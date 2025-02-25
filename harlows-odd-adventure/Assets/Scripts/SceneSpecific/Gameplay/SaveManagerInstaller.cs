@@ -1,7 +1,6 @@
-using Violoncello.Harlow.Saves;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class SaveManagerInstaller : MonoInstaller<SaveManagerInstaller> {
         public override void InstallBindings() {
             Container.BindInterfacesAndSelfTo<SaveManager>()

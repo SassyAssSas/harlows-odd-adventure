@@ -3,11 +3,9 @@ using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
 using Zenject;
-using Violoncello.Harlow.Saves;
-using Violoncello.Harlow.Encounters;
-using UnityEngine.SceneManagement;
+using Violoncello.Harlow.Gameplay.Encounters;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class GameplayRoot : MonoBehaviour {
         [SerializeField]
         private PartyManager _party;

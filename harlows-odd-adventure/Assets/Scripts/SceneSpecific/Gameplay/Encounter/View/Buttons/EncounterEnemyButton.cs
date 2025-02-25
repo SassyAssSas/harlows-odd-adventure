@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterEnemyButton : TextButton {
         [SerializeField]
         private BarDisplay _healthBar;

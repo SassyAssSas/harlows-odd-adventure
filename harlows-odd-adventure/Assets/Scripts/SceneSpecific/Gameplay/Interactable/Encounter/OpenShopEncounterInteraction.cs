@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class OpenShopEncounterInteraction : EncounterInteraction {
         [SerializeField]
         private GameObject _shop;

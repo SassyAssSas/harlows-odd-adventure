@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class StatMenu : Menu {
         [SerializeField]
         private CharacterStatsDisplay _statsDisplay;

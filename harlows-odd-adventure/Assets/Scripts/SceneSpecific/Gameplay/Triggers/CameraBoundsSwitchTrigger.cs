@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class CameraBoundsSwitchTrigger : PixelPerfectMonobehaviour {
         [SerializeField]
         private Room _room;

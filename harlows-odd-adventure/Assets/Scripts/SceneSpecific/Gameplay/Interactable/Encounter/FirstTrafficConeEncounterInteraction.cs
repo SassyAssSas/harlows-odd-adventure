@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class FirstTrafficConeEncounterInteraction : EncounterInteraction {
         [SerializeField]
         private SoundConfig _lightFlickerSfx;

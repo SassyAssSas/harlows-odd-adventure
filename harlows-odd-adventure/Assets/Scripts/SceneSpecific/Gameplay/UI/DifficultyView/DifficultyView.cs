@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(CanvasGroup))]
     public class DifficultyView : MonoBehaviour {
         [SerializeField]

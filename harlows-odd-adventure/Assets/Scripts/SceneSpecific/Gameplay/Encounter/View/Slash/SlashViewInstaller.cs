@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class SlashViewInstaller : MonoInstaller {
         [SerializeField]
         private SlashView _prefab;

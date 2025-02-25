@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class ItemInfoCharacterStatsDeltaView : MonoBehaviour {
         [SerializeField]
         private Image _iconDisplay;

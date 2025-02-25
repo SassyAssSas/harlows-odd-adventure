@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "GameData", menuName = "Project/GameData")]
     public class GameData : ScriptableObject {
         [Header("Characters")]

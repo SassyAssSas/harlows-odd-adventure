@@ -3,7 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "EmptyAttackStrategy", menuName = "Project/Attacks/Empty")]
     public class EmptyAttackStrategy : AttackStrategy {
         public override IEnumerator<Routine> PerformAttackRoutine(Soul soul, CancellationToken cancellationToken = default) {

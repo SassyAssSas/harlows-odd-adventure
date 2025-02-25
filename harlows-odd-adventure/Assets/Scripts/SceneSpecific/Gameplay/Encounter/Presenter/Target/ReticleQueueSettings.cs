@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
-using Violoncello.Harlow.Encounters;
+using Violoncello.Harlow.Gameplay.Encounters;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public readonly struct ReticleQueueSettings {
         public readonly int Amount { get; }
         public readonly int RowOrderId { get; }

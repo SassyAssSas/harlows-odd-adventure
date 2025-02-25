@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterPresenter : MonoBehaviour {
         [SerializeField]
         private Camera _camera;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class RoomBoundsDrawer : MonoBehaviour {
         [SerializeField]
         private Room _room;

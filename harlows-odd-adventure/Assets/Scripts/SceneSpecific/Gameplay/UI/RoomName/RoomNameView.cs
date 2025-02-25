@@ -5,7 +5,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(CanvasGroup))]
     public class RoomNameView : MonoBehaviour {
         [SerializeField]

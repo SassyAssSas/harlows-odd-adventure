@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(Image))]
     public class ActionButton : MenuButton {
         [SerializeField]

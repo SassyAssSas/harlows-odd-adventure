@@ -5,7 +5,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class DodgeBox : PixelPerfectMonobehaviour {
         [SerializeField]
         private Soul _soul;

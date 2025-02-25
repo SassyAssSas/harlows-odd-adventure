@@ -1,7 +1,7 @@
 using UnityEngine;
-using Violoncello.Harlow.Encounters;
+using Violoncello.Harlow.Gameplay.Encounters;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Room", menuName = "Project/Room")]
     public class Room : GameData.IdentifiableScriptableObject {
 #if UNITY_EDITOR

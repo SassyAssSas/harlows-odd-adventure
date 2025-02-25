@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(Image), typeof(CanvasGroup))]
     public class ReticleView : MonoBehaviour {
         [SerializeField]

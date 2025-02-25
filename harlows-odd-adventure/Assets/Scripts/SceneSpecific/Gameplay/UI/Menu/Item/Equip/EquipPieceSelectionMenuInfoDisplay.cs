@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class EquipPieceSelectionMenuInfoDisplay : MonoBehaviour {
         [SerializeField]
         private Image _avatarDisplay;

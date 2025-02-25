@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class CameraInstaller : MonoInstaller {
         [SerializeField]
         private CameraBehaviour _component;

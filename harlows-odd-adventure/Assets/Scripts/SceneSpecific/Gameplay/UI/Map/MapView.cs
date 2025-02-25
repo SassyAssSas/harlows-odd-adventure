@@ -8,7 +8,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class MapView : MonoBehaviour {
         [SerializeField, Min(0.01f)]

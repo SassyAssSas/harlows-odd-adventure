@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EffectPopupViewInstaller : MonoInstaller {
         [SerializeField]
         private EffectPopupView _prefab;

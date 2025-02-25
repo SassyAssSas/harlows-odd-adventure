@@ -4,7 +4,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class ShopMenu : Menu {
         [SerializeField]
         private ListButtonSelector _categorySelector;

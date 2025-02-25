@@ -5,7 +5,7 @@ using Violoncello.Routines;
 using Violoncello.Extensions;
 using TMPro;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterTextbox : Textbox {
         [SerializeField]
         private float _changeSizeTimeSeconds;

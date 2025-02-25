@@ -5,7 +5,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class FoodMenu : Menu {
         [Inject]
         private Textbox _textbox;

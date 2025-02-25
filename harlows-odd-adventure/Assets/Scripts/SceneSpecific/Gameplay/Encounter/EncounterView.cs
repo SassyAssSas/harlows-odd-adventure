@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
         [field: SerializeField]
         public DodgeBox Dodgebox { get; private set; }

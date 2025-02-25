@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.Assertions;
-using Violoncello.Harlow.Encounters;
+using Violoncello.Harlow.Gameplay.Encounters;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class EncounterTextboxInstaller : MonoInstaller {
         [SerializeField]
         private EncounterTextbox _textbox;

@@ -5,7 +5,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class SoulExplosionView : MonoBehaviour {
         [SerializeField]
         private SoundConfig _soulBreakSfx;

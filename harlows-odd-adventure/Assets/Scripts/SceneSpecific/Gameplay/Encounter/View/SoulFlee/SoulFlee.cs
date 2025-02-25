@@ -3,7 +3,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Animator), typeof(CanvasGroup))]
     public class SoulFlee : MonoBehaviour {
         private Animator _animatorBuffer;

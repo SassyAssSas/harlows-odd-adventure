@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [ExecuteInEditMode, RequireComponent(typeof(Camera))]
     public class CameraRectFixer : MonoBehaviour {
 #if UNITY_EDITOR

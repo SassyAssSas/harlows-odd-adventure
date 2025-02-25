@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public interface IInteractable {
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default);    
     }

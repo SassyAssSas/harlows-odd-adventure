@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class GameDataInstaller : MonoInstaller<GameDataInstaller> {
         [SerializeField]
         private GameData _gameData;

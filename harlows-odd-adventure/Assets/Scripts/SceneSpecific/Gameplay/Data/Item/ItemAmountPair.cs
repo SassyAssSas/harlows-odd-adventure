@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [Serializable]
     public class ItemAmountPair<T> : IReadOnlyItemAmountPair<T> {
         [field: SerializeField]

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Harlow.Encounters;
+using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class EncounterPlayerTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;

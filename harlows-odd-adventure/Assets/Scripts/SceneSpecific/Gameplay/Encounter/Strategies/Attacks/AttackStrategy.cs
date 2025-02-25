@@ -3,7 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public abstract class AttackStrategy : ScriptableObject {
         [field: SerializeField]
         public Vector2 BoxSize { get; protected set; }

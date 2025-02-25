@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Harlow.Encounters {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]
     public class Encounter : ScriptableObject {
         [field: SerializeField]

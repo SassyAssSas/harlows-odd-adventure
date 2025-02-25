@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Violoncello.Harlow.Encounters;
+using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
+using Violoncello.Harlow.Saves;
 using Zenject;
 
-namespace Violoncello.Harlow.Saves {
+namespace Violoncello.Harlow.Gameplay {
     public class SaveManager : MonoBehaviour {
         private Player _player;
         private AudioPlayer _audioPlayer;

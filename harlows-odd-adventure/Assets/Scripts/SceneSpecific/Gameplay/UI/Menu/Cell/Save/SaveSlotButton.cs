@@ -8,7 +8,7 @@ using Violoncello.Harlow.Saves;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class SaveSlotButton : MenuButton {
         [Inject]
         private GameData _gameData;

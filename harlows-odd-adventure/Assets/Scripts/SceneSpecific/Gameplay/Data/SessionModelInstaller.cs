@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class SessionModelInstaller : MonoInstaller<SessionModelInstaller> {
         [SerializeField]
         private SessionModel _playerData;

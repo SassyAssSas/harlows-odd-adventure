@@ -1,4 +1,4 @@
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public enum Difficulty {
         Safe,
         Ruins,

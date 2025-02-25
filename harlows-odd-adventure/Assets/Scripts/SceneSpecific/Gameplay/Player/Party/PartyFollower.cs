@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Animator))]
     public class PartyFollower : PixelPerfectMonobehaviour {
         private Animator _animatorBuffer;

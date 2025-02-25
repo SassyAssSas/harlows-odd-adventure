@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class RoomManager : MonoBehaviour {
         private Room activeRoom;
 

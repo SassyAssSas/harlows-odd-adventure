@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public abstract class Item : GameData.IdentifiableScriptableObject {
         [field: SerializeField]
         public string Name { get; private set; }

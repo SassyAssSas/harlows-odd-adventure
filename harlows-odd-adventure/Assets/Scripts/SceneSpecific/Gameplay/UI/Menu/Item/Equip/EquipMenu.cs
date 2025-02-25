@@ -6,7 +6,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class EquipMenu : Menu {
         [Inject]
         private SessionModel _playerData;

@@ -5,11 +5,9 @@ using Violoncello.Routines;
 using Violoncello.Harlow.Saves;
 using System;
 using Zenject;
-using UnityEngine.SceneManagement;
 using TMPro;
-using System.Linq;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Gameplay {
     public class CellMenu : Menu {
         [SerializeField]
         private Cover _cover;
