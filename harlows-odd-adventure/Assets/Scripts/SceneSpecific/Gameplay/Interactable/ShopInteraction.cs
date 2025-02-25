@@ -6,14 +6,19 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class ShopInteraction : PixelPerfectMonobehaviour, IInteractable {
-        [Inject]
-        private Textbox _textbox;
-
-        [SerializeField]
-        private ShopMenu _shopMenu;
-
         [SerializeField]
         private Dialogue[] _greetingDialogues;
+
+        private Textbox _textbox;
+        private ShopMenu _shopMenu;
+        private Cover _cover;
+
+        [Inject]
+        private void Construct(Textbox textbox, ShopMenu shopMenu, Cover cover) {
+            _textbox = textbox;
+            _shopMenu = shopMenu;
+            _cover = cover;
+        }
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();
@@ -24,7 +29,16 @@ namespace Violoncello.Harlow.Gameplay {
 
             _textbox.Hide();
 
+            yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
+
+            var camera = Camera.main;
+            camera.enabled = false;
+
             yield return Routine.WaitForSubroutine(_shopMenu.BrowseRoutine(cancellationToken));
+
+            camera.enabled = true;
+
+            yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
         }
     }
 }

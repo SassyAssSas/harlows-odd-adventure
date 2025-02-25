@@ -1285,7 +1285,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &147418694
 Transform:
   m_ObjectHideFlags: 0
@@ -1415,7 +1415,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _shopMenu: {fileID: 0}
   _greetingDialogues:
   - {fileID: 11400000, guid: b42140ccafa47ee43b913992dbdeaa72, type: 2}
   - {fileID: 11400000, guid: aacedb0004269c649b950230554be0b4, type: 2}
@@ -4418,7 +4417,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &849828219
 Transform:
   m_ObjectHideFlags: 0
