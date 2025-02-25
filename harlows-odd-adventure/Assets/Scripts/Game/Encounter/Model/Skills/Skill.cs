@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "New Skill", menuName = "Project/Skill")]
     public class Skill : ScriptableObject {
         [field: Header("Info")]

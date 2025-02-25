@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "New Food Item", menuName = "Project/Items/Food")]
     public class FoodItem : Item {
         [field: SerializeField]

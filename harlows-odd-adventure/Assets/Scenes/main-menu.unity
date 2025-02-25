@@ -310,6 +310,9 @@ MonoBehaviour:
   _font: 1
   _text: N/A
   _prependAsterisk: 0
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!1 &147497781
 GameObject:
   m_ObjectHideFlags: 0
@@ -953,6 +956,9 @@ MonoBehaviour:
   _font: 1
   _text: N/A
   _prependAsterisk: 0
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!1 &789905383
 GameObject:
   m_ObjectHideFlags: 0
@@ -1105,6 +1111,9 @@ MonoBehaviour:
   _font: 1
   _text: N/A
   _prependAsterisk: 0
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!1 &1327555562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,6 +1408,9 @@ MonoBehaviour:
   _font: 1
   _text: N/A
   _prependAsterisk: 0
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!1 &1622307663
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,6 +1809,9 @@ MonoBehaviour:
   _font: 1
   _text: N/A
   _prependAsterisk: 0
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!222 &1969876947
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1964,6 +1979,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2073018305}
+  - component: {fileID: 2073018306}
   - component: {fileID: 2073018304}
   - component: {fileID: 2073018302}
   - component: {fileID: 2073018301}
@@ -2108,6 +2124,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2073018306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073018300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b4e831777b303d4483926f884b1292e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

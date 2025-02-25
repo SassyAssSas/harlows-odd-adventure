@@ -2,7 +2,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(Canvas))]
     public class PixelPerfectCanvasView : MonoBehaviour {
         private Canvas _canvasBuffer;

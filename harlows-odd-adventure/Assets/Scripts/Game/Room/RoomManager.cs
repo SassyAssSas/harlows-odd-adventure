@@ -4,19 +4,21 @@ using UnityEngine.SceneManagement;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class RoomManager : MonoBehaviour {
         private Room activeRoom;
 
         private SessionModel _sessionModel;
         private MapView _mapView;
         private RoomNameView _roomNameView;
+        private DifficultyView _difficultyView;
 
         [Inject]
-        private void Construct(SessionModel sessionModel, MapView mapView, RoomNameView roomNameView) {
+        private void Construct(SessionModel sessionModel, MapView mapView, RoomNameView roomNameView, DifficultyView difficultyView) {
             _sessionModel = sessionModel;
             _mapView = mapView;
             _roomNameView = roomNameView;
+            _difficultyView = difficultyView;
         }
 
         public IEnumerator<Routine> SetActiveRoomRoutine(Room room, bool showRoomName) {
@@ -26,13 +28,13 @@ namespace Violoncello.Bluename {
 
             yield return Routine.WaitForAsyncOperation(SceneManager.LoadSceneAsync(room.SceneName, LoadSceneMode.Additive));
 
+            _difficultyView.Difficulty = room.Difficulty;
             _sessionModel.CurrentRoom = room;
             _mapView.SetActiveRoom(room);
 
             if (showRoomName) {
                 Routine.Run(_roomNameView.ShowRoomRoutine(room.Name));
             }
-            
 
             activeRoom = room;
         }

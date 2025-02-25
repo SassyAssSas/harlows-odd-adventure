@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "volume-setting", menuName = "Project/Settings/Volume")]
     public class VolumeSetting : Setting<int> {
         public override string GetValueString() {

@@ -2,7 +2,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using System;
 
-namespace Violoncello.Bluename.Saves {
+namespace Violoncello.Harlow.Saves {
     public class SaveFile {
         [JsonProperty("gold")]
         public int Gold { get; set; }

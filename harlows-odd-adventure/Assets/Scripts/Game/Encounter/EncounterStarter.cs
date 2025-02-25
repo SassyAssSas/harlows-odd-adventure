@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public class EncounterStarter : MonoBehaviour {
         [SerializeField, Min(1)]
         private float _minEncounterDistanceThreshold;

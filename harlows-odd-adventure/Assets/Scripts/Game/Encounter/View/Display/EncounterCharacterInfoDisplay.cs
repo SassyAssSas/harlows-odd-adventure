@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     [RequireComponent(typeof(RectTransform))]
     public class EncounterCharacterInfoDisplay : MonoBehaviour {
         private RectTransform _rectTransormBuffer;

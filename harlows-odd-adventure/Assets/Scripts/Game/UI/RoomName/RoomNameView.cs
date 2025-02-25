@@ -5,8 +5,8 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
-    [RequireComponent(typeof(TextMeshProUGUI), typeof(CanvasGroup))]
+namespace Violoncello.Harlow {
+    [RequireComponent(typeof(CanvasGroup))]
     public class RoomNameView : MonoBehaviour {
         [SerializeField]
         private float _fadeInTimeSeconds;
@@ -20,8 +20,8 @@ namespace Violoncello.Bluename {
         private CanvasGroup _canvasGroupBuffer;
         private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
-        private TextMeshProUGUI _textMeshProBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _textMeshProBuffer);
+        private TextMeshProUGUI[] _textMeshProBuffers;
+        private TextMeshProUGUI[] TextMeshPros => this.GetComponentsInChildrenBuffer(ref _textMeshProBuffers);
 
         private CancellationTokenSource cts;
 
@@ -34,7 +34,9 @@ namespace Violoncello.Bluename {
         }
 
         private IEnumerator<Routine> ShowRoomInternalRoutine(string name, CancellationToken cancellationToken) {
-            TextMeshPro.text = name;
+            foreach (var item in TextMeshPros) {
+                item.text = name;
+            }
 
             yield return Routine.WaitForSubroutine(FadeInRoutine(cancellationToken));
 

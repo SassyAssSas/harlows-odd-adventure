@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.Assertions;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class EncounterInstaller : MonoInstaller {
         [SerializeField]
         private EncounterPresenter _presenter;

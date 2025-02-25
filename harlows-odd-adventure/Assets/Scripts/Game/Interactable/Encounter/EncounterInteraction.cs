@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class EncounterInteraction : PixelPerfectMonobehaviour, IInteractable {
         [SerializeField]
         private bool _requireConfirmation;

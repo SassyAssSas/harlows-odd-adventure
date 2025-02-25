@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class EncounterPlayerTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
@@ -311,7 +311,7 @@ namespace Violoncello.Bluename {
             _view.ReticleTarget.Show();
             _view.ReticleTarget.ResetBackground();
 
-            var awaiters = new RoutineAwaiter[fightActions.Length];
+            var awaiters = new RoutineAwaiter[totalActionsAmount];
 
             var fixedId = 0;
 
@@ -439,12 +439,14 @@ namespace Violoncello.Bluename {
                 damage = 0;
             }
 
+            var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
             enemyModel.Health = Mathf.Max(enemyModel.Health - damage, 0);
 
             var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 
             if (!_view.DamageViews.ContainsFixedId(enemyOrderId)) {
-                _view.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, enemyOrderId);
+                _view.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
             }
 
             if (accuracy == null) {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public abstract class Bullet : PixelPerfectMonobehaviour {
         
     }

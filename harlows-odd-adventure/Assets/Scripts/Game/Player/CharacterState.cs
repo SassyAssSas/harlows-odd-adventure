@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public readonly struct CharacterState {
         public readonly Vector2 Position { get; }
         public readonly Vector2 Direction { get; }

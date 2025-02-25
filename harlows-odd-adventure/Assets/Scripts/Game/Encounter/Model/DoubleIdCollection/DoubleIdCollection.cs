@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdICollectionItem<T>> {
         public int Count => _itemsList.Count;
 

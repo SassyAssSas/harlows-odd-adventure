@@ -7,7 +7,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class TextTyper : MonoBehaviour {
         private TextMeshProUGUI _tmpBuffer;

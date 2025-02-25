@@ -1,8 +1,8 @@
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename.Tools {
+namespace Violoncello.Harlow.Tools {
     public class AttackBuilderRoot : MonoBehaviour {
         [SerializeField]
         private DodgeBox _dodgebox;

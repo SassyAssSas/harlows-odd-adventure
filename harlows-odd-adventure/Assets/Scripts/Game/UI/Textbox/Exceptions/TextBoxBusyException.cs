@@ -1,6 +1,6 @@
 using System;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class TextBoxBusyException : Exception {
         public TextBoxBusyException() {
             

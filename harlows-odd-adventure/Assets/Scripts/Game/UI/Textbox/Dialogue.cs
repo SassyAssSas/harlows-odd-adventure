@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "Dialogue", menuName = "Project/Dialogue", order = 0)]
     public class Dialogue : ScriptableObject {
         [field: SerializeField]

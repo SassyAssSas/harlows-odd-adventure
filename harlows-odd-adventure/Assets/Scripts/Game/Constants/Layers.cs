@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public static class Layers {
         public const int Wall = 6;
         public static readonly LayerMask WallLayerMask = 1 << Wall;

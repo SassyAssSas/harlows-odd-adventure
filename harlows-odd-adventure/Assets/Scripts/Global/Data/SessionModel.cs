@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class SessionModel : MonoBehaviour {
         [SerializeField]
         private int _gold;

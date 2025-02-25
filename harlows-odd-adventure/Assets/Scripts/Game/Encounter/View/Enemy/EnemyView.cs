@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(Image), typeof(CanvasGroup))]
     public class EnemyView : MonoBehaviour {
         [SerializeField]

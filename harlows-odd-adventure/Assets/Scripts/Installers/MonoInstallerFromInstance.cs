@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public abstract class MonoInstallerFromInstance<T> : MonoInstaller where T : class {
         [SerializeField]
         private T _component;

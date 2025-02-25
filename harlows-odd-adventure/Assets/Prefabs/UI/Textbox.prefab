@@ -246,7 +246,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -221.99997, y: 1.699997}
+  m_AnchoredPosition: {x: -221.99997, y: 3}
   m_SizeDelta: {x: 505, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &8154618968551511496
@@ -272,6 +272,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &4776800416553604543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,7 +553,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58, y: -30.3}
+  m_AnchoredPosition: {x: 58, y: -33.200024}
   m_SizeDelta: {x: 225, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &6628178381100086014
@@ -576,6 +579,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &8560493587226231978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -929,7 +935,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58, y: 1.699997}
+  m_AnchoredPosition: {x: 58, y: 3.2999725}
   m_SizeDelta: {x: 225, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &6807496916237206240
@@ -955,6 +961,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &1937814458401966981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1324,7 +1333,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 'skibidi
+
+    skibidi
+
+    skibidi'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
   m_sharedMaterial: {fileID: 9073635728274381512, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
@@ -1430,7 +1443,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -222, y: -30.3}
+  m_AnchoredPosition: {x: -222, y: -33.199993}
   m_SizeDelta: {x: 505, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5336648140877890825
@@ -1456,6 +1469,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &8145695710852542194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1871,7 +1887,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -222, y: 33.7}
+  m_AnchoredPosition: {x: -222, y: 38.45}
   m_SizeDelta: {x: 505, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &248808857410003255
@@ -1897,6 +1913,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &391782912905658552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2081,7 +2100,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58, y: 33.7}
+  m_AnchoredPosition: {x: 58, y: 38.45}
   m_SizeDelta: {x: 225, y: 30}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3100979319352509376
@@ -2107,6 +2126,9 @@ MonoBehaviour:
   _font: 0
   _text: 
   _prependAsterisk: 1
+  _defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _changeColorOnSelection: 0
 --- !u!114 &9065016335663262958
 MonoBehaviour:
   m_ObjectHideFlags: 0

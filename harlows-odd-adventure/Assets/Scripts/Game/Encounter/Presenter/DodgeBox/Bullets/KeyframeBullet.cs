@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public class KeyframeBullet : Bullet {
         [SerializeField]
         private List<Keyframe> _keyframes;

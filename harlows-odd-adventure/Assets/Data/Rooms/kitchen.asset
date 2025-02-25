@@ -19,7 +19,7 @@ MonoBehaviour:
   <Bounds>k__BackingField:
   - m_Center: {x: 20, y: -16, z: 0}
     m_Extent: {x: 8, y: 9, z: 0}
-  <Difficulty>k__BackingField: 1
+  <Difficulty>k__BackingField: 2
   <Encounters>k__BackingField:
   - {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}
   <EncounterBackground>k__BackingField: {fileID: 21300000, guid: c5a5577652514114780920fc7dab15f3, type: 3}

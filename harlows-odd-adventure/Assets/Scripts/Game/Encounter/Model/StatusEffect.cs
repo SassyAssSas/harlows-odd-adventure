@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [Serializable]
     public struct StatusEffect {
         [field: SerializeField]

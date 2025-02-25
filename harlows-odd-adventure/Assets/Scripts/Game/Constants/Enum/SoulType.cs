@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public enum SoulType {
         Determination = 0,
         Perseverance,

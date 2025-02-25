@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class RoomBoundsDrawer : MonoBehaviour {
         [SerializeField]
         private Room _room;

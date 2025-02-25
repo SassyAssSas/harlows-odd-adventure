@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class TextboxText : MonoBehaviour {
         [Header("UI")]
         [SerializeField]

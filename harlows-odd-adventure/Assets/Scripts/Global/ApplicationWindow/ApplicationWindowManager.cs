@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Windows;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class ApplicationWindowManager : IDisposable {
         private SettingsModel _settingsModel;
 

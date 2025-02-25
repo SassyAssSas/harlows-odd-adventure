@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class PartyManagerInstaller : MonoInstaller<PartyManagerInstaller> {
         [SerializeField]
         private PartyManager _partyManager;

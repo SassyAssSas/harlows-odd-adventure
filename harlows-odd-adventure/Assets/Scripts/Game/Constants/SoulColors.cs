@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public static class SoulColors {
         public static Color32 Determination => new Color32(255, 0, 0, 255);
         public static Color32 Perseverance => new Color32(213, 53, 217, 255);

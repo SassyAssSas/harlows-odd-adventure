@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class Cover : MonoBehaviour {
         private CanvasGroup _canvasGroupBuffer;
         private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);

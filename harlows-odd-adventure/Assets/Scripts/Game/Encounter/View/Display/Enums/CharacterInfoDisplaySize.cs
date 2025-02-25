@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public enum CharacterInfoDisplaySize {
         Full = 1,
         Half = 2,

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class CoverInstaller : MonoInstaller {
         [SerializeField]
         private Cover _component;

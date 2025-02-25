@@ -4411,9 +4411,9 @@ GameObject:
   - component: {fileID: 849828219}
   - component: {fileID: 849828222}
   - component: {fileID: 849828221}
-  - component: {fileID: 849828220}
+  - component: {fileID: 849828223}
   m_Layer: 7
-  m_Name: Trashcan
+  m_Name: FullTrashcan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4434,28 +4434,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1881569183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &849828220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 849828218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c3eea5bb5060f14f86dda3716198048, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _pixelLength: 0.05
-  _requireConfirmation: 1
-  _confirmation:
-    <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Engage the trash can \n  motherfucker?"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
-    <SoundMode>k__BackingField: 0
-  _preenconterDialoague: {fileID: 0}
-  _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
 --- !u!61 &849828221
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4557,6 +4535,31 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &849828223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 849828218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 608dbc5ea4ac36a43ada7d7976b8e590, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _pixelLength: 0.5
+  _requireConfirmation: 1
+  _confirmation:
+    <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <Text>k__BackingField: "* Engage the trash can \n  motherfucker?"
+    <CharactersPerSecond>k__BackingField: 25
+    <Sound>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
+    <SoundMode>k__BackingField: 0
+  _preenconterDialoague: {fileID: 0}
+  _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
+  _shop: {fileID: 147418693}
+  _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}
+  _playerTargetPosition: {x: -5.7, y: 1.5}
 --- !u!1 &958993172
 GameObject:
   m_ObjectHideFlags: 0
@@ -13070,10 +13073,12 @@ CompositeCollider2D:
   - m_Collider: {fileID: 2128801151}
     m_ColliderPaths:
     - - X: 43500000
-        Y: 20000000
-      - X: 46500000
-        Y: 20000000
-      - X: 46500000
+        Y: 16000000
+      - X: 47500000
+        Y: 16000000
+      - X: 47500000
+        Y: 18500000
+      - X: 44500000
         Y: 21500000
       - X: 43000000
         Y: 21500000
@@ -13144,9 +13149,10 @@ CompositeCollider2D:
   m_CompositePaths:
     m_Paths:
     - - {x: 4.349971, y: 0}
-      - {x: 4.3500295, y: 2}
-      - {x: 4.65, y: 2.0000293}
-      - {x: 4.649971, y: 2.15}
+      - {x: 4.3500295, y: 1.6}
+      - {x: 4.75, y: 1.6000293}
+      - {x: 4.7499924, y: 1.8500077}
+      - {x: 4.4499893, y: 2.15}
       - {x: 4.3, y: 2.1499708}
       - {x: 4.2999706, y: 0.6}
       - {x: -4.3, y: 0.6000294}

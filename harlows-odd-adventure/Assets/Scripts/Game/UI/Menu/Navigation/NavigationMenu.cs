@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(ListButtonSelector))]
     public class NavigationMenu : Menu {
         [Inject]

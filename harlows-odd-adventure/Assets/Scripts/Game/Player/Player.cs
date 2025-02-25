@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class Player : PixelPerfectMonobehaviour {
         [SerializeField, Min(0)]

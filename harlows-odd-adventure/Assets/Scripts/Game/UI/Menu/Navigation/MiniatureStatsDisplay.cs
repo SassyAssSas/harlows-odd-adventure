@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class MiniatureStatsDisplay : MonoBehaviour {
         [Inject]
         private SessionModel _playerData;

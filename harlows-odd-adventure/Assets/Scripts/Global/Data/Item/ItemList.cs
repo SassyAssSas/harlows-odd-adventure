@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [Serializable]
     public class ItemList<T> : IEnumerable<ItemAmountPair<T>> where T : Item {
         [SerializeField]

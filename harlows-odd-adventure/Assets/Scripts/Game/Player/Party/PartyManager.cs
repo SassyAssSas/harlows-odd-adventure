@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class PartyManager : MonoBehaviour {
         [SerializeField]
         private PartyFollower[] _partyFollowers = new PartyFollower[2];

@@ -15,7 +15,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace Violoncello.Bluename
+namespace Violoncello.Harlow
 {
     public partial class @InputService: IInputActionCollection2, IDisposable
     {

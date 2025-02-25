@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public class EnemyModel {
         private EnemyConfig _config;
         public EnemyConfig Config => _config;

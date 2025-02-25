@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public abstract class Trigger : MonoBehaviour {
         public abstract void Run();
     }

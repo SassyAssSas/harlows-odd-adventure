@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(CanvasGroup))]
     public class GridButtonSelector : MonoBehaviour, IButtonSelector {
         [Inject]

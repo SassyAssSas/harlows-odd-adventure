@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class SettingsModelInstaller : MonoInstaller {
         [SerializeField]
         private BooleanSetting _autoRunSetting;

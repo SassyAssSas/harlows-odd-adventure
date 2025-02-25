@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "fps-mode-setting", menuName = "Project/Settings/FPS Mode")]
     public class FPSModeSetting : Setting<FPSMode> {
         public override string GetValueString() {

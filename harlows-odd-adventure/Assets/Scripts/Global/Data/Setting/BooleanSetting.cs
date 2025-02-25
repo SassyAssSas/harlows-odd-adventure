@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "auto-run-setting", menuName = "Project/Settings/Auto-Run")]
     public class BooleanSetting : Setting<bool> {
         public override string GetValueString() {

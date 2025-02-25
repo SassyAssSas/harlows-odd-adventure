@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "New Character", menuName = "Project/Character")]
     public class Character : GameData.IdentifiableScriptableObject {
         [field: SerializeField]

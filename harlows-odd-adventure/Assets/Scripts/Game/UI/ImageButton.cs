@@ -2,11 +2,11 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(Image))]
     public class ImageButton : MenuButton {
         [SerializeField]
-        private Color _selectedColor;
+        private Color _selectedColor = Color.white;
         public Color SelecterColor {
             get => _selectedColor;
             set {
@@ -17,7 +17,7 @@ namespace Violoncello.Bluename {
         }
 
         [SerializeField]
-        private Color _deselectedColor;
+        private Color _deselectedColor = Color.white;
         public Color DeselectedColor {
             get => _deselectedColor;
             set {

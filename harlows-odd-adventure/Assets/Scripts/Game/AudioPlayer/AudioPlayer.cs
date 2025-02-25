@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class AudioPlayer : MonoBehaviour, IDisposable {
         [SerializeField]
         private SoundConfig[] _soundConfigs;

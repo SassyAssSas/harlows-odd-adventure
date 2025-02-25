@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class StatSkillButton : MenuButton {
         public override bool Selected { get; set; }
 

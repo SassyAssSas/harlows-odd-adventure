@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class MainMenuRoot : MonoBehaviour {
         [SerializeField]
         private SoundConfig _menuTheme;

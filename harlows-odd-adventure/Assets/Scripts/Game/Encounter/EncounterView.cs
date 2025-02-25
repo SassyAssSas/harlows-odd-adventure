@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public class EncounterView : MonoBehaviour {
         [field: SerializeField]
         public DodgeBox Dodgebox { get; private set; }
@@ -125,22 +125,22 @@ namespace Violoncello.Bluename.Encounters {
             DespawnSlash(fixedId);
         }
 
-        public void SpawnDamageDisplay(int id, Vector2 position) {
-            var view = _damageViewPool.Spawn(position);
+        public void SpawnDamageDisplay(int id, float startFilling, Vector2 position) {
+            var view = _damageViewPool.Spawn(position, startFilling);
 
             spawnedDamageViews.Add(id, view);
         }
 
-        public void SpawnDamageDisplayOnEnemyId(int id, int enemyFixedId) {
+        public void SpawnDamageDisplayOnEnemyId(int id, float startFilling, int enemyFixedId) {
             var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
-            var view = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition);
+            var view = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition, startFilling);
 
             spawnedDamageViews.Add(id, view);
         }
 
-        public void SpawnDamageDisplayOnEnemyOrderId(int id, int enemyOrderId) {
+        public void SpawnDamageDisplayOnEnemyOrderId(int id, float startFilling, int enemyOrderId) {
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
-            var damageView = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition);
+            var damageView = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition, startFilling);
 
             spawnedDamageViews.Add(id, damageView);
         }

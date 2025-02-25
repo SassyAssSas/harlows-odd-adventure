@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "window-scale-setting", menuName = "Project/Settings/Window Scale")]
     public class WindowScaleSetting : Setting<int> {
         public override string GetValueString() {

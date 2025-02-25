@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class AdditionValueDisplay : MonoBehaviour {
         private TextMeshProUGUI _tmpBuffer;

@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(CanvasGroup))]
     public abstract class Menu : MonoBehaviour {
         private CanvasGroup _canvasGroupBuffer;

@@ -4,20 +4,30 @@ using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class OpenShopEncounterInteraction : EncounterInteraction {
         [SerializeField]
+        private GameObject _shop;
+
+        [SerializeField]
         private SoundConfig _lightFlickerSfx;
+
+        [SerializeField]
+        private Vector2 _playerTargetPosition;
 
         private SessionModel _sessionModel;
         private AudioPlayer _audioPlayer;
         private Cover _cover;
+        private Player _player;
+        private PartyManager _partyManager;
 
         [Inject]
-        private void Construct(SessionModel sessionModel, AudioPlayer audioPlayer, Cover cover) {
+        private void Construct(SessionModel sessionModel, Player player, PartyManager partyManager, AudioPlayer audioPlayer, Cover cover) {
             _sessionModel = sessionModel;
             _audioPlayer = audioPlayer;
             _cover = cover;
+            _player = player;
+            _partyManager = partyManager;
         }
 
         protected override IEnumerator<Routine> OnEncounterFinished(bool didWin, CancellationToken cancellationToken) {
@@ -25,16 +35,24 @@ namespace Violoncello.Bluename {
                 yield break;
             }
 
-            yield return Routine.WaitForSeconds(0.2f);
+            gameObject.SetActive(false);
+
+            yield return Routine.WaitForSeconds(0.5f);
 
             _cover.Show(0f);
             _audioPlayer.PlayOneShot(_lightFlickerSfx.Name);
 
-            yield return Routine.WaitForSeconds(0.25f);
+            _shop.SetActive(true);
+            gameObject.SetActive(false);
 
+            _player.SetRawPosition(_playerTargetPosition);
+            _partyManager.WarpToPlayer();
+
+            yield return Routine.WaitForSeconds(0.25f);
+            
             _cover.Hide(0f);
             _audioPlayer.PlayOneShot(_lightFlickerSfx.Name);
-
+            
             _sessionModel.KilledDiningRoomTrashcan = true;
         }
     }

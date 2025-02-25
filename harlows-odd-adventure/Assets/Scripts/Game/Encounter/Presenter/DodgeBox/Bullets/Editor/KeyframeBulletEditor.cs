@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Violoncello.Bluename.Encounters.UnityEditor {
+namespace Violoncello.Harlow.Encounters.UnityEditor {
     [CustomEditor(typeof(KeyframeBullet))]
     public class KeyframeBulletEditor : Editor {
         public override void OnInspectorGUI() {

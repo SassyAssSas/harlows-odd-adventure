@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class Soul : PixelPerfectMonobehaviour {
         [SerializeField]

@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(Animator))]
     public class PartyFollower : PixelPerfectMonobehaviour {
         private Animator _animatorBuffer;

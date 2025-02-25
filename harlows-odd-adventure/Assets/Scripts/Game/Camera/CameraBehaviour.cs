@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(Camera))]
     public class CameraBehaviour : PixelPerfectMonobehaviour {
         private Camera _cameraBuffer;

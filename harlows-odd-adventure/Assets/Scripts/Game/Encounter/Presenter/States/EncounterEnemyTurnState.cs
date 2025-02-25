@@ -3,11 +3,11 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class EncounterEnemyTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;

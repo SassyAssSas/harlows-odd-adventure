@@ -5,7 +5,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     [RequireComponent(typeof(Animator), typeof(Image), typeof(RectTransform))]
     public class SlashView : MonoBehaviour {
         private Animator _animatorBuffer;

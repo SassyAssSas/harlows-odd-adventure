@@ -1,7 +1,7 @@
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(RectTransform))]
     public class HorizontalPageDisplay : PageDisplay {
         [SerializeField]

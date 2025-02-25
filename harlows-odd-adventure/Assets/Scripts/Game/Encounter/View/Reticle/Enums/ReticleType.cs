@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     public enum ReticleType {
         Top = 0,
         Middle,

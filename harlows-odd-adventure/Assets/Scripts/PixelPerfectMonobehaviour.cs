@@ -1,7 +1,7 @@
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class PixelPerfectMonobehaviour : MonoBehaviour {
         [SerializeField]
         private float _pixelLength;

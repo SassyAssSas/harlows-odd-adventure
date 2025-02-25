@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Saves {
+namespace Violoncello.Harlow.Saves {
     public class SaveManager : MonoBehaviour {
         private Player _player;
         private AudioPlayer _audioPlayer;
@@ -68,8 +68,8 @@ namespace Violoncello.Bluename.Saves {
         public SaveFile CreateSaveFileFromCurrentSession() {
             var timePlayed = DateTime.UtcNow - _sessionModel.SessionStartDateTime;
 
-            var seconds = (int)timePlayed.TotalSeconds % 60;
-            var minutes = (int)timePlayed.TotalMinutes;
+            var seconds = _sessionModel.PreSessionPlaytimeSeconds + (int)timePlayed.TotalSeconds % 60;
+            var minutes = _sessionModel.PreSessionPlaytimeMinutes + (int)timePlayed.TotalMinutes;
 
             return new SaveFile() {
                 Gold = _sessionModel.Gold,

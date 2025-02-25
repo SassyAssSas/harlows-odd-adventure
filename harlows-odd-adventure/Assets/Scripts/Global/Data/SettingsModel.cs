@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class SettingsModel {
         private Setting[] settings;
         public Setting this[int id] => settings[id];

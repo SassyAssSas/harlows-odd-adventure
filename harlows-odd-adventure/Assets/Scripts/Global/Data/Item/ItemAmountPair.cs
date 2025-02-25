@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [Serializable]
     public class ItemAmountPair<T> : IReadOnlyItemAmountPair<T> {
         [field: SerializeField]

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class StatMenu : Menu {
         [SerializeField]
         private CharacterStatsDisplay _statsDisplay;

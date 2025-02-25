@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Violoncello.Routines;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class Sound {
         public SoundConfig SoundConfig { get; }
 

@@ -3,11 +3,11 @@ using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
 using Zenject;
-using Violoncello.Bluename.Saves;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Saves;
+using Violoncello.Harlow.Encounters;
 using UnityEngine.SceneManagement;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class GameplayRoot : MonoBehaviour {
         [SerializeField]
         private PartyManager _party;

@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class CharacterEquipmentButton : MenuButton {
         public override bool Selected { get; set; }
 

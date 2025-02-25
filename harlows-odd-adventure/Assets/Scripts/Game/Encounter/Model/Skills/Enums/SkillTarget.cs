@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public enum SkillTarget {
         Teammate = 0,
         AllTeammates = 1,

@@ -1,7 +1,7 @@
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "New Enemy", menuName = "Project/Enemy")]
     public class EnemyConfig : ScriptableObject {
         [field: SerializeField]

@@ -1,4 +1,4 @@
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public enum EquipmentSlot {
         Weapon = 0,
         Armor = 1,

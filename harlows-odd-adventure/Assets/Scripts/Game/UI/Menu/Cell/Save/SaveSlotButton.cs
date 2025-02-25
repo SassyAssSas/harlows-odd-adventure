@@ -4,11 +4,11 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Bluename.Saves;
+using Violoncello.Harlow.Saves;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public class SaveSlotButton : MenuButton {
         [Inject]
         private GameData _gameData;

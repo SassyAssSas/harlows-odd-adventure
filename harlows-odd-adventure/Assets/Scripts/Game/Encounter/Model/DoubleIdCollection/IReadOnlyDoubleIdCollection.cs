@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public interface IReadOnlyDoubleIdCollection<T> : IEnumerable<DoubleIdICollectionItem<T>> {
         public T GetAtOrderId(int orderId);
         public T GetAtFixedId(int fixedId);

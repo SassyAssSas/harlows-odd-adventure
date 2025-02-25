@@ -1,9 +1,7 @@
-using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
-using static UnityEngine.Rendering.DebugUI;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [RequireComponent(typeof(RectTransform))]
     public class BarDisplay : MonoBehaviour {
         [SerializeField]

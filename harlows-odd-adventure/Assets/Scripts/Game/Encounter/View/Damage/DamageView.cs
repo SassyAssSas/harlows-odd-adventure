@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Bluename.Encounters {
+namespace Violoncello.Harlow.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
         [SerializeField]
@@ -142,11 +142,11 @@ namespace Violoncello.Bluename.Encounters {
             }
         }
 
-        public class Pool : MonoMemoryPool<Vector2, DamageView> {
-            protected override void Reinitialize(Vector2 position, DamageView view) {
+        public class Pool : MonoMemoryPool<Vector2, float, DamageView> {
+            protected override void Reinitialize(Vector2 position, float startFilling, DamageView view) {
                 view.RectTransform.anchoredPosition = position;
                 view.CanvasGroup.alpha = 1f;
-                view._healthBarView.FillingPercentage = 1f;
+                view._healthBarView.FillingPercentage = startFilling;
 
                 view.nextFreeId = 0;
 

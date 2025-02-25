@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public abstract class Setting : ScriptableObject {
         [field: SerializeField]
         public string Name { get; protected set; }

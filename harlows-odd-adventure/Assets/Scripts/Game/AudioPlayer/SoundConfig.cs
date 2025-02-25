@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [CreateAssetMenu(fileName = "New Sound", menuName = "Violoncello/Generic Services/Audio/Sound")]
     public class SoundConfig : ScriptableObject {
         [SerializeField]

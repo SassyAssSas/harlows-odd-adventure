@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
-using Violoncello.Bluename.Encounters;
+using Violoncello.Harlow.Encounters;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public readonly struct ReticleQueueSettings {
         public readonly int Amount { get; }
         public readonly int RowOrderId { get; }

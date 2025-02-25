@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     [SerializeField]
     public class CharacterStatsDisplay : MonoBehaviour {
         [SerializeField]

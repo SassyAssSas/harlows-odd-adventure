@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Violoncello.Bluename {
+namespace Violoncello.Harlow {
     public static class Easing {
         public static float InQuad(float t) => t * t;
         public static float OutQuad(float t) => 1 - InQuad(1 - t);
