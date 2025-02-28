@@ -73,7 +73,7 @@ namespace Violoncello.Harlow {
             var navigationSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_navigationButtonsSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, canBeCancelled: false, hideMarkerAfterSelection: false));
+                yield return Routine.WaitForSubroutine(_navigationButtonsSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, canBeCancelled: false, hideMarkerAfterConfirm: false));
 
                 var finishExecution = new HeapContainer<bool>();
 

@@ -16,11 +16,14 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public string ShortDescription { get; private set; }
 
-        [field: SerializeField, Range(0f, 100f)]
+        [field: SerializeField]
         public int TensionPointsCost { get; private set; }
 
-        [field: SerializeField, Range(0f, 100f)]
+        [field: SerializeField]
         public int ManaCost { get; private set; }
+
+        [field: SerializeField, TextArea]
+        public int UnlockLevel { get; private set; }
 
         [field: Header("Reticles")]
         [field: SerializeField]
@@ -60,7 +63,13 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public StatusEffect StatusEffects { get; private set; }
 
-        [field: SerializeField, Range(0f, 1f)]
+        [field: SerializeField]
         public float StatusEffectChance { get; private set; }
+
+        private void OnValidate() {
+            TensionPointsCost = Mathf.Clamp(TensionPointsCost, 0, 100);
+            ManaCost = Mathf.Clamp(ManaCost, 0, 100);
+            StatusEffectChance = Mathf.Clamp01(StatusEffectChance);
+        }
     }
 }

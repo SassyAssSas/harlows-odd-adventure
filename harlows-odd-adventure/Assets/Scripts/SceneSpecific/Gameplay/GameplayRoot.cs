@@ -50,6 +50,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void Awake() {
             cts = new();
+
+            Application.targetFrameRate = 144;
+            QualitySettings.vSyncCount = 1;
+
+            Time.fixedDeltaTime = 1f / Application.targetFrameRate;
         }
 
         private void Start() {
@@ -75,7 +80,7 @@ namespace Violoncello.Harlow.Gameplay {
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
-                Routine.Run(_mapView.UpdateOpacityRoutine(cancellationToken));
+                _mapView.UpdateOpacity();
 
                 if (_player.WasRoomExitTriggerHitThisFrame(out RoomExit exit)) {
                     _encounterStarter.ResetWalkedDistanceCounter();
@@ -88,7 +93,7 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(_encounterStarter.TryStartEncounterRoutine(cancellationToken));
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
-
+                
                 yield return Routine.NextFrame();
             }
         }
@@ -96,7 +101,7 @@ namespace Violoncello.Harlow.Gameplay {
         private IEnumerator<Routine> PartyUpdateRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _partyManager.MovePartyMembers();
-                
+
                 yield return Routine.NextFrame();
             }
         }
@@ -109,7 +114,7 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(trigger.PerformRoutine(cancellationToken));
                 }
 
-                yield return Routine.WaitForPlayerLoopTiming(PlayerLoopTiming.PreLateUpdate);
+                yield return Routine.WaitForLateUpdate();
             }
         }
 

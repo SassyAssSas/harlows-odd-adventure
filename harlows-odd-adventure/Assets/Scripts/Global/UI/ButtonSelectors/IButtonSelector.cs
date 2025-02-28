@@ -20,7 +20,7 @@ namespace Violoncello.Harlow {
             Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
-            bool hideMarkerAfterSelection = true,
+            bool hideMarkerAfterConfirm = true,
             bool hideSelfAfterSelection = false,
             bool keepButtonSelectedOnConfirm = false
         );

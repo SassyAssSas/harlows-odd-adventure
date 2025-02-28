@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using UnityEngine;
+using UnityEngine.UI;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Harlow.Gameplay.Shop {
+    public class EquipmentMenu : MonoBehaviour {
+        [SerializeField]
+        private ListButtonSelector _characterSelector;
+
+        [SerializeField]
+        private RawImage _characterSelectorMarker;
+
+        [SerializeField]
+        private ListButtonSelector _itemSelector;
+
+        [SerializeField]
+        private ItemInfoView _itemInfoView;
+
+        [SerializeField]
+        private TextTyper _cattyItemDescriptionText;
+
+        private SessionModel _sessionModel;
+
+        private ShopConfig _shopConfig;
+
+        [Inject]
+        private void Construct(SessionModel sessionModel) {
+            _sessionModel = sessionModel;
+        }
+
+        public IEnumerator<Routine> BrowseRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
+            Enable();
+
+            _shopConfig = shopConfig;
+
+            _itemSelector.ShowPreview();
+
+            var filteredItemsCache = new Dictionary<int, Equipment[]>();
+
+            var onButtonSwitch = new Action<int, int>((previous, current) => {
+                _characterSelectorMarker.color = _sessionModel.PartyMembers[current].AssociatedColor;
+
+                if (!filteredItemsCache.ContainsKey(current)) {
+                    filteredItemsCache[current] = _shopConfig.EquipmentItems.Where(e => !e.UseWhitelist || e.EquipWhilelist.Contains(_sessionModel.PartyMembers[current].Config))
+                                                             .OrderBy(e => e.Slot)
+                                                             .ToArray();
+                }
+
+                _itemSelector.SetButtonsContent(filteredItemsCache[current].Length, (id, button) => {
+                    var item = filteredItemsCache[current][id];
+
+                    ((SettingsValueButton)button).SetTextAndValue(item.Name, $"{item.BuyPrice} G");
+                });
+            });
+
+            onButtonSwitch.Invoke(0, 0);
+
+            _characterSelector.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                var character = _sessionModel.PartyMembers[id];
+                ((ImageButton)button).Initialize(character.Icon, character.AssociatedColor);
+            });
+
+            var confirmedCharacterSelection = new HeapContainer<bool>();
+            var selectedCharacterId = new HeapContainer<int>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(confirmedCharacterSelection, selectedCharacterId, cancellationToken, onButtonSwitch: onButtonSwitch, hideMarkerAfterConfirm: false, keepButtonSelectedOnConfirm: true));
+
+                if (!confirmedCharacterSelection) {
+                    break;
+                }
+
+                _itemSelector.Show();
+
+                yield return Routine.WaitForSubroutine(SelectItemRoutine(filteredItemsCache[selectedCharacterId.Value], cancellationToken));
+
+                _itemSelector.ShowPreview();
+
+                yield return Routine.NextFrame();
+            }
+
+            Disable();
+        }
+
+        private IEnumerator<Routine> SelectItemRoutine(Equipment[] items, CancellationToken cancellationToken) {
+            Routine.Run(_itemInfoView.MoveInRoutine(cancellationToken));
+
+            var onButtonSwitch = new Action<int, int>((previous, current) => {
+                _itemInfoView.Initialize(items[current]);
+                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(items[current].CattyDescription));
+            });
+
+            onButtonSwitch.Invoke(0, 0);
+
+            var blockSelectionCondition = new Func<int, bool>((id) => {
+                return _sessionModel.Gold.Value < _shopConfig.FoodItems[id].BuyPrice;
+            });
+
+            var confirmedSelection = new HeapContainer<bool>();
+            var selectedContentId = new HeapContainer<int>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, onButtonSwitch, hideMarkerAfterConfirm: false));
+
+                if (!confirmedSelection) {
+                    break;
+                }
+
+                _sessionModel.Gold.Value -= items[selectedContentId].BuyPrice;
+                _sessionModel.EquipmentItems.Add(items[selectedContentId], 1);
+
+                yield return Routine.NextFrame();
+            }
+
+            Routine.Run(_itemInfoView.MoveOutRoutine(cancellationToken));
+            _cattyItemDescriptionText.Clear();
+        }
+
+        private void Enable() {
+            gameObject.SetActive(true);
+            _characterSelector.gameObject.SetActive(true);
+            _itemSelector.gameObject.SetActive(true);
+        }
+
+        private void Disable() {
+            gameObject.SetActive(false);
+            _characterSelector.gameObject.SetActive(false);
+            _itemSelector.gameObject.SetActive(false);
+        }
+    }
+}

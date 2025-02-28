@@ -68,7 +68,7 @@ namespace Violoncello.Harlow.Gameplay {
                     var imageButton = (ImageButton)button;
 
                     imageButton.Sprite = _playerData.PartyMembers[id].Config.Icon;
-                    imageButton.SelecterColor = _playerData.PartyMembers[id].Config.AssociatedColor;
+                    imageButton.SelectedColor = _playerData.PartyMembers[id].Config.AssociatedColor;
                 });
 
                 var onSelectionSwitch = new Action<int, int>((previousId, currentId) => {

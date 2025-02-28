@@ -192,7 +192,7 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.PreSessionPlaytimeSeconds = save.PlaytimeSeconds;
             _sessionModel.SessionStartDateTime = DateTime.UtcNow;
 
-            _sessionModel.Gold = save.Gold;
+            _sessionModel.Gold.Value = save.Gold;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
 
             var length = Math.Min(3, save.PartyMembers.Length);

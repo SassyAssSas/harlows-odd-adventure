@@ -7,7 +7,7 @@ namespace Violoncello.Harlow {
     public class ImageButton : MenuButton {
         [SerializeField]
         private Color _selectedColor = Color.white;
-        public Color SelecterColor {
+        public Color SelectedColor {
             get => _selectedColor;
             set {
                 _selectedColor = value;
@@ -48,6 +48,11 @@ namespace Violoncello.Harlow {
             Image.color = _selected
                     ? _selectedColor
                     : _deselectedColor;
+        }
+
+        public void Initialize(Sprite sprite, Color selectedColor) {
+            Sprite = sprite;
+            SelectedColor = selectedColor;
         }
     }
 }

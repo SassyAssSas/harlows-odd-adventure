@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: mus-shop
-  _auidoClip: {fileID: 8300000, guid: ac6a258b01e99ed48bd7dd531807ea36, type: 3}
+  _auidoClip: {fileID: 8300000, guid: fb5057cd799de0e4ab3a1a7bc8de22cf, type: 3}
   _volume: 0.5
   <SoundType>k__BackingField: 0

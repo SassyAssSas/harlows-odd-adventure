@@ -54,20 +54,20 @@ namespace Violoncello.Harlow.Gameplay {
             _camera = camera;
         }
 
-        public IEnumerator<Routine> UpdateOpacityRoutine(CancellationToken cancellationToken = default) {
+        public void UpdateOpacity() {
             var playerClose = _player.RoundPosition.x > _camera.RoundPosition.x + _playerCameraHorizontalDistanceThreshold &&
                               _player.RoundPosition.y > _camera.RoundPosition.y + _playerCameraVerticalDistanceThreshold;
 
             if (playerClose != isPlayerCloseLastCheck ) {
                 cts?.Cancel();
                 cts?.Dispose();
-                cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                cts = new();
 
                 var targetAlpha = playerClose
                     ? _minAlpha
                     : _maxAlpha;
 
-                yield return Routine.WaitForSubroutine(ChangeOpacityInternalRoutine(targetAlpha, cts.Token));
+                Routine.Run(ChangeOpacityInternalRoutine(targetAlpha, cts.Token));
 
                 isPlayerCloseLastCheck = playerClose;
             }

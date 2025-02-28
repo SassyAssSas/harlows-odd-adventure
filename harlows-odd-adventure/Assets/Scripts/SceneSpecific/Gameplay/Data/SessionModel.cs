@@ -4,12 +4,7 @@ using System;
 
 namespace Violoncello.Harlow.Gameplay {
     public class SessionModel : MonoBehaviour {
-        [SerializeField]
-        private int _gold;
-        public int Gold {
-            get => _gold;
-            set => Mathf.Clamp(_gold + value, 0, 999999);
-        }
+        public Observable<int> Gold { get; private set; } = new();
 
         private Room _currentRoom;
         public Room CurrentRoom {
@@ -25,6 +20,8 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public ItemList<KeyItem> KeyItems { get; private set; }
+
+        public Dictionary<Character, Skill> Skills { get; private set; }
 
         [field: SerializeField]
         public List<CharacterModel> PartyMembers { get; private set; }
@@ -49,7 +46,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void Reset() {
-            Gold = 0;
+            Gold.Value = 0;
             CurrentRoom = null;
          //   FoodItems.Clear();
          //   EquipmentItems.Clear();

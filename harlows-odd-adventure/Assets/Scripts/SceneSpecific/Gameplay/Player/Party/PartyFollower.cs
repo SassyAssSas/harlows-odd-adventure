@@ -19,7 +19,16 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private readonly Queue<CharacterState> _states = new();
-        private CharacterState currentState = new CharacterState(Vector2.zero, Vector2.down, false);
+        private CharacterState currentState = new CharacterState(Vector2.zero, Vector3.down, Vector2.down, false);
+
+        private bool movedLastFrame;
+
+        private Player _player;
+
+        [Inject]
+        private void Construct(Player player) {
+            _player = player;
+        }
 
         public void ClearStates() {
             _states.Clear();
@@ -31,21 +40,52 @@ namespace Violoncello.Harlow.Gameplay {
 
         public void NextState() {
             if (_states.TryDequeue(out CharacterState state)) {
-                currentState = state;
-
-                SetRawPosition(state.Position);
-
                 if (AnimatorController != null) {
                     Animator.speed = state.IsRunning ? 1.6f : 1;
-                    Animator.Play($"walk-{DirectionToAnimationName(state.Direction)}");
+                    Animator.Play($"walk-{DirectionToAnimationName(state.AnimationDirection)}");
                 }
+
+                if (Mathf.Sign(_player.MovementDirection.x) == Mathf.Sign(state.MovementDirection.x)) {
+                    SetRawPosition(RoundPosition + _player.RoundPositionDelta.But(y: 0, z: 0));
+                }
+                else {
+                    SetRawPosition(state.RoundPosition);
+                }
+
+                if (Mathf.Sign(_player.MovementDirection.y) == Mathf.Sign(state.MovementDirection.y)) {
+                    SetRawPosition(RoundPosition + _player.RoundPositionDelta.But(x: 0, z: 0));
+                }
+                else {
+                    SetRawPosition(state.RoundPosition);
+                }
+
+                currentState = state;
             }
         }
 
         public void Idle() {
             if (AnimatorController != null) {
-                Animator.Play($"idle-{DirectionToAnimationName(currentState.Direction)}");
+                Animator.Play($"idle-{DirectionToAnimationName(currentState.AnimationDirection)}");
             }
+
+            movedLastFrame = false;
+        }
+
+        public void Move(Vector3 movement, Vector2 facingDirection, bool isRunning) {
+            SetRawPosition(RoundPosition + movement);
+
+            var movingThisFrame = movement != Vector3.zero;
+
+            Animator.speed = isRunning ? 1.6f : 1;
+
+            if (movedLastFrame && !movingThisFrame) {
+                Animator.Play($"idle-{DirectionToAnimationName(facingDirection)}");
+            }
+            else if (!movedLastFrame && movingThisFrame) {
+                Animator.Play($"walk-{DirectionToAnimationName(facingDirection)}");
+            }
+
+            movedLastFrame = !movingThisFrame;
         }
 
         private string DirectionToAnimationName(Vector2 direction) {

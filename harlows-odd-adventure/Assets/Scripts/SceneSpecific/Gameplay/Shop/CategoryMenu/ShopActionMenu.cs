@@ -1,12 +1,26 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
+using TMPro;
 using UnityEngine;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Gameplay.Gameplay {
-    public class ShopActionMenu : Menu {
+namespace Violoncello.Harlow.Gameplay.Shop {
+    public class ShopActionMenu : MonoBehaviour {
         [SerializeField]
         private ListButtonSelector _buttonSelector;
+
+        [SerializeField]
+        private FoodMenu _foodMenu;
+
+        [SerializeField]
+        private EquipmentMenu _equipmentMenu;
+
+        [SerializeField]
+        private TextTyper _brattyText;
+
+        [SerializeField]
+        private TextTyper _cattyText;
 
         private readonly static string[] ActionButtonsContentDefault = new string[] {
             "Buy", "Sell", "Exit"
@@ -17,10 +31,14 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
         };
 
         private readonly static string[] CategoryButtonsContent = new string[] {
-            "Food", "Equipment", "Skills", "Back"
+            "Food", "Equipment", "Back"
         };
 
-        protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
+        private ShopConfig _shopConfig;
+
+        public IEnumerator<Routine> BrowseRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
+            _shopConfig = shopConfig;
+
             var buttonsContent = false
                 ? ActionButtonsContentWithSpecial
                 : ActionButtonsContentDefault;
@@ -28,12 +46,14 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
             var confirmedSelection = new HeapContainer<bool>();
             var selectedContentId = new HeapContainer<int>();
 
+            Routine.Run(TypeGreetingTextRoutine(cancellationToken));
+
             while (!cancellationToken.IsCancellationRequested) {
                 _buttonSelector.SetButtonsContent(buttonsContent.Length, (id, button) => {
                     ((TextButton)button).Text = buttonsContent[id];
                 });
 
-                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, canBeCancelled: false, hideMarkerAfterSelection: false));
+                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, canBeCancelled: false, hideMarkerAfterConfirm: false));
 
                 if (selectedContentId == buttonsContent.Length - 1) { // Last id is reserved for the Exit button
                     break;
@@ -42,8 +62,7 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
                 yield return selectedContentId.Value switch {
                     0 => Routine.WaitForSubroutine(BuyRoutine(cancellationToken)),
                     1 => Routine.WaitForSubroutine(SellRoutine(cancellationToken)),
-                    2 => throw new System.NotImplementedException(),
-                    _ => throw new System.NotImplementedException($"Unhandled content id: {selectedContentId.Value}"),
+                    _ => throw new NotImplementedException($"Unhandled content id: {selectedContentId.Value}"),
                 };
 
                 yield return Routine.NextFrame();
@@ -51,6 +70,14 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
         }
 
         private IEnumerator<Routine> BuyRoutine(CancellationToken cancellationToken) {
+            var blockSelectionCondition = new Func<int, bool>((id) => {
+                return id switch {
+                    0 => _shopConfig.FoodItems.Length == 0,
+                    1 => _shopConfig.EquipmentItems.Length == 0,
+                    _ => false
+                };
+            });
+
             _buttonSelector.SetButtonsContent(CategoryButtonsContent.Length, (id, button) => {
                 ((TextButton)button).Text = CategoryButtonsContent[id];
             });
@@ -59,11 +86,24 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
             var selectedContentId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, hideMarkerAfterSelection: false));
+                _buttonSelector.gameObject.SetActive(true);
+                
+                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition, hideSelfAfterSelection: true));
 
                 if (!confirmedSelection || selectedContentId.Value == CategoryButtonsContent.Length - 1) { // Last id is reserved for the Back button
                     break;
                 }
+
+                ClearGreetingTextRoutine();
+
+                yield return selectedContentId.Value switch {
+                    0 => Routine.WaitForSubroutine(_foodMenu.BrowseRoutine(_shopConfig, cancellationToken)),
+                    1 => Routine.WaitForSubroutine(_equipmentMenu.BrowseRoutine(_shopConfig, cancellationToken)),
+                    2 => Routine.NextFrame(), // Buy skill menu
+                    _ => throw new NotImplementedException($"Unhandled content id: {selectedContentId.Value}")
+                };
+
+                Routine.Run(TypeGreetingTextRoutine(cancellationToken));
 
                 yield return Routine.NextFrame();
             }
@@ -78,7 +118,7 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
             var selectedContentId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, hideMarkerAfterSelection: false));
+                yield return Routine.WaitForSubroutine(_buttonSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, hideMarkerAfterConfirm: false));
 
                 if (!confirmedSelection || selectedContentId.Value == CategoryButtonsContent.Length - 1) { // Last id is reserved for the Back button
                     break;
@@ -86,6 +126,20 @@ namespace Violoncello.Harlow.Gameplay.Gameplay {
 
                 yield return Routine.NextFrame();
             }
+        }
+
+        private IEnumerator<Routine> TypeGreetingTextRoutine(CancellationToken cancellationToken) {
+            var awaiters = new RoutineAwaiter[] {
+                Routine.Run(_brattyText.TypeTextRoutine(_shopConfig.BrattyGreetingTextLine, cancellationToken)),
+                Routine.Run(_cattyText.TypeTextRoutine(_shopConfig.CattyGreetingTextLine, cancellationToken))
+            };
+
+            yield return Routine.WaitForAll(awaiters);
+        }
+
+        private void ClearGreetingTextRoutine() {
+            _brattyText.Clear();
+            _cattyText.Clear();
         }
     }
 }

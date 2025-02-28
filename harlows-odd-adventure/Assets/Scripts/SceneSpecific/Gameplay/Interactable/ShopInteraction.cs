@@ -3,9 +3,13 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
+using Violoncello.Harlow.Gameplay.Shop;
 
 namespace Violoncello.Harlow.Gameplay {
     public class ShopInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField]
+        private ShopConfig _shopConfig;
+
         [SerializeField]
         private Dialogue[] _greetingDialogues;
 
@@ -34,7 +38,7 @@ namespace Violoncello.Harlow.Gameplay {
             var camera = Camera.main;
             camera.enabled = false;
 
-            yield return Routine.WaitForSubroutine(_shopMenu.BrowseRoutine(cancellationToken));
+            yield return Routine.WaitForSubroutine(_shopMenu.OpenRoutine(_shopConfig, cancellationToken));
 
             camera.enabled = true;
 

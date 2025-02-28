@@ -20,8 +20,9 @@ namespace Violoncello.Harlow.Gameplay {
         public bool IsMoving { get; private set; }
         public bool IsRunning { get; private set; }
         public Vector2 FacingDirection { get; private set; }
-        public Vector2 MovementDirection { get; private set; }
+        public Vector3 RoundPositionDelta { get; private set; }
         public float MovementSpeed { get; private set; }
+        public Vector3 MovementDirection { get; private set; }
 
         private BoxCollider2D _boxColliderBuffer;
         private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
@@ -40,6 +41,8 @@ namespace Violoncello.Harlow.Gameplay {
         private InputService input;
         private CancellationTokenSource cts;
 
+        private Vector3 previousRoundPosition;
+        private Vector3 previousRawPosition;
         private Vector2 previousAnimationDirection;
 
         private SettingsModel _settingsModel;
@@ -57,13 +60,17 @@ namespace Violoncello.Harlow.Gameplay {
 
             cts = new();
 
-            previousAnimationDirection = Vector2.down;
-
             FacingDirection = Vector2.down;
 
-            Routine.Run(MonitorMovement(cts.Token));
+            previousAnimationDirection = Vector2.down;
+            
             Routine.Run(PlayAnimation(cts.Token));
             Routine.Run(UpdateCurrentFrameTriggerHits(cts.Token));
+        }
+
+        private void Start() {
+            previousRoundPosition = RoundPosition;
+            previousRawPosition = RawPosition;
         }
 
         private void OnDestroy() {
@@ -158,10 +165,10 @@ namespace Violoncello.Harlow.Gameplay {
                 animationDirection = previousAnimationDirection;
             }
 
-            var isRunning = (_settingsModel.AutoRun.Value && !input.Player.X.inProgress) || (!_settingsModel.AutoRun.Value && input.Player.X.inProgress);
+            IsRunning = (_settingsModel.AutoRun.Value && !input.Player.X.inProgress) || (!_settingsModel.AutoRun.Value && input.Player.X.inProgress);
 
-            Animator.speed = isRunning ? 1.6f : 1;
-            var movementSpeed = isRunning ? _runningSpeed : _walkingSpeed;
+            Animator.speed = IsRunning ? 1.6f : 1;
+            var movementSpeed = IsRunning ? _runningSpeed : _walkingSpeed;
 
             PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
 
@@ -169,7 +176,8 @@ namespace Violoncello.Harlow.Gameplay {
 
             FacingDirection = animationDirection;
             MovementSpeed = movementSpeed;
-            IsRunning = isRunning;
+
+            UpdateMovementValues();
         }
 
         private IEnumerator<Routine> UpdateCurrentFrameTriggerHits(CancellationToken cancellationToken) {
@@ -182,16 +190,16 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> PlayAnimation(CancellationToken cancellationToken) {
-            var previousMovementDirection = Vector2.zero;
+            var previousMovementDirection = Vector3.zero;
             var previousFacingDirection = Vector2.down;
 
             while (!cancellationToken.IsCancellationRequested) {
                 if (FacingDirection != previousFacingDirection || MovementDirection != previousMovementDirection) {
-                    if (MovementDirection == Vector2.zero) {
-                        Animator.Play($"idle-{GetDirectionName(FacingDirection)}");
+                    if (IsMoving) {
+                        Animator.Play($"walk-{GetDirectionName(FacingDirection)}");
                     }
                     else {
-                        Animator.Play($"walk-{GetDirectionName(FacingDirection)}");
+                        Animator.Play($"idle-{GetDirectionName(FacingDirection)}");
                     }
 
                     previousFacingDirection = FacingDirection;
@@ -202,36 +210,17 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        private IEnumerator<Routine> MonitorMovement(CancellationToken cancellationToken) {
-            var previousPosition = RawPosition;
+        private void UpdateMovementValues() {
+            RoundPositionDelta = RoundPosition - previousRoundPosition;
+            IsMoving = previousRawPosition != RawPosition;
 
-            while (!cancellationToken.IsCancellationRequested) {
-                var roundDirection = Vector2.zero;
-                var delta = RawPosition - previousPosition;
+            MovementDirection = new(
+                Mathf.Sign(RoundPositionDelta.x) * Mathf.Ceil(Mathf.Abs(RoundPositionDelta.x)),
+                Mathf.Sign(RoundPositionDelta.y) * Mathf.Ceil(Mathf.Abs(RoundPositionDelta.y))
+            );
 
-                if (delta.x > 0) {
-                    roundDirection.x = 1f;
-                }
-
-                if (delta.x < 0) {
-                    roundDirection.x = -1f;
-                }
-
-                if (delta.y > 0) {
-                    roundDirection.y = 1f;
-                }
-
-                if (delta.y < 0) {
-                    roundDirection.y = -1f;
-                }
-
-                MovementDirection = roundDirection;
-                IsMoving = MovementDirection != Vector2.zero;
-
-                previousPosition = RawPosition;
-
-                yield return Routine.NextFrame();
-            }
+            previousRoundPosition = RoundPosition;
+            previousRawPosition = RawPosition;
         }
 
         private string GetDirectionName(Vector2 direction) {
@@ -250,7 +239,7 @@ namespace Violoncello.Harlow.Gameplay {
             if (direction == Vector2.right) {
                 return "right";
             }
-            
+
             throw new NotImplementedException(direction.ToString());
         }
     }

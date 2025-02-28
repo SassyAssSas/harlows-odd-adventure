@@ -21,26 +21,46 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
   - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
   - {fileID: 11400000, guid: f33a5f302d3ebd74bb21e6e4a96aad4b, type: 2}
+  - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
+  - {fileID: 11400000, guid: 3e46864d7c6f97941b9c06660629c1a6, type: 2}
+  - {fileID: 11400000, guid: 4931dc8756662b04184ff0695fae9fae, type: 2}
+  - {fileID: 11400000, guid: 615ee4ea96c73cc4d8ff30b773c2c38c, type: 2}
+  - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
   equipment:
-  - {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
-  - {fileID: 11400000, guid: 7fe8b17978bfed34c96f682e5d0c11a2, type: 2}
-  - {fileID: 11400000, guid: 58c82912213aeb14bbfa0ebd400a0354, type: 2}
-  - {fileID: 11400000, guid: 4987da28784f8a64fb49697cb8aa9ee0, type: 2}
-  - {fileID: 11400000, guid: 3321b51d26bb7524b9adc9aa13bdcc5c, type: 2}
-  - {fileID: 11400000, guid: eb436438f4726df45b7b7e7ba37f9462, type: 2}
-  - {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
-  - {fileID: 11400000, guid: 0478c7a170e7f4d44a1cf484c1130682, type: 2}
-  - {fileID: 11400000, guid: 2037cfbd66aa2f94788a6e95b4ddb870, type: 2}
-  - {fileID: 11400000, guid: d871ccdaab25a4e4cb32054550d5b222, type: 2}
-  - {fileID: 11400000, guid: e4152f08f1d559642bf29019bde3a418, type: 2}
-  - {fileID: 11400000, guid: 34cd5419c44b5ef4590d80a9ba89e17e, type: 2}
   - {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
   - {fileID: 11400000, guid: 53187d9246886524bb9aa87f07cfdf39, type: 2}
-  - {fileID: 11400000, guid: bd1ffa7aa42a5c040827fedad2c08056, type: 2}
   - {fileID: 11400000, guid: b7c0d20c40eb729439280371d1843574, type: 2}
   - {fileID: 11400000, guid: 6e021fa936c1b9648a67904f5563d587, type: 2}
+  - {fileID: 11400000, guid: bd1ffa7aa42a5c040827fedad2c08056, type: 2}
   - {fileID: 11400000, guid: 34cd5419c44b5ef4590d80a9ba89e17e, type: 2}
+  - {fileID: 11400000, guid: fb873fd1c0859704d8d31c428fec0017, type: 2}
+  - {fileID: 11400000, guid: 5662572195ef5eb468c90d570062c630, type: 2}
   - {fileID: 11400000, guid: 42874ac12e94a1449994ed3c5b0a5ded, type: 2}
+  - {fileID: 11400000, guid: 779d72aecb49bab4ca1074251534dcba, type: 2}
+  - {fileID: 11400000, guid: 615f8f33a52eb2d40970aa9c675ff8bb, type: 2}
+  - {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
+  - {fileID: 11400000, guid: 0478c7a170e7f4d44a1cf484c1130682, type: 2}
+  - {fileID: 11400000, guid: d871ccdaab25a4e4cb32054550d5b222, type: 2}
+  - {fileID: 11400000, guid: e4152f08f1d559642bf29019bde3a418, type: 2}
+  - {fileID: 11400000, guid: 2037cfbd66aa2f94788a6e95b4ddb870, type: 2}
+  - {fileID: 11400000, guid: 8f92bc8cd9ab15443905734e72c8fe29, type: 2}
+  - {fileID: 11400000, guid: 631e76d967e07464390d588c62c5a8d3, type: 2}
+  - {fileID: 11400000, guid: 7fe8b17978bfed34c96f682e5d0c11a2, type: 2}
+  - {fileID: 11400000, guid: 4987da28784f8a64fb49697cb8aa9ee0, type: 2}
+  - {fileID: 11400000, guid: 3321b51d26bb7524b9adc9aa13bdcc5c, type: 2}
+  - {fileID: 11400000, guid: 58c82912213aeb14bbfa0ebd400a0354, type: 2}
+  - {fileID: 11400000, guid: f27c8e9e939d60e42b59580f93f897cd, type: 2}
+  - {fileID: 11400000, guid: c743e3d29c612bf409a999903ed551ed, type: 2}
+  - {fileID: 11400000, guid: 27ead3d30d19c3242a0230455eaafb0a, type: 2}
+  - {fileID: 11400000, guid: a1e0291384f645c409d2745f5ff3f8d7, type: 2}
+  - {fileID: 11400000, guid: e854ad41ed600b5409a752b53987ba2b, type: 2}
+  - {fileID: 11400000, guid: 9d2c0e4fcbd104140a6e50026eec77cb, type: 2}
+  - {fileID: 11400000, guid: 474a26079fae0bb499ea5cd6f08d1c4b, type: 2}
+  - {fileID: 11400000, guid: 4c60ad19d72648b42ae40ce1c69d106f, type: 2}
+  - {fileID: 11400000, guid: 0fd02f5cfa8e39647a27d42d8406faa4, type: 2}
+  - {fileID: 11400000, guid: e8e309db7c401b549b8d201b301ce97e, type: 2}
+  - {fileID: 11400000, guid: b75fab244edebbb4f866fb8611d40e83, type: 2}
+  - {fileID: 11400000, guid: 3b000d69257c878429963a6574e331a5, type: 2}
   _keyItems:
   - {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
   _rooms:

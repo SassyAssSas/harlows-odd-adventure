@@ -16,6 +16,8 @@ MonoBehaviour:
   <Name>k__BackingField: Small Jamburger
   <ShortName>k__BackingField: S Jamburger
   <ShortestName>k__BackingField: S-JBurg
+  <BuyPrice>k__BackingField: 5
+  <SellPrice>k__BackingField: 2
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <Text>k__BackingField: "* \"S Jamburger\" - Heals 12 HP\n* Someone mixed up Ham
@@ -23,5 +25,14 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <SoundMode>k__BackingField: 1
+  <ShopDescription>k__BackingField: "* Heals 12 HP\n* Weird but\n    not too bad."
+  <CattyDescription>k__BackingField:
+    <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
+    <CharactersPerSecond>k__BackingField: 30
+    <Skippable>k__BackingField: 0
+    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <SoundMode>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
+  <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 12
+  <RestoreHealthInPercents>k__BackingField: 0

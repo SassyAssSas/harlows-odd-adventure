@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using TMPro;
 using UnityEngine;
-using Violoncello.Harlow.Gameplay.Gameplay;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Gameplay {
-    public class ShopMenu : Menu {
+namespace Violoncello.Harlow.Gameplay.Shop {
+    public class ShopMenu : MonoBehaviour {
         [SerializeField]
         private Camera _camera;
 
@@ -20,6 +20,8 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private SoundConfig _backgroundMusic;
 
+        private ShopConfig _shopConfig;
+
         private AudioPlayer _audioPlayer;
 
         [Inject]
@@ -27,7 +29,7 @@ namespace Violoncello.Harlow.Gameplay {
             _audioPlayer = audioPlayer;
         }
 
-        protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> OpenRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
             _cover.Hide(0.5f);
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
@@ -37,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             _camera.enabled = true;
 
-            yield return Routine.WaitForSubroutine(_actionButtonMenu.BrowseRoutine(cancellationToken, this));
+            yield return Routine.WaitForSubroutine(_actionButtonMenu.BrowseRoutine(shopConfig, cancellationToken));
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
 

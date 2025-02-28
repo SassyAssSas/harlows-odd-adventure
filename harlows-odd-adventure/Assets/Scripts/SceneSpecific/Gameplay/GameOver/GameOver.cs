@@ -61,7 +61,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSeconds(0.75f);
 
-            yield return Routine.WaitForSubroutine(_textTyper.TypeTextWithSoundRoutine("You fucked up.", 25, _jevilTextSfx.Name, SoundMode.Repeat, false, cancellationToken));
+            yield return Routine.WaitForSubroutine(_textTyper.TypeTextRoutine(new("You fucked up.", 25, false, _jevilTextSfx, SoundMode.Repeat), cancellationToken));
 
             yield return Routine.NextFrame();
 

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a76cdd8f8adeb1b4db28bc8247468af7, type: 3}
+  m_Name: Credits
+  m_EditorClassIdentifier: 
+  <Music>k__BackingField:
+  - <GameUsage>k__BackingField: Main Menu
+    <Author>k__BackingField: Perpetrator
+    <MusicName>k__BackingField: Defied Fate (FNAH)
+  - <GameUsage>k__BackingField: Ambience
+    <Author>k__BackingField: Toby Fox
+    <MusicName>k__BackingField: Here We Are
+  - <GameUsage>k__BackingField: C&B Shop
+    <Author>k__BackingField: Ivor Slaney
+    <MusicName>k__BackingField: Window Gazing
+  - <GameUsage>k__BackingField: 'Traffic Cone ALPHA:'
+    <Author>k__BackingField: Yolk
+    <MusicName>k__BackingField: Pursuit - "Cracked"
+  - <GameUsage>k__BackingField: 'Traffic Cone BETA:'
+    <Author>k__BackingField: '-'
+    <MusicName>k__BackingField: '-'
+  - <GameUsage>k__BackingField: 'Traffic Cone GAMMA:'
+    <Author>k__BackingField: '-'
+    <MusicName>k__BackingField: '-'
+  - <GameUsage>k__BackingField: 'Traffic Cone OMEGA:'
+    <Author>k__BackingField: '-'
+    <MusicName>k__BackingField: '-'
+  - <GameUsage>k__BackingField: 'Traffic Cone OMEGA:'
+    <Author>k__BackingField: '-'
+    <MusicName>k__BackingField: '-'

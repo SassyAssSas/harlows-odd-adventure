@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 179758b4ccb5f7c4880cbcf2a3d1f63b, type: 3}
+  m_Name: harlow-skill-rage-bait
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Rage Bait
+  <ShortName>k__BackingField: Rage Bait
+  <Description>k__BackingField: Has a chance to enrage the enemies. Enraged enemies
+    will attack the.
+  <ShortDescription>k__BackingField: Has a chance to knock out the enemy.
+  <TensionPointsCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 15
+  <ReticlesAmount>k__BackingField: 3
+  <ReticleSpawnDelaySecond>k__BackingField: 0.3
+  <ReticleHitSound>k__BackingField: {fileID: 11400000, guid: 109dd3532ec8b864c903cb5ea134672b, type: 2}
+  <LastReticleHitSound>k__BackingField: {fileID: 11400000, guid: 109dd3532ec8b864c903cb5ea134672b, type: 2}
+  <EffectSound>k__BackingField: {fileID: 11400000, guid: 9366f97cd854aa4458effe1196123d2a, type: 2}
+  <Animator>k__BackingField: {fileID: 0}
+  <NoEffectIcon>k__BackingField: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  <EffectIcon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  <Target>k__BackingField: 2
+  <HealthAffector>k__BackingField: 0
+  <ManaAffector>k__BackingField: 0
+  <StatusEffects>k__BackingField:
+    <Effect>k__BackingField: 0
+    <TurnsLeft>k__BackingField: 0
+  <StatusEffectChance>k__BackingField: 1

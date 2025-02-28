@@ -137,7 +137,7 @@ namespace Violoncello.Harlow {
             Action<int, int> onButtonSwitch = null,
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
-            bool hideMarkerAfterSelection = true,
+            bool hideMarkerAfterConfirm = true,
             bool hideSelfAfterSelection = false,
             bool keepButtonSelectedOnConfirm = false
         ) {
@@ -261,7 +261,7 @@ namespace Violoncello.Harlow {
 
             _buttons[currentButtonId].Selected = keepButtonSelectedOnConfirm && confirmedSelection.Value;
 
-            if (hideMarkerAfterSelection) {
+            if (!confirmedSelection || hideMarkerAfterConfirm) {
                 _selectionMarker.gameObject.SetActive(false);
             }
 

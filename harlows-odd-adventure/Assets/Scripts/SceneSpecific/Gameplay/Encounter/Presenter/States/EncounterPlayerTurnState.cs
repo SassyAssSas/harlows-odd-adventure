@@ -493,7 +493,7 @@ namespace Violoncello.Harlow.Gameplay {
                 gold += enemy.EnemyConfig.Gold;
             }
 
-            _sessionModel.Gold += gold;
+            _sessionModel.Gold.Value += Mathf.Clamp(gold, 0, Constants.MaxGold - _sessionModel.Gold);
 
             var leveledUp = false;
 

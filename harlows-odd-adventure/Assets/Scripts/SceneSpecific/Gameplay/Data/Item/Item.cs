@@ -12,6 +12,18 @@ namespace Violoncello.Harlow.Gameplay {
         public string ShortestName { get; private set; }
 
         [field: SerializeField]
+        public int BuyPrice { get; private set; }
+
+        [field: SerializeField]
+        public int SellPrice { get; private set; }
+
+        [field: SerializeField]
         public DialogueLine Description { get; private set; }
+
+        [field: SerializeField, TextArea]
+        public string ShopDescription { get; private set; }
+
+        [field: SerializeField]
+        public TextLine CattyDescription { get; private set; }
     }
 }

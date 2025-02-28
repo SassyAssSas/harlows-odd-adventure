@@ -54,12 +54,24 @@ namespace Violoncello.Harlow.Gameplay {
             movedDistance = 0f;
         }
 
+        public void MovePartyMembersSex() {
+            if (_player.IsMoving) {
+                movedDistance += Time.deltaTime * _player.WalkingSpeed;   
+            }
+
+            for (int i = 0; i < _partyFollowers.Length; i++) {
+                if (movedDistance >= MembersDistance * (i + 1)) {
+                    _partyFollowers[i].Move(_player.RoundPositionDelta, _player.FacingDirection, _player.IsRunning);
+                }
+            }
+        }
+
         public void MovePartyMembers() {
             if (_player.IsMoving) {
                 movedDistance += Time.deltaTime * _player.WalkingSpeed;
 
-                var state = new CharacterState(_player.RoundPosition, _player.FacingDirection, _player.IsRunning);
-
+                var state = new CharacterState(_player.RoundPosition, _player.MovementDirection, _player.FacingDirection, _player.IsRunning);
+                
                 for (int i = 0; i < _partyFollowers.Length; i++) {
                     _partyFollowers[i].AppendState(state);
 
@@ -69,8 +81,8 @@ namespace Violoncello.Harlow.Gameplay {
                 }
             }
             else if (wasMovingLastFrame) {
-                foreach (var member in _partyFollowers) {
-                    member.Idle();
+                foreach (var follower in _partyFollowers) {
+                    follower.Idle();
                 }
             }
 

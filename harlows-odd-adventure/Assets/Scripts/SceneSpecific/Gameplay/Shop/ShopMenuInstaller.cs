@@ -1,4 +1,4 @@
-namespace Violoncello.Harlow.Gameplay.Gameplay {
+namespace Violoncello.Harlow.Gameplay.Shop {
     public class ShopMenuInstaller : MonoInstallerFromInstance<ShopMenu> {
         
     }
