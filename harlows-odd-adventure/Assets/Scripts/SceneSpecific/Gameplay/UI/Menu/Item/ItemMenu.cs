@@ -51,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay {
             var navigationSelectedButtonId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
 
                 yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedButtonId, cancellationToken, onButtonSwitch, blockSelectionCondition, keepButtonSelectedOnConfirm: true));
 

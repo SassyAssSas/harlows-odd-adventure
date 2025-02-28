@@ -13,8 +13,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private ListButtonSelector _actionButtonSelector;        
 
-        private InputService input;
-
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
@@ -41,15 +39,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
-        }
-
-        private void Awake() {
-            input = new();
-        }
-
-        private void OnDestroy() {
-            input.Disable();
-            input.Dispose();
         }
 
         public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {

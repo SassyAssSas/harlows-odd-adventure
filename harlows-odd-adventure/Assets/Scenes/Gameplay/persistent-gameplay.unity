@@ -1064,7 +1064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
   _walkingSpeed: 4.5
-  _runningSpeed: 7
+  _runningSpeed: 2
 --- !u!95 &30424419
 Animator:
   serializedVersion: 7
@@ -16222,6 +16222,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66f2d184238352240ae0b209160f63eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fixedDeltaTime: 0.03333334
+  _targetFramerate: -1
+  _vsyncCount: 1
   _party: {fileID: 2055146067}
   _navigationMenu: {fileID: 121708730}
   _cover: {fileID: 694301869}
@@ -62707,9 +62710,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 1191524819}
   - {fileID: 619394802}
+  - {fileID: 367293657}
   - {fileID: 2128535914}
   - {fileID: 626147334}
-  - {fileID: 367293657}
   - {fileID: 30424417}
   - {fileID: 2055146066}
   - {fileID: 1334365434}

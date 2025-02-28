@@ -45,19 +45,7 @@ namespace Violoncello.Harlow.Gameplay {
                     Animator.Play($"walk-{DirectionToAnimationName(state.AnimationDirection)}");
                 }
 
-                if (Mathf.Sign(_player.MovementDirection.x) == Mathf.Sign(state.MovementDirection.x)) {
-                    SetRawPosition(RoundPosition + _player.RoundPositionDelta.But(y: 0, z: 0));
-                }
-                else {
-                    SetRawPosition(state.RoundPosition);
-                }
-
-                if (Mathf.Sign(_player.MovementDirection.y) == Mathf.Sign(state.MovementDirection.y)) {
-                    SetRawPosition(RoundPosition + _player.RoundPositionDelta.But(x: 0, z: 0));
-                }
-                else {
-                    SetRawPosition(state.RoundPosition);
-                }
+                SetRawPosition(state.RawPosition);
 
                 currentState = state;
             }

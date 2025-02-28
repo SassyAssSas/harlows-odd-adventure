@@ -69,11 +69,11 @@ namespace Violoncello.Harlow {
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
                 rightBound = textLine.Skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
+                    : Mathf.Min(rightBound + Time.fixedDeltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
 
                 TextMeshPro.text = textLine.Text[0..Mathf.RoundToInt(rightBound)];
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
         }
 
@@ -88,7 +88,7 @@ namespace Violoncello.Harlow {
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
                 rightBound = textLine.Skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
+                    : Mathf.Min(rightBound + Time.fixedDeltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
 
                 var roundRightBound = (int)rightBound;
 
@@ -103,7 +103,7 @@ namespace Violoncello.Harlow {
                     previousRightBound = roundRightBound;
                 }
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
         }
 

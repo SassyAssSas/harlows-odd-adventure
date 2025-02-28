@@ -86,7 +86,7 @@ namespace Violoncello.Harlow.Gameplay {
                         break;
                     }
 
-                    yield return Routine.NextFrame();
+                    yield return Routine.WaitForFixedUpdate();
                 }
 
                 characterSelector.gameObject.SetActive(false);
@@ -101,7 +101,7 @@ namespace Violoncello.Harlow.Gameplay {
                         // Show skills
                     }
 
-                    yield return Routine.NextFrame();
+                    yield return Routine.WaitForFixedUpdate();
                 }
             }
             

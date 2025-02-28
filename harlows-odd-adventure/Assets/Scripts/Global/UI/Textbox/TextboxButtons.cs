@@ -132,7 +132,7 @@ namespace Violoncello.Harlow {
             input.Enable();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
 
                 // Confirm
                 if (input.Player.Z.WasPressedThisFrame()) {

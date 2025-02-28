@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
-            if (!input.Player.C.WasPressedThisFrame()) {
+            if (!input.Player.C.inProgress) {
                 yield break;
             }
 
@@ -69,7 +69,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(selectedMenu.BrowseRoutine(cancellationToken, this));
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
 
             gameObject.SetActive(false);

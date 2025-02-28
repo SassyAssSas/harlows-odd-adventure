@@ -97,7 +97,7 @@ namespace Violoncello.Harlow {
             while (!cancellationToken.IsCancellationRequested && rightBound != text.Length) {
                 rightBound = skippable && input.Player.X.WasPressedThisFrame()
                     ? text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * charactersPerSecond, text.Length);
+                    : Mathf.Min(rightBound + Time.fixedDeltaTime * charactersPerSecond, text.Length);
 
                 var roundRightBound = (int)rightBound;
 
@@ -110,7 +110,7 @@ namespace Violoncello.Harlow {
                     previousRightBound = roundRightBound;
                 }
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
         }
     }

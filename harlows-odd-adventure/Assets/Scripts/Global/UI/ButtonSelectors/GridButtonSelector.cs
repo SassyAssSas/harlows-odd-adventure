@@ -184,6 +184,8 @@ namespace Violoncello.Harlow {
             input.Enable();
 
             while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForFixedUpdate();
+
                 // Cancel
                 if (canBeCancelled && WasCancelButtonPressedThisFrame()) {
                     confirmedSelection.Value = false;
@@ -250,8 +252,6 @@ namespace Violoncello.Harlow {
                 }
 
                 previousContentId = currentContentId;
-
-                yield return Routine.NextFrame();
             }
 
             gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].Selected = keepButtonSelectedOnConfirm && confirmedSelection.Value;

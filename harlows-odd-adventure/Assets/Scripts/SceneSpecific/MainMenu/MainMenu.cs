@@ -105,7 +105,7 @@ namespace Violoncello.Harlow {
 
             input.Enable();
 
-            yield return Routine.WaitUntil(() => input.Player.Z.WasPressedThisFrame());
+            yield return Routine.WaitUntil(() => input.Player.Z.inProgress);
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(1f));
 

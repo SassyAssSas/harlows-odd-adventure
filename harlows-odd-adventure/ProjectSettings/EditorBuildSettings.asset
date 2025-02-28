@@ -45,5 +45,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Gameplay/Rooms/women-restroom.unity
     guid: 7744e3834ed74494fb3952a414c88a3d
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: b4aacbd3dd16efa4eb4a32e0a901bfd9, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4b4736291ddbf1e4aa9e15740df0cfdf, type: 3}
   m_UseUCBPForAssetBundles: 0

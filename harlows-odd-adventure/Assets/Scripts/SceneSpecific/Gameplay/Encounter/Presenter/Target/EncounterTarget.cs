@@ -133,11 +133,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     var closestReticle = allReticles.First.Value;
 
                     foreach (var reticle in localReticles) {
-                        reticle.View.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
+                        reticle.View.RectTransform.anchoredPosition += Time.fixedDeltaTime * _reticleMovementSpeed * movementDirection;
                     }
 
                     if (Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
-                        yield return Routine.NextFrame();
+                        yield return Routine.WaitForFixedUpdate();
 
                         allReticles.RemoveFirst();
                         localReticles.RemoveFirst();
@@ -153,7 +153,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     if (input.Player.Z.WasPressedThisFrame()) {
                         if (closestLocalReticle.View == closestReticle.View) {
-                            yield return Routine.NextFrame();
+                            yield return Routine.WaitForFixedUpdate();
 
                             allReticles.RemoveFirst();
                             localReticles.RemoveFirst();
@@ -185,7 +185,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         var followingSameDirection = closestLocalReticle.SpawnSide == closestReticle.SpawnSide;
 
                         if (distanceFromEachOther < middleWidth && (closeToMiddle || followingSameDirection)) {
-                            yield return Routine.NextFrame();
+                            yield return Routine.WaitForFixedUpdate();
 
                             allReticles.Remove(closestLocalReticle);
                             localReticles.RemoveFirst();

@@ -7,6 +7,17 @@ using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
     public class GameplayRoot : MonoBehaviour {
+        [Header("Framerate")]
+        [SerializeField]
+        private float _fixedDeltaTime;
+
+        [SerializeField]
+        private int _targetFramerate;
+
+        [SerializeField]
+        private int _vsyncCount;
+
+        [Header("Other")]
         [SerializeField]
         private PartyManager _party;
 
@@ -51,10 +62,10 @@ namespace Violoncello.Harlow.Gameplay {
         private void Awake() {
             cts = new();
 
-            Application.targetFrameRate = 144;
-            QualitySettings.vSyncCount = 1;
+            Application.targetFrameRate = _targetFramerate;
+            QualitySettings.vSyncCount = _vsyncCount;
 
-            Time.fixedDeltaTime = 1f / Application.targetFrameRate;
+            Time.fixedDeltaTime = _fixedDeltaTime;
         }
 
         private void Start() {
@@ -94,7 +105,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
                 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
         }
 
@@ -102,7 +113,7 @@ namespace Violoncello.Harlow.Gameplay {
             while (!cancellationToken.IsCancellationRequested) {
                 _partyManager.MovePartyMembers();
 
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForFixedUpdate();
             }
         }
 

@@ -57,9 +57,9 @@ namespace Violoncello.Harlow {
             foreach (var line in dialogue.Lines) {
                 yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, true));
 
-                yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime);
+                yield return Routine.WaitForFixedUpdate();
 
-                yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+                yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame, PlayerLoopTiming.FixedUpdate, cancellationToken);
 
                 if (line.HasSound) {
                     _audioPlayer.Stop(line.Sound.Name);
@@ -82,9 +82,9 @@ namespace Violoncello.Harlow {
 
             yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, skippable));
 
-            yield return Routine.WaitForSecondsRealtime(ThirtyFPSDeltaTime, cancellationToken);
+            yield return Routine.WaitForFixedUpdate();
 
-            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame, cancellationToken);
+            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame, PlayerLoopTiming.FixedUpdate, cancellationToken);
 
             if (line.HasSound) {
                 _audioPlayer.Stop(line.Sound.Name);

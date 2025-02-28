@@ -1,7 +1,9 @@
+using Codice.CM.Client.Differences;
 using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
@@ -44,17 +46,18 @@ namespace Violoncello.Harlow.Gameplay {
         private Vector3 previousRoundPosition;
         private Vector3 previousRawPosition;
         private Vector2 previousAnimationDirection;
-
+        
         private SettingsModel _settingsModel;
 
         [Inject]
         private void Construct(SettingsModel settingsModel) {
             _settingsModel = settingsModel;
+            
         }
 
         protected override void Awake() {
             base.Awake();
-
+            
             input = new();
             input.Enable();
 
@@ -170,12 +173,16 @@ namespace Violoncello.Harlow.Gameplay {
             Animator.speed = IsRunning ? 1.6f : 1;
             var movementSpeed = IsRunning ? _runningSpeed : _walkingSpeed;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
+            var movement = Time.fixedDeltaTime * movementSpeed * movementDirection;
+
+            PixelPerfectMove(movement, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
 
             previousAnimationDirection = animationDirection;
 
             FacingDirection = animationDirection;
             MovementSpeed = movementSpeed;
+
+            IsMoving = movementDirection != Vector2.zero;
 
             UpdateMovementValues();
         }
@@ -212,7 +219,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void UpdateMovementValues() {
             RoundPositionDelta = RoundPosition - previousRoundPosition;
-            IsMoving = previousRawPosition != RawPosition;
+        //    IsMoving = previousRawPosition != RawPosition;
 
             MovementDirection = new(
                 Mathf.Sign(RoundPositionDelta.x) * Mathf.Ceil(Mathf.Abs(RoundPositionDelta.x)),
