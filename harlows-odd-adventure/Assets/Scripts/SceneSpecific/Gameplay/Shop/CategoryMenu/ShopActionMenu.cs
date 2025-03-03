@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using TMPro;
 using UnityEngine;
 using Violoncello.Routines;
 
@@ -17,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         private EquipmentMenu _equipmentMenu;
 
         [SerializeField]
-        private TextTyper _brattyText;
+        private TextTyper _brattyText;  
 
         [SerializeField]
         private TextTyper _cattyText;
@@ -99,7 +98,6 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                 yield return selectedContentId.Value switch {
                     0 => Routine.WaitForSubroutine(_foodMenu.BrowseRoutine(_shopConfig, cancellationToken)),
                     1 => Routine.WaitForSubroutine(_equipmentMenu.BrowseRoutine(_shopConfig, cancellationToken)),
-                    2 => Routine.NextFrame(), // Buy skill menu
                     _ => throw new NotImplementedException($"Unhandled content id: {selectedContentId.Value}")
                 };
 

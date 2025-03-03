@@ -2,6 +2,16 @@ using UnityEngine;
 
 namespace Violoncello.Extensions {
     public static class Vector2Extensions {
+        public static void Set(ref this Vector2 vector, float? x = null, float? y = null) {
+            if (x is float unboxedX) {
+                vector.x = unboxedX;
+            }
+
+            if (y is float unboxedY) {
+                vector.y = unboxedY;
+            }
+        }
+
         public static Vector2 But(this Vector2 vector, float? x = null, float? y = null) {
             return new Vector2(x ?? vector.x, y ?? vector.y);
         }

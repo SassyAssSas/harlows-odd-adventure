@@ -79,7 +79,7 @@ namespace Violoncello.Harlow.BadEnding {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _moveCameraTimeSeconds)
                     : 1f;
 
-                _camera.SetRawPosition(Vector3.Lerp(startPosition, targetPosition, elapsedTime));
+                _camera.SetRawPosition3D(Vector3.Lerp(startPosition, targetPosition, elapsedTime));
 
                 yield return Routine.NextFrame();
             }

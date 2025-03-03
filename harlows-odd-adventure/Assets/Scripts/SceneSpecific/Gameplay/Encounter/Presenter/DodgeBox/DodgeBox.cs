@@ -24,7 +24,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             gameObject.SetActive(true);
             _soul.gameObject.SetActive(true);
 
-            _soul.SetRawPosition(RawPosition);
+            _soul.SetRawPosition3D(RawPosition);
 
             var awaiter = Routine.Run(attack.PerformAttackRoutine(_soul, cancellationToken));
 

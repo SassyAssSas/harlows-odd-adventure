@@ -1,11 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
-using Violoncello.Routines;
 
 namespace Violoncello.Harlow {
     public class ApplicationWindowManager : IDisposable {
@@ -17,9 +13,11 @@ namespace Violoncello.Harlow {
             _settingsModel = settingsModel;
 
             OnSettingsWindowScaleChanged(_settingsModel.WindowScale.Value);
+            OnSettingsFPSModeChanged(_settingsModel.FpsModeSetting.Value);
 
             _settingsModel.Fullscreen.OnValueChanged += OnSettingsFullscreenChanged;
             _settingsModel.WindowScale.OnValueChanged += OnSettingsWindowScaleChanged;
+            _settingsModel.FpsModeSetting.OnValueChanged += OnSettingsFPSModeChanged;
 
             input = new();
             input.Enable();
@@ -37,6 +35,7 @@ namespace Violoncello.Harlow {
 
             _settingsModel.Fullscreen.OnValueChanged -= OnSettingsFullscreenChanged;
             _settingsModel.WindowScale.OnValueChanged -= OnSettingsWindowScaleChanged;
+            _settingsModel.FpsModeSetting.OnValueChanged -= OnSettingsFPSModeChanged;
         }
 
         public void SetFullScreenMode(bool value) {
@@ -85,16 +84,18 @@ namespace Violoncello.Harlow {
 
         private void OnSettingsFPSModeChanged(FPSMode fpsMode) {
             switch (fpsMode) {
-                case FPSMode.Classic:
+                case FPSMode.CLASSIC:
+                    Time.fixedDeltaTime = 1f / 30f;
                     Application.targetFrameRate = 30;
                     QualitySettings.vSyncCount = 0;
                     break;
-                case FPSMode.VSync:
+                case FPSMode.SMOOTH:
+                    Time.fixedDeltaTime = 1f / 120f;
                     Application.targetFrameRate = -1;
                     QualitySettings.vSyncCount = 1;
                     break;
                 default:
-                    throw new NotImplementedException($"Unhandled case: {fpsMode}");
+                    throw new NotImplementedException($"Unahndled FPS mode case: {fpsMode}");
             }
         }
     }

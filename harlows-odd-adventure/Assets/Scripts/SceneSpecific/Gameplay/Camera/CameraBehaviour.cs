@@ -44,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void FollowPlayer() {
-            SetPosition(_player.RoundPosition);
+            SetPosition(_player.RoundPosition3D);
         }
 
         public IEnumerator<Routine> MoveToPlayerPositionOverTimeRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
@@ -58,7 +58,7 @@ namespace Violoncello.Harlow.Gameplay {
 
 
         private IEnumerator<Routine> MoveToPlayerPositionOverTimeInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
-            var startPosition = RawPosition;
+            var startPosition = RawPosition3D;
             
             var elapsedTime = 0f;
 
@@ -69,14 +69,14 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var targetPosition = ClampPositionWithinBounds(_player.RawPosition);
 
-                SetRawPosition(Vector3.Lerp(startPosition, targetPosition, elapsedTime));
+                RawPosition3D = Vector3.Lerp(startPosition, targetPosition, elapsedTime);
 
                 yield return Routine.NextFrame();
             }
         }
 
         public void SetPosition(Vector2 position) {
-            SetRawPosition(ClampPositionWithinBounds(position));
+            SetRawPosition3D(ClampPositionWithinBounds(position));
         }
         
         private Vector3 ClampPositionWithinBounds(Vector2 position) {

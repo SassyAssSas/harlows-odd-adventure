@@ -182,7 +182,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void InitializePlayer(SaveFile save) {
-            _player.SetRawPosition(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
+            _player.SetRawPosition3D(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
         }
 
         private void InitializeSessionModel(SaveFile save) {

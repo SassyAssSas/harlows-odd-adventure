@@ -57,7 +57,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public bool TryGetTouchingBullet(out Bullet bullet) {
-            var hit = Physics2D.OverlapCircle(RoundPosition, _hitboxRadius, Layers.BulletLayerMask);
+            var hit = Physics2D.OverlapCircle(RoundPosition3D, _hitboxRadius, Layers.BulletLayerMask);
 
             if (hit) {
                 if (hit.TryGetComponent(out bullet)) {

@@ -15,5 +15,5 @@ MonoBehaviour:
   <Name>k__BackingField: FPS Mode
   <Description>k__BackingField: 'Toggles the FPS mode.
 
-    CLASSIC is the 30 FPS
-    cap most UT fangames use.'
+    CLASSIC - 30 FPS cap.
+    SMOOTH will make the game run smoother where possible.'

@@ -28,14 +28,14 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void AddFollower(Character character) {
-            var display = _partyFollowers.FirstOrDefault(p => !p.gameObject.activeInHierarchy);
+            var follower = _partyFollowers.FirstOrDefault(p => !p.gameObject.activeInHierarchy);
 
-            if (display == null) {
+            if (follower == null) {
                 Debug.LogWarning("Couldn't add the party member. Party is full.");
             }
             else {
-                display.gameObject.SetActive(true);
-                display.AnimatorController = character.AnimatorController;
+                follower.gameObject.SetActive(true);
+                follower.AnimatorController = character.AnimatorController;
             }
         }
 
@@ -48,7 +48,7 @@ namespace Violoncello.Harlow.Gameplay {
         public void WarpToPlayer() {
             foreach (var member in _partyFollowers) {
                 member.ClearStates();
-                member.SetRawPosition(_player.RawPosition);
+                member.RawPosition = _player.RawPosition;
             }
 
             movedDistance = 0f;
@@ -56,24 +56,29 @@ namespace Violoncello.Harlow.Gameplay {
 
         public void MovePartyMembers() {
             if (_player.IsMoving) {
-                movedDistance += Time.fixedDeltaTime * _player.WalkingSpeed;
+                movedDistance += _player.WalkingSpeedUnitsPerSecond * Time.fixedDeltaTime;
 
-                var state = new CharacterState(_player.RoundPosition, _player.MovementDirection, _player.FacingDirection, _player.IsRunning);
-                
                 for (int i = 0; i < _partyFollowers.Length; i++) {
-                    _partyFollowers[i].AppendState(state);
+                    Actor targetActor = i == 0
+                        ? _player
+                        : _partyFollowers[i - 1];
+
+                    if (movedDistance >= MembersDistance * i) {
+                        _partyFollowers[i].AppendState(targetActor.GetActorState());
+                    }
 
                     if (movedDistance >= MembersDistance * (i + 1)) {
                         _partyFollowers[i].NextState();
                     }
                 }
             }
-            else if (wasMovingLastFrame) {
+
+            if (!_player.IsMoving && wasMovingLastFrame) {
                 foreach (var follower in _partyFollowers) {
                     follower.Idle();
                 }
             }
-
+            
             wasMovingLastFrame = _player.IsMoving;
         }
     }

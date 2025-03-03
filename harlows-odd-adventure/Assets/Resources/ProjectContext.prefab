@@ -140,6 +140,7 @@ MonoBehaviour:
   _voiceVolumeSetting: {fileID: 11400000, guid: 2e27ff9e253237c4ab9c7efd6e53c9e9, type: 2}
   _fullScreenSetting: {fileID: 11400000, guid: 673dcfb39636bf346bf143a7ce0e9fad, type: 2}
   _windowScaleSetting: {fileID: 11400000, guid: d27fe4b21207d144a98424b2572e82ab, type: 2}
+  _fpsModeSetting: {fileID: 11400000, guid: 10ef8585844a6ee42a51bd44007a9737, type: 2}
 --- !u!1 &7234202248113657187
 GameObject:
   m_ObjectHideFlags: 0

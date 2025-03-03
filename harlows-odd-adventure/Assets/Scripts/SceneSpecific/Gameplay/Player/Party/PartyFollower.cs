@@ -1,12 +1,20 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Violoncello.Extensions;
-using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Animator))]
-    public class PartyFollower : PixelPerfectMonobehaviour {
+    public class PartyFollower : Actor {
+        [SerializeField, Min(0)]
+        private int _walkingSpeedPixelsPerSecond;
+        public float WalkingSpeedUnitsPerSecond => _walkingSpeedPixelsPerSecond * PixelLength;
+
+        [SerializeField, Min(0)]
+        private int _runningSpeedPixelsPerSecond;
+        public float RunningSpeedUnitsPerSecond => _runningSpeedPixelsPerSecond * PixelLength;
+
         private Animator _animatorBuffer;
         private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
         public RuntimeAnimatorController AnimatorController {
@@ -18,62 +26,95 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        private readonly Queue<CharacterState> _states = new();
-        private CharacterState currentState = new CharacterState(Vector2.zero, Vector3.down, Vector2.down, false);
+        public override bool IsMoving => currentState?.IsMoving ?? default;
+        public override bool IsRunning => currentState?.IsRunning ?? default;
+        public override Vector2 MovementDirection => currentState?.MovementDirection ?? default;
+        public override Vector2 DeltaRawPosition => currentState?.DeltaRawPosition ?? default;
+        public override Vector2 FacingDirection => currentState?.FacingDirection ?? Vector2.down;
 
-        private bool movedLastFrame;
+        private Queue<ActorState> states = new();
+        private ActorState currentState;
 
-        private Player _player;
+        private Vector2[] diagonals = new Vector2[] {
+            new(1, 1),
+            new(-1, 1),
+            new(1, -1),
+            new(-1, -1),
+        };
 
-        [Inject]
-        private void Construct(Player player) {
-            _player = player;
+        private float _followerDistance = 1f;
+
+        public override ActorState GetActorState() {
+            return new ActorState(this, RoundPosition, MovementDirection, DeltaRawPosition, FacingDirection, IsRunning, IsMoving);
         }
 
         public void ClearStates() {
-            _states.Clear();
+            states.Clear();
+            currentState = null;
         }
 
-        public void AppendState(CharacterState characterState) {
-            _states.Enqueue(characterState);
+        public void AppendState(ActorState characterState) {
+            states.Enqueue(characterState);
         }
 
         public void NextState() {
-            if (_states.TryDequeue(out CharacterState state)) {
-                if (AnimatorController != null) {
-                    Animator.speed = state.IsRunning ? 1.6f : 1;
-                    Animator.Play($"walk-{DirectionToAnimationName(state.AnimationDirection)}");
+            if (states.TryDequeue(out ActorState state)) {
+                currentState = state;
+
+                UpdatePositionFromCurrentState();
+                UpdateAnimationFromCurrentState();
+            }
+        }
+
+        private void UpdatePositionFromCurrentState() {
+            var currentTargetActorState = currentState.Actor.GetActorState();
+
+            if (!states.Any(s => !DirectionsSimilar(s.MovementDirection, currentTargetActorState.MovementDirection)) &&
+                AnyDirectionAxisSignMatch(currentTargetActorState.MovementDirection, currentState.MovementDirection) &&
+                currentTargetActorState.IsRunning == currentState.IsRunning
+            ) {
+                var direction = (currentState.RoundPosition - currentTargetActorState.RoundPosition).normalized;
+
+                if (IsDiagonal(direction)) {
+                    direction = new Vector2(Mathf.Sign(direction.x) * _followerDistance, Mathf.Sign(direction.y) * _followerDistance);
                 }
 
-                SetRawPosition(state.RawPosition);
+                var magnitude = currentState.IsRunning
+                    ? _followerDistance * RunningSpeedUnitsPerSecond / WalkingSpeedUnitsPerSecond
+                    : _followerDistance;
 
-                currentState = state;
+                RawPosition = currentTargetActorState.RoundPosition + direction * magnitude; // OH YEAAHHH
+            }
+            else {
+                RawPosition += currentState.DeltaRawPosition;
+            }
+        }
+
+        private void UpdateAnimationFromCurrentState() {
+            if (AnimatorController != null) {
+                Animator.speed = currentState.IsRunning ? 1.6f : 1;
+                Animator.Play($"walk-{DirectionToAnimationName(currentState.FacingDirection)}");
             }
         }
 
         public void Idle() {
             if (AnimatorController != null) {
-                Animator.Play($"idle-{DirectionToAnimationName(currentState.AnimationDirection)}");
+                Animator.Play($"idle-{DirectionToAnimationName(FacingDirection)}");
             }
-
-            movedLastFrame = false;
         }
 
-        public void Move(Vector3 movement, Vector2 facingDirection, bool isRunning) {
-            SetRawPosition(RoundPosition + movement);
+        private bool AnyDirectionAxisSignMatch(Vector2 a, Vector2 b) {
+            return Mathf.Sign(a.x) == Mathf.Sign(b.x) || Mathf.Sign(a.y) == Mathf.Sign(b.y);
+        }
 
-            var movingThisFrame = movement != Vector3.zero;
+        private bool DirectionsSimilar(Vector2 a, Vector2 b) {
+            const float error = 0.005f;
 
-            Animator.speed = isRunning ? 1.6f : 1;
+            return Vector2.Dot(a.normalized, b.normalized) > 1f - error;
+        }
 
-            if (movedLastFrame && !movingThisFrame) {
-                Animator.Play($"idle-{DirectionToAnimationName(facingDirection)}");
-            }
-            else if (!movedLastFrame && movingThisFrame) {
-                Animator.Play($"walk-{DirectionToAnimationName(facingDirection)}");
-            }
-
-            movedLastFrame = !movingThisFrame;
+        private bool IsDiagonal(Vector2 direction) {
+            return diagonals.Any(d => DirectionsSimilar(d, direction));
         }
 
         private string DirectionToAnimationName(Vector2 direction) {

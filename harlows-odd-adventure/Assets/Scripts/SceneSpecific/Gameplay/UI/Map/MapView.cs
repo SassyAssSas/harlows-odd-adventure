@@ -55,8 +55,8 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void UpdateOpacity() {
-            var playerClose = _player.RoundPosition.x > _camera.RoundPosition.x + _playerCameraHorizontalDistanceThreshold &&
-                              _player.RoundPosition.y > _camera.RoundPosition.y + _playerCameraVerticalDistanceThreshold;
+            var playerClose = _player.RoundPosition3D.x > _camera.RoundPosition3D.x + _playerCameraHorizontalDistanceThreshold &&
+                              _player.RoundPosition3D.y > _camera.RoundPosition3D.y + _playerCameraVerticalDistanceThreshold;
 
             if (playerClose != isPlayerCloseLastCheck ) {
                 cts?.Cancel();

@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Gameplay {
             _shop.SetActive(true);
             gameObject.SetActive(false);
 
-            _player.SetRawPosition(_playerTargetPosition);
+            _player.SetRawPosition3D(_playerTargetPosition);
             _partyManager.WarpToPlayer();
 
             yield return Routine.WaitForSeconds(0.25f);

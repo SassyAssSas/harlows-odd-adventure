@@ -5,61 +5,107 @@ namespace Violoncello.Harlow {
     public class PixelPerfectMonobehaviour : MonoBehaviour {
         [SerializeField]
         private float _pixelLength;
+        protected float PixelLength => _pixelLength;
 
-        private Vector3 _rawPosition;
-        private Vector3 _position;
+        private Vector3 rawPosition;
+        private Vector3 roundPosition;
 
-        public Vector3 RawPosition => _rawPosition;
-        public Vector3 RoundPosition => _position;
+        public Vector2 RawPosition {
+            get => rawPosition;
+            set {
+                var value3D = new Vector3(value.x, value.y, rawPosition.z);
+
+                rawPosition = value3D;
+                roundPosition = value3D.RoundToNearestMultiple(PixelLength);
+
+                transform.position = roundPosition;
+            }
+        }
+
+        public Vector3 RawPosition3D {
+            get => rawPosition;
+            set {
+                rawPosition = value;
+
+                rawPosition = value;
+                roundPosition = value.RoundToNearestMultiple(PixelLength);
+
+                transform.position = roundPosition;
+            }
+        }
+
+        public Vector2 RoundPosition => roundPosition;
+        public Vector3 RoundPosition3D => roundPosition;
 
         protected virtual void Awake() {
             if (_pixelLength == 0f) {
                 Debug.LogWarning($"Pixel Length wasn't set. PixelPerfectMonoBehaviour will not affect the object.", gameObject);
             }
 
-            SetRawPosition(transform.position);
+            SetRawPosition3D(transform.position);
         }
 
-        public void SetRawPosition(Vector3 rawPosition) {
-            _rawPosition = rawPosition;
+        public void SetRawPosition3D(Vector3 rawPosition) {
+            this.rawPosition = rawPosition;
 
-            _position = _pixelLength <= 0
+            roundPosition = _pixelLength <= 0
                 ? rawPosition
                 : rawPosition.RoundToNearestMultiple(_pixelLength);
 
-            transform.position = _position;
+            transform.position = roundPosition;
         }
 
         public void PixelPerfectMove(Vector3 movement) {
-            SetRawPosition(RawPosition + movement);
+            SetRawPosition3D(RawPosition3D + movement);
         }
 
-        public void PixelPerfectMove(Vector3 movement, BoxCollider2D boxCollider, LayerMask collidersLayerMask) {
-            var targetPosition = (Vector2)(_rawPosition + movement).RoundToNearestMultiple(_pixelLength);
-            var hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
-            
-            if (!hit) {
-                SetRawPosition(RawPosition + movement);
+        public void PixelPerfectMove(Vector2Int pixelMovement, BoxCollider2D boxCollider, LayerMask collidersLayerMask) {
+            var unitsMovement = (Vector2)pixelMovement * PixelLength;
+            var targetPosition = (RoundPosition + unitsMovement).RoundToNearestMultiple(PixelLength);
+
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                SetRawPosition3D(targetPosition);
+                return;
+            }
+
+            var horizontalMovement = unitsMovement.But(y: 0);
+            targetPosition = (RoundPosition + horizontalMovement).RoundToNearestMultiple(PixelLength);
+
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                SetRawPosition3D(targetPosition);
+                return;
+            }
+
+            var verticalMovement = unitsMovement.But(x: 0);
+            targetPosition = (RoundPosition + verticalMovement).RoundToNearestMultiple(PixelLength);
+
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                SetRawPosition3D(targetPosition);
+                return;
+            }
+        }
+
+        public void PixelPerfectMove(Vector2 movement, BoxCollider2D boxCollider, LayerMask collidersLayerMask) {
+            var targetPosition = (RawPosition + movement).RoundToNearestMultiple(_pixelLength);
+
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                RawPosition = RawPosition + movement;
                 return;
             }
 
             var horizontalMovement = movement.But(y: 0f);
+            targetPosition = (RawPosition + horizontalMovement).RoundToNearestMultiple(_pixelLength);
 
-            targetPosition = (Vector2)(_rawPosition + horizontalMovement).RoundToNearestMultiple(_pixelLength);
-            hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
-
-            if (!hit) {
-                SetRawPosition(RawPosition + horizontalMovement);
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                RawPosition = RawPosition + horizontalMovement;
                 return;
             }
 
             var verticalMovement = movement.But(x: 0f);
+            targetPosition = (RawPosition + verticalMovement).RoundToNearestMultiple(_pixelLength);
 
-            targetPosition = (Vector2)(_rawPosition + verticalMovement).RoundToNearestMultiple(_pixelLength);
-            hit = Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask);
-
-            if (!hit) {
-                SetRawPosition(RawPosition + verticalMovement);
+            if (!Physics2D.OverlapBox(targetPosition + boxCollider.offset, boxCollider.size, 0f, collidersLayerMask)) {
+                RawPosition = RawPosition + verticalMovement;
             }
         }
     }

@@ -43,7 +43,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var targetPosition = GetPlayerTargetPosition(_player.RawPosition);
 
-            _player.SetRawPosition(targetPosition);
+            _player.SetRawPosition3D(targetPosition);
             _partyManager.WarpToPlayer();
 
             var bounds = TargetRoom.Bounds.First(b => b.Contains(targetPosition));
