@@ -66,28 +66,52 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        private void UpdatePositionFromCurrentState() {
+        private void UpdatePositionFromCurrentState() { // Went an extra thousand miles just not to lock at 30fps
             var currentTargetActorState = currentState.Actor.GetActorState();
 
-            if (!states.Any(s => !DirectionsSimilar(s.MovementDirection, currentTargetActorState.MovementDirection)) &&
-                AnyDirectionAxisSignMatch(currentTargetActorState.MovementDirection, currentState.MovementDirection) &&
-                currentTargetActorState.IsRunning == currentState.IsRunning
+            var stateHorizontalMovement = currentState.MovementDirection.x;
+            var stateVerticalMovement = currentState.MovementDirection.y;
+            
+            if (currentTargetActorState.IsRunning == currentState.IsRunning &&
+                states.All(s => Normalize(s.MovementDirection.x) == Normalize(stateHorizontalMovement)) &&
+                Normalize(currentTargetActorState.MovementDirection.x) == Normalize(stateHorizontalMovement)
             ) {
-                var direction = (currentState.RoundPosition - currentTargetActorState.RoundPosition).normalized;
-
-                if (IsDiagonal(direction)) {
-                    direction = new Vector2(Mathf.Sign(direction.x) * _followerDistance, Mathf.Sign(direction.y) * _followerDistance);
-                }
+                var direction = Normalize(currentState.RoundPosition.x - currentTargetActorState.RoundPosition.x);
 
                 var magnitude = currentState.IsRunning
                     ? _followerDistance * RunningSpeedUnitsPerSecond / WalkingSpeedUnitsPerSecond
                     : _followerDistance;
 
-                RawPosition = currentTargetActorState.RoundPosition + direction * magnitude; // OH YEAAHHH
+                RawPosition = RawPosition.But(x: currentTargetActorState.RoundPosition.x + direction * magnitude);
             }
             else {
-                RawPosition += currentState.DeltaRawPosition;
+                RawPosition += currentState.DeltaRawPosition.But(y: 0);
             }
+            
+            if (currentTargetActorState.IsRunning == currentState.IsRunning &&
+                states.All(s => Normalize(s.MovementDirection.y) == Normalize(stateVerticalMovement)) &&
+                Normalize(currentTargetActorState.MovementDirection.y) == Normalize(stateVerticalMovement)
+            ) {
+                var direction = Normalize(currentState.RoundPosition.y - currentTargetActorState.RoundPosition.y);
+
+                var magnitude = currentState.IsRunning
+                    ? _followerDistance * RunningSpeedUnitsPerSecond / WalkingSpeedUnitsPerSecond
+                    : _followerDistance;
+
+                RawPosition = RawPosition.But(y: currentTargetActorState.RoundPosition.y + direction * magnitude);
+            }
+            else {
+                RawPosition += currentState.DeltaRawPosition.But(x: 0);
+            }
+        }
+
+        private float Normalize(float number) {
+            return number switch {
+                0f => 0f,
+                > 0f => 1f,
+                < 0f => -1f,
+                float.NaN => throw new NotSupportedException("Can't normalize float.NaN")
+            };
         }
 
         private void UpdateAnimationFromCurrentState() {
