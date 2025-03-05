@@ -26,16 +26,14 @@ namespace Violoncello.Harlow.Gameplay {
         private PartyManager _partyManager;
         private CameraBehaviour _camera;
         private Cover _cover;
-        private MapView _mapView;
 
         [Inject]
-        private void Construct(RoomManager roomManager, Player player, PartyManager partyManager, CameraBehaviour camera, Cover cover, MapView mapView) {
+        private void Construct(RoomManager roomManager, Player player, PartyManager partyManager, CameraBehaviour camera, Cover cover) {
             _roomManager = roomManager;
             _player = player;
             _partyManager = partyManager;
             _camera = camera;
             _cover = cover;
-            _mapView = mapView;
         }
 
         public IEnumerator<Routine> PerformRoomSwitchRoutine() {
@@ -43,7 +41,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var targetPosition = GetPlayerTargetPosition(_player.RawPosition);
 
-            _player.SetRawPosition3D(targetPosition);
+            _player.Warp(targetPosition);
             _partyManager.WarpToPlayer();
 
             var bounds = TargetRoom.Bounds.First(b => b.Contains(targetPosition));

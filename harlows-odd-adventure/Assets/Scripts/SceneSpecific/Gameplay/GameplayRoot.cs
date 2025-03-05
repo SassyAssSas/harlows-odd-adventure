@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Zenject;
 using Violoncello.Harlow.Gameplay.Encounters;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 namespace Violoncello.Harlow.Gameplay {
     public class GameplayRoot : MonoBehaviour {
@@ -66,12 +67,15 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(PlayIntroRoutine(cancellationToken));
 
-            Routine.Run(UpdateRoutine(cancellationToken));
-            Routine.Run(PartyUpdateRoutine(cancellationToken));
-            Routine.Run(CameraUpdateRoutine(cancellationToken));
+            Routine.Run(UpdateGroup1Routine(cancellationToken), new(0));
+            Routine.Run(UpdateGroup2Routine(cancellationToken), new(1));
+            Routine.Run(UpdateGroup3Routine(cancellationToken), new(2));
+
+            Routine.Run(LateUpdateGroup1Routine(cancellationToken), new(0));
+            Routine.Run(LateUpdateGroup2Routine(cancellationToken), new(1));
         }
 
-        private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> UpdateGroup1Routine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
@@ -85,29 +89,45 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(_player.AttemptInteractRoutine(cancellationToken));
 
-                yield return Routine.WaitForSubroutine(_encounterStarter.TryStartEncounterRoutine(cancellationToken));
+                yield return Routine.WaitForSubroutine(_encounterStarter.AttemptStartEncounterRoutine(cancellationToken));
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
 
-                yield return Routine.WaitForFixedUpdate();
+                yield return Routine.NextFrame();
             }
         }
 
-        private IEnumerator<Routine> PartyUpdateRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> UpdateGroup2Routine(CancellationToken cancellationToken) {
+            while (!cancellationToken.IsCancellationRequested) {
+                _player.UpdateFrameValues();
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> UpdateGroup3Routine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _partyManager.MovePartyMembers();
 
-                yield return Routine.WaitForFixedUpdate();
+                yield return Routine.NextFrame();
             }
         }
 
-        private IEnumerator<Routine> CameraUpdateRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> LateUpdateGroup1Routine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 _mainCamera.FollowPlayer();
 
                 if (_player.WasCameraBoundsSwitchTriggerHitThisFrame(out CameraBoundsSwitchTrigger trigger)) {
                     yield return Routine.WaitForSubroutine(trigger.PerformRoutine(cancellationToken));
                 }
+
+                yield return Routine.WaitForLateUpdate();
+            }
+        }
+
+        private IEnumerator<Routine> LateUpdateGroup2Routine(CancellationToken cancellationToken) {
+            while (!cancellationToken.IsCancellationRequested) {
+                _player.UpdateLateUpdateValues();
 
                 yield return Routine.WaitForLateUpdate();
             }

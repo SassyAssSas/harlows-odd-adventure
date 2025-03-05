@@ -1,18 +1,30 @@
 using System;
+using UnityEngine;
 
 namespace Violoncello.Harlow {
-    public class Observable<T> {
+    [Serializable]
+    public class Observable<T> : IReadOnlyObservable<T> where T : IEquatable<T> {
+        [SerializeField, Tooltip("Do not edit during runtime.")]
         private T _value;
         public T Value {
             get => _value;
             set {
-                _value = value;
-
-                OnValueChanged?.Invoke(this, value);
+                if (!_value?.Equals(value) ?? value != null) {
+                    _value = value;
+                    ValueChanged?.Invoke(this, value);
+                }
             }
         }
 
-        public event Action<Observable<T>, T> OnValueChanged;
+        public event Action<IReadOnlyObservable<T>, T> ValueChanged;
+
+        public Observable() {
+            
+        }
+
+        public Observable(T value) {
+            _value = value;
+        }
 
         public static implicit operator T(Observable<T> b) => b.Value;
     }

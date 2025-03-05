@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -16,7 +17,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private PartyManager _party;
 
         [SerializeField]
-        private Image _encounterHarlow;
+        private EncounterHarlowView _encounterHarlowView;
 
         [SerializeField]
         private RectTransform _soul;
@@ -59,11 +60,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void RegenerateDistanceThreshold() {
-            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+            encounterDistanceThreshold = UnityEngine.Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
         }
 
-        public IEnumerator<Routine> TryStartEncounterRoutine(CancellationToken cancellationToken) {
-            if (_player.IsMoving) {
+        public IEnumerator<Routine> AttemptStartEncounterRoutine(CancellationToken cancellationToken) {
+            if (_player.IsMoving.Value) {
                 playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.RawPosition);
 
                 playerPreviousPosition = _player.RawPosition;
@@ -73,7 +74,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ResetWalkedDistanceCounter();
                 RegenerateDistanceThreshold();
 
-                var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
+                var encounterId = UnityEngine.Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
                 var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
 
                 yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken: cancellationToken));
@@ -100,9 +101,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _soul.transform.position = _player.RawPosition;
 
-            _encounterHarlow.sprite = _player.Sprite;
-            _encounterHarlow.transform.position = _player.RawPosition;
-            _encounterHarlow.gameObject.SetActive(true);
+            _encounterHarlowView.SetFacingDirection(_player.FacingDirection.Value);
+            _encounterHarlowView.transform.position = _player.RawPosition;
+            _encounterHarlowView.gameObject.SetActive(true);
 
             for (int i = 0; i < 3; i++) {
                 _soul.gameObject.SetActive(false);
@@ -119,7 +120,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _audioPlayer.PlayOneShot("sfx-window-scare");
 
-            _encounterHarlow.gameObject.SetActive(false);
+            _encounterHarlowView.gameObject.SetActive(false);
 
             var soulAnimationElapsedTime = 0f;
             var soulStartPosition = _soul.anchoredPosition;

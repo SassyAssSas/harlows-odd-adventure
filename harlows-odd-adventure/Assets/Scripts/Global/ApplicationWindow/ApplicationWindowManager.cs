@@ -15,9 +15,9 @@ namespace Violoncello.Harlow {
             OnSettingsWindowScaleChanged(_settingsModel.WindowScale.Value);
             OnSettingsFPSModeChanged(_settingsModel.FpsModeSetting.Value);
 
-            _settingsModel.Fullscreen.OnValueChanged += OnSettingsFullscreenChanged;
-            _settingsModel.WindowScale.OnValueChanged += OnSettingsWindowScaleChanged;
-            _settingsModel.FpsModeSetting.OnValueChanged += OnSettingsFPSModeChanged;
+            _settingsModel.Fullscreen.ValueChanged += OnSettingsFullscreenChanged;
+            _settingsModel.WindowScale.ValueChanged += OnSettingsWindowScaleChanged;
+            _settingsModel.FpsModeSetting.ValueChanged += OnSettingsFPSModeChanged;
 
             input = new();
             input.Enable();
@@ -33,9 +33,9 @@ namespace Violoncello.Harlow {
             input.Player.FullscreenToggle.started -= OnFullScreenToggleInputStarted;
             input.Player.WindowScaleToggle.started -= OnWindowScaleToggleInputStarted;
 
-            _settingsModel.Fullscreen.OnValueChanged -= OnSettingsFullscreenChanged;
-            _settingsModel.WindowScale.OnValueChanged -= OnSettingsWindowScaleChanged;
-            _settingsModel.FpsModeSetting.OnValueChanged -= OnSettingsFPSModeChanged;
+            _settingsModel.Fullscreen.ValueChanged -= OnSettingsFullscreenChanged;
+            _settingsModel.WindowScale.ValueChanged -= OnSettingsWindowScaleChanged;
+            _settingsModel.FpsModeSetting.ValueChanged -= OnSettingsFPSModeChanged;
         }
 
         public void SetFullScreenMode(bool value) {
@@ -85,12 +85,10 @@ namespace Violoncello.Harlow {
         private void OnSettingsFPSModeChanged(FPSMode fpsMode) {
             switch (fpsMode) {
                 case FPSMode.CLASSIC:
-                    Time.fixedDeltaTime = 1f / 30f;
                     Application.targetFrameRate = 30;
                     QualitySettings.vSyncCount = 0;
                     break;
                 case FPSMode.SMOOTH:
-                    Time.fixedDeltaTime = 1f / 120f;
                     Application.targetFrameRate = -1;
                     QualitySettings.vSyncCount = 1;
                     break;

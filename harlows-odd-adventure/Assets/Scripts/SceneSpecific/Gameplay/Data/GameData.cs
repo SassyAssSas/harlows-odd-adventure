@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -63,9 +64,13 @@ namespace Violoncello.Harlow.Gameplay {
             return Resources.Load<GameData>("GameData.asset");
         }
 
-        public abstract class IdentifiableScriptableObject : ScriptableObject {
+        public abstract class IdentifiableScriptableObject : ScriptableObject, IEquatable<IdentifiableScriptableObject> {
             [field: SerializeField]
             public int Id { get; set; }
+
+            public bool Equals(IdentifiableScriptableObject other) {
+                return this == other;
+            }
         }
     }
 }

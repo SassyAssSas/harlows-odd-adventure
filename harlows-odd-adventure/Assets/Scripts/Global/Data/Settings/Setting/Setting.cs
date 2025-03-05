@@ -19,9 +19,9 @@ namespace Violoncello.Harlow {
             get => _value;
             set {
                 _value = value;
-                OnValueChanged?.Invoke(value);
+                ValueChanged?.Invoke(value);
             }
         }
-        public event Action<T> OnValueChanged;
+        public event Action<T> ValueChanged;
     }
 }

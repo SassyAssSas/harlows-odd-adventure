@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Character", menuName = "Project/Character")]
-    public class Character : GameData.IdentifiableScriptableObject {
+    public class Character : GameData.IdentifiableScriptableObject, IEquatable<Character> {
         [field: SerializeField]
         public string Name { get; private set; }
 
@@ -26,5 +27,9 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public Skill[] Skills { get; private set; }
+
+        public bool Equals(Character other) {
+            return Id == other.Id;
+        }
     }
 }

@@ -28,9 +28,9 @@ namespace Violoncello.Harlow {
         private void Construct(SettingsModel settingsModel) {
             _settingsModel = settingsModel;
 
-            _settingsModel.MusicVolume.OnValueChanged += OnSettingsMusicVolumeChanged;
-            _settingsModel.SfxVolume.OnValueChanged += OnSettingsSFXVolumeChanged;
-            _settingsModel.VoiceVolume.OnValueChanged += OnSettingsVoiceVolumeChanged;
+            _settingsModel.MusicVolume.ValueChanged += OnSettingsMusicVolumeChanged;
+            _settingsModel.SfxVolume.ValueChanged += OnSettingsSFXVolumeChanged;
+            _settingsModel.VoiceVolume.ValueChanged += OnSettingsVoiceVolumeChanged;
         }
 
         private void OnSettingsMusicVolumeChanged(int value) {
@@ -46,9 +46,9 @@ namespace Violoncello.Harlow {
         }
 
         public void Dispose() {
-            _settingsModel.MusicVolume.OnValueChanged -= OnSettingsMusicVolumeChanged;
-            _settingsModel.SfxVolume.OnValueChanged -= OnSettingsSFXVolumeChanged;
-            _settingsModel.VoiceVolume.OnValueChanged -= OnSettingsVoiceVolumeChanged;
+            _settingsModel.MusicVolume.ValueChanged -= OnSettingsMusicVolumeChanged;
+            _settingsModel.SfxVolume.ValueChanged -= OnSettingsSFXVolumeChanged;
+            _settingsModel.VoiceVolume.ValueChanged -= OnSettingsVoiceVolumeChanged;
         }
 
         private void Awake() {

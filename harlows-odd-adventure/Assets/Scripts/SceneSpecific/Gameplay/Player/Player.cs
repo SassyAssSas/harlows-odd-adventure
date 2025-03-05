@@ -7,7 +7,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
-    [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(BoxCollider2D))]
+    [RequireComponent(typeof(BoxCollider2D))]
     public class Player : Actor {
         [SerializeField, Min(0)]
         private int _walkingSpeedPixelsPerSecond;
@@ -17,30 +17,27 @@ namespace Violoncello.Harlow.Gameplay {
         private int _runningSpeedPixelsPerSecond;
         public float RunningSpeedUnitsPerSecond => _runningSpeedPixelsPerSecond * PixelLength;
 
-        private bool _isMoving;
-        public override bool IsMoving => _isMoving;
+        [SerializeField]
+        private Observable<Character> _characterConfig = new();
+        public override IReadOnlyObservable<Character> CharacterConfig => _characterConfig;
 
-        private bool _isRunning;
-        public override bool IsRunning => _isRunning;
+        private Observable<bool> _isMoving = new();
+        public override IReadOnlyObservable<bool> IsMoving => _isMoving;
 
-        private Vector2 _facingDirection = Vector2.down;
-        public override Vector2 FacingDirection => _facingDirection;
+        private Observable<bool> _isRunning = new();
+        public override IReadOnlyObservable<bool> IsRunning => _isRunning;
 
-        private Vector2 _deltaRawPosition;
-        public override Vector2 DeltaRawPosition => _deltaRawPosition;
+        private Observable<Vector2> _facingDirection = new(Vector2.down);
+        public override IReadOnlyObservable<Vector2> FacingDirection => _facingDirection;
 
-        private Vector2 _movementDirection;
-        public override Vector2 MovementDirection => _movementDirection;
+        private Observable<Vector2> _deltaRawPosition = new();
+        public override IReadOnlyObservable<Vector2> DeltaRawPosition => _deltaRawPosition;
+
+        private Observable<Vector2> _movementDirection = new();
+        public override IReadOnlyObservable<Vector2> MovementDirection => _movementDirection;
 
         private BoxCollider2D _boxColliderBuffer;
         private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
-
-        private Animator _animatorBuffer;
-        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
-
-        private SpriteRenderer _spriteRendererBuffer;
-        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
-        public Sprite Sprite => SpriteRenderer.sprite;
 
         private RoomExit currentFrameHitRoomExit;
         private CameraBoundsSwitchTrigger currentFrameHitCameraBoundsSwitchTrigger;
@@ -49,7 +46,6 @@ namespace Violoncello.Harlow.Gameplay {
         private CancellationTokenSource cts;
 
         private Vector2 previousRawPosition;
-        private bool wasMovingLastFrame;
 
         private SettingsModel _settingsModel;
 
@@ -65,9 +61,6 @@ namespace Violoncello.Harlow.Gameplay {
             input.Enable();
 
             cts = new();
-
-            Routine.Run(PlayAnimation(cts.Token));
-            Routine.Run(UpdateCurrentFrameTriggerHits(cts.Token));
         }
 
         private void Start() {
@@ -104,12 +97,17 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public override ActorState GetActorState() {
-            return new ActorState(this, RoundPosition, MovementDirection, DeltaRawPosition, FacingDirection, IsRunning, IsMoving);
+            return new ActorState(this, RoundPosition, _movementDirection, _deltaRawPosition, _facingDirection, _isRunning, _isMoving);
+        }
+
+        public void Warp(Vector2 position) {
+            RawPosition = position;
+            previousRawPosition = position;
         }
 
         public bool WasRoomExitTriggerHitThisFrame(out RoomExit exit) {
             exit = currentFrameHitRoomExit;
-
+            
             return exit != null;
         }
 
@@ -122,7 +120,7 @@ namespace Violoncello.Harlow.Gameplay {
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
             if (input.Player.Z.WasPressedThisFrame()) {
                 var boxSize = new Vector2(0.5f, 0.5f);
-                var origin = RoundPosition3D + new Vector3(0f, 0.25f) + (Vector3)FacingDirection * 0.25f;
+                var origin = RoundPosition + new Vector2(0f, 0.25f) + _facingDirection.Value * 0.25f;
 
                 var hit = Physics2D.OverlapBox(origin, boxSize, 0f, Layers.InteractableWallLayerMask | Layers.InteractableLayerMask);
 
@@ -141,7 +139,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         public void AttemptMove() {
             // Reading input
-            _isRunning = (_settingsModel.AutoRun.Value && !input.Player.X.inProgress) || (!_settingsModel.AutoRun.Value && input.Player.X.inProgress);
+            _isRunning.Value = (_settingsModel.AutoRun.Value && !input.Player.X.inProgress) || (!_settingsModel.AutoRun.Value && input.Player.X.inProgress);
 
             var movementDirection = Vector2.zero;
             var animationDirection = Vector2.zero;
@@ -167,88 +165,44 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             // Updating animation
-            var anyAnimationAxisStood = movementDirection.x == _facingDirection.x || movementDirection.y == _facingDirection.y;
+            var anyAnimationAxisStood = movementDirection.x == _facingDirection.Value.x || movementDirection.y == _facingDirection.Value.y;
             var facingOppositeDirectionSinceLastFrame = Vector2.Dot(movementDirection, _facingDirection) != -1;
 
             if (anyAnimationAxisStood && facingOppositeDirectionSinceLastFrame) {
                 animationDirection = _facingDirection;
             }
 
-            Animator.speed = _isRunning ? 1.6f : 1;
-
-            _facingDirection = animationDirection;
+            _facingDirection.Value = animationDirection;
             
             // Updating Position
-            var movementSpeed = IsRunning
+            var movementSpeed = _isRunning
                 ? RunningSpeedUnitsPerSecond
                 : WalkingSpeedUnitsPerSecond;
 
-            PixelPerfectMove(Time.fixedDeltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
-            
-            _deltaRawPosition = RawPosition - previousRawPosition;
-            _isMoving = previousRawPosition != RawPosition;
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
 
-            UpdateMovementValues();
+            _deltaRawPosition.Value = RawPosition - previousRawPosition;
+            _movementDirection.Value = new(Normalize(DeltaRawPosition.Value.x), Normalize(DeltaRawPosition.Value.y));
         }
 
-        private IEnumerator<Routine> UpdateCurrentFrameTriggerHits(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                currentFrameHitRoomExit = null;
-                currentFrameHitCameraBoundsSwitchTrigger = null;
-
-                yield return Routine.WaitForPlayerLoopTiming(PlayerLoopTiming.PostLateUpdate);
-            }
-        }
-
-        private IEnumerator<Routine> PlayAnimation(CancellationToken cancellationToken) {
-            var previousMovementDirection = Vector2.zero;
-            var previousFacingDirection = Vector2.down;
-
-            while (!cancellationToken.IsCancellationRequested) {
-                if (IsMoving != wasMovingLastFrame || FacingDirection != previousFacingDirection || MovementDirection != previousMovementDirection) {
-                    if (IsMoving) {
-                        Animator.Play($"walk-{GetDirectionName(FacingDirection)}");
-                    }
-                    else {
-                        Animator.Play($"idle-{GetDirectionName(FacingDirection)}");
-                    }
-
-                    previousFacingDirection = FacingDirection;
-                    previousMovementDirection = MovementDirection;
-                    wasMovingLastFrame = IsMoving;
-                }
-
-                yield return Routine.NextFrame();
-            }
-        }
-
-        private void UpdateMovementValues() {
-            _movementDirection = new(
-                Mathf.Sign(DeltaRawPosition.x) * Mathf.Ceil(Mathf.Abs(DeltaRawPosition.x)),
-                Mathf.Sign(DeltaRawPosition.y) * Mathf.Ceil(Mathf.Abs(DeltaRawPosition.y))
-            );
+        public void UpdateFrameValues() {
+            _isMoving.Value = previousRawPosition != RawPosition;
 
             previousRawPosition = RawPosition;
         }
 
-        private string GetDirectionName(Vector2 direction) {
-            if (direction == Vector2.up) {
-                return "up";
-            }
+        public void UpdateLateUpdateValues() {
+            currentFrameHitRoomExit = null;
+            currentFrameHitCameraBoundsSwitchTrigger = null;
+        }
 
-            if (direction == Vector2.down) {
-                return "down";
-            }
-
-            if (direction == Vector2.left) {
-                return "left";
-            }
-
-            if (direction == Vector2.right) {
-                return "right";
-            }
-
-            throw new NotImplementedException(direction.ToString());
+        private float Normalize(float number) {
+            return number switch {
+                0f => 0f,
+                > 0f => 1f,
+                < 0f => -1f,
+                float.NaN => throw new NotSupportedException("Can't normalize float.NaN")
+            };
         }
     }
 }

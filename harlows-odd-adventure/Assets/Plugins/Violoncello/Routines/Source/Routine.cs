@@ -24,11 +24,11 @@ namespace Violoncello.Routines {
             _innerEnumerator = innerRoutine;
         }
 
-        public static RoutineAwaiter Run(IEnumerator<Routine> routine, PauseToken pauseToken = default) {
-            return RoutineRunner.Run(routine, pauseToken);
+        public static RoutineAwaiter Run(IEnumerator<Routine> routine, RoutinePriority priority = default, PauseToken pauseToken = default) {
+            return RoutineRunner.Run(routine, priority, pauseToken);
         }
 
-        public static RoutineAwaiter Run(Func<IEnumerator<Routine>> routineCallback) => Run(routineCallback.Invoke());
+        public static RoutineAwaiter Run(Func<IEnumerator<Routine>> routineCallback, RoutinePriority priority = default, PauseToken pauseToken = default) => Run(routineCallback.Invoke(), priority, pauseToken);
 
         internal bool TryGetInternalRoutine(out IEnumerator<Routine> routine) {
             routine = _innerEnumerator;

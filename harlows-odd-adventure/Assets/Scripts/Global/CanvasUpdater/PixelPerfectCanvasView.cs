@@ -18,13 +18,13 @@ namespace Violoncello.Harlow {
         private void Awake() {
             OnWindowScaleChanged(_settingsModel.WindowScale.Value);    
 
-            _settingsModel.WindowScale.OnValueChanged += OnWindowScaleChanged;
-            _settingsModel.Fullscreen.OnValueChanged += OnFullscreenModeChanged;
+            _settingsModel.WindowScale.ValueChanged += OnWindowScaleChanged;
+            _settingsModel.Fullscreen.ValueChanged += OnFullscreenModeChanged;
         }
 
         private void OnDestroy() {
-            _settingsModel.WindowScale.OnValueChanged -= OnWindowScaleChanged;
-            _settingsModel.Fullscreen.OnValueChanged -= OnFullscreenModeChanged;
+            _settingsModel.WindowScale.ValueChanged -= OnWindowScaleChanged;
+            _settingsModel.Fullscreen.ValueChanged -= OnFullscreenModeChanged;
         }
 
         private void OnFullscreenModeChanged(bool inFullscreen) {

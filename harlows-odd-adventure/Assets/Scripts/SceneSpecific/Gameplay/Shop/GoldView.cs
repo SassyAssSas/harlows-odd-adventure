@@ -19,18 +19,18 @@ namespace Violoncello.Harlow.Gameplay {
         private void OnEnable() {
             TextMeshPro.text = $"{_sessionModel.Gold.Value} G";
 
-            _sessionModel.Gold.OnValueChanged += UpdateValue;
+            _sessionModel.Gold.ValueChanged += UpdateValue;
         }
 
         private void OnDisable() {
-            _sessionModel.Gold.OnValueChanged -= UpdateValue;
+            _sessionModel.Gold.ValueChanged -= UpdateValue;
         }
 
         private void OnDestroy() {
-            _sessionModel.Gold.OnValueChanged -= UpdateValue;
+            _sessionModel.Gold.ValueChanged -= UpdateValue;
         }
 
-        private void UpdateValue(Observable<int> sender, int value) {
+        private void UpdateValue(IReadOnlyObservable<int> sender, int value) {
             TextMeshPro.text = $"{value} G";
         }
     }

@@ -184,7 +184,7 @@ namespace Violoncello.Harlow {
             input.Enable();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForFixedUpdate();
+                yield return Routine.NextFrame();
 
                 // Cancel
                 if (canBeCancelled && WasCancelButtonPressedThisFrame()) {

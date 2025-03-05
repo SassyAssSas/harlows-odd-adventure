@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
+using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
-    [RequireComponent(typeof(Animator))]
     public class PartyFollower : Actor {
         [SerializeField, Min(0)]
         private int _walkingSpeedPixelsPerSecond;
@@ -15,37 +16,38 @@ namespace Violoncello.Harlow.Gameplay {
         private int _runningSpeedPixelsPerSecond;
         public float RunningSpeedUnitsPerSecond => _runningSpeedPixelsPerSecond * PixelLength;
 
-        private Animator _animatorBuffer;
-        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
-        public RuntimeAnimatorController AnimatorController {
-            get => Animator.runtimeAnimatorController;
-            set {
-                Animator.runtimeAnimatorController = value;
+        [SerializeField, Min(0)]
+        private float _followerDistance = 1f;
 
-                Idle();
-            }
-        }
+        private Observable<bool> _isMoving = new();
+        public override IReadOnlyObservable<bool> IsMoving => _isMoving;
 
-        public override bool IsMoving => currentState?.IsMoving ?? default;
-        public override bool IsRunning => currentState?.IsRunning ?? default;
-        public override Vector2 MovementDirection => currentState?.MovementDirection ?? default;
-        public override Vector2 DeltaRawPosition => currentState?.DeltaRawPosition ?? default;
-        public override Vector2 FacingDirection => currentState?.FacingDirection ?? Vector2.down;
+        private Observable<bool> _isRunning = new();
+        public override IReadOnlyObservable<bool> IsRunning => _isRunning;
+
+        private Observable<Vector2> _facingDirection = new(Vector2.down);
+        public override IReadOnlyObservable<Vector2> FacingDirection => _facingDirection;
+
+        private Observable<Vector2> _deltaRawPosition = new();
+        public override IReadOnlyObservable<Vector2> DeltaRawPosition => _deltaRawPosition;
+
+        private Observable<Vector2> _movementDirection = new();
+        public override IReadOnlyObservable<Vector2> MovementDirection => _movementDirection;
+
+        private Observable<Character> _characterConfig = new();
+        public override IReadOnlyObservable<Character> CharacterConfig => _characterConfig;
 
         private Queue<ActorState> states = new();
         private ActorState currentState;
 
-        private Vector2[] diagonals = new Vector2[] {
-            new(1, 1),
-            new(-1, 1),
-            new(1, -1),
-            new(-1, -1),
-        };
-
-        private float _followerDistance = 1f;
+        private Vector2 previousRawPosition;
 
         public override ActorState GetActorState() {
-            return new ActorState(this, RoundPosition, MovementDirection, DeltaRawPosition, FacingDirection, IsRunning, IsMoving);
+            return new ActorState(this, RoundPosition, _movementDirection, _deltaRawPosition, _facingDirection, _isRunning, _isMoving);
+        }
+
+        public void SetCharacterConfig(Character characterConfig) {
+            _characterConfig.Value = characterConfig;
         }
 
         public void ClearStates() {
@@ -62,19 +64,26 @@ namespace Violoncello.Harlow.Gameplay {
                 currentState = state;
 
                 UpdatePositionFromCurrentState();
-                UpdateAnimationFromCurrentState();
+
+                _isMoving.Value = currentState.Actor.IsMoving.Value;
+                _isRunning.Value = currentState.IsRunning;
+                _deltaRawPosition.Value = currentState.DeltaRawPosition; // not sure about this
+                _facingDirection.Value = currentState.FacingDirection;
+                _movementDirection.Value = currentState.MovementDirection;
             }
         }
 
-        private void UpdatePositionFromCurrentState() { // Went an extra thousand miles just not to lock at 30fps
+        private void UpdatePositionFromCurrentState() {
             var currentTargetActorState = currentState.Actor.GetActorState();
 
             var stateHorizontalMovement = currentState.MovementDirection.x;
             var stateVerticalMovement = currentState.MovementDirection.y;
-            
-            if (currentTargetActorState.IsRunning == currentState.IsRunning &&
-                states.All(s => Normalize(s.MovementDirection.x) == Normalize(stateHorizontalMovement)) &&
-                Normalize(currentTargetActorState.MovementDirection.x) == Normalize(stateHorizontalMovement)
+
+            var allIsRunningMatch = currentTargetActorState.IsRunning == currentState.IsRunning && states.All(s => s.IsRunning == currentState.IsRunning);
+
+            if (allIsRunningMatch &&
+                states.All(s => s.MovementDirection.x == stateHorizontalMovement) &&
+                currentTargetActorState.MovementDirection.x == stateHorizontalMovement
             ) {
                 var direction = Normalize(currentState.RoundPosition.x - currentTargetActorState.RoundPosition.x);
 
@@ -87,10 +96,10 @@ namespace Violoncello.Harlow.Gameplay {
             else {
                 RawPosition += currentState.DeltaRawPosition.But(y: 0);
             }
-            
-            if (currentTargetActorState.IsRunning == currentState.IsRunning &&
-                states.All(s => Normalize(s.MovementDirection.y) == Normalize(stateVerticalMovement)) &&
-                Normalize(currentTargetActorState.MovementDirection.y) == Normalize(stateVerticalMovement)
+
+            if (allIsRunningMatch &&
+                states.All(s => s.MovementDirection.y == stateVerticalMovement) &&
+                currentTargetActorState.MovementDirection.y == stateVerticalMovement
             ) {
                 var direction = Normalize(currentState.RoundPosition.y - currentTargetActorState.RoundPosition.y);
 
@@ -112,53 +121,6 @@ namespace Violoncello.Harlow.Gameplay {
                 < 0f => -1f,
                 float.NaN => throw new NotSupportedException("Can't normalize float.NaN")
             };
-        }
-
-        private void UpdateAnimationFromCurrentState() {
-            if (AnimatorController != null) {
-                Animator.speed = currentState.IsRunning ? 1.6f : 1;
-                Animator.Play($"walk-{DirectionToAnimationName(currentState.FacingDirection)}");
-            }
-        }
-
-        public void Idle() {
-            if (AnimatorController != null) {
-                Animator.Play($"idle-{DirectionToAnimationName(FacingDirection)}");
-            }
-        }
-
-        private bool AnyDirectionAxisSignMatch(Vector2 a, Vector2 b) {
-            return Mathf.Sign(a.x) == Mathf.Sign(b.x) || Mathf.Sign(a.y) == Mathf.Sign(b.y);
-        }
-
-        private bool DirectionsSimilar(Vector2 a, Vector2 b) {
-            const float error = 0.005f;
-
-            return Vector2.Dot(a.normalized, b.normalized) > 1f - error;
-        }
-
-        private bool IsDiagonal(Vector2 direction) {
-            return diagonals.Any(d => DirectionsSimilar(d, direction));
-        }
-
-        private string DirectionToAnimationName(Vector2 direction) {
-            if (direction == Vector2.up) {
-                return "up";
-            }
-
-            if (direction == Vector2.down) {
-                return "down";
-            }
-
-            if (direction == Vector2.left) {
-                return "left";
-            }
-
-            if (direction == Vector2.right) {
-                return "right";
-            }
-
-            throw new NotImplementedException(direction.ToString());
         }
     }
 }
