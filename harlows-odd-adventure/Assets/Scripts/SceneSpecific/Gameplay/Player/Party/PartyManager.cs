@@ -73,7 +73,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void MovePartyMembers() {
-            if (_player.IsMoving.Value || wasMovingLastFrame) {
+            if (_player.IsMoving.Value) {
                 movedDistance += _player.WalkingSpeedUnitsPerSecond * Time.deltaTime;
 
                 for (int i = 0; i < _partyFollowers.Length; i++) {
@@ -88,6 +88,12 @@ namespace Violoncello.Harlow.Gameplay {
                     if (movedDistance >= MembersDistance * (i + 1)) {
                         _partyFollowers[i].NextState();
                     }
+                }
+            }
+
+            if (!_player.IsMoving.Value && wasMovingLastFrame) {
+                foreach (var follower in _partyFollowers) {
+                    follower.SetIsMoving(false);
                 }
             }
 

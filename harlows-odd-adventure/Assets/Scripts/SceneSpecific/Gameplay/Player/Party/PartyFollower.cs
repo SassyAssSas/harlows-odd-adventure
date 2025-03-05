@@ -46,6 +46,10 @@ namespace Violoncello.Harlow.Gameplay {
             return new ActorState(this, RoundPosition, _movementDirection, _deltaRawPosition, _facingDirection, _isRunning, _isMoving);
         }
 
+        public void SetIsMoving(bool value) {
+            _isMoving.Value = value;
+        }
+
         public void SetCharacterConfig(Character characterConfig) {
             _characterConfig.Value = characterConfig;
         }
@@ -67,12 +71,14 @@ namespace Violoncello.Harlow.Gameplay {
 
                 _isMoving.Value = currentState.Actor.IsMoving.Value;
                 _isRunning.Value = currentState.IsRunning;
-                _deltaRawPosition.Value = currentState.DeltaRawPosition; // not sure about this
+                _deltaRawPosition.Value = RawPosition - previousRawPosition;
                 _facingDirection.Value = currentState.FacingDirection;
                 _movementDirection.Value = currentState.MovementDirection;
+
+                previousRawPosition = RawPosition;
             }
         }
-
+        
         private void UpdatePositionFromCurrentState() {
             var currentTargetActorState = currentState.Actor.GetActorState();
 
