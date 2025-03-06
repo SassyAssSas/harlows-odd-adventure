@@ -28,7 +28,7 @@ MonoBehaviour:
   <ShopDescription>k__BackingField: "* Heals 24 HP\n* Weird but\n    not too bad."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
-    <CharactersPerSecond>k__BackingField: 30
+    <CharactersPerSecond>k__BackingField: 25
     <Skippable>k__BackingField: 0
     <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <SoundMode>k__BackingField: 1

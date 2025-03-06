@@ -65,8 +65,8 @@ namespace Violoncello.Harlow.Gameplay {
 
         public void WarpToPlayer() {
             foreach (var member in _partyFollowers) {
+                member.Warp(_player.RoundPosition);
                 member.ClearStates();
-                member.RawPosition = _player.RoundPosition;
             }
 
             movedDistance = 0f;

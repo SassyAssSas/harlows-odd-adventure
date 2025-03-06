@@ -78,7 +78,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             saveFiles = SaveService.LoadSaveFiles();
 
-            _settingsButtonSelector.SetButtonsContent(_settingsModel.SettingsCount, (id, button) => ((SettingsValueButton)button).SetTextAndValue(_settingsModel[id].Name, _settingsModel[id].GetValueString()));
+            _settingsButtonSelector.SetButtonsContent(_settingsModel.SettingsCount, (id, button) => ((LabelValueButton)button).SetTextAndValue(_settingsModel[id].Name, _settingsModel[id].GetValueString()));
 
             _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
 

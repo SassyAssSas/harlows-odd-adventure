@@ -56,15 +56,13 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected override void Awake() {
             base.Awake();
-            
+
+            previousRawPosition = RawPosition;
+
             input = new();
             input.Enable();
 
             cts = new();
-        }
-
-        private void Start() {
-            previousRawPosition = RawPosition;
         }
 
         private void OnDestroy() {

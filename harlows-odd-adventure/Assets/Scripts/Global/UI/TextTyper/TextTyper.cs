@@ -64,8 +64,13 @@ namespace Violoncello.Harlow {
         }
 
         private IEnumerator<Routine> TypeRoutine(TextLine textLine, CancellationToken cancellationToken) {
-            var rightBound = 1f;
+            if (string.IsNullOrEmpty(textLine.Text)) {
+                Debug.LogWarning($"Text was null or empty.", gameObject);
+                yield break;
+            }
 
+            var rightBound = 1f;
+            
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
                 rightBound = textLine.Skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
@@ -78,11 +83,16 @@ namespace Violoncello.Harlow {
         }
 
         private IEnumerator<Routine> TypeWithSoundRoutine(TextLine textLine, CancellationToken cancellationToken) {
+            if (string.IsNullOrEmpty(textLine.Text)) {
+                Debug.LogWarning($"Text was null or empty.", gameObject);
+                yield break;
+            }
+
             var rightBound = 1f;
             var previousRightBound = 1;
 
             if (textLine.SoundMode == SoundMode.Single) {
-                _audioPlayer.Play(textLine.Sound.Name);
+                _audioPlayer.PlayOneShot(textLine.Sound.Name);
             }
 
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {

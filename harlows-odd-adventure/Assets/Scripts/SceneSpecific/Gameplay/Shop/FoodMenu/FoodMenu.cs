@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             _shopConfig = shopConfig;
 
             _itemSelector.SetButtonsContent(_shopConfig.FoodItems.Length, (id, button) => {
-                ((SettingsValueButton)button).SetTextAndValue(_shopConfig.FoodItems[id].Name, $"{_shopConfig.FoodItems[id].BuyPrice} G");
+                ((LabelTwoValuesButton)button).SetTextAndValues(_shopConfig.FoodItems[id].Name, string.Empty, $"{_shopConfig.FoodItems[id].BuyPrice} G");
             });
 
             var blockSelectionCondition = new Func<int, bool>((id) => {
@@ -51,7 +51,15 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             var selectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken, onButtonSwitch, blockSelectionCondition, hideMarkerAfterConfirm: false));
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(
+                    confirmedSelection: confirmedSelection,
+                    selectedContentId: selectedId,
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch,
+                    blockSelectionCondition: blockSelectionCondition,
+                    hideMarkerAfterConfirm: false,
+                    keepButtonSelectedOnConfirm: true
+                ));
 
                 if (!confirmedSelection) {
                     break;   

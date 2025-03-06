@@ -54,7 +54,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                 _itemSelector.SetButtonsContent(filteredItemsCache[current].Length, (id, button) => {
                     var item = filteredItemsCache[current][id];
 
-                    ((SettingsValueButton)button).SetTextAndValue(item.Name, $"{item.BuyPrice} G");
+                    ((LabelValueButton)button).SetTextAndValue(item.Name, $"{item.BuyPrice} G");
                 });
             });
 
@@ -69,7 +69,14 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             var selectedCharacterId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(confirmedCharacterSelection, selectedCharacterId, cancellationToken, onButtonSwitch: onButtonSwitch, hideMarkerAfterConfirm: false, keepButtonSelectedOnConfirm: true));
+                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(
+                    confirmedSelection: confirmedCharacterSelection,
+                    selectedContentId: selectedCharacterId,
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch,
+                    hideMarkerAfterConfirm: false,
+                    keepButtonSelectedOnConfirm: true
+                ));
 
                 if (!confirmedCharacterSelection) {
                     break;

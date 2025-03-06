@@ -9,8 +9,6 @@ namespace Violoncello.Harlow {
 
         [SerializeField]
         private Vector3 rawPosition;
-
-        [SerializeField]
         private Vector3 roundPosition;
 
         public Vector2 RawPosition {

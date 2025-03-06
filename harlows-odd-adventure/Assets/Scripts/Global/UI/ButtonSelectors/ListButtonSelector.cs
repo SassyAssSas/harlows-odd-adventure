@@ -143,7 +143,7 @@ namespace Violoncello.Harlow {
         ) {
             Show();
 
-            var currentContentId = selectedContentId.Value;
+            var currentContentId = Mathf.Clamp(selectedContentId.Value, 0, _contentSourceLength - 1);
             var previousContentId = currentContentId;
 
             var currentButtonId = currentContentId % _buttons.Length;
