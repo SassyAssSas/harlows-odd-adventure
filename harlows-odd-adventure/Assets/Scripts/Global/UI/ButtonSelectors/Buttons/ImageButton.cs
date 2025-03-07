@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(Image))]
     public class ImageButton : MenuButton {
         [SerializeField]

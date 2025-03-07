@@ -1,7 +1,7 @@
-using System.Data.Common;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Violoncello.Harlow.Global.UI;
+using TMPro;
 
 namespace Violoncello.Harlow.Gameplay {
     [SerializeField]

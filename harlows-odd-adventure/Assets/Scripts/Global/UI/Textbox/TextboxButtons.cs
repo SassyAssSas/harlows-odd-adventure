@@ -8,7 +8,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class TextboxButtons : MonoBehaviour {
         [Inject]
         private AudioPlayer _audioPlayer;

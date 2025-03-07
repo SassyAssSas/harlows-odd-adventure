@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
-using Violoncello.Harlow.Saves;
+using Violoncello.Harlow.Global.Saves;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {

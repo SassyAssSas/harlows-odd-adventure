@@ -20255,6 +20255,7 @@ GameObject:
   - component: {fileID: 496942497}
   - component: {fileID: 496942499}
   - component: {fileID: 496942498}
+  - component: {fileID: 496942500}
   m_Layer: 5
   m_Name: EncounterHarlow
   m_TagString: Untagged
@@ -20319,6 +20320,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 496942496}
   m_CullTransparentMesh: 1
+--- !u!114 &496942500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 496942496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee5e47af4b1e765479002491db4325c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _leftSprite: {fileID: -423288209, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
+  _rightSprite: {fileID: 1387093932, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
+  _upSprite: {fileID: 1557482004, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
+  _downSprite: {fileID: -6007857137893288414, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
 --- !u!1 &497290858
 GameObject:
   m_ObjectHideFlags: 0
@@ -35693,10 +35710,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minEncounterDistanceThreshold: 99999
-  _maxEncounterDistanceThreshold: 99999
+  _minEncounterDistanceThreshold: 15
+  _maxEncounterDistanceThreshold: 20
   _party: {fileID: 2055146067}
-  _encounterHarlowView: {fileID: 0}
+  _encounterHarlowView: {fileID: 496942500}
   _soul: {fileID: 1224523663}
   _encounterMark: {fileID: 666209997}
   _cover: {fileID: 694301869}
@@ -49404,9 +49421,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 352832958}
+  - {fileID: 1537829295}
+  - {fileID: 1434186566}
   _navigation: 1
   _cancelKey: 1
   _cyclable: 0
@@ -60236,11 +60253,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1445170860}
+  - {fileID: 142329749}
+  - {fileID: 1063415634}
+  - {fileID: 152358902}
+  - {fileID: 1458638586}
   _navigation: 0
   _cancelKey: 1
   _cyclable: 1

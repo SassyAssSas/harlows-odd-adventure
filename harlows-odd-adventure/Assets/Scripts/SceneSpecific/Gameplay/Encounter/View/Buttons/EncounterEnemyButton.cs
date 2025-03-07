@@ -1,4 +1,5 @@
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterEnemyButton : TextButton {

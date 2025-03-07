@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay {
     public class StatSkillButton : MenuButton {

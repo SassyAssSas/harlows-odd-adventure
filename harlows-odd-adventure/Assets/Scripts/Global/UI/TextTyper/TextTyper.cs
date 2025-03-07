@@ -7,7 +7,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class TextTyper : MonoBehaviour {
         private TextMeshProUGUI _tmpBuffer;

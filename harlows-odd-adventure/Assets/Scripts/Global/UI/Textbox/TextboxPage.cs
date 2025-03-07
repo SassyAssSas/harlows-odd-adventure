@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class TextboxPage : IEnumerable {
         public string this[int x, int y] {
             get => buttons[x, y];

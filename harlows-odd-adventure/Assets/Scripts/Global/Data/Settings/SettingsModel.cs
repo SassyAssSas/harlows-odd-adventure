@@ -13,7 +13,6 @@ namespace Violoncello.Harlow {
 
         public BooleanSetting Fullscreen { get; private set; }
         public WindowScaleSetting WindowScale { get; private set; }
-        public FPSModeSetting FpsModeSetting { get; private set; }
 
         public SettingsModel(
             BooleanSetting autoRunSetting,
@@ -21,8 +20,7 @@ namespace Violoncello.Harlow {
             VolumeSetting sfxVolumeSetting,
             VolumeSetting voiceVolumeSetting,
             BooleanSetting fullscreenSetting,
-            WindowScaleSetting windowScaleSetting,
-            FPSModeSetting fpsModeSetting
+            WindowScaleSetting windowScaleSetting
         ) {
             settings = new Setting[] {
                 AutoRun = autoRunSetting,
@@ -30,8 +28,7 @@ namespace Violoncello.Harlow {
                 SfxVolume = sfxVolumeSetting,
                 VoiceVolume = voiceVolumeSetting,
                 Fullscreen = fullscreenSetting,
-                WindowScale = windowScaleSetting,
-                FpsModeSetting = fpsModeSetting
+                WindowScale = windowScaleSetting
             };
         }
     }

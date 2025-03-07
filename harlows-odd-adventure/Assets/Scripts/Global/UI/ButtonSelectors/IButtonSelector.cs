@@ -3,7 +3,7 @@ using System.Threading;
 using System;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public interface IButtonSelector {
         public void Hide();
 

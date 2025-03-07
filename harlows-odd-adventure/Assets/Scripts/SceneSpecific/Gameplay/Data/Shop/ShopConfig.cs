@@ -1,4 +1,5 @@
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Shop", menuName = "Project/Shop")]

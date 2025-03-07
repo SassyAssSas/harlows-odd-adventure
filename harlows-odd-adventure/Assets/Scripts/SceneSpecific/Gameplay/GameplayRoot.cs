@@ -3,8 +3,8 @@ using Violoncello.Routines;
 using System.Collections.Generic;
 using System.Threading;
 using Zenject;
+using Violoncello.Harlow.Global.UI;
 using Violoncello.Harlow.Gameplay.Encounters;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 namespace Violoncello.Harlow.Gameplay {
     public class GameplayRoot : MonoBehaviour {
@@ -38,7 +38,16 @@ namespace Violoncello.Harlow.Gameplay {
         private CameraBehaviour _mainCamera;
 
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager, ProjectModel projectModel, PartyManager partyManager, MapView mapView, CameraBehaviour mainCamera) {
+        private void Construct(
+            Player player,
+            AudioPlayer audioPlayer,
+            Textbox textbox,
+            SaveManager saveManager,
+            ProjectModel projectModel,
+            PartyManager partyManager,
+            MapView mapView,
+            CameraBehaviour mainCamera
+        ) {
             _player = player;
             _audioPlayer = audioPlayer;
             _textbox = textbox;

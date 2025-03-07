@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public abstract class LabelValueView<T> : MonoBehaviour {
         [SerializeField]
         private TextMeshProUGUI _labelDisplay;

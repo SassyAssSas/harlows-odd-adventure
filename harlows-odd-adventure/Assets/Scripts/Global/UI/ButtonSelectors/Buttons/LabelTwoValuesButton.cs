@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class LabelTwoValuesButton : TextButton {
         [SerializeField]
         private TextMeshProUGUI _firstValueDisplay;

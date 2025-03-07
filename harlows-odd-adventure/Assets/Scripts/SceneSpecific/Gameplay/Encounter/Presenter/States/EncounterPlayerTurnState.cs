@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
+using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
 
@@ -29,7 +30,13 @@ namespace Violoncello.Harlow.Gameplay {
         private const int FleeActionId = 4;
 
         [Inject]
-        public EncounterPlayerTurnState(EncounterView view, EncounterModel model, EncounterAudioConfig audioConfig, AudioPlayer audioPlayer, SessionModel sessionModel) {
+        public EncounterPlayerTurnState(
+            EncounterView view,
+            EncounterModel model,
+            EncounterAudioConfig audioConfig,
+            AudioPlayer audioPlayer,
+            SessionModel sessionModel
+        ) {
             _view = view;
             _model = model;
 
@@ -108,7 +115,13 @@ namespace Violoncello.Harlow.Gameplay {
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 Routine.Run(_view.Textbox.DisplayLineRoutine(new DialogueLine(_currentEncounter.IntroText, 25, SoundMode.Repeat, _audioConfig.TextSfx), displayLineCts.Token, false, false));
 
-                yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(mainConfirmedSelection, mainSelectedId, cancellationToken, blockSelectionCondition: mainBlockSelectionCondition, canBeCancelled: currentCharacterOrderId != 0));
+                yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(
+                    confirmedSelection: mainConfirmedSelection,
+                    selectedContentId: mainSelectedId,
+                    cancellationToken: cancellationToken,
+                    blockSelectionCondition: mainBlockSelectionCondition,
+                    canBeCancelled: currentCharacterOrderId != 0
+                ));
 
                 displayLineCts.Cancel();
                 displayLineCts.Dispose();
@@ -129,7 +142,6 @@ namespace Violoncello.Harlow.Gameplay {
                     ItemMainActionId    => Routine.WaitForSubroutine(SelectItemActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
                     DefendMainActionId  => Routine.WaitForSubroutine(SelectDefendActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
                     FleeActionId        => Routine.WaitForSubroutine(SelectFleeActionRoutine(subActionsConfirmedSelection, selectedSubActionsIds, cancellationToken)),
-
                     _ => throw new NotImplementedException($"Unhandled case: {mainSelectedId.Value}"),
                 };
 
@@ -168,9 +180,9 @@ namespace Violoncello.Harlow.Gameplay {
         private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int[]> selectedId, int characterId, CancellationToken cancellationToken) {
             var character = _sessionModel.PartyMembers[characterId];
 
-            var onSelectionSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
+            var onButonSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
 
-            onSelectionSwitch.Invoke(0, 0);
+            onButonSwitch.Invoke(0, 0);
 
             _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
             _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
@@ -179,7 +191,12 @@ namespace Violoncello.Harlow.Gameplay {
             var skillSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(skillConfirmedSelection, skillSelectedId, cancellationToken, onSelectionSwitch));
+                yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(
+                    confirmedSelection: skillConfirmedSelection, 
+                    selectedContentId: skillSelectedId, 
+                    cancellationToken: cancellationToken, 
+                    onButtonSwitch: onButonSwitch
+                ));
 
                 if (!skillConfirmedSelection) {
                     confirmedSelection.Value = false;
@@ -333,7 +350,16 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var spawnSide = (ReticleSpawnSide)UnityEngine.Random.Range(0, 2);
 
-                var reticleQueueSettings = new ReticleQueueSettings(skill.ReticlesAmount, fixedId, totalActionsAmount, 0, skill.ReticleSpawnDelaySecond, spawnSide, characterModel.AssociatedColor, skill.ReticleHitSound.Name);
+                var reticleQueueSettings = new ReticleQueueSettings(
+                    amount: skill.ReticlesAmount,
+                    rowOrderId: fixedId,
+                    totalRowsAmount: totalActionsAmount,
+                    firstSpawnDelaySeconds: 0,
+                    spawnDelaySeconds: skill.ReticleSpawnDelaySecond,
+                    spawnSide: spawnSide,
+                    color: characterModel.AssociatedColor,
+                    hitSoundName: skill.ReticleHitSound.Name
+                );
 
                 awaiters[i] = Routine.Run(SkillEnemyRoutine(skillActions[i].SubActionsIds[1], skill, reticleQueueSettings, cancellationToken));
 
@@ -532,7 +558,11 @@ namespace Violoncello.Harlow.Gameplay {
                 ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
             });
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(confirmedSelection, selectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Textbox.SelectGridButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken
+            ));
         }
 
         private IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
@@ -542,7 +572,12 @@ namespace Violoncello.Harlow.Gameplay {
                 ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
             });
             
-            yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken, hideSelfAfterSelection: true));
+            yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
         }
 
         private int[] CreateShuffledIdsArray(int length) {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 using Zenject;

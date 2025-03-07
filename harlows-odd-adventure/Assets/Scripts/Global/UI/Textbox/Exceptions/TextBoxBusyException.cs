@@ -1,6 +1,6 @@
 using System;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class TextBoxBusyException : Exception {
         public TextBoxBusyException() {
             

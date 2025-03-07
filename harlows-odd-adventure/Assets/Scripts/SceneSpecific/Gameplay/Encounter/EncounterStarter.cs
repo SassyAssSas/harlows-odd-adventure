@@ -1,9 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
 using Violoncello.Routines;
+using Violoncello.Harlow.Global.UI;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [Serializable]
     public class DialogueQuestion {
         [field: SerializeField, TextArea]

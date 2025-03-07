@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]

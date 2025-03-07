@@ -13,14 +13,12 @@ namespace Violoncello.Harlow.Gameplay {
         private const float MembersDistance = 1f;
 
         private Player _player;
-        private SettingsModel _settingsModel;
 
         private bool wasMovingLastFrame;
 
         [Inject]
-        private void Construct(Player player, SettingsModel settingsModel) {
+        private void Construct(Player player) {
             _player = player;
-            _settingsModel = settingsModel;
         }
 
         private void OnValidate() {
@@ -28,20 +26,6 @@ namespace Violoncello.Harlow.Gameplay {
                 Debug.LogWarning("There must be exactly 2 party followers.");
                 Array.Resize(ref _partyFollowers, 2);
             }
-        }
-
-        private void Start() {
-            OnFpsModeChanged(_settingsModel.FpsModeSetting.Value);
-
-            _settingsModel.FpsModeSetting.ValueChanged += OnFpsModeChanged;
-        }
-
-        private void OnDestroy() {
-            _settingsModel.FpsModeSetting.ValueChanged -= OnFpsModeChanged; 
-        }
-
-        private void OnFpsModeChanged(FPSMode fpsMode) {
-            WarpToPlayer();
         }
 
         public void AddFollower(Character character) {

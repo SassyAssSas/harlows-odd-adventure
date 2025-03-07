@@ -1,0 +1,17 @@
+{
+    "name": "Violoncello.Harlow.Global.Saves",
+    "rootNamespace": "Violoncello.Harlow.Global.Saves",
+    "references": [
+        "GUID:f362a8a6e5ca2534b95a92f2b5be7f2e",
+        "GUID:0d8beb7f090555447a6cf5ce9e54dbb4"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

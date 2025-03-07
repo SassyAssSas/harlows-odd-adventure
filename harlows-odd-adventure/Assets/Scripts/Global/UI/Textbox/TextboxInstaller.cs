@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class TextboxInstaller : MonoInstaller<TextboxInstaller> {
         [SerializeField]
         private Textbox _textboxPrefab;

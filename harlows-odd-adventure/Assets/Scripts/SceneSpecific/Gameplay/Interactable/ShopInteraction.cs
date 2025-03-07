@@ -3,6 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
+using Violoncello.Harlow.Global.UI;
 using Violoncello.Harlow.Gameplay.Shop;
 
 namespace Violoncello.Harlow.Gameplay {

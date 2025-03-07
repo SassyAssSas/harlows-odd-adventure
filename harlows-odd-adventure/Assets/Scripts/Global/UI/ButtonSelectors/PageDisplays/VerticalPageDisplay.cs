@@ -1,7 +1,7 @@
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(RectTransform))]
     public class VerticalPageDisplay : PageDisplay {
         [SerializeField]

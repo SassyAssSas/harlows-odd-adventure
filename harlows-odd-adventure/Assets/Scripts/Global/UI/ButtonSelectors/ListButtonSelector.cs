@@ -6,7 +6,7 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(CanvasGroup))]
     public class ListButtonSelector : MonoBehaviour, IButtonSelector {
         [Inject]

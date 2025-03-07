@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Extensions;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(Image))]

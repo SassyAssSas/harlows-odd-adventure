@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class TextButton : MenuButton {
         [SerializeField]

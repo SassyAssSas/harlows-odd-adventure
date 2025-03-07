@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.Saves {
     public class SettingsFile {
         [JsonProperty("autorun")]
         public bool AutoRun { get; set; }

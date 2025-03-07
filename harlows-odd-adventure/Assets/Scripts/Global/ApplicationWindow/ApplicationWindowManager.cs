@@ -13,11 +13,9 @@ namespace Violoncello.Harlow {
             _settingsModel = settingsModel;
 
             OnSettingsWindowScaleChanged(_settingsModel.WindowScale.Value);
-            OnSettingsFPSModeChanged(_settingsModel.FpsModeSetting.Value);
 
             _settingsModel.Fullscreen.ValueChanged += OnSettingsFullscreenChanged;
             _settingsModel.WindowScale.ValueChanged += OnSettingsWindowScaleChanged;
-            _settingsModel.FpsModeSetting.ValueChanged += OnSettingsFPSModeChanged;
 
             input = new();
             input.Enable();
@@ -35,7 +33,6 @@ namespace Violoncello.Harlow {
 
             _settingsModel.Fullscreen.ValueChanged -= OnSettingsFullscreenChanged;
             _settingsModel.WindowScale.ValueChanged -= OnSettingsWindowScaleChanged;
-            _settingsModel.FpsModeSetting.ValueChanged -= OnSettingsFPSModeChanged;
         }
 
         public void SetFullScreenMode(bool value) {
@@ -44,10 +41,6 @@ namespace Violoncello.Harlow {
 
         public void SetWindowScale(int value) {
             OnSettingsWindowScaleChanged(value);
-        }
-        
-        public void SetFPSMode(FPSMode fpsMode) {
-            OnSettingsFPSModeChanged(fpsMode);
         }
 
         private void OnWindowScaleToggleInputStarted(InputAction.CallbackContext context) {

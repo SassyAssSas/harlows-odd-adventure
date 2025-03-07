@@ -3,6 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Extensions;
+using Violoncello.Harlow.Global.UI;
 using TMPro;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {

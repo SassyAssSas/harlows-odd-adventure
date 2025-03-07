@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Violoncello.Harlow.Global.UI;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {

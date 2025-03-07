@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay {
     public class CharacterFeedButton : MenuButton {

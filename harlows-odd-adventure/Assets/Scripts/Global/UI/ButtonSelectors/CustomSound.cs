@@ -1,4 +1,4 @@
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Global.UI {
     public class CustomSound {
         public static CustomSound NoSound => new(null);
         public static CustomSound DefaultSound => new(true);

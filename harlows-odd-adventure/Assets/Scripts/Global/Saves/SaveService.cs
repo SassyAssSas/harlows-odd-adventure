@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Saves {
+namespace Violoncello.Harlow.Global.Saves {
     public static class SaveService {
         private static readonly string SavesPath = Path.Combine($"{Application.persistentDataPath}", "Saves");
 

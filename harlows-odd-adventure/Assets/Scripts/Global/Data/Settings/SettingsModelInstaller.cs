@@ -22,9 +22,6 @@ namespace Violoncello.Harlow {
         [SerializeField]
         private WindowScaleSetting _windowScaleSetting;
 
-        [SerializeField]
-        private FPSModeSetting _fpsModeSetting;
-
         public override void InstallBindings() {
             ValidateSerializedFields();
 
@@ -34,8 +31,7 @@ namespace Violoncello.Harlow {
                 _sfxVolumeSetting,
                 _voiceVolumeSetting,
                 _fullScreenSetting,
-                _windowScaleSetting,
-                _fpsModeSetting
+                _windowScaleSetting
             );
 
             Container.BindInterfacesAndSelfTo<SettingsModel>()
