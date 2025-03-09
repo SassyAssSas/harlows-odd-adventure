@@ -39307,6 +39307,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1237391765}
   - component: {fileID: 1237391764}
+  - component: {fileID: 1237391787}
   - component: {fileID: 1237391786}
   - component: {fileID: 1237391785}
   - component: {fileID: 1237391784}
@@ -39369,6 +39370,7 @@ MonoBehaviour:
   - {fileID: 1237391784}
   - {fileID: 1237391785}
   - {fileID: 1237391786}
+  - {fileID: 1237391787}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -39686,6 +39688,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _component: {fileID: 333095896}
+--- !u!114 &1237391787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1237391763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9da968d813f75468bace339f8cb8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _component: {fileID: 495738464}
 --- !u!1 &1248270773
 GameObject:
   m_ObjectHideFlags: 0

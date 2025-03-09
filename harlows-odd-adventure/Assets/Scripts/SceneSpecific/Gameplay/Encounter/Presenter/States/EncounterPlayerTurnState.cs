@@ -46,7 +46,7 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel = sessionModel;
         }
 
-        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<bool> finishEncounter, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
             UpdatePartyMembers();
 
             _currentEncounter = encounter;
@@ -61,7 +61,9 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(PerformFleeAction(fleeSucecssed, cancellationToken));
 
-                finishEncounter.Value = fleeSucecssed.Value;
+                if (fleeSucecssed) {
+                    result.Value = EncounterTurnResult.Interrupted;
+                }
 
                 yield break;
             }
@@ -73,9 +75,13 @@ namespace Violoncello.Harlow.Gameplay {
             yield return Routine.WaitForSubroutine(PerformFightAndEnemyTargettedSkill(cancellationToken));
 
             if (_model.Enemies.Count == 0) {
-                finishEncounter.Value = true;
+                result.Value = EncounterTurnResult.Victory;
                 yield return Routine.WaitForSubroutine(VictoryRoutine(cancellationToken));
+
+                yield break;
             }
+
+            result.Value = EncounterTurnResult.InProgress;
         }
 
         private void UpdatePartyMembers() {
@@ -435,7 +441,8 @@ namespace Violoncello.Harlow.Gameplay {
 
             if (fleeSuccessed.Value) {
                 _view.Textbox.Text.gameObject.SetActive(true);
-                _view.Textbox.Text.SetButtonAlignedText("  Nigerundayooooo!");
+                _view.Textbox.Text.SetButtonAlignedText("  Nigerundayooooo!\n\n" +
+                                                        "* The secret technique!");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
                 yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());

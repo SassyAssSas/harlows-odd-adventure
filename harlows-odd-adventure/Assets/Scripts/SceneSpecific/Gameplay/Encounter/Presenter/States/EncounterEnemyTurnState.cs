@@ -11,6 +11,8 @@ namespace Violoncello.Harlow.Gameplay {
     public class EncounterEnemyTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
+        private GameOver _gameOver;
+        private SaveManager _saveManager;
 
         private EncounterView _view;
         private EncounterModel _model;
@@ -18,7 +20,15 @@ namespace Violoncello.Harlow.Gameplay {
         private EncounterAudioConfig _audioConfig;
 
         [Inject]
-        public EncounterEnemyTurnState(EncounterView view, EncounterModel model, EncounterAudioConfig audioConfig, AudioPlayer audioPlayer, SessionModel sessionModel) {
+        public EncounterEnemyTurnState(
+            EncounterView view,
+            EncounterModel model,
+            EncounterAudioConfig audioConfig,
+            AudioPlayer audioPlayer,
+            SessionModel sessionModel,
+            GameOver gameOver,
+            SaveManager saveManager
+        ) {
             _view = view;
             _model = model;
 
@@ -26,19 +36,23 @@ namespace Violoncello.Harlow.Gameplay {
 
             _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
+            _gameOver = gameOver;
+            _saveManager = saveManager;
         }
 
-        public IEnumerator<Routine> PerformRoutine(Encounter encounter, HeapContainer<bool> finishEncounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
             DealGuaranteedDamage();
 
             if (!_sessionModel.PartyMembers.Any(c => c.Health != 0)) {
-                finishEncounter.Value = true;
+                yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(cancellationToken));
+
+                result.Value = EncounterTurnResult.Defeat;
                 yield break;
             }
 
             yield return Routine.WaitForSubroutine(PeformProjectileAttack(cancellationToken));
 
-            yield break;
+            result.Value = EncounterTurnResult.InProgress;
         }
 
         private void DealGuaranteedDamage() {
@@ -98,6 +112,20 @@ namespace Violoncello.Harlow.Gameplay {
             _view.Textbox.Show();
 
             yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(new Vector2(578f, 140f), cancellationToken));
+        }
+
+        private IEnumerator<Routine> ShowGameOverScreenRoutine(CancellationToken cancellationToken) {
+            _audioPlayer.StopBackgroundMusic();
+
+            _view.Cover.Show(0f);
+
+            yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine());
+
+            yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
+
+            _view.DespawnAllEnemies();
+
+            yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
         }
     }
 }

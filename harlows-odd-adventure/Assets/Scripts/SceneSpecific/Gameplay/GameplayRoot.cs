@@ -98,7 +98,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(_player.AttemptInteractRoutine(cancellationToken));
 
-                yield return Routine.WaitForSubroutine(_encounterStarter.AttemptStartEncounterRoutine(cancellationToken));
+                yield return Routine.WaitForSubroutine(_encounterStarter.AttemptStartEncounterRoutine(new(), cancellationToken));
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
 

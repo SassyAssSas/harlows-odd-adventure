@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterPresenter : MonoBehaviour {
@@ -42,7 +43,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _sessionModel = sessionModel;
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
             var previousCamera = Camera.current;
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
@@ -57,44 +58,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer.SetBackgroundMusic(encounter.Music.Name);
             _audioPlayer.PlayBackgroundMusic();
 
-            var finishEncounter = new HeapContainer<bool>();
+            SpawnEnemies(encounter);
+            AddPartyMembers();
 
-            for (int i = 0; i < encounter.Enemies.Length; i++) {
-                var enemy = encounter.Enemies[i];
-
-                _view.SpawnEnemy(i, enemy.Position, enemy.EnemyConfig.Sprite);
-                _model.Enemies.Add(i, new(enemy.EnemyConfig));
-            }
-
-            for (int i = 0; i < _sessionModel.PartyMembers.Count; i++) {
-                _model.PartyMembers.Add(i, new(_sessionModel.PartyMembers[i]));
-            }
-
-            var turn = 0;
-
-            while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_playerTurnState.PerformRoutine(encounter, turn, finishEncounter, cancellationToken));
-
-                if (finishEncounter) {
-                    if (didWin != null) {
-                        didWin.Value = true;
-                    }
-
-                    break; 
-                }
-
-                yield return Routine.WaitForSubroutine(_enemyTurnState.PerformRoutine(encounter, finishEncounter, cancellationToken));
-
-                if (finishEncounter) {
-                    if (didWin != null) {
-                        didWin.Value = false;
-                    }
-
-                    break;
-                }
-
-                turn++;
-            }
+            yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, result, cancellationToken));
 
             _audioPlayer.StopBackgroundMusic();
             _audioPlayer.SetBackgroundMusic(previousBackgroundMusic);
@@ -106,75 +73,48 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _model.Clear();
 
             _audioPlayer.Stop(encounter.Music.Name);
-            /* 
-             switch (battleResult.Value) {
-                 case BattleResult.Won:
-                     var experience = 0;
-                     var gold = 0;
-
-                     foreach (var enemy in encounter.Enemies) {
-                         experience += enemy.EnemyConfig.Experience;
-                         gold += enemy.EnemyConfig.Gold;
-                     }
-
-                     _sessionModel.Gold += gold;
-
-                     var leveledUp = false;
-
-                     foreach (var member in _sessionModel.PartyMembers) {
-                         var level = member.Level;
-
-                         member.Experience += experience;
-
-                         if (member.Level != level) {
-                             leveledUp = true;
-                             member.Health = member.MaxHealth;
-                         }
-                     }
-
-                     if (leveledUp) {
-                         _view.Stats.UpdateContent();
-                         _audioPlayer.PlayOneShot(_levelUpSfx.Name);
-                     }
-
-                     var line = new DialogueLine(
-                         text: $"* YOU WON!\n" +
-                               $"* You earned {experience} EXP and {gold} gold.\n" +
-                               (leveledUp ? "* Your party has leveled up!" : string.Empty),
-                         charactersPerSecond: 25,
-                         soundMode: SoundMode.Repeat,
-                         sound: _textSfx
-                     );
-
-                     yield return Routine.WaitForSubroutine(_view.Textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
-
-                     yield return Routine.WaitForSubroutine(_view.Cover.ShowRoutine(0.5f));
-                     yield return Routine.WaitForSeconds(0.2f);
-
-                     _view.DespawnAllEnemies();
-                     break;
-                 case BattleResult.Died:
-                     _view.Cover.Show(0f);
-
-                     yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine());
-
-                     yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
-
-                     _view.DespawnAllEnemies();
-
-                     yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
-                     break;
-                 case BattleResult.Fled:
-                     yield return Routine.WaitForSubroutine(_view.Cover.ShowRoutine(0.5f));
-                     yield return Routine.WaitForSeconds(0.2f);
-
-                     _view.DespawnAllEnemies();
-                     break;
-             }
-             */
 
             Camera.SetupCurrent(previousCamera);
             _camera.enabled = false;
+        }
+
+        private void SpawnEnemies(Encounter encounter) {
+            for (int i = 0; i < encounter.Enemies.Length; i++) {
+                var enemy = encounter.Enemies[i];
+
+                _view.SpawnEnemy(i, enemy.Position, enemy.EnemyConfig.Sprite);
+                _model.Enemies.Add(i, new(enemy.EnemyConfig));
+            }
+        }
+
+        private void AddPartyMembers() {
+            for (int i = 0; i < _sessionModel.PartyMembers.Count; i++) {
+                _model.PartyMembers.Add(i, new(_sessionModel.PartyMembers[i]));
+            }
+        }
+
+        private IEnumerator<Routine> RunTurnsRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
+            var turnResult = new HeapContainer<EncounterTurnResult>();
+
+            var turn = 0;
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_playerTurnState.PerformRoutine(encounter, turn, turnResult, cancellationToken));
+
+                if (turnResult.Value.FinishedEncounter) {
+                    result.Value = turnResult.Value.EncounterResult;
+                    break;
+                }
+
+                yield return Routine.WaitForSubroutine(_enemyTurnState.PerformRoutine(encounter, turn, turnResult, cancellationToken));
+
+                if (turnResult.Value.FinishedEncounter) {
+                    result.Value = turnResult.Value.EncounterResult;
+                    break;
+                }
+
+                turn++;
+            }
         }
     }
 }

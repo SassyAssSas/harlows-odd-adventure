@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
     public class OpenShopEncounterInteraction : EncounterInteraction {
@@ -31,8 +32,8 @@ namespace Violoncello.Harlow.Gameplay {
             _partyManager = partyManager;
         }
 
-        protected override IEnumerator<Routine> OnEncounterFinished(bool didWin, CancellationToken cancellationToken) {
-            if (!didWin) {
+        protected override IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken) {
+            if (result != EncounterResult.Victory) {
                 yield break;
             }
 

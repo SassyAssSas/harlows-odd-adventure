@@ -50,14 +50,14 @@ namespace Violoncello.Harlow.Gameplay {
                 yield break;
             }
 
-            var didWin = new HeapContainer<bool>();
+            var result = new HeapContainer<EncounterResult>();
 
-            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, didWin, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, cancellationToken));
 
-            yield return Routine.WaitForSubroutine(OnEncounterFinished(didWin, cancellationToken));
+            yield return Routine.WaitForSubroutine(OnEncounterFinished(result, cancellationToken));
         }
 
-        protected virtual IEnumerator<Routine> OnEncounterFinished(bool didWin, CancellationToken cancellationToken) {
+        protected virtual IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken) {
             yield break;
         }
     }

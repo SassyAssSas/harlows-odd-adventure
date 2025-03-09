@@ -59,10 +59,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void RegenerateDistanceThreshold() {
-            encounterDistanceThreshold = UnityEngine.Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
         }
 
-        public IEnumerator<Routine> AttemptStartEncounterRoutine(CancellationToken cancellationToken) {
+        public IEnumerator<Routine> AttemptStartEncounterRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
             if (_player.IsMoving.Value) {
                 playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.RawPosition);
 
@@ -73,21 +73,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ResetWalkedDistanceCounter();
                 RegenerateDistanceThreshold();
 
-                var encounterId = UnityEngine.Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
+                var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
                 var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
 
-                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, cancellationToken: cancellationToken));
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result, cancellationToken: cancellationToken));
             }
         }
 
-        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
             ResetWalkedDistanceCounter();
             RegenerateDistanceThreshold();
 
-            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, didWin, cancellationToken));
+            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result, cancellationToken));
         }
 
-        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, HeapContainer<bool> didWin = null, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -134,7 +134,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSeconds(0.1f);   
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, didWin, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, result, cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);
