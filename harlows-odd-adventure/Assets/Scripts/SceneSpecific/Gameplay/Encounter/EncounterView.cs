@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using System.Threading;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
@@ -37,35 +38,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public SoulExplosionView SoulExplosion { get; private set; }
 
-        private DoubleIdCollection<EnemyView> spawnedEnemyViews;
+        private readonly DoubleIdCollection<EnemyView> spawnedEnemyViews = new();
         public IReadOnlyDoubleIdCollection<EnemyView> EnemyViews => spawnedEnemyViews;
 
-        private DoubleIdCollection<SlashView> spawnedSlashViews;
+        private readonly DoubleIdCollection<SlashView> spawnedSlashViews = new();
         public IReadOnlyDoubleIdCollection<SlashView> SlashViews => spawnedSlashViews;
 
-        private DoubleIdCollection<DamageView> spawnedDamageViews;
+        private readonly DoubleIdCollection<DamageView> spawnedDamageViews = new();
         public IReadOnlyDoubleIdCollection<DamageView> DamageViews => spawnedDamageViews;
 
-
-        private DoubleIdCollection<EffectPopupView> spawnedEffectPopupViews;
+        private readonly DoubleIdCollection<EffectPopupView> spawnedEffectPopupViews = new();
         public IReadOnlyDoubleIdCollection<EffectPopupView> EffectPopupViews => spawnedEffectPopupViews;
 
         private EnemyView.Pool _enemyViewPool;
         private SlashView.Pool _slashViewPool;
         private DamageView.Pool _damageViewPool;
         private EffectPopupView.Pool _effectPopupView;
+        private SkillView.Pool _skillViewPool;
 
         [Inject]
-        public void Construct(EnemyView.Pool enemyViewPool, SlashView.Pool slashViewPool, DamageView.Pool damageViewPool, EffectPopupView.Pool effectPopupView) {
+        public void Construct(
+            EnemyView.Pool enemyViewPool,
+            SlashView.Pool slashViewPool, 
+            DamageView.Pool damageViewPool, 
+            EffectPopupView.Pool effectPopupView,
+            SkillView.Pool skillViewPool
+        ) {
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
             _damageViewPool = damageViewPool;
             _effectPopupView = effectPopupView;
-
-            spawnedEnemyViews = new();
-            spawnedSlashViews = new();
-            spawnedDamageViews = new();
-            spawnedEffectPopupViews = new();
+            _skillViewPool = skillViewPool;
         }
 
         public EnemyView SpawnEnemy(int fixedId, Vector2 position, Sprite sprite) {
@@ -201,6 +204,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             spawnedEffectPopupViews.Clear();
+        }
+
+        public IEnumerator<Routine> SkillAnimateAndDespawnOnEnemyFixedIdRoutine(int id, int enemyFixedId, SkillViewStrategy strategy, CancellationToken cancellationToken) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
+            var skillView = _skillViewPool.Spawn(enemyView.transform.position, strategy);
+
+            yield return Routine.WaitForSubroutine(skillView.PlayRoutine(cancellationToken));
+
+            _skillViewPool.Despawn(skillView);
         }
     }
 }

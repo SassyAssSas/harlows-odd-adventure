@@ -1566,6 +1566,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: 1}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -1648,7 +1649,7 @@ Transform:
   m_Children:
   - {fileID: 2044784119}
   - {fileID: 400458214}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2008513865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &695637147
 GameObject:
@@ -2124,7 +2125,7 @@ Transform:
   - {fileID: 2063980605}
   - {fileID: 1233325037}
   - {fileID: 252273928}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2008513865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1717205197
 GameObject:
@@ -3094,6 +3095,40 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 2008513865}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2008513864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2008513865}
+  m_Layer: 0
+  m_Name: Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2008513865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008513864}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1280336278}
+  - {fileID: 1881569183}
+  - {fileID: 414035817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2044784118
@@ -3142,6 +3177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: -2.25}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -3558,7 +3594,5 @@ TilemapCollider2D:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1280336278}
-  - {fileID: 1881569183}
-  - {fileID: 414035817}
+  - {fileID: 2008513865}
   - {fileID: 696518273}

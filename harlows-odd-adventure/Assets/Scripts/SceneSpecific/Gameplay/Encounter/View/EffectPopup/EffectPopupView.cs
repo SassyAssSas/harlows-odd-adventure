@@ -21,6 +21,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _disappearTimeSeconds;
 
+        [SerializeField]
+        private Sprite _noEffectIcon;
+
         private RectTransform _rectTransformBuffer;
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
@@ -29,7 +32,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private int nextFreeViewId = 0;
 
-        public IEnumerator<Routine> StackEffectRoutine(Sprite sprite, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> StackEffectRoutine(Sprite sprite, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(sprite, cancellationToken));
+        }
+
+        public IEnumerator<Routine> StackNoEffectRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(_noEffectIcon, cancellationToken));
+        }
+
+        private IEnumerator<Routine> StackEffectInternalRoutine(Sprite sprite, CancellationToken cancellationToken = default) {
             var viewId = nextFreeViewId;
 
             nextFreeViewId++;

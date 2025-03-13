@@ -166,8 +166,11 @@ namespace Violoncello.Harlow.Global.UI {
             bool canBeCancelled = true,
             bool hideMarkerAfterSelection = true,
             bool hideSelfAfterConfirm = false,
-            bool keepButtonSelectedOnConfirm = false
+            bool keepButtonSelectedOnConfirm = false,
+            bool hideSelfAfterSelection = false
         ) {
+            Show();
+
             var currentContentId = selectedContentId.Value;
             var previousContentId = currentContentId;
 
@@ -260,7 +263,7 @@ namespace Violoncello.Harlow.Global.UI {
                 _selectionMarker.gameObject.SetActive(false);
             }
 
-            if (!confirmedSelection || hideSelfAfterConfirm) {
+            if (hideSelfAfterSelection || (confirmedSelection && hideSelfAfterConfirm)) {
                 Hide();
             }
 

@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Harlow.Global.UI;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    public class PlayerTurnStrategy {
+        private AudioPlayer _audioPlayer;
+        private SessionModel _sessionModel;
+
+        private EncounterView _view;
+        private EncounterModel _model;
+
+        private EncounterAudioConfig _audioConfig;
+
+        private Encounter _currentEncounter;
+        private int _currentTurn;
+
+        private PlayerActions playerActions = new();
+
+        private PlayerActionsSelector _playerActionsSelector;
+
+        private FightPlayerActionStrategy _fightPlayerActionStrategy;
+        private SkillPlayerActionStrategy _skillPlayerActionStrategy;
+        private ItemPlayerActionStrategy _itemPlayerActionStrategy;
+        private DefendPlayerActionStrategy _defendPlayerActionStrategy;
+
+        [Inject]
+        public PlayerTurnStrategy(
+            EncounterView view,
+            EncounterModel model,
+            EncounterAudioConfig audioConfig,
+            AudioPlayer audioPlayer,
+            SessionModel sessionModel,
+
+            PlayerActionsSelector playerActionsSelector,
+            FightPlayerActionStrategy fightPlayerActionStrategy,
+            SkillPlayerActionStrategy skillPlayerActionStrategy,
+            ItemPlayerActionStrategy itemPlayerActionStrategy,
+            DefendPlayerActionStrategy defendPlayerActionStrategy
+        ) {
+            _view = view;
+            _model = model;
+
+            _audioConfig = audioConfig;
+
+            _audioPlayer = audioPlayer;
+            _sessionModel = sessionModel;
+
+            _playerActionsSelector = playerActionsSelector;
+            _fightPlayerActionStrategy = fightPlayerActionStrategy;
+            _skillPlayerActionStrategy = skillPlayerActionStrategy;
+            _itemPlayerActionStrategy = itemPlayerActionStrategy;
+            _defendPlayerActionStrategy = defendPlayerActionStrategy;
+        }
+
+        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
+            UpdatePartyMembers();
+
+            _currentEncounter = encounter;
+            _currentTurn = turn;
+
+            var actions = new HeapContainer<PlayerActions>();
+
+            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, cancellationToken));
+
+            playerActions = actions.Value;
+
+            if (actions.Value.AttemptedFleeing) {
+                var fleeSucecssed = new HeapContainer<bool>();
+
+                yield return Routine.WaitForSubroutine(PerformFleeAction(fleeSucecssed, cancellationToken));
+
+                if (fleeSucecssed) {
+                    result.Value = EncounterTurnResult.Interrupted;
+                }
+
+                yield break;
+            }
+
+            yield return Routine.WaitForSubroutine(_itemPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.ItemActions.ToArray()));
+
+            yield return Routine.WaitForSubroutine(_defendPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.DefendActions.ToArray()));
+
+            yield return Routine.WaitForSubroutine(_skillPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.SkillActions.ToArray()));
+
+            yield return Routine.WaitForSubroutine(_fightPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.FightActions.ToArray()));
+
+            if (_model.Enemies.Count == 0) {
+                result.Value = EncounterTurnResult.Victory;
+                yield return Routine.WaitForSubroutine(VictoryRoutine(cancellationToken));
+
+                yield break;
+            }
+
+            result.Value = EncounterTurnResult.InProgress;
+        }
+
+        private void UpdatePartyMembers() {
+            foreach (var element in _model.PartyMembers) {
+                element.Item.IsDefending = false;
+
+                for (int i = 0; i < element.Item.StatusEffects.Count; i++) {
+                    var effect = element.Item.StatusEffects[i];
+
+                    effect.TurnsLeft--;
+                }
+
+                element.Item.StatusEffects.RemoveAll(e => e.TurnsLeft <= 0);
+            }
+        }
+
+        private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
+            var chance = Mathf.Clamp01(0.5f + 0.1f * _model.FleeAttempts);
+
+            fleeSuccessed.Value = UnityEngine.Random.value <= chance;
+
+            if (fleeSuccessed.Value) {
+                _view.Textbox.Text.gameObject.SetActive(true);
+                _view.Textbox.Text.SetButtonAlignedText("  Nigerundayooooo!\n\n" +
+                                                        "* The secret technique!");
+
+                _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
+                yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
+            }
+            else {
+                _model.FleeAttempts++;
+            }
+        }
+
+        private IEnumerator<Routine> VictoryRoutine(CancellationToken cancellationToken) {
+            _audioPlayer.StopBackgroundMusic();
+
+            var experience = 0;
+            var gold = 0;
+
+            foreach (var enemy in _currentEncounter.Enemies) {
+                experience += enemy.EnemyConfig.Experience;
+                gold += enemy.EnemyConfig.Gold;
+            }
+
+            _sessionModel.Gold.Value += Mathf.Clamp(gold, 0, Constants.MaxGold - _sessionModel.Gold);
+
+            var leveledUp = false;
+
+            foreach (var member in _sessionModel.PartyMembers) {
+                var level = member.Level;
+
+                member.Experience += experience;
+
+                if (member.Level != level) {
+                    leveledUp = true;
+                    member.Health = member.MaxHealth;
+                }
+            }
+
+            if (leveledUp) {
+                _view.Stats.UpdateContent();
+                _audioPlayer.PlayOneShot(_audioConfig.LevelUpSfx.Name);
+            }
+
+            var line = new DialogueLine(
+                text: $"* YOU WON!\n" +
+                      $"* You earned {experience} EXP and {gold} gold.\n" +
+                      (leveledUp ? "* Your party has leveled up!" : string.Empty),
+                charactersPerSecond: 25,
+                soundMode: SoundMode.Repeat,
+                sound: _audioConfig.TextSfx
+            );
+
+            yield return Routine.WaitForSubroutine(_view.Textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
+        }
+
+        private readonly struct PlayerAction {
+            public readonly int CharacterId { get; }
+            public readonly int MainActionId { get; }
+            public readonly int[] SubActionsIds { get; }
+
+            public PlayerAction(int characterId, int mainActionId, int[] subActinonsIds) {
+                CharacterId = characterId;
+                MainActionId = mainActionId;
+                SubActionsIds = subActinonsIds;
+            }
+        }
+    }
+}

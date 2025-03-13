@@ -4,7 +4,6 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterPresenter : MonoBehaviour {
@@ -21,14 +20,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EncounterView _view;
         private EncounterModel _model;
 
-        private EncounterPlayerTurnState _playerTurnState;
+        private PlayerTurnStrategy _playerTurnState;
         private EncounterEnemyTurnState _enemyTurnState;
 
         [Inject]
         private void Construct(
             EncounterView view,
-            EncounterModel model,
-            EncounterPlayerTurnState playerTurnState,
+            EncounterModel model, 
+            PlayerTurnStrategy playerTurnState,
             EncounterEnemyTurnState enemyTurnState,
             AudioPlayer audioPlayer,
             SessionModel sessionModel

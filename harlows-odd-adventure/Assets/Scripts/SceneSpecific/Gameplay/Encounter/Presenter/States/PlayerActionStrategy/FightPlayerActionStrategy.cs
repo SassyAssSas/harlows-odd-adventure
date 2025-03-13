@@ -1,0 +1,124 @@
+using System.Collections.Generic;
+using System.Threading;
+using Violoncello.Routines;
+using UnityEngine;
+
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    public class FightPlayerActionStrategy : PlayerActionStrategy<FightPlayerAction> {
+        private SessionModel _sessionModel;
+        private AudioPlayer _audioPlayer;
+        private EncounterAudioConfig _audioConfig;
+
+        public FightPlayerActionStrategy(
+            EncounterView view,
+            EncounterModel model,
+            SessionModel sessionModel,
+            AudioPlayer audioPlayer,
+            EncounterAudioConfig audioConfig
+        ) : base(view, model)
+        {
+            _sessionModel = sessionModel;
+            _audioPlayer = audioPlayer;
+            _audioConfig = audioConfig;
+        }
+
+        public override IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken, FightPlayerAction[] actions) {
+            if (actions.Length == 0) {
+                yield break;
+            }
+
+            View.ReticleTarget.Show();
+            View.ReticleTarget.ResetBackground();
+
+            var awaiters = new RoutineAwaiter[actions.Length];
+
+            for (int i = 0; i < actions.Length; i++) {
+                var characterModel = _sessionModel.PartyMembers[actions[i].CharacterId];
+
+                var reticleQueueSettings = new ReticleQueueSettings(
+                    amount: 1,
+                    rowOrderId: i,
+                    totalRowsAmount: actions.Length,
+                    firstSpawnDelaySeconds: Random.Range(0, 0.15f) + i * 0.33f,
+                    spawnDelaySeconds: 0,
+                    spawnSide: (ReticleSpawnSide)Random.Range(0, 2),
+                    color: characterModel.AssociatedColor,
+                    hitSoundName: string.Empty
+                );
+
+                awaiters[i] = Routine.Run(HitEnemyRoutine(i, actions[i].EnemyOrderId, characterModel, reticleQueueSettings, cancellationToken));
+            }
+
+            yield return Routine.WaitForAll(awaiters);
+
+            yield return Routine.WaitForSeconds(0.3f);
+
+            var enemiesToRemoveFixedIds = new List<int>();
+
+            foreach (var element in Model.Enemies) {
+                if (element.Item.Health <= 0) {
+                    enemiesToRemoveFixedIds.Add(element.FixedId);
+                }
+            }
+
+            foreach (var enemyFixedId in enemiesToRemoveFixedIds) {
+                Model.Enemies.RemoveAtFixedId(enemyFixedId);
+                Routine.Run(View.DespawnEnemyAnimatedRoutine(enemyFixedId));
+            }
+
+            if (enemiesToRemoveFixedIds.Count != 0 && _audioConfig.DeathScreams.Length != 0) {
+                var screamId = Random.Range(0, _audioConfig.DeathScreams.Length);
+
+                _audioPlayer.PlayOneShot(_audioConfig.DeathScreams[screamId].Name);
+            }
+
+            Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
+            Routine.Run(View.AnimateAndDespawnAllEffectPopups());
+
+            yield return Routine.WaitForSubroutine(View.ReticleTarget.ShirnkBackgroundRoutine(cancellationToken));
+
+            View.ReticleTarget.Hide();
+        }
+
+        private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, CharacterModel characterModel, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
+            var accuracy = new HeapContainer<float>();
+
+            yield return Routine.WaitForSubroutine(View.ReticleTarget.HitRoutine(accuracy, reticlesQueueSettings, cancellationToken));
+
+            View.SpawnSlashOnEnemyOrderId(id, enemyOrderId, characterModel.AssociatedColor);
+
+            _audioPlayer.PlayOneShot(_audioConfig.SlashSfx.Name);
+
+            yield return Routine.WaitForSubroutine(View.SlashAnimateAndDespawnRoutine(id));
+
+            var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
+
+            var damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy) - enemyModel.Defense;
+            if (damage < 0) {
+                damage = 0;
+            }
+
+            var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            enemyModel.Health = Mathf.Max(enemyModel.Health - damage, 0);
+
+            var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            if (!View.DamageViews.ContainsFixedId(enemyOrderId)) {
+                View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
+            }
+
+            if (accuracy == 0) {
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
+            }
+            else if (damage == 0) {
+                _audioPlayer.PlayOneShot(_audioConfig.HitBlockedSfx.Name);
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
+            }
+            else {
+                _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+            }
+        }
+    }
+}

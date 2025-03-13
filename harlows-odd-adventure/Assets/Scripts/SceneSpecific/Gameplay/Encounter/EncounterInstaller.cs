@@ -18,7 +18,7 @@ namespace Violoncello.Harlow.Gameplay {
             Container.BindInterfacesAndSelfTo<EncounterEnemyTurnState>()
                     .AsTransient();
 
-            Container.BindInterfacesAndSelfTo<EncounterPlayerTurnState>()
+            Container.BindInterfacesAndSelfTo<PlayerTurnStrategy>()
                      .AsTransient();
 
             Container.BindInterfacesAndSelfTo<EncounterAudioConfig>()

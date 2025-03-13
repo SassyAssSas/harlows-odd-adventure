@@ -165,6 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: -1, y: 0}
   _keepPlayerX: 0
   _keepPlayerY: 1
@@ -1415,6 +1416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _shopConfig: {fileID: 11400000, guid: ad0c195ba116b2949863eb9b9aa23577, type: 2}
   _greetingDialogues:
   - {fileID: 11400000, guid: b42140ccafa47ee43b913992dbdeaa72, type: 2}
@@ -3071,6 +3073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _room: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
   _boundsId: 0
   _cameraMoveToPlayerTimeSeconds: 0.25
@@ -3165,7 +3168,7 @@ Transform:
   - {fileID: 1572317294}
   - {fileID: 1097997880}
   - {fileID: 978544628}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2008513865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &420275802
 GameObject:
@@ -3213,6 +3216,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 1.25, y: 0}
   _keepPlayerX: 0
   _keepPlayerY: 1
@@ -4548,6 +4552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.5
+  rawPosition: {x: 0, y: 0, z: 0}
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -4754,6 +4759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _room: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
   _boundsId: 1
   _cameraMoveToPlayerTimeSeconds: 0
@@ -4849,6 +4855,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _room: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
   _boundsId: 0
   _cameraMoveToPlayerTimeSeconds: 0
@@ -5504,7 +5511,7 @@ Transform:
   - {fileID: 2063980605}
   - {fileID: 1233325037}
   - {fileID: 252273928}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2008513865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1393503744
 GameObject:
@@ -5552,6 +5559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: -1.25}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -5649,6 +5657,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _room: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
   _boundsId: 1
   _cameraMoveToPlayerTimeSeconds: 0.25
@@ -5932,6 +5941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 1, y: 0}
   _keepPlayerX: 0
   _keepPlayerY: 1
@@ -10910,6 +10920,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -10955,7 +10966,7 @@ Transform:
   - {fileID: 147418694}
   - {fileID: 1609609879}
   - {fileID: 1582996513}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 2008513865}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1984134929
 GameObject:
@@ -11003,6 +11014,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: -1.25}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -11054,6 +11066,40 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2, y: 0.2}
   m_EdgeRadius: 0
+--- !u!1 &2008513864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2008513865}
+  m_Layer: 0
+  m_Name: Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2008513865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008513864}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1280336278}
+  - {fileID: 1881569183}
+  - {fileID: 414035817}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2063980604
 GameObject:
   m_ObjectHideFlags: 0
@@ -13258,7 +13304,5 @@ TilemapCollider2D:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1280336278}
-  - {fileID: 1881569183}
-  - {fileID: 414035817}
+  - {fileID: 2008513865}
   - {fileID: 696518273}

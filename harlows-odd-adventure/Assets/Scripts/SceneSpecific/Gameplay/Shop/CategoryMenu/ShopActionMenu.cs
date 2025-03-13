@@ -110,7 +110,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                     selectedContentId: selectedContentId,
                     cancellationToken: cancellationToken,
                     blockSelectionCondition: blockSelectionCondition,
-                    hideSelfAfterSelection: true
+                    hideSelfAfterConfirm: true
                 ));
 
                 if (!confirmedSelection || selectedContentId.Value == CategoryButtonsContent.Length - 1) { // Last id is reserved for the Back button
@@ -155,7 +155,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                     selectedContentId: selectedContentId,
                     cancellationToken: cancellationToken,
                     blockSelectionCondition: blockSelectionCondition,
-                    hideSelfAfterSelection: true
+                    hideSelfAfterConfirm: true
                 ));
 
                 if (!confirmedSelection || selectedContentId.Value == CategoryButtonsContent.Length - 1) { // Last id is reserved for the Back button

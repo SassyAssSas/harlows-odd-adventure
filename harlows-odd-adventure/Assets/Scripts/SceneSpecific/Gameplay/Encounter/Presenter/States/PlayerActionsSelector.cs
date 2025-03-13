@@ -1,0 +1,320 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Harlow.Global.UI;
+using Violoncello.Routines;
+using Zenject;
+
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    public class PlayerActionsSelector {
+        private EncounterView _view;
+        private EncounterModel _model;
+
+        private SessionModel _sessionModel;
+        private EncounterAudioConfig _audioConfig;
+
+        private const int FightMainActionId = 0;
+        private const int SkillMainActionId = 1;
+        private const int ItemMainActionId = 2;
+        private const int DefendMainActionId = 3;
+        private const int FleeActionId = 4;
+
+        private PlayerActions playerActions;
+
+        public PlayerActionsSelector(
+            EncounterView view,
+            EncounterModel model,
+            EncounterAudioConfig audioConfig,
+            SessionModel sessionModel
+        ) {
+            _view = view;
+            _model = model;
+            _sessionModel = sessionModel;
+            _audioConfig = audioConfig;
+        }
+
+        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {
+            playerActions = new();
+
+            var partyMembersAmount = _sessionModel.PartyMembers.Count;
+
+            var currentCharacterOrderId = 0;
+
+            var mainConfirmedSelection = new HeapContainer<bool>();
+            var mainSelectedId = new HeapContainer<int>();
+
+            var mainBlockSelectionCondition = new Func<int, bool>((id) => id switch {
+                SkillMainActionId => _sessionModel.PartyMembers[currentCharacterOrderId].Skills.Length == 0,
+                ItemMainActionId => _sessionModel.FoodItems.Count == 0,
+                _ => false,
+            });
+
+            CancellationTokenSource displayLineCts = null;
+
+            while (currentCharacterOrderId < partyMembersAmount && !cancellationToken.IsCancellationRequested) {
+                _view.Stats.SetSelectedCharacter(currentCharacterOrderId);
+
+                displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                Routine.Run(_view.Textbox.DisplayLineRoutine(
+                    line: new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _audioConfig.TextSfx),
+                    cancellationToken: displayLineCts.Token,
+                    adjustBackgroundMusicVolume: false,
+                    skippable: false,
+                    awaitInput: false
+                ));
+
+                yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(
+                    confirmedSelection: mainConfirmedSelection,
+                    selectedContentId: mainSelectedId,
+                    cancellationToken: cancellationToken,
+                    blockSelectionCondition: mainBlockSelectionCondition,
+                    canBeCancelled: currentCharacterOrderId != 0
+                ));
+
+                displayLineCts.Cancel();
+                displayLineCts.Dispose();
+                displayLineCts = null;
+
+                if (!mainConfirmedSelection) {
+                    playerActions.RemoveLastAddedAction();
+                    currentCharacterOrderId--;
+                    continue;
+                }
+
+                var subActionsConfirmedSelection = new HeapContainer<bool>();
+
+                yield return mainSelectedId.Value switch {
+                    FightMainActionId => Routine.WaitForSubroutine(SelectFightActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
+                    SkillMainActionId => Routine.WaitForSubroutine(SelectSkillActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
+                    ItemMainActionId => Routine.WaitForSubroutine(SelectItemActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
+                    DefendMainActionId => Routine.WaitForSubroutine(SelectDefendActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
+                    FleeActionId => Routine.WaitForSubroutine(SelectFleeActionRoutine(subActionsConfirmedSelection, cancellationToken)),
+                    _ => throw new NotImplementedException($"Unhandled case: {mainSelectedId.Value}"),
+                };
+
+                if (!subActionsConfirmedSelection) {
+                    continue;
+                }
+
+                if (mainSelectedId.Value == FleeActionId) {
+                    playerActions.AttemptedFleeing = true;
+                    break;
+                }
+
+                currentCharacterOrderId++;
+            }
+
+            _view.Stats.SetSelectedCharacter(0);
+
+            selectedActions.Value = playerActions;
+        }
+
+        private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
+            var enemySelectedId = new HeapContainer<int>();
+
+            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, enemySelectedId, cancellationToken));
+
+            if (confirmedSelection) {
+                playerActions.Add(new FightPlayerAction(characterId, enemySelectedId));
+            }
+        }
+
+        private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
+            var character = _sessionModel.PartyMembers[characterId];
+
+            var onButtonSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
+
+            onButtonSwitch.Invoke(0, 0);
+
+            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+            _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
+
+            var skillConfirmedSelection = new HeapContainer<bool>();
+            var skillSelectedId = new HeapContainer<int>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                    confirmedSelection: skillConfirmedSelection,
+                    selectedContentId: skillSelectedId,
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch,
+                    hideSelfAfterSelection: true
+                ));
+
+                if (!skillConfirmedSelection) {
+                    confirmedSelection.Value = false;
+                    break;
+                }
+
+                var skillTargetSelectedId = new HeapContainer<int>();
+                var skillTargetConfirmedSelection = new HeapContainer<bool>();
+                var skill = character.Skills[skillSelectedId.Value];
+
+                switch (skill) {
+                    case EnemyTargetedSkill enemyTargetedSkill:
+                        if (!enemyTargetedSkill.AffectAllEnemies) {
+                            skillTargetConfirmedSelection.Value = true;
+                        }
+                        else {
+                            yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
+                        }
+                        break;
+                    case AllyTargetedSkill allyTargetedSkill:
+                        if (!allyTargetedSkill.AffectAllAllies) {
+                            skillTargetConfirmedSelection.Value = true;
+                        }
+                        else {
+                            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
+                        }
+                        break;
+                    default:
+                        throw new NotImplementedException($"Unhandled skill type: {skill.GetType()}");
+                }
+
+                if (skillTargetConfirmedSelection) {
+                    confirmedSelection.Value = true;
+                    playerActions.Add(new SkillPlayerAction(characterId, skillTargetSelectedId, skillSelectedId));
+                    break;
+                }
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
+            var items = _sessionModel.FoodItems.Clone();
+
+            foreach (var action in playerActions.ItemActions) {
+                items.RemoveAt(action.ItemId, 1);
+            }
+
+            var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
+                var textItems = new List<string>(2);
+
+                if (items[currentId].Item.RestoreHealth != 0) {
+                    textItems.Add($"{items[currentId].Item.RestoreHealth} HP");
+                }
+
+                if (items[currentId].Item.RestoreMana != 0) {
+                    textItems.Add($"{items[currentId].Item.RestoreMana} MANA");
+                }
+
+                _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
+            });
+
+            onButtonSwitch.Invoke(0, 0);
+
+            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+
+            var itemSelectedId = new HeapContainer<int>();
+            var itemConfirmedSelection = new HeapContainer<bool>();
+
+            while (!cancellationToken.IsCancellationRequested) {
+                _view.Textbox.BottomDescription.gameObject.SetActive(true);
+
+                _view.Textbox.GridButtons.SetButtonsContent(items.Count, (id, button) => {
+                    var itemName = items[id].Item.ShortestName;
+                    var itemAmount = items[id].Amount > 1 ? $"(x{items[id].Amount})" : string.Empty;
+
+                    ((TextButton)button).Text = string.Join(' ', itemName, itemAmount);
+                });
+
+                yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                    confirmedSelection: itemConfirmedSelection,
+                    selectedContentId: itemSelectedId,
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch,
+                    hideSelfAfterSelection: true
+                ));
+
+                _view.Textbox.BottomDescription.gameObject.SetActive(false);
+
+                if (!itemConfirmedSelection) {
+                    break;
+                }
+
+                var selectedTargetPartyMemberId = new HeapContainer<int>();
+                var confirmedTargetPartyMemberSelection = new HeapContainer<bool>();
+
+                _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                    ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
+                });
+
+                yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                    confirmedSelection: confirmedTargetPartyMemberSelection,
+                    selectedContentId: selectedTargetPartyMemberId,
+                    cancellationToken: cancellationToken,
+                    hideSelfAfterSelection: true
+                ));
+
+                if (confirmedTargetPartyMemberSelection) {
+                    playerActions.Add(new ItemPlayerAction(characterId, selectedTargetPartyMemberId.Value, itemSelectedId.Value));
+                    confirmedSelection.Value = true;
+                    break;
+                }
+            }
+        }
+
+        private IEnumerator<Routine> SelectDefendActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
+            confirmedSelection.Value = true;
+            playerActions.Add(new DefendPlayerAction(characterId));
+
+            yield break;
+        }
+
+        private IEnumerator<Routine> SelectFleeActionRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {
+            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+
+            _view.Textbox.GridButtons.SetButtonsContent(1, (id, button) => {
+                ((TextButton)button).Text = "Flee";
+            });
+
+            _view.Textbox.BottomDescription.text = "(All your turns will be skipped)";
+
+            var selectedId = new HeapContainer<int>();
+
+            _view.Textbox.BottomDescription.gameObject.SetActive(true);
+
+            yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+
+            _view.Textbox.BottomDescription.gameObject.SetActive(false);
+        }
+
+        private IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
+
+            _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
+            });
+
+            yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+        }
+
+        private IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
+                var enemyModel = _model.Enemies.GetAtOrderId(id);
+
+                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
+            });
+
+            yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+        }
+
+    }
+}

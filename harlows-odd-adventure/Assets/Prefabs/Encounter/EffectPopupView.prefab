@@ -346,6 +346,7 @@ MonoBehaviour:
   _jumpTimeSeconds: 0.2
   _fallTimeSeconds: 0.5
   _disappearTimeSeconds: 0.5
+  _noEffectIcon: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
 --- !u!225 &8750763520630076262
 CanvasGroup:
   m_ObjectHideFlags: 0

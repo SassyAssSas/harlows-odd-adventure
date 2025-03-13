@@ -48,7 +48,15 @@ namespace Violoncello.Harlow.BadEnding {
         private IEnumerator<Routine> StartRoutine() {
             yield return Routine.WaitForSeconds(3f);
 
-            var awaiter = Routine.Run(NativeWinAlert.ShowErrorModalRoutine("It's all your fault.", "The end."));
+            var title = "ERROR";
+            var text = "CONNECTION TERMINATED.\n" +
+                       "IT'S ALL YOUR FAULT. IT'S ALL YOUR FAULT.\n" +
+                       "IT'S ALL YOUR FAULT. IT'S ALL YOUR FAULT.\n" +
+                       "IT'S ALL YOUR FAULT. IT'S ALL YOUR FAULT.\n" +
+                       "IT'S ALL YOUR FAULT. IT'S ALL YOUR FAULT.\n" +
+                       "IT'S ALL YOUR FAULT. IT'S ALL YOUR FAULT.";
+
+            var awaiter = Routine.Run(NativeWinAlert.ShowErrorModalRoutine(text, title));
 
             yield return Routine.WaitForSeconds(0.1f);
 

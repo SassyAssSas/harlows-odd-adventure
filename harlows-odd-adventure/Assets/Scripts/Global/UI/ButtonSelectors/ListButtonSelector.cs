@@ -138,8 +138,9 @@ namespace Violoncello.Harlow.Global.UI {
             Func<int, bool> blockSelectionCondition = null,
             bool canBeCancelled = true,
             bool hideMarkerAfterConfirm = true,
-            bool hideSelfAfterSelection = false,
-            bool keepButtonSelectedOnConfirm = false
+            bool hideSelfAfterConfirm = false,
+            bool keepButtonSelectedOnConfirm = false,
+            bool hideSelfAfterSelection = false
         ) {
             Show();
 
@@ -261,12 +262,12 @@ namespace Violoncello.Harlow.Global.UI {
 
             _buttons[currentButtonId].Selected = keepButtonSelectedOnConfirm && confirmedSelection.Value;
 
-            if (!confirmedSelection || hideMarkerAfterConfirm) {
-                _selectionMarker.gameObject.SetActive(false);
+            if (hideSelfAfterSelection || (confirmedSelection && hideSelfAfterConfirm)) {
+                Hide();
             }
 
-            if (hideSelfAfterSelection) {
-                Hide();
+            if (hideMarkerAfterConfirm) {
+                _selectionMarker.gameObject.SetActive(false);
             }
 
             input.Disable();
