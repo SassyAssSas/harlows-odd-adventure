@@ -72,6 +72,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _audioPlayer.PlayOneShot(_audioConfig.DeathScreams[screamId].Name);
             }
 
+            yield return Routine.WaitForSeconds(1f);
+
             Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
             Routine.Run(View.AnimateAndDespawnAllEffectPopups());
 

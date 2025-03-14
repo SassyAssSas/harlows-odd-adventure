@@ -49,20 +49,20 @@ namespace Violoncello.Harlow.Global.UI {
 
         public IEnumerator<Routine> PlayDialogue(Dialogue dialogue, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true) {
             _textboxText.Clear();
-
+            
             if (adjustBackgroundMusicVolume) {
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
             }
 
             foreach (var line in dialogue.Lines) {
-                yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, true));
+                yield return Routine.WaitForSubroutine(Text.TypeDialogueLineRoutine(line, true, cancellationToken));
 
                 yield return Routine.NextFrame();
 
                 yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame, cancellationToken);
 
-                if (line.HasSound) {
-                    _audioPlayer.Stop(line.Sound.Name);
+                if (line.TextLine.HasVoiceDub) {
+                    _audioPlayer.Stop(line.TextLine.VoiceDubSoundConfig.Name);
                 }
             }
 
@@ -80,7 +80,7 @@ namespace Violoncello.Harlow.Global.UI {
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
             }
 
-            yield return Routine.WaitForSubroutine(TypeLineWithSound(line, cancellationToken, skippable));
+            yield return Routine.WaitForSubroutine(Text.TypeDialogueLineRoutine(line, skippable, cancellationToken));
 
             yield return Routine.NextFrame();
 
@@ -90,9 +90,9 @@ namespace Violoncello.Harlow.Global.UI {
             else {
                 yield return Routine.WaitUntil(() => cancellationToken.IsCancellationRequested);
             }
-            
-            if (line.HasSound) {
-                _audioPlayer.Stop(line.Sound.Name);
+
+            if (line.TextLine.HasVoiceDub) {
+                _audioPlayer.Stop(line.TextLine.VoiceDubSoundConfig.Name);
             }
 
             if (adjustBackgroundMusicVolume) {
@@ -125,7 +125,7 @@ namespace Violoncello.Harlow.Global.UI {
         public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
             yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, null, pages));
         }
-
+        /*
         protected IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {
             if (line.HasSound) {
                 if (line.SoundMode == SoundMode.Repeat) {
@@ -152,6 +152,6 @@ namespace Violoncello.Harlow.Global.UI {
                      ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken))
                      : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken));
             }
-        }
+        }*/
     }
 }

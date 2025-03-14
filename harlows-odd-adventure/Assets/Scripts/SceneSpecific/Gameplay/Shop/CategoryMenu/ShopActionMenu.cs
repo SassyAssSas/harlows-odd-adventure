@@ -178,8 +178,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         private IEnumerator<Routine> TypeGreetingTextRoutine(CancellationToken cancellationToken) {
             var awaiters = new RoutineAwaiter[] {
-                Routine.Run(_brattyText.TypeTextRoutine(_shopConfig.BrattyGreetingTextLine, cancellationToken)),
-                Routine.Run(_cattyText.TypeTextRoutine(_shopConfig.CattyGreetingTextLine, cancellationToken))
+                Routine.Run(_brattyText.TypeTextRoutine(_shopConfig.BrattyGreetingTextLine, false, cancellationToken)),
+                Routine.Run(_cattyText.TypeTextRoutine(_shopConfig.CattyGreetingTextLine, false, cancellationToken))
             };
 
             yield return Routine.WaitForAll(awaiters);

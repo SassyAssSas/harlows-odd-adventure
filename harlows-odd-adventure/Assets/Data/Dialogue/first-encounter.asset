@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Finally, it's my chance to do\n  some genocides!"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 0b536c3e9da8e214c85bc43799d7f7cf, type: 2}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

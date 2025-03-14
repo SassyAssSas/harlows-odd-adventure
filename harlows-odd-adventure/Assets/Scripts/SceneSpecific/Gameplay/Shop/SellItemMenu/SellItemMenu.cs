@@ -69,7 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         public IEnumerator<Routine> SellRoutine(Action<int> sellCallback, Action setButtonsContent, CancellationToken cancellationToken = default) {
             _itemSelector.gameObject.SetActive(true);
 
-            Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_cattyComment));
+            Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_cattyComment, false, cancellationToken));
 
             var confirmedSelection = new HeapContainer<bool>();
             var selectedId = new HeapContainer<int>();

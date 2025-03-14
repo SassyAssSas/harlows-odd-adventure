@@ -16,12 +16,14 @@ namespace Violoncello.Harlow.Global.UI {
         private InputService input;
 
         private AudioPlayer _audioPlayer;
+        private SettingsModel _settingsModel;
 
         private CancellationTokenSource cts;
 
         [Inject]
-        private void Construct(AudioPlayer audioPlayer) {
+        private void Construct(AudioPlayer audioPlayer, SettingsModel settingsModel) {
             _audioPlayer = audioPlayer;
+            _settingsModel = settingsModel;
         }
 
         private void Awake() {
@@ -53,17 +55,17 @@ namespace Violoncello.Harlow.Global.UI {
             TextMeshPro.text = text;
         }
 
-        public IEnumerator<Routine> TypeTextRoutine(TextLine textLine, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> TypeTextRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken = default) {
             TextMeshPro.text = string.Empty;
 
             ResetCancellationTokenSource(cancellationToken);
 
-            yield return textLine.HasSound
-                ? Routine.WaitForSubroutine(TypeWithSoundRoutine(textLine, cts.Token))
-                : Routine.WaitForSubroutine(TypeRoutine(textLine, cts.Token));
+            yield return textLine.HasVoiceDub
+                ? Routine.WaitForSubroutine(TypeWithSoundRoutine(textLine, skippable, cts.Token))
+                : Routine.WaitForSubroutine(TypeRoutine(textLine, skippable, cts.Token));
         }
 
-        private IEnumerator<Routine> TypeRoutine(TextLine textLine, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> TypeRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken) {
             if (string.IsNullOrEmpty(textLine.Text)) {
                 Debug.LogWarning($"Text was null or empty.", gameObject);
                 yield break;
@@ -72,7 +74,7 @@ namespace Violoncello.Harlow.Global.UI {
             var rightBound = 1f;
             
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
-                rightBound = textLine.Skippable && input.Player.X.WasPressedThisFrame()
+                rightBound = skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
                     : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
 
@@ -82,7 +84,7 @@ namespace Violoncello.Harlow.Global.UI {
             }
         }
 
-        private IEnumerator<Routine> TypeWithSoundRoutine(TextLine textLine, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> TypeWithSoundRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken) {
             if (string.IsNullOrEmpty(textLine.Text)) {
                 Debug.LogWarning($"Text was null or empty.", gameObject);
                 yield break;
@@ -91,12 +93,12 @@ namespace Violoncello.Harlow.Global.UI {
             var rightBound = 1f;
             var previousRightBound = 1;
 
-            if (textLine.SoundMode == SoundMode.Single) {
-                _audioPlayer.PlayOneShot(textLine.Sound.Name);
+            if (textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value) {
+                _audioPlayer.PlayOneShot(textLine.VoiceDubSoundConfig.Name);
             }
 
             while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
-                rightBound = textLine.Skippable && input.Player.X.WasPressedThisFrame()
+                rightBound = skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
                     : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
 
@@ -106,8 +108,8 @@ namespace Violoncello.Harlow.Global.UI {
                     TextMeshPro.text = textLine.Text[0..roundRightBound];
                     var delta = textLine.Text[previousRightBound..roundRightBound];
 
-                    if (textLine.SoundMode == SoundMode.Repeat && delta.Any(c => c != ' ')) {
-                        _audioPlayer.PlayOneShot(textLine.Sound.Name);
+                    if (textLine.HasTextSfx && !_settingsModel.TTSVoiceDubbing.Value && delta.Any(c => c != ' ')) {
+                        _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
                     }
 
                     previousRightBound = roundRightBound;

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
-    <Text>k__BackingField: '* Yes.'
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: Yes.
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

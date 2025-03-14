@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* This is where they\n  store the cooking\n  equipment."
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 7f1dc80ebc691944e9d0fdea31930791, type: 2}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* This is where they\n  store the cooking\n  equipment."
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 7f1dc80ebc691944e9d0fdea31930791, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

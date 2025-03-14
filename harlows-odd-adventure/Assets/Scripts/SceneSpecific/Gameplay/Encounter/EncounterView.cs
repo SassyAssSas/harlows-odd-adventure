@@ -9,6 +9,9 @@ using System.Threading;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
         [field: SerializeField]
+        public TextTyper NarrationTextTyper { get; private set; }
+
+        [field: SerializeField]
         public DodgeBox Dodgebox { get; private set; }
 
         [field: SerializeField]
@@ -24,7 +27,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public Image Background { get; private set; }
 
         [field: SerializeField]
-        public EncounterTextbox Textbox { get; private set; }
+        public EncounterTextboxOld Textbox { get; private set; }
 
         [field: SerializeField]
         public ListButtonSelector MainActionButtonSelector { get; private set; }

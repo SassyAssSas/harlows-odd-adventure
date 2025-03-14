@@ -38,7 +38,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_dialogue, cancellationToken));
 
-            var line = new DialogueLine($"* {_character.Name} joined the party!", 3);
+            var line = new DialogueLine(new TextLine($"* {_character.Name} joined the party!", 3));
 
             _audioPlayer.PauseBackgroundMusic();
 

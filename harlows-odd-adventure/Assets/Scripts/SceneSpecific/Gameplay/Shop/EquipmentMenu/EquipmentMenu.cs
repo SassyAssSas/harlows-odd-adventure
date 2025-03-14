@@ -100,7 +100,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
             var onButtonSwitch = new Action<int, int>((previous, current) => {
                 _itemInfoView.Initialize(items[current]);
-                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(items[current].CattyDescription));
+                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(items[current].CattyDescription, false, cancellationToken));
             });
 
             onButtonSwitch.Invoke(0, 0);

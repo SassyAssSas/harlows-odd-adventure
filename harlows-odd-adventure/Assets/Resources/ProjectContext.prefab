@@ -138,9 +138,9 @@ MonoBehaviour:
   _musicVolumeSetting: {fileID: 11400000, guid: 1359e0b98c8a9ce4781a98147cc1b585, type: 2}
   _sfxVolumeSetting: {fileID: 11400000, guid: a2015df95da1b5f49a02e4f1c22e422f, type: 2}
   _voiceVolumeSetting: {fileID: 11400000, guid: 2e27ff9e253237c4ab9c7efd6e53c9e9, type: 2}
+  _ttsVoiceDubbing: {fileID: 11400000, guid: cc216b8f819f0764abf2acf74100c5b6, type: 2}
   _fullScreenSetting: {fileID: 11400000, guid: 673dcfb39636bf346bf143a7ce0e9fad, type: 2}
   _windowScaleSetting: {fileID: 11400000, guid: d27fe4b21207d144a98424b2572e82ab, type: 2}
-  _fpsModeSetting: {fileID: 11400000, guid: 10ef8585844a6ee42a51bd44007a9737, type: 2}
 --- !u!1 &7234202248113657187
 GameObject:
   m_ObjectHideFlags: 0

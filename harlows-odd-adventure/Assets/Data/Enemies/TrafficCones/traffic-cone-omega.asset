@@ -14,6 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone OMEGA
   <MaxHealth>k__BackingField: 100
+  <Defense>k__BackingField: 0
+  <MinAttack>k__BackingField: 0
+  <MaxAttack>k__BackingField: 0
+  <ProjectileDamage>k__BackingField: 0
   <Sprite>k__BackingField: {fileID: 21300000, guid: 1eb6432b3b8dd8d4ebea456ac9a64d10, type: 3}
   <Gold>k__BackingField: 5
   <Experience>k__BackingField: 10
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 614e676ab069aad4b928a5840b28db06, type: 2}

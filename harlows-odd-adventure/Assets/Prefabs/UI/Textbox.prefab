@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1208881372230052355}
   - component: {fileID: 6450817834930149694}
+  - component: {fileID: 8950697019718222977}
   - component: {fileID: 4602083305313410152}
   m_Layer: 0
   m_Name: ButtonAlignedTextDisplay
@@ -92,7 +93,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1208881372230052355
 RectTransform:
   m_ObjectHideFlags: 0
@@ -120,6 +121,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 834764249977578305}
   m_CullTransparentMesh: 1
+--- !u!114 &8950697019718222977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834764249977578305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4602083305313410152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1142,6 +1155,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8040206689668239660}
   - component: {fileID: 2027330984719345097}
+  - component: {fileID: 3388095642818541795}
   - component: {fileID: 6476885985418023709}
   m_Layer: 0
   m_Name: CharacterTextDisplay
@@ -1149,7 +1163,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8040206689668239660
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1177,6 +1191,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5417755419477996189}
   m_CullTransparentMesh: 1
+--- !u!114 &3388095642818541795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5417755419477996189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6476885985418023709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1197,7 +1223,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "* Devour my hot human\n  ass, Asriel."
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
   m_sharedMaterial: {fileID: 9073635728274381512, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
@@ -1278,6 +1304,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4308158920836665129}
   - component: {fileID: 6192684919681490930}
+  - component: {fileID: 538013635096839842}
   - component: {fileID: 4398439183046634157}
   m_Layer: 0
   m_Name: NarrationTextDisplay
@@ -1285,7 +1312,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4308158920836665129
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1313,6 +1340,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6021535286164260198}
   m_CullTransparentMesh: 1
+--- !u!114 &538013635096839842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6021535286164260198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4398439183046634157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1333,11 +1372,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'skibidi
-
-    skibidi
-
-    skibidi'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
   m_sharedMaterial: {fileID: 9073635728274381512, guid: b49971876287fcc4385a53c8cfd99772, type: 2}
@@ -2039,8 +2074,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1523176586255485150}
-  - {fileID: 8040206689668239660}
   - {fileID: 4308158920836665129}
+  - {fileID: 8040206689668239660}
   - {fileID: 1208881372230052355}
   m_Father: {fileID: 8557802403639141492}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2062,9 +2097,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _avatarDisplay: {fileID: 7317905597760306569}
-  _narrationTextDisplay: {fileID: 4398439183046634157}
-  _characterTextDisplay: {fileID: 6476885985418023709}
-  _buttonAlignedTextDisplay: {fileID: 4602083305313410152}
+  _narrationTextDisplay: {fileID: 538013635096839842}
+  _characterTextDisplay: {fileID: 3388095642818541795}
+  _buttonAlignedTextDisplay: {fileID: 8950697019718222977}
 --- !u!1 &8492957801703181893
 GameObject:
   m_ObjectHideFlags: 0

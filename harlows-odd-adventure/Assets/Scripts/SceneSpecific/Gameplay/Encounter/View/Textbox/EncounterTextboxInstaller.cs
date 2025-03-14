@@ -6,12 +6,12 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay {
     public class EncounterTextboxInstaller : MonoInstaller {
         [SerializeField]
-        private EncounterTextbox _textbox;
+        private EncounterTextboxOld _textbox;
 
         public override void InstallBindings() {
             ValidateSerializedFields();
 
-            Container.BindInterfacesAndSelfTo<EncounterTextbox>()
+            Container.BindInterfacesAndSelfTo<EncounterTextboxOld>()
                      .FromInstance(_textbox)
                      .AsSingle();
         }

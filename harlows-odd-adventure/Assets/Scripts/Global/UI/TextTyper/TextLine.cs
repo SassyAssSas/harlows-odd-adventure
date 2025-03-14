@@ -11,22 +11,19 @@ namespace Violoncello.Harlow.Global.UI {
         public int CharactersPerSecond { get; private set; }
 
         [field: SerializeField]
-        public bool Skippable { get; private set; }
+        public SoundConfig VoiceDubSoundConfig { get; private set; }
 
         [field: SerializeField]
-        public SoundConfig Sound { get; private set; }
+        public SoundConfig TextSfxSoundConfig { get; private set; }
 
-        [field: SerializeField]
-        public SoundMode SoundMode { get; private set; }
+        public readonly bool HasVoiceDub => VoiceDubSoundConfig != null;
+        public readonly bool HasTextSfx => TextSfxSoundConfig != null;
 
-        public readonly bool HasSound => Sound != null;
-
-        public TextLine(string text, int charactersPerSecond, bool skippable, SoundConfig soundConfig, SoundMode soundMode) {
+        public TextLine(string text, int charactersPerSecond, SoundConfig voiceDub = null, SoundConfig textSfx = null) {
             Text = text;
             CharactersPerSecond = charactersPerSecond;
-            Skippable = skippable;
-            Sound = soundConfig;
-            SoundMode = soundMode;
+            VoiceDubSoundConfig = voiceDub;
+            TextSfxSoundConfig = textSfx;
         }
     }
 }

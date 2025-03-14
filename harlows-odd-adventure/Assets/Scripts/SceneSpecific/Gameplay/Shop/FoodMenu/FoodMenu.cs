@@ -41,7 +41,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
             var onButtonSwitch = new Action<int, int>((previous, current) => {
                 _itemInfoView.Initialize(_shopConfig.FoodItems[current]);
-                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_shopConfig.FoodItems[current].CattyDescription));
+                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_shopConfig.FoodItems[current].CattyDescription, false));
             });
 
             onButtonSwitch.Invoke(0, 0);

@@ -1,3 +1,4 @@
+using Codice.CM.Client.Differences;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -13,13 +14,13 @@ namespace Violoncello.Harlow.Global.UI {
         private Image _avatarDisplay;
 
         [SerializeField]
-        private TextMeshProUGUI _narrationTextDisplay;
+        private TextTyper _narrationTextDisplay;
 
         [SerializeField]
-        private TextMeshProUGUI _characterTextDisplay;
+        private TextTyper _characterTextDisplay;
 
         [SerializeField]
-        private TextMeshProUGUI _buttonAlignedTextDisplay;
+        private TextTyper _buttonAlignedTextDisplay;
 
         private InputService input;
 
@@ -43,75 +44,44 @@ namespace Violoncello.Harlow.Global.UI {
         public void Clear() {
             _avatarDisplay.gameObject.SetActive(false);
 
-            _narrationTextDisplay.text = string.Empty;
-            _narrationTextDisplay.gameObject.SetActive(false);
-
-            _characterTextDisplay.text = string.Empty;
-            _characterTextDisplay.gameObject.SetActive(false);
-
-            _buttonAlignedTextDisplay.text = string.Empty;
-            _buttonAlignedTextDisplay.gameObject.SetActive(false);
+            _narrationTextDisplay.Clear();
+            _characterTextDisplay.Clear();
+            _buttonAlignedTextDisplay.Clear();
         }
 
         public void SetButtonAlignedText(string text) {
             Clear();
 
-            _buttonAlignedTextDisplay.gameObject.SetActive(true);
-
-            _buttonAlignedTextDisplay.text = text;
+            _buttonAlignedTextDisplay.SetTextImmediately(text);
         }
 
         public void SetNarrationText(string text) {
             Clear();
 
-            _narrationTextDisplay.gameObject.SetActive(true);
-
-            _narrationTextDisplay.text = text;
+            _narrationTextDisplay.SetTextImmediately(text);
         }
 
-        public IEnumerator<Routine> TypeNarrationTextRoutine(string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> TypeDialogueLineRoutine(DialogueLine dialogueLine, bool skippable = true, CancellationToken cancellationToken = default) {
             Clear();
 
-            _narrationTextDisplay.gameObject.SetActive(true);
-
-            yield return Routine.WaitForSubroutine(TypeTextRoutine(_narrationTextDisplay, text, charactersPerSecond, onProgress, skippable, cancellationToken));
+            yield return dialogueLine.Avatar != null
+                ? Routine.WaitForSubroutine(TypeCharacterTextRoutine(dialogueLine.Avatar, dialogueLine.TextLine, skippable, cancellationToken))
+                : Routine.WaitForSubroutine(TypeNarrationTextRoutine(dialogueLine.TextLine, skippable, cancellationToken));
         }
 
-        public IEnumerator<Routine> TypeCharacterTextRoutine(Sprite avatar, string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> TypeNarrationTextRoutine(TextLine textLine, bool skippable = true, CancellationToken cancellationToken = default) {
+            Clear();
+
+            yield return Routine.WaitForSubroutine(_narrationTextDisplay.TypeTextRoutine(textLine, skippable, cancellationToken));
+        }
+
+        public IEnumerator<Routine> TypeCharacterTextRoutine(Sprite avatar, TextLine textLine, bool skippable = true, CancellationToken cancellationToken = default) {
             Clear();
 
             _avatarDisplay.sprite = avatar;
             _avatarDisplay.gameObject.SetActive(true);
 
-            _characterTextDisplay.gameObject.SetActive(true);
-
-            yield return Routine.WaitForSubroutine(TypeTextRoutine(_characterTextDisplay, text, charactersPerSecond, onProgress, skippable, cancellationToken));
-        }
-
-        private IEnumerator<Routine> TypeTextRoutine(TextMeshProUGUI textMeshProDisplay, string text, int charactersPerSecond, Action<string> onProgress = null, bool skippable = true, CancellationToken cancellationToken = default) {
-            var rightBound = 1f;
-            var previousRightBound = 1;
-
-            string delta;
-
-            while (!cancellationToken.IsCancellationRequested && rightBound != text.Length) {
-                rightBound = skippable && input.Player.X.WasPressedThisFrame()
-                    ? text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * charactersPerSecond, text.Length);
-
-                var roundRightBound = (int)rightBound;
-
-                if (roundRightBound != previousRightBound) {
-                    textMeshProDisplay.text = text[0..roundRightBound];
-                    delta = text[previousRightBound..roundRightBound];
-
-                    onProgress?.Invoke(delta);
-
-                    previousRightBound = roundRightBound;
-                }
-
-                yield return Routine.NextFrame();
-            }
+            yield return Routine.WaitForSubroutine(_characterTextDisplay.TypeTextRoutine(textLine, skippable, cancellationToken));
         }
     }
 }

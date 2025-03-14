@@ -11,11 +11,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public Dialogue IntroDialogue { get; private set; }
 
-        [field: SerializeField, TextArea]
-        public string IntroText { get; private set; }
+        [field: SerializeField]
+        public TextLine IntroTextLine { get; private set; }
 
-        [field: SerializeField, TextArea]
-        public string[] TextPool { get; private set; }
+        [field: SerializeField]
+        public TextLine[] TextPool { get; private set; }
 
         [field: SerializeField]
         public Sprite Background { get; private set; }

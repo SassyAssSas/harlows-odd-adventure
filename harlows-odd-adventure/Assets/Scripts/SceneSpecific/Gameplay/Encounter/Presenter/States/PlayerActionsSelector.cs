@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
-using UnityEngine;
+using System.Collections.Generic;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
-using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class PlayerActionsSelector {
@@ -56,13 +54,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _view.Stats.SetSelectedCharacter(currentCharacterOrderId);
 
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                Routine.Run(_view.Textbox.DisplayLineRoutine(
-                    line: new DialogueLine(encounter.IntroText, 25, SoundMode.Repeat, _audioConfig.TextSfx),
-                    cancellationToken: displayLineCts.Token,
-                    adjustBackgroundMusicVolume: false,
-                    skippable: false,
-                    awaitInput: false
-                ));
+
+                Routine.Run(_view.NarrationTextTyper.TypeTextRoutine(encounter.IntroTextLine, false, displayLineCts.Token));
 
                 yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(
                     confirmedSelection: mainConfirmedSelection,
@@ -71,6 +64,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     blockSelectionCondition: mainBlockSelectionCondition,
                     canBeCancelled: currentCharacterOrderId != 0
                 ));
+
+                _view.NarrationTextTyper.Clear();
 
                 displayLineCts.Cancel();
                 displayLineCts.Dispose();

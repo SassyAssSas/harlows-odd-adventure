@@ -10,6 +10,7 @@ namespace Violoncello.Harlow {
         public VolumeSetting MusicVolume { get; private set; }
         public VolumeSetting SfxVolume { get; private set; }
         public VolumeSetting VoiceVolume { get; private set; }
+        public BooleanSetting TTSVoiceDubbing { get; private set; }
 
         public BooleanSetting Fullscreen { get; private set; }
         public WindowScaleSetting WindowScale { get; private set; }
@@ -19,6 +20,7 @@ namespace Violoncello.Harlow {
             VolumeSetting musicVolumeSetting,
             VolumeSetting sfxVolumeSetting,
             VolumeSetting voiceVolumeSetting,
+            BooleanSetting ttsVoiceDubbing,
             BooleanSetting fullscreenSetting,
             WindowScaleSetting windowScaleSetting
         ) {
@@ -27,6 +29,7 @@ namespace Violoncello.Harlow {
                 MusicVolume = musicVolumeSetting,
                 SfxVolume = sfxVolumeSetting,
                 VoiceVolume = voiceVolumeSetting,
+                TTSVoiceDubbing = ttsVoiceDubbing,
                 Fullscreen = fullscreenSetting,
                 WindowScale = windowScaleSetting
             };

@@ -163,16 +163,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _audioPlayer.PlayOneShot(_audioConfig.LevelUpSfx.Name);
             }
 
-            var line = new DialogueLine(
+            var line = new TextLine(
                 text: $"* YOU WON!\n" +
                       $"* You earned {experience} EXP and {gold} gold.\n" +
                       (leveledUp ? "* Your party has leveled up!" : string.Empty),
                 charactersPerSecond: 25,
-                soundMode: SoundMode.Repeat,
-                sound: _audioConfig.TextSfx
+                textSfx: _audioConfig.TextSfx
             );
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.DisplayLineRoutine(line, cancellationToken, false, true, false));
+            yield return Routine.WaitForSubroutine(_view.NarrationTextTyper.TypeTextRoutine(line, false, cancellationToken));
+
+            
         }
 
         private readonly struct PlayerAction {
