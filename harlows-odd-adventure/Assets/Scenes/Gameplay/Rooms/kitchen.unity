@@ -1695,10 +1695,11 @@ MonoBehaviour:
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Engage the trash can \n  motherfucker?"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
   _preenconterDialoague: {fileID: 0}
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
 --- !u!61 &320986584
@@ -5873,10 +5874,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 980210731}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f16de6c284c23eb4e8f74a0299cca2fa, type: 3}
+  m_Script: {fileID: 11500000, guid: d1d232c2a2366d242913c63095da4255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _dialogue: {fileID: 11400000, guid: 3badeeb22e28d414ea8581d7d06ebcc9, type: 2}
+  _pixelLength: 0.05
+  rawPosition: {x: 0, y: 0, z: 0}
+  _firstInteractionDialogue: {fileID: 11400000, guid: 3badeeb22e28d414ea8581d7d06ebcc9, type: 2}
+  _secondaryInteractionCondititionFulfulledDialogue: {fileID: 11400000, guid: 63fcbe019d8140047a8c6b8b66b85151, type: 2}
+  _secondaryInteractionCondititionNotFulfulledDialogue: {fileID: 11400000, guid: dc2528c9c42e51a42a475097374ea330, type: 2}
+  _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
+  _character: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
+  <Interacted>k__BackingField: 0
+  _fulfilled: 0
 --- !u!1 &1015302150
 GameObject:
   m_ObjectHideFlags: 0

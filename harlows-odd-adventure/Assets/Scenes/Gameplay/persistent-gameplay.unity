@@ -36113,8 +36113,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minEncounterDistanceThreshold: 1e+9
-  _maxEncounterDistanceThreshold: 1e+9
+  _minEncounterDistanceThreshold: 20
+  _maxEncounterDistanceThreshold: 25
   _party: {fileID: 2055146067}
   _encounterHarlowView: {fileID: 496942500}
   _soul: {fileID: 1224523663}
@@ -36140,7 +36140,7 @@ MonoBehaviour:
   <SoulFlee>k__BackingField: {fileID: 109964232}
   <Cover>k__BackingField: {fileID: 573689003}
   <Background>k__BackingField: {fileID: 823957074}
-  <Textbox>k__BackingField: {fileID: 0}
+  <Textbox>k__BackingField: {fileID: 965485434}
   <MainActionButtonSelector>k__BackingField: {fileID: 2036830455}
   <ReticleTarget>k__BackingField: {fileID: 1521411988}
   <Stats>k__BackingField: {fileID: 1212209552}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Windows;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -18,9 +19,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EncounterAudioConfig _audioConfig;
 
         private Encounter _currentEncounter;
-        private int _currentTurn;
 
-        private PlayerActions playerActions = new();
+        private PlayerActions playerActions;
+        private InputService input;
 
         private PlayerActionsSelector _playerActionsSelector;
 
@@ -43,6 +44,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             ItemPlayerActionStrategy itemPlayerActionStrategy,
             DefendPlayerActionStrategy defendPlayerActionStrategy
         ) {
+            input = new();
+
             _view = view;
             _model = model;
 
@@ -58,11 +61,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _defendPlayerActionStrategy = defendPlayerActionStrategy;
         }
 
+        private void OnDestroy() {
+            input.Disable();
+            input.Dispose();
+        }
+
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
             UpdatePartyMembers();
 
             _currentEncounter = encounter;
-            _currentTurn = turn;
 
             var actions = new HeapContainer<PlayerActions>();
 
@@ -120,9 +127,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             fleeSuccessed.Value = UnityEngine.Random.value <= chance;
 
             if (fleeSuccessed.Value) {
-                _view.Textbox.Text.gameObject.SetActive(true);
-                _view.Textbox.Text.SetButtonAlignedText("  Nigerundayooooo!\n\n" +
-                                                        "* The secret technique!");
+                _view.NarrationTextTyper.SetTextImmediately("  Nigerundayooooo!\n\n" +
+                                                            "* The secret technique!");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
                 yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
@@ -172,8 +178,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             );
 
             yield return Routine.WaitForSubroutine(_view.NarrationTextTyper.TypeTextRoutine(line, false, cancellationToken));
-
             
+            input.Enable();
+
+            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+
+            input.Disable();
         }
 
         private readonly struct PlayerAction {

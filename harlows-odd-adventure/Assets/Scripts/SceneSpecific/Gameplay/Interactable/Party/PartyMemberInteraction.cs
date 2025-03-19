@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+using Violoncello.Harlow.Global.UI;
+using Zenject;
+
+namespace Violoncello.Harlow.Gameplay {
+    public abstract class PartyMemberInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField]
+        private Dialogue _firstInteractionDialogue;
+
+        [SerializeField]
+        private Dialogue _secondaryInteractionCondititionFulfulledDialogue;
+
+        [SerializeField]
+        private Dialogue _secondaryInteractionCondititionNotFulfulledDialogue;
+
+        [SerializeField]
+        private SoundConfig _partyEnterSound;
+
+        [SerializeField]
+        private Character _character;
+
+        [field: SerializeField]
+        public bool Interacted { get; set; }
+
+        private AudioPlayer _audioPlayer;
+        private Textbox _textbox;
+        private PartyManager _partyManager;
+        private SessionModel _sessionModel;
+
+        [Inject]
+        private void Construct(Textbox textbox, PartyManager party, AudioPlayer audioPlayer, SessionModel sessionModel) {
+            _textbox = textbox;
+            _partyManager = party;
+            _audioPlayer = audioPlayer;
+            _sessionModel = sessionModel;
+        }
+
+        protected abstract bool IsConditionFulfilled();
+
+        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+            _textbox.Show();
+
+            if (!Interacted) {
+                yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_firstInteractionDialogue, cancellationToken));
+
+                Interacted = true;
+            }
+            else {
+                var conditionFulfilled = IsConditionFulfilled();
+
+                if (conditionFulfilled) {
+                    yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_secondaryInteractionCondititionFulfulledDialogue, cancellationToken));
+
+                    yield return Routine.WaitForSubroutine(AddPartyMemberRoutine(cancellationToken));
+
+                    gameObject.SetActive(false);
+                }
+                else {
+                    yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_secondaryInteractionCondititionNotFulfulledDialogue, cancellationToken));
+                }
+            }
+
+            _textbox.Hide();
+        }
+
+        private IEnumerator<Routine> AddPartyMemberRoutine(CancellationToken cancellationToken) {
+            if (_sessionModel.PartyMembers.Count == 3) {
+                Debug.LogError("Party is full.");
+                yield break;
+            }
+
+            _audioPlayer.PauseBackgroundMusic();
+
+            var audioRoutineAwaiter = Routine.Run(_audioPlayer.PlayOneShotRoutine(_partyEnterSound.Name)); ;
+            
+            var text = $"* {_character.Name} joined the party!";
+            var charactersPerSecond = Mathf.Min(Mathf.FloorToInt(text.Length / _partyEnterSound.AudioClip.length), 25);
+
+            var line = new DialogueLine(new TextLine(text, charactersPerSecond));
+
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
+
+            _sessionModel.PartyMembers.Add(new(_character) { Health = 20, Mana = 100 });
+            _partyManager.AddFollower(_character);
+
+            yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);
+
+            _audioPlayer.SoftResumeBackgroundMusic();
+        }
+    }
+}

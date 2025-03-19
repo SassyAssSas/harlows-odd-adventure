@@ -15,13 +15,13 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 21300000, guid: 77ea6b4f0589b8e43886f155db2c9085, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: BUY OUR SHIT, HARLOW!
+      <Text>k__BackingField: '* BUY OUR SHIT, HARLOW!'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: Yes.
+      <Text>k__BackingField: '* Yes.'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: f5626080b99932247a3bade4f4c3c03a, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

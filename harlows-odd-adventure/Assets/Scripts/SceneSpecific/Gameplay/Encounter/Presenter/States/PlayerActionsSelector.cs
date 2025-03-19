@@ -10,7 +10,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EncounterModel _model;
 
         private SessionModel _sessionModel;
-        private EncounterAudioConfig _audioConfig;
 
         private const int FightMainActionId = 0;
         private const int SkillMainActionId = 1;
@@ -29,7 +28,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view = view;
             _model = model;
             _sessionModel = sessionModel;
-            _audioConfig = audioConfig;
         }
 
         public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {

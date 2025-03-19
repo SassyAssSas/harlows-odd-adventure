@@ -60,9 +60,7 @@ namespace Violoncello.Harlow.Global.UI {
 
             ResetCancellationTokenSource(cancellationToken);
 
-            yield return textLine.HasVoiceDub
-                ? Routine.WaitForSubroutine(TypeWithSoundRoutine(textLine, skippable, cts.Token))
-                : Routine.WaitForSubroutine(TypeRoutine(textLine, skippable, cts.Token));
+            yield return Routine.WaitForSubroutine(TypeRoutine(textLine, skippable, cts.Token));
         }
 
         private IEnumerator<Routine> TypeRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken) {
@@ -72,28 +70,12 @@ namespace Violoncello.Harlow.Global.UI {
             }
 
             var rightBound = 1f;
-            
-            while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
-                rightBound = skippable && input.Player.X.WasPressedThisFrame()
-                    ? textLine.Text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
-
-                TextMeshPro.text = textLine.Text[0..Mathf.RoundToInt(rightBound)];
-
-                yield return Routine.NextFrame();
-            }
-        }
-
-        private IEnumerator<Routine> TypeWithSoundRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken) {
-            if (string.IsNullOrEmpty(textLine.Text)) {
-                Debug.LogWarning($"Text was null or empty.", gameObject);
-                yield break;
-            }
-
-            var rightBound = 1f;
             var previousRightBound = 1;
 
-            if (textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value) {
+            var playDub = textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value;
+            var playTextSfx = textLine.HasTextSfx && !playDub;
+
+            if (playDub) {
                 _audioPlayer.PlayOneShot(textLine.VoiceDubSoundConfig.Name);
             }
 
@@ -108,7 +90,7 @@ namespace Violoncello.Harlow.Global.UI {
                     TextMeshPro.text = textLine.Text[0..roundRightBound];
                     var delta = textLine.Text[previousRightBound..roundRightBound];
 
-                    if (textLine.HasTextSfx && !_settingsModel.TTSVoiceDubbing.Value && delta.Any(c => c != ' ')) {
+                    if (playTextSfx && delta.Any(c => c != ' ')) {
                         _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
                     }
 

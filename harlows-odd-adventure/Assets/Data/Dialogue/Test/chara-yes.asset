@@ -17,5 +17,5 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: Yes.
       <CharactersPerSecond>k__BackingField: 25
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 56c819fa8f2e1604ea860382e55e542e, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
