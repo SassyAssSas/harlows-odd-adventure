@@ -19,5 +19,8 @@ namespace Violoncello.Harlow.Global.Saves {
 
         [JsonProperty("fps-mode")]
         public int FpsMode { get; set; }
+
+        [JsonProperty("tts-voice-dubbing")]
+        public bool TTSVoiceDubbing { get; set; }
     }
 }

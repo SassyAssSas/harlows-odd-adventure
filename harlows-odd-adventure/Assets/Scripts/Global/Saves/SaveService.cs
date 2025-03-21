@@ -115,7 +115,8 @@ namespace Violoncello.Harlow.Global.Saves {
                 MusicVolume = 100,
                 SfxVolume = 100,
                 VoiceVolume = 100,
-                WindowScale = highestWindowScale
+                WindowScale = highestWindowScale,
+                TTSVoiceDubbing = true
             };
         }
     }

@@ -5,7 +5,7 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EffectPopupViewInstaller : MonoInstaller {
         [SerializeField]
-        private EffectPopupView _prefab;
+        private EffectPopupGroupView _prefab;
 
         [SerializeField]
         private RectTransform _parent;
@@ -16,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public override void InstallBindings() {
             ValidateSerializedFields();
 
-            Container.BindMemoryPool<EffectPopupView, EffectPopupView.Pool>()
+            Container.BindMemoryPool<EffectPopupGroupView, EffectPopupGroupView.Pool>()
                      .WithInitialSize(_initialPoolSize)
                      .FromComponentInNewPrefab(_prefab)
                      .UnderTransform(_parent.transform);

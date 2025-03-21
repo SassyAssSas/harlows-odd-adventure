@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Violoncello.Routines;
 using UnityEngine;
+using ModestTree;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class FightPlayerActionStrategy : PlayerActionStrategy<FightPlayerAction> {
@@ -46,7 +47,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     hitSoundName: string.Empty
                 );
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(i, actions[i].EnemyOrderId, characterModel, reticleQueueSettings, cancellationToken));
+                var enemyOrderId = actions[i].EnemyOrderId < Model.Enemies.Count
+                    ? actions[i].EnemyOrderId
+                    : Model.Enemies.Count - 1;
+
+                awaiters[i] = Routine.Run(HitEnemyRoutine(i, enemyOrderId, characterModel, reticleQueueSettings, cancellationToken));
             }
 
             yield return Routine.WaitForAll(awaiters);

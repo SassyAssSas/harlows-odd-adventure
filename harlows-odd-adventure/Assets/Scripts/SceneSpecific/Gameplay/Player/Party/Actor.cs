@@ -10,5 +10,6 @@ namespace Violoncello.Harlow.Gameplay {
         public abstract IReadOnlyObservable<Character> CharacterConfig { get; }
 
         public abstract ActorState GetActorState();
+        public abstract void FaceDirection(Vector2 direction);
     }
 }

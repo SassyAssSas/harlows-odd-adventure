@@ -98,6 +98,10 @@ namespace Violoncello.Harlow.Gameplay {
             return new ActorState(this, RoundPosition, _movementDirection, _deltaRawPosition, _facingDirection, _isRunning, _isMoving);
         }
 
+        public override void FaceDirection(Vector2 direction) {
+            _facingDirection.Value = direction;
+        }
+
         public void Warp(Vector2 position) {
             RawPosition = position;
             previousRawPosition = position;

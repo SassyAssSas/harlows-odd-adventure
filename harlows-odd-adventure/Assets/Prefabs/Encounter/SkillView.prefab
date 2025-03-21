@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8975850113730331245}
   - component: {fileID: 4359545036153315124}
   - component: {fileID: 2324810694248397625}
+  - component: {fileID: 4063732668330800184}
   m_Layer: 0
   m_Name: SkillView
   m_TagString: Untagged
@@ -111,3 +112,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d65a6b51a8b553343b28137b894fb7a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!225 &4063732668330800184
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425997438974895360}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0

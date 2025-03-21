@@ -1,4 +1,5 @@
 using UnityEngine;
+using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
     public abstract class Skill : ScriptableObject {
@@ -21,7 +22,7 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public int ManaCost { get; private set; }
 
-        [field: SerializeField, TextArea]
+        [field: SerializeField]
         public int UnlockLevel { get; private set; }
 
         [field: SerializeField]
@@ -30,10 +31,19 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public float StatusEffectChance { get; private set; }
 
-        private void OnValidate() {
+        protected virtual void OnValidate() {
             TensionPointsCost = Mathf.Clamp(TensionPointsCost, 0, 100);
             ManaCost = Mathf.Clamp(ManaCost, 0, 100);
             StatusEffectChance = Mathf.Clamp01(StatusEffectChance);
         }
+
+        public abstract SkillStrategy CreateStrategy(
+            EncounterView view,
+            EncounterModel model,
+            SessionModel sessionModel,
+            CharacterModel characterModel,
+            AudioPlayer audioPlayer, 
+            EncounterAudioConfig audioConfig
+        );
     }
 }

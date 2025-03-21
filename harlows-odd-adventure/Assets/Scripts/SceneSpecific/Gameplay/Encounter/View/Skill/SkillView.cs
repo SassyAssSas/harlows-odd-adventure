@@ -14,15 +14,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private RectTransform _rectTransformBuffer;
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
-        private SkillViewStrategy _strategy;
+        private string _animationName;
 
         public IEnumerator<Routine> PlayRoutine(CancellationToken cancellationToken) {
-            return _strategy.PlayRoutine(Animator, cancellationToken);
+            Animator.Play(_animationName);
+
+            yield return Routine.NextFrame();
+            yield return Routine.WaitForSecondsRealtime(Animator.GetCurrentAnimatorClipInfo(0).Length);
         }
 
-        public class Pool : MonoMemoryPool<Vector2, SkillViewStrategy, SkillView> {
-            protected override void Reinitialize(Vector2 position, SkillViewStrategy strategy, SkillView view) {
-                view._strategy = strategy;
+        public class Pool : MonoMemoryPool<Vector2, string, SkillView> {
+            protected override void Reinitialize(Vector2 position, string animationName, SkillView view) {
+                view._animationName = animationName;
                 view.RectTransform.position = position;
             }
         }

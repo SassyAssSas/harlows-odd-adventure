@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: tts-voice-dubbing
   m_EditorClassIdentifier: 
   <Name>k__BackingField: TTS Voice Dub
-  <Description>k__BackingField: You can choose if you want to hear TTS voices or
-    classic UT text sounds.
+  <Description>k__BackingField: You can choose if you want to hear FNAFB style TTS
+    voices or classic UT text sounds.

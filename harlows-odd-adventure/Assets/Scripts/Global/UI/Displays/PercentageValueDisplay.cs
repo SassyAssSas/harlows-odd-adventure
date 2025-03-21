@@ -5,6 +5,9 @@ using Violoncello.Extensions;
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class PercentageValueDisplay : MonoBehaviour {
+        [SerializeField]
+        private bool _displayMaxOnFull;
+
         private TextMeshProUGUI _tmpBuffer;
         private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
 
@@ -16,7 +19,9 @@ namespace Violoncello.Harlow.Global.UI {
 
                 _value = value;
 
-                TextMeshPro.text = $"{value}%";
+                TextMeshPro.text = value == 100 && _displayMaxOnFull
+                    ? "MAX"
+                    : $"{value}%";
             }
         }
     }

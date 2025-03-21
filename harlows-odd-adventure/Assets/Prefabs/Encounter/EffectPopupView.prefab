@@ -10,15 +10,17 @@ GameObject:
   m_Component:
   - component: {fileID: 2960792156406771543}
   - component: {fileID: 632328427410507453}
+  - component: {fileID: 947457999858598193}
   - component: {fileID: 6800557207267224563}
   - component: {fileID: 9098683839582355301}
+  - component: {fileID: 3388567271909852804}
   m_Layer: 0
   m_Name: 'Image-[1]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2960792156406771543
 RectTransform:
   m_ObjectHideFlags: 0
@@ -46,6 +48,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144171214475039859}
   m_CullTransparentMesh: 1
+--- !u!114 &947457999858598193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144171214475039859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6800557207267224563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,6 +102,28 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!95 &3388567271909852804
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144171214475039859}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 95da7df7506ac9448a3b0de72bc19069, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3635105403699678292
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,15 +134,17 @@ GameObject:
   m_Component:
   - component: {fileID: 5681524262312458698}
   - component: {fileID: 5539027050230025186}
+  - component: {fileID: 3958493634801397535}
   - component: {fileID: 6506748148909036957}
   - component: {fileID: 2476871577388671137}
+  - component: {fileID: 224956467161363449}
   m_Layer: 0
   m_Name: 'Image-[0]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5681524262312458698
 RectTransform:
   m_ObjectHideFlags: 0
@@ -134,6 +172,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3635105403699678292}
   m_CullTransparentMesh: 1
+--- !u!114 &3958493634801397535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3635105403699678292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6506748148909036957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,6 +226,28 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!95 &224956467161363449
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3635105403699678292}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 95da7df7506ac9448a3b0de72bc19069, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3878223950330786816
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,15 +258,17 @@ GameObject:
   m_Component:
   - component: {fileID: 8795018072067074275}
   - component: {fileID: 1046461012600185755}
+  - component: {fileID: 4335228577207468129}
   - component: {fileID: 1487176035885356350}
   - component: {fileID: 683155791750888605}
+  - component: {fileID: 104620494876086181}
   m_Layer: 0
   m_Name: 'Image-[2]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8795018072067074275
 RectTransform:
   m_ObjectHideFlags: 0
@@ -222,6 +296,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3878223950330786816}
   m_CullTransparentMesh: 1
+--- !u!114 &4335228577207468129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3878223950330786816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1487176035885356350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,6 +350,28 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!95 &104620494876086181
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3878223950330786816}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 95da7df7506ac9448a3b0de72bc19069, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6789783722018870542
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,7 +381,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3248340578026052211}
-  - component: {fileID: 1823122555479485452}
   - component: {fileID: 226632540432892493}
   - component: {fileID: 8750763520630076262}
   m_Layer: 0
@@ -282,7 +389,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3248340578026052211
 RectTransform:
   m_ObjectHideFlags: 0
@@ -302,31 +409,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -125.999985, y: 97}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 124, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!95 &1823122555479485452
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6789783722018870542}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a981454ea9ccebe40856634395c6579c, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &226632540432892493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,16 +421,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 6789783722018870542}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
+  m_Script: {fileID: 11500000, guid: 6be1b9942385ebb449abae56281b0638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _effectsViews:
-  - {fileID: 6506748148909036957}
-  - {fileID: 6800557207267224563}
-  - {fileID: 1487176035885356350}
-  _jumpTimeSeconds: 0.2
-  _fallTimeSeconds: 0.5
-  _disappearTimeSeconds: 0.5
+  - {fileID: 3958493634801397535}
+  - {fileID: 947457999858598193}
+  - {fileID: 4335228577207468129}
   _noEffectIcon: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
 --- !u!225 &8750763520630076262
 CanvasGroup:

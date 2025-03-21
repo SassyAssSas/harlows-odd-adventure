@@ -4556,10 +4556,11 @@ MonoBehaviour:
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Engage the trash can \n  motherfucker?"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
   _preenconterDialoague: {fileID: 0}
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
   _shop: {fileID: 147418693}
@@ -10924,10 +10925,11 @@ MonoBehaviour:
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: "* Engage the traffic cone \n  motherfucker?"
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: fc648e5c53c7b1b42b572ff227ecf644, type: 2}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
   _preenconterDialoague: {fileID: 0}
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
   _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}

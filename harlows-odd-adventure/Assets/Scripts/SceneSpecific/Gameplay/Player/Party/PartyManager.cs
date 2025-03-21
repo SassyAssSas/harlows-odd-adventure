@@ -51,6 +51,7 @@ namespace Violoncello.Harlow.Gameplay {
             foreach (var member in _partyFollowers) {
                 member.Warp(_player.RoundPosition);
                 member.ClearStates();
+                member.FaceDirection(_player.FacingDirection.Value);
             }
 
             movedDistance = 0f;

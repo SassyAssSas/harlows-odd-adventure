@@ -10,6 +10,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EncounterModel _model;
 
         private SessionModel _sessionModel;
+        private AudioPlayer _audioPlayer;
+        private EncounterAudioConfig _audioConfig;
 
         private const int FightMainActionId = 0;
         private const int SkillMainActionId = 1;
@@ -22,12 +24,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public PlayerActionsSelector(
             EncounterView view,
             EncounterModel model,
-            EncounterAudioConfig audioConfig,
-            SessionModel sessionModel
+            SessionModel sessionModel,
+            AudioPlayer audioPlayer,
+            EncounterAudioConfig audioConfig
         ) {
             _view = view;
             _model = model;
             _sessionModel = sessionModel;
+            _audioPlayer = audioPlayer;
+            _audioConfig = audioConfig;
         }
 
         public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {
@@ -140,34 +145,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                var skillTargetSelectedId = new HeapContainer<int>();
                 var skillTargetConfirmedSelection = new HeapContainer<bool>();
-                var skill = character.Skills[skillSelectedId.Value];
 
-                switch (skill) {
-                    case EnemyTargetedSkill enemyTargetedSkill:
-                        if (!enemyTargetedSkill.AffectAllEnemies) {
-                            skillTargetConfirmedSelection.Value = true;
-                        }
-                        else {
-                            yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
-                        }
-                        break;
-                    case AllyTargetedSkill allyTargetedSkill:
-                        if (!allyTargetedSkill.AffectAllAllies) {
-                            skillTargetConfirmedSelection.Value = true;
-                        }
-                        else {
-                            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(skillTargetConfirmedSelection, skillTargetSelectedId, cancellationToken));
-                        }
-                        break;
-                    default:
-                        throw new NotImplementedException($"Unhandled skill type: {skill.GetType()}");
-                }
+                var skill = character.Skills[skillSelectedId.Value];
+                var skillStrategy = skill.CreateStrategy(_view, _model, _sessionModel, character, _audioPlayer, _audioConfig);
+
+                yield return Routine.WaitForSubroutine(skillStrategy.SelectTargetRoutine(skillTargetConfirmedSelection, cancellationToken));
 
                 if (skillTargetConfirmedSelection) {
                     confirmedSelection.Value = true;
-                    playerActions.Add(new SkillPlayerAction(characterId, skillTargetSelectedId, skillSelectedId));
+                    playerActions.Add(new SkillPlayerAction(characterId, skillStrategy));
                     break;
                 }
 

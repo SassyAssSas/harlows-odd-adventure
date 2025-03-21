@@ -9,23 +9,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f840be754f60964ba094746d9a6fd2b, type: 3}
+  m_Script: {fileID: 11500000, guid: d33688e3455a8534eb59a28c10d6d333, type: 3}
   m_Name: knock-out
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Knock Out
-  <ShortName>k__BackingField: Knock Out
-  <Description>k__BackingField: 
+  <Name>k__BackingField: Punch Combo
+  <ShortName>k__BackingField: Punch Combo
+  <Description>k__BackingField: Knock Out
   <ShortDescription>k__BackingField: Has a chance to knock out the enemy.
-  <TensionPointsCost>k__BackingField: 25
+  <TensionPointsCost>k__BackingField: 100
   <ManaCost>k__BackingField: 25
-  <UnlockLevel>k__BackingField: 0
+  <UnlockLevel>k__BackingField: 1
   <StatusEffect>k__BackingField:
     <Effect>k__BackingField: 1
-    <TurnsLeft>k__BackingField: 0
-  <StatusEffectChance>k__BackingField: 0
-  <EffectSound>k__BackingField: {fileID: 11400000, guid: 9366f97cd854aa4458effe1196123d2a, type: 2}
-  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 66357217cea81194e8daae0682bc3fe4, type: 2}
+    <TurnsLeft>k__BackingField: 1
+  <StatusEffectChance>k__BackingField: 1
+  <EffectSound>k__BackingField: {fileID: 11400000, guid: f6c254d54712ef14eb425b504acaa051, type: 2}
   <Icon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
-  <HealthAffector>k__BackingField: 50
-  <HealthAffectorInPercentage>k__BackingField: 1
-  <AffectAllEnemies>k__BackingField: 0
+  <MinDamage>k__BackingField: 5
+  <MaxDamage>k__BackingField: 8

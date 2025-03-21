@@ -56,7 +56,8 @@ namespace Violoncello.Harlow.Gameplay {
                 MusicVolume = _settingsModel.MusicVolume.Value,
                 SfxVolume = _settingsModel.SfxVolume.Value,
                 VoiceVolume = _settingsModel.VoiceVolume.Value,
-                WindowScale = _settingsModel.WindowScale.Value
+                WindowScale = _settingsModel.WindowScale.Value,
+                TTSVoiceDubbing = _settingsModel.TTSVoiceDubbing.Value
             };
         }
 
@@ -126,6 +127,7 @@ namespace Violoncello.Harlow.Gameplay {
             _settingsModel.SfxVolume.Value = settings.SfxVolume;
             _settingsModel.VoiceVolume.Value = settings.VoiceVolume;
             _settingsModel.WindowScale.Value = settings.WindowScale;
+            _settingsModel.TTSVoiceDubbing.Value = settings.TTSVoiceDubbing;
         }
 
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
@@ -183,6 +185,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void InitializePlayer(SaveFile save) {
             _player.Warp(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
+            _player.FaceDirection(Vector2.down);
         }
 
         private void InitializeSessionModel(SaveFile save) {

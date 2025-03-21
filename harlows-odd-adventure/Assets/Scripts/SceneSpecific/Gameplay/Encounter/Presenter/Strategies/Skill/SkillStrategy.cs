@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Harlow.Global.UI;
+using Violoncello.Routines;
+
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    public abstract class SkillStrategy {
+        protected EncounterView View { get; private set; }
+        protected EncounterModel Model { get; private set; }
+        protected SessionModel SessionModel { get; private set; }
+        protected CharacterModel CharacterModel { get; private set; }
+        protected AudioPlayer AudioPlayer { get; private set; }
+        protected EncounterAudioConfig AudioConfig { get; private set; }
+
+        public SkillStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
+            View = view;
+            Model = model;
+            SessionModel = sessionModel;
+            CharacterModel = characterModel;
+            AudioPlayer = audioPlayer;
+            AudioConfig = audioConfig;
+        }
+
+        public abstract IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken);
+        public abstract IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken);
+        public abstract Skill GetSkill();
+
+        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            View.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
+
+            View.Textbox.GridButtons.SetButtonsContent(SessionModel.PartyMembers.Count, (id, button) => {
+                ((TextButton)button).Text = SessionModel.PartyMembers[id].Name;
+            });
+
+            yield return Routine.WaitForSubroutine(View.Textbox.GridButtons.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+        }
+
+        protected IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+            View.Textbox.EnemyButtonSelector.SetButtonsContent(Model.Enemies.Count, (id, button) => {
+                var enemyModel = Model.Enemies.GetAtOrderId(id);
+
+                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
+            });
+
+            yield return Routine.WaitForSubroutine(View.Textbox.EnemyButtonSelector.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+        }
+
+        protected void DamageEnemy(int enemyOrderId, CharacterModel attacker, CancellationToken cancellationToken) {
+            var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
+
+            var damage = Mathf.RoundToInt(attacker.GetTotalAttack() + 10) - enemyModel.Defense;
+            if (damage < 0) {
+                damage = 0;
+            }
+
+            var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            enemyModel.Health = Mathf.Max(enemyModel.Health - damage, 0);
+
+            var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            if (!View.DamageViews.ContainsFixedId(enemyOrderId)) {
+                View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
+            }
+
+            if (damage == 0) {
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(attacker.AssociatedColor, targetFilling);
+            }
+            else {
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, attacker.AssociatedColor, targetFilling);
+            }
+        }
+
+        protected IEnumerator<Routine> DisappearDeadEnemiesRoutine() {
+            var enemiesToRemoveFixedIds = new List<int>();
+
+            foreach (var element in Model.Enemies) {
+                if (element.Item.Health <= 0) {
+                    enemiesToRemoveFixedIds.Add(element.FixedId);
+                }
+            }
+
+            var awaiters = new List<RoutineAwaiter>();
+
+            foreach (var enemyFixedId in enemiesToRemoveFixedIds) {
+                Model.Enemies.RemoveAtFixedId(enemyFixedId);
+                awaiters.Add(Routine.Run(View.DespawnEnemyAnimatedRoutine(enemyFixedId)));
+            }
+
+            if (enemiesToRemoveFixedIds.Count != 0 && AudioConfig.DeathScreams.Length != 0) {
+                var screamId = Random.Range(0, AudioConfig.DeathScreams.Length);
+
+                AudioPlayer.PlayOneShot(AudioConfig.DeathScreams[screamId].Name);
+            }
+
+            yield return Routine.WaitForAll(awaiters);
+        }
+    }
+    
+    public abstract class SkillStrategy<T> : SkillStrategy where T : Skill {
+        protected T Skill { get; private set; }
+
+        public SkillStrategy(
+            EncounterView view,
+            EncounterModel model,
+            SessionModel sessionModel,
+            CharacterModel characterModel,
+            AudioPlayer audioPlayer,
+            EncounterAudioConfig audioConfig,
+            T skill
+        ) : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig) {
+            Skill = skill;
+        }
+
+        public override Skill GetSkill() {
+            return Skill;
+        }
+    }
+}
