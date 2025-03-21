@@ -22,7 +22,7 @@ MonoBehaviour:
   <StatusEffect>k__BackingField:
     <Effect>k__BackingField: 1
     <TurnsLeft>k__BackingField: 1
-  <StatusEffectChance>k__BackingField: 1
+  <StatusEffectChance>k__BackingField: 0.25
   <EffectSound>k__BackingField: {fileID: 11400000, guid: f6c254d54712ef14eb425b504acaa051, type: 2}
   <Icon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
   <MinDamage>k__BackingField: 5

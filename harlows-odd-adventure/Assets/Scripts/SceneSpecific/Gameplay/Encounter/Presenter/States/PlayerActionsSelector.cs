@@ -3,6 +3,7 @@ using System.Threading;
 using System.Collections.Generic;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
+using System.Linq;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class PlayerActionsSelector {
@@ -38,23 +39,28 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {
             playerActions = new();
 
-            var partyMembersAmount = _sessionModel.PartyMembers.Count;
+            var alivePartyMembersIds = _sessionModel.PartyMembers.Select((item, index) => index)
+                                                                 .Where(i => _sessionModel.PartyMembers[i].Health > 0)
+                                                                 .ToArray();
 
-            var currentCharacterOrderId = 0;
+            var aliveCharacterId = 0;
+            var characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
             var mainConfirmedSelection = new HeapContainer<bool>();
             var mainSelectedId = new HeapContainer<int>();
 
             var mainBlockSelectionCondition = new Func<int, bool>((id) => id switch {
-                SkillMainActionId => _sessionModel.PartyMembers[currentCharacterOrderId].Skills.Length == 0,
+                SkillMainActionId => _sessionModel.PartyMembers[characterOrderId].Skills.Length == 0,
                 ItemMainActionId => _sessionModel.FoodItems.Count == 0,
                 _ => false,
             });
 
             CancellationTokenSource displayLineCts = null;
 
-            while (currentCharacterOrderId < partyMembersAmount && !cancellationToken.IsCancellationRequested) {
-                _view.Stats.SetSelectedCharacter(currentCharacterOrderId);
+            while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
+                characterOrderId = alivePartyMembersIds[aliveCharacterId];
+
+                _view.Stats.SetSelectedCharacter(characterOrderId);
 
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
@@ -65,7 +71,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     selectedContentId: mainSelectedId,
                     cancellationToken: cancellationToken,
                     blockSelectionCondition: mainBlockSelectionCondition,
-                    canBeCancelled: currentCharacterOrderId != 0
+                    canBeCancelled: aliveCharacterId != 0
                 ));
 
                 _view.NarrationTextTyper.Clear();
@@ -76,17 +82,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 if (!mainConfirmedSelection) {
                     playerActions.RemoveLastAddedAction();
-                    currentCharacterOrderId--;
+                    aliveCharacterId--;
                     continue;
                 }
 
                 var subActionsConfirmedSelection = new HeapContainer<bool>();
 
                 yield return mainSelectedId.Value switch {
-                    FightMainActionId => Routine.WaitForSubroutine(SelectFightActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
-                    SkillMainActionId => Routine.WaitForSubroutine(SelectSkillActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
-                    ItemMainActionId => Routine.WaitForSubroutine(SelectItemActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
-                    DefendMainActionId => Routine.WaitForSubroutine(SelectDefendActionRoutine(subActionsConfirmedSelection, currentCharacterOrderId, cancellationToken)),
+                    FightMainActionId => Routine.WaitForSubroutine(SelectFightActionRoutine(subActionsConfirmedSelection, characterOrderId, cancellationToken)),
+                    SkillMainActionId => Routine.WaitForSubroutine(SelectSkillActionRoutine(subActionsConfirmedSelection, characterOrderId, cancellationToken)),
+                    ItemMainActionId => Routine.WaitForSubroutine(SelectItemActionRoutine(subActionsConfirmedSelection, characterOrderId, cancellationToken)),
+                    DefendMainActionId => Routine.WaitForSubroutine(SelectDefendActionRoutine(subActionsConfirmedSelection, characterOrderId, cancellationToken)),
                     FleeActionId => Routine.WaitForSubroutine(SelectFleeActionRoutine(subActionsConfirmedSelection, cancellationToken)),
                     _ => throw new NotImplementedException($"Unhandled case: {mainSelectedId.Value}"),
                 };
@@ -100,7 +106,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                currentCharacterOrderId++;
+                aliveCharacterId++;
             }
 
             _view.Stats.SetSelectedCharacter(0);
