@@ -18,6 +18,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private CanvasGroup _canvasGroupBuffer;
         private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
+        private Animator _animatorBuffer;
+        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
+
         private Image _spriteRendererBuffer;
         private Image Image => this.GetComponentBuffer(ref _spriteRendererBuffer);
         public Sprite Sprite {
@@ -41,6 +44,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             gameObject.SetActive(false);
 
             CanvasGroup.alpha = 1f;
+        }
+
+        public IEnumerator<Routine> ChargeRoutine(CancellationToken cancellationToken = default) {
+            Animator.Play("charge-up");
+            
+            yield return Routine.NextFrame();
+            yield return Routine.NextFrame();
+
+            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorStateInfo(0).length);
         }
 
         public class Pool : MonoMemoryPool<Vector2, Sprite, EnemyView> {

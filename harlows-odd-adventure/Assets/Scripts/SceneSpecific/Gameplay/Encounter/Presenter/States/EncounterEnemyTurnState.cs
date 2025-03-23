@@ -41,57 +41,92 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
-            DealGuaranteedDamage();
+            var targets = SelectTargets();
 
-            if (!_sessionModel.PartyMembers.Any(c => c.Health != 0)) {
-                yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(cancellationToken));
+            if (targets.Count > 0) { // Might skip turn completely depending on the status effects
+                yield return Routine.WaitForSeconds(0.25f);
 
-                result.Value = EncounterTurnResult.Defeat;
-                yield break;
+                yield return Routine.WaitForSubroutine(DealGuaranteedDamageRoutine(targets, cancellationToken));
+
+                if (!_sessionModel.PartyMembers.Any(c => c.Health != 0)) {
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(cancellationToken));
+
+                    result.Value = EncounterTurnResult.Defeat;
+                    yield break;
+                }
+
+                yield return Routine.WaitForSubroutine(PeformProjectileAttack(cancellationToken));
             }
 
-            yield return Routine.WaitForSubroutine(PeformProjectileAttack(cancellationToken));
-
-            result.Value = EncounterTurnResult.InProgress;
+            UpdateStatusEffects();
         }
 
-        private void DealGuaranteedDamage() {
-            var selectedCharacters = new Dictionary<EncounterModel.CharacterModelWrapper, List<int>>();
-            var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health > 0).ToDoubleIdCollection();
+        private void UpdateStatusEffects() {
+            foreach (var enemy in _model.Enemies) {
+                enemy.Item.StatusEffects.SkipTurn();
 
-            foreach (var pair in _model.Enemies) {
-                var characterId = UnityEngine.Random.Range(0, aliveCharacters.Count);
-                var character = aliveCharacters.GetAtOrderId(characterId);
+                _view.EffectIconViews.GetAtOrderId(enemy.OrderId)
+                                     .Reinitialize(enemy.Item.StatusEffects);
+            }
+        }
 
-                if (selectedCharacters.TryGetValue(character, out List<int> list)) {
-                    list.Add(pair.FixedId);
-                }
-                else {
-                    selectedCharacters.Add(character, new() { pair.FixedId });
-                }
+        private List<EnemyIdCharacterIdPair> SelectTargets() {
+            var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health > 0)
+                                                     .Select(c => c.FixedId)
+                                                     .ToArray();
+
+            var enabledEnemies = _model.Enemies.Where(e => !e.Item.StatusEffects.Any(s => s.Config.Effects.HasFlag(Effect.SkipTurn)))
+                                               .Select(e => e.FixedId)
+                                               .ToArray();
+
+            var pairs = new List<EnemyIdCharacterIdPair>();
+
+            foreach (var enemyFixedId in enabledEnemies) {
+                var characterFixedId = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+
+                pairs.Add(new(enemyFixedId, characterFixedId));
             }
 
-            foreach (var pair in selectedCharacters) {
-                var characterWrapper = pair.Key;
-                var attackers = pair.Value;
+            return pairs;
+        }
 
-                foreach (var enemyFixedId in attackers) {
-                    var enemyModel = _model.Enemies.GetAtFixedId(enemyFixedId);
-
-                    var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
-
-                    var defense = characterWrapper.IsDefending
-                        ? Mathf.RoundToInt(characterWrapper.CharacterModel.GetTotalDefense() * 0.33f)
-                        : characterWrapper.CharacterModel.GetTotalDefense();
-
-                    damage = Mathf.Max(damage - defense, 1);
-
-                    characterWrapper.CharacterModel.Health = Mathf.Max(characterWrapper.CharacterModel.Health - damage, 0);
+        private IEnumerator<Routine> DealGuaranteedDamageRoutine(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
+            foreach (var pair in targets) {
+                if (cancellationToken.IsCancellationRequested) {
+                    yield break;
                 }
-            }
 
-            _view.Stats.UpdateContent();
-            _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
+                var characterModelWrapper = _model.PartyMembers.GetAtFixedId(pair.CharacterFixedId);
+                var enemyModel = _model.Enemies.GetAtFixedId(pair.EnemyFixedId);
+                var enemyView = _view.EnemyViews.GetAtFixedId(pair.EnemyFixedId);
+
+                _view.NarrationTextTyper.SetTextImmediately($"* {enemyModel.Name} attacks\n  {characterModelWrapper.CharacterModel.Name}!");
+
+                _audioPlayer.PlayOneShot(_audioConfig.EnemyChargingUp.Name);
+
+                yield return Routine.WaitForSubroutine(enemyView.ChargeRoutine(cancellationToken));
+
+                yield return Routine.WaitForSeconds(0.5f);
+
+                var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
+
+                var defense = characterModelWrapper.IsDefending
+                    ? Mathf.RoundToInt(characterModelWrapper.CharacterModel.GetTotalDefense() * 0.33f)
+                    : characterModelWrapper.CharacterModel.GetTotalDefense();
+
+                damage = Mathf.Max(damage - defense, 1);
+
+                characterModelWrapper.CharacterModel.Health = Mathf.Max(characterModelWrapper.CharacterModel.Health - damage, 0);
+
+                _view.Stats.UpdateContent();
+                _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
+
+                yield return Routine.WaitForSeconds(0.5f);
+
+                _view.NarrationTextTyper.Clear();
+
+                yield return Routine.WaitForSeconds(0.15f);
+            }
         }
 
         private IEnumerator<Routine> PeformProjectileAttack(CancellationToken cancellationToken) {
@@ -126,6 +161,16 @@ namespace Violoncello.Harlow.Gameplay {
             _view.DespawnAllEnemies();
 
             yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
+        }
+
+        private readonly struct EnemyIdCharacterIdPair {
+            public readonly int EnemyFixedId { get; }
+            public readonly int CharacterFixedId { get; }
+
+            public EnemyIdCharacterIdPair(int enemyId, int characterId) {
+                EnemyFixedId = enemyId;
+                CharacterFixedId = characterId;
+            }
         }
     }
 }

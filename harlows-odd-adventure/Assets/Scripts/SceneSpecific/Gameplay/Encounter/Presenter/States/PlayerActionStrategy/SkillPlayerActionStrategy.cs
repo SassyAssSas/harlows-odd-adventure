@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
-using UnityEngine;
 using Violoncello.Routines;
-using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class SkillPlayerActionStrategy : PlayerActionStrategy<SkillPlayerAction> {
@@ -26,11 +23,22 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSubroutine(action.SkillStrategy.PerformSkillRoutine(cancellationToken));
 
+                UpdateStatusEffects();
+
                 yield return Routine.WaitForSeconds(0.1f);
 
                 View.Textbox.Text.Clear();
 
                 yield return Routine.WaitForSeconds(0.1f);
+            }
+        }
+
+        private void UpdateStatusEffects() {
+            foreach (var enemy in Model.Enemies) {
+                enemy.Item.StatusEffects.SkipTurn();
+
+                View.EffectIconViews.GetAtOrderId(enemy.OrderId)
+                                    .Reinitialize(enemy.Item.StatusEffects);
             }
         }
     }

@@ -20,18 +20,17 @@ MonoBehaviour:
   <SellPrice>k__BackingField: 12
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
-    <Text>k__BackingField: "* \"BucketO'Milk\" - Removes all\n  status effects from
-      an ally.\n* Minecrap\u2122 all rights reserved."
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: '* '
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <ShopDescription>k__BackingField: "* Removes\n    all status\n    effects.\n* Minecrap\u2122"
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Don't\n  drink\n  too\n  fast!"
     <CharactersPerSecond>k__BackingField: 25
-    <Skippable>k__BackingField: 0
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 0

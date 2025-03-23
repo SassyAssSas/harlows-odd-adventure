@@ -26,7 +26,7 @@ namespace Violoncello.Harlow.Gameplay {
         public int UnlockLevel { get; private set; }
 
         [field: SerializeField]
-        public StatusEffect StatusEffect { get; private set; }
+        public StatusEffectConfig StatusEffect { get; private set; }
 
         [field: SerializeField]
         public float StatusEffectChance { get; private set; }

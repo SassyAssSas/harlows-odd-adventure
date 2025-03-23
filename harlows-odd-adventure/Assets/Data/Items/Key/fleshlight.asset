@@ -15,18 +15,28 @@ MonoBehaviour:
   <Id>k__BackingField: 0
   <Name>k__BackingField: Fleshlight
   <ShortName>k__BackingField: Fleshlight
+  <ShortestName>k__BackingField: 
+  <BuyPrice>k__BackingField: 0
+  <SellPrice>k__BackingField: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
-    <Text>k__BackingField: "* \"Fleshlight\"\n* Obviously used. Try not to\n  touch
-      it too much."
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* Obviously used. Try not to\n  touch it too much."
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  <ShopDescription>k__BackingField: 
+  <CattyDescription>k__BackingField:
+    <Text>k__BackingField: 
     <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <UseDialogueLine>k__BackingField:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
-    <Text>k__BackingField: '* Hell no.
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: '* Hell no.
 
-      * I''m not doing that.'
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: eec7c2de24234444fb91539f147a936c, type: 2}
-    <SoundMode>k__BackingField: 0
+        * I''m not doing that.'
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: eec7c2de24234444fb91539f147a936c, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

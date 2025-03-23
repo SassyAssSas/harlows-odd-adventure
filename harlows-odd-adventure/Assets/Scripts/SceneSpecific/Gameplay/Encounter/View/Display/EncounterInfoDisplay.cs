@@ -77,7 +77,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
                 else {
                     _characterInfoDisplays[i].gameObject.SetActive(false);
-                    break;
                 }
             }
 

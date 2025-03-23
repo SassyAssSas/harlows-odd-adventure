@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay {
                         ? $"(x{_playerData.KeyItems[id].Amount})"
                         : string.Empty;
 
-                    ((TextButton)button).Text = $"{name} {amount}";
+                    ((LabelValueButton)button).SetTextAndValue(name, amount);
                 }
             );
         }

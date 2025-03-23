@@ -58,6 +58,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer.PlayBackgroundMusic();
 
             SpawnEnemies(encounter);
+            SpawnStatusEffectIcons();
             AddPartyMembers();
 
             yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, result, cancellationToken));
@@ -68,6 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(_view.Cover.ShowRoutine(0.5f));
             yield return Routine.WaitForSeconds(0.2f);
 
+            _view.DespawnAllEffectIconGroups();
             _view.DespawnAllEnemies();
             _model.Clear();
 
@@ -75,6 +77,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             Camera.SetupCurrent(previousCamera);
             _camera.enabled = false;
+        }
+
+        private void SpawnStatusEffectIcons() {
+            for (int i = 0; i < _view.EnemyViews.Count; i++) {
+                _view.SpawnEffectIconGroupOnEnemyOrderId(i, i);
+            }
         }
 
         private void SpawnEnemies(Encounter encounter) {

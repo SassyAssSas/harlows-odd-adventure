@@ -14,24 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 1
   <Name>k__BackingField: Medium Jamburger
-  <ShortName>k__BackingField: M Jambuger
+  <ShortName>k__BackingField: M-Jambuger
   <ShortestName>k__BackingField: M-JBurg
   <BuyPrice>k__BackingField: 0
   <SellPrice>k__BackingField: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
-    <Text>k__BackingField: "* \"M Jamburger\" - Heals 24 HP\n* Someone mixed up Ham
-      and Jam\n  and now we have to eat this."
-    <CharactersPerSecond>k__BackingField: 25
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* \"M-Jamburger\" - Heals 25 HP\n* Someone mixed up
+        Ham and Jam\n  and now we have to eat this."
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <ShopDescription>k__BackingField: "* Heals 24 HP\n* Weird but\n    not too bad."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
     <CharactersPerSecond>k__BackingField: 25
-    <Skippable>k__BackingField: 0
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 24

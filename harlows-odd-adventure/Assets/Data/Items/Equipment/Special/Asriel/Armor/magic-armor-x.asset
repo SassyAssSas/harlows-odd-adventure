@@ -20,17 +20,17 @@ MonoBehaviour:
   <SellPrice>k__BackingField: 10
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
-    <Text>k__BackingField: 
-    <CharactersPerSecond>k__BackingField: 0
-    <Sound>k__BackingField: {fileID: 0}
-    <SoundMode>k__BackingField: 0
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
   <ShopDescription>k__BackingField: 
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Armor\n  made of\n  pure\n  magic!"
     <CharactersPerSecond>k__BackingField: 25
-    <Skippable>k__BackingField: 0
-    <Sound>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-    <SoundMode>k__BackingField: 1
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 8
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 1

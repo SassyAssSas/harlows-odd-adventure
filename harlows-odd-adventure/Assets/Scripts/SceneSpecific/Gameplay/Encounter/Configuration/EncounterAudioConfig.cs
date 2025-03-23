@@ -13,6 +13,9 @@ namespace Violoncello.Harlow.Gameplay {
         public SoundConfig EnemyGettingDamagedSfx { get; private set; }
 
         [field: SerializeField]
+        public SoundConfig EnemyChargingUp { get; private set; }
+
+        [field: SerializeField]
         public SoundConfig SlashSfx { get; private set; }
 
         [field: SerializeField]

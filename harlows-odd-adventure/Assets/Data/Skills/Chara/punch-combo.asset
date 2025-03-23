@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d33688e3455a8534eb59a28c10d6d333, type: 3}
-  m_Name: knock-out
+  m_Name: punch-combo
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Punch Combo
   <ShortName>k__BackingField: Punch Combo
@@ -19,10 +19,8 @@ MonoBehaviour:
   <TensionPointsCost>k__BackingField: 100
   <ManaCost>k__BackingField: 25
   <UnlockLevel>k__BackingField: 1
-  <StatusEffect>k__BackingField:
-    <Effect>k__BackingField: 1
-    <TurnsLeft>k__BackingField: 1
-  <StatusEffectChance>k__BackingField: 0.25
+  <StatusEffect>k__BackingField: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}
+  <StatusEffectChance>k__BackingField: 1
   <EffectSound>k__BackingField: {fileID: 11400000, guid: f6c254d54712ef14eb425b504acaa051, type: 2}
   <Icon>k__BackingField: {fileID: 7706387666781104214, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
   <MinDamage>k__BackingField: 5

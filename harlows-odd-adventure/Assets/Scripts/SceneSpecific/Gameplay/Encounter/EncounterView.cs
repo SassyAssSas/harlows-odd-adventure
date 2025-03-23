@@ -5,6 +5,7 @@ using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
 using System.Threading;
+using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
@@ -53,11 +54,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private readonly DoubleIdCollection<EffectPopupGroupView> spawnedEffectPopupViews = new();
         public IReadOnlyDoubleIdCollection<EffectPopupGroupView> EffectPopupViews => spawnedEffectPopupViews;
 
+        private readonly DoubleIdCollection<EffectIconGroupView> spawnedEffectIconViews = new();
+        public IReadOnlyDoubleIdCollection<EffectIconGroupView> EffectIconViews => spawnedEffectIconViews;
+
+
         private EnemyView.Pool _enemyViewPool;
         private SlashView.Pool _slashViewPool;
         private DamageView.Pool _damageViewPool;
-        private EffectPopupGroupView.Pool _effectPopupView;
+        private EffectPopupGroupView.Pool _effectPopupViewPool;
         private SkillView.Pool _skillViewPool;
+        private EffectIconGroupView.Pool _effectIconViewPool;
 
         [Inject]
         public void Construct(
@@ -65,13 +71,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SlashView.Pool slashViewPool, 
             DamageView.Pool damageViewPool, 
             EffectPopupGroupView.Pool effectPopupView,
-            SkillView.Pool skillViewPool
+            SkillView.Pool skillViewPool,
+            EffectIconGroupView.Pool effectIconView
         ) {
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
             _damageViewPool = damageViewPool;
-            _effectPopupView = effectPopupView;
+            _effectPopupViewPool = effectPopupView;
             _skillViewPool = skillViewPool;
+            _effectIconViewPool = effectIconView;
         }
 
         public EnemyView SpawnEnemy(int fixedId, Vector2 position, Sprite sprite) {
@@ -152,6 +160,31 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             spawnedDamageViews.Add(id, damageView);
         }
 
+        public void SpawnEffectIconGroupOnEnemyOrderId(int id, int enemyOrderId) {
+            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+
+            var position = enemyView.RectTransform.anchoredPosition.But(
+                y: Mathf.RoundToInt(enemyView.RectTransform.anchoredPosition.y + enemyView.RectTransform.sizeDelta.y / 2 - 20)
+            );
+
+            var iconGroupView = _effectIconViewPool.Spawn(position);
+
+            spawnedEffectIconViews.Add(id, iconGroupView);
+        }
+
+        public void DespawnEffectIconGroup(int fixedId) {
+            _effectIconViewPool.Despawn(spawnedEffectIconViews.GetAtFixedId(fixedId));
+            spawnedEffectIconViews.RemoveAtFixedId(fixedId);
+        }
+
+        public void DespawnAllEffectIconGroups() {
+            foreach (var view in spawnedEffectIconViews) {
+                _effectIconViewPool.Despawn(view.Item);
+            }
+
+            spawnedEffectIconViews.Clear();
+        }
+
         public IEnumerator<Routine> AnimateAndDespawnAllDamageDisplaysRoutine() {
             var awaiters = new List<RoutineAwaiter>(spawnedDamageViews.Count);
 
@@ -177,7 +210,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var offset = new Vector2(0f, -25);
 
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
-            var effectView = _effectPopupView.Spawn(enemyView.RectTransform.anchoredPosition + offset);
+            var effectView = _effectPopupViewPool.Spawn(enemyView.RectTransform.anchoredPosition + offset);
 
             spawnedEffectPopupViews.Add(id, effectView);
 
@@ -191,7 +224,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void DespawnEffectPopup(int fixedId) {
-            _effectPopupView.Despawn(spawnedEffectPopupViews.GetAtFixedId(fixedId));
+            _effectPopupViewPool.Despawn(spawnedEffectPopupViews.GetAtFixedId(fixedId));
             spawnedEffectPopupViews.RemoveAtFixedId(fixedId);
         }
 
@@ -205,7 +238,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForAll(awaiters);
 
             foreach (var view in spawnedEffectPopupViews) {
-                _effectPopupView.Despawn(view.Item);
+                _effectPopupViewPool.Despawn(view.Item);
             }
 
             spawnedEffectPopupViews.Clear();

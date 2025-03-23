@@ -1,0 +1,11 @@
+using System;
+using UnityEngine;
+
+namespace Violoncello.Harlow.Gameplay {
+    [Flags]
+    public enum Effect {
+        None = 0,
+        SkipTurn = 1,
+        Damage = 2
+    }
+}

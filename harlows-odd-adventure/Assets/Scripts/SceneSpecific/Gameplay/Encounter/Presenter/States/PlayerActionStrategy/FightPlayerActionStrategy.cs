@@ -69,6 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             foreach (var enemyFixedId in enemiesToRemoveFixedIds) {
                 Model.Enemies.RemoveAtFixedId(enemyFixedId);
                 Routine.Run(View.DespawnEnemyAnimatedRoutine(enemyFixedId));
+                View.DespawnEffectIconGroup(enemyFixedId);
             }
 
             if (enemiesToRemoveFixedIds.Count != 0 && _audioConfig.DeathScreams.Length != 0) {
