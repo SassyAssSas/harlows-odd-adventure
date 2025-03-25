@@ -10,6 +10,9 @@ using Violoncello.Extensions;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
         [field: SerializeField]
+        public SkillDescriptionView SkillDescription { get; private set; }
+
+        [field: SerializeField]
         public TextTyper NarrationTextTyper { get; private set; }
 
         [field: SerializeField]

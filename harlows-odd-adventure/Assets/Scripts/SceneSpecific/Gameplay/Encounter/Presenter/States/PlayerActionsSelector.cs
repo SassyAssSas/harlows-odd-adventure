@@ -141,7 +141,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 return skill.ManaCost > character.Mana || skill.TensionPointsCost > _model.TensionPoints;
             });
 
-            var onButtonSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
+            var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
+                var skill = character.Skills[currentId];
+
+                _view.SkillDescription.SetAllValues(skill.TensionPointsCost, skill.ManaCost, skill.ShortDescription);
+            });
 
             onButtonSwitch.Invoke(0, 0);
 
@@ -152,7 +156,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var skillSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                _view.Textbox.BottomDescription.gameObject.SetActive(true);
+                _view.SkillDescription.gameObject.SetActive(true);
 
                 yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
                     confirmedSelection: skillConfirmedSelection,
@@ -163,7 +167,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     hideSelfAfterSelection: true
                 ));
 
-                _view.Textbox.BottomDescription.gameObject.SetActive(false);
+                _view.SkillDescription.gameObject.SetActive(false);
 
                 if (!skillConfirmedSelection) {
                     confirmedSelection.Value = false;

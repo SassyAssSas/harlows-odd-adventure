@@ -15,7 +15,7 @@ MonoBehaviour:
   <Name>k__BackingField: Punch Combo
   <ShortName>k__BackingField: Punch Combo
   <Description>k__BackingField: Knock Out
-  <ShortDescription>k__BackingField: (Might knock out the enemy.)
+  <ShortDescription>k__BackingField: Might knock out.
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 25
   <UnlockLevel>k__BackingField: 1
