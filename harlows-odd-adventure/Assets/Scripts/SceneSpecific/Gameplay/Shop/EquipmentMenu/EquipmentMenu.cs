@@ -113,7 +113,13 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             var selectedContentId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(confirmedSelection, selectedContentId, cancellationToken, onButtonSwitch, hideMarkerAfterConfirm: false));
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(
+                    confirmedSelection: confirmedSelection, 
+                    selectedContentId: selectedContentId, 
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch, 
+                    hideMarkerAfterConfirm: false
+                ));
 
                 if (!confirmedSelection) {
                     break;

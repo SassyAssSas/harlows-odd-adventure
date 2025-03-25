@@ -15,11 +15,11 @@ MonoBehaviour:
   <Name>k__BackingField: Heal Prayer
   <ShortName>k__BackingField: Heal Prayer
   <Description>k__BackingField: 
-  <ShortDescription>k__BackingField: (Restores some HP.)
-  <TensionPointsCost>k__BackingField: 20
-  <ManaCost>k__BackingField: 20
+  <ShortDescription>k__BackingField: Restores some HP.
+  <TensionPointsCost>k__BackingField: 50
+  <ManaCost>k__BackingField: 10
   <UnlockLevel>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 0}
   <StatusEffectChance>k__BackingField: 0
-  <HealPercentage>k__BackingField: 0.1
+  <HealPercentage>k__BackingField: 0.2
   HealSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

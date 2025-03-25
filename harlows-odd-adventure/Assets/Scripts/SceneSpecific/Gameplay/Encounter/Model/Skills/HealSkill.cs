@@ -20,7 +20,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel,CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
-            throw new System.NotImplementedException();
+            return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
 
         public class Strategy : SkillStrategy<HealSkill> {
@@ -36,10 +36,11 @@ namespace Violoncello.Harlow.Gameplay {
                 var healAmount = Mathf.RoundToInt(characterModel.MaxHealth * Skill.HealPercentage);
 
                 characterModel.Health = Mathf.Clamp(characterModel.Health + healAmount, 0, characterModel.MaxHealth);
+                View.Stats.UpdateContent();
 
                 AudioPlayer.PlayOneShot(Skill.HealSound.Name);
 
-                yield break;
+                yield return Routine.WaitForSeconds(1f);
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {

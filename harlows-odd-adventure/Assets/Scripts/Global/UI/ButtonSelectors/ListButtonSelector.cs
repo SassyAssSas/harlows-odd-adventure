@@ -13,11 +13,10 @@ namespace Violoncello.Harlow.Global.UI {
         private AudioPlayer _audioPlayer;
 
         [SerializeField]
-        private MenuButton[] _buttons;
-        protected MenuButton[] Buttons => _buttons;
+        protected MenuButton[] _buttons;
 
         [SerializeField]
-        private Navigation _navigation;
+        protected Navigation _navigation;
 
         [SerializeField]
         private Key _cancelKey = Key.X;
@@ -266,7 +265,7 @@ namespace Violoncello.Harlow.Global.UI {
                 Hide();
             }
 
-            if (hideMarkerAfterConfirm) {
+            if (confirmedSelection && hideMarkerAfterConfirm || !confirmedSelection) {
                 _selectionMarker.gameObject.SetActive(false);
             }
 
@@ -329,13 +328,13 @@ namespace Violoncello.Harlow.Global.UI {
             };
         }
 
-        private enum Navigation {
+        protected enum Navigation {
             Horizontal = 0,
             Vertical
         }
 
         [Flags]
-        private enum Key {
+        protected enum Key {
             X = 1,
             C = 2
         }

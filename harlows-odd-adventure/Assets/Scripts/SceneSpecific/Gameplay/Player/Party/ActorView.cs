@@ -57,6 +57,10 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void UpdateAnimation() {
+            if (!actor.gameObject.activeInHierarchy) {
+                return;
+            }
+
             if (actor.IsMoving.Value) {
                 Animator.Play($"walk-{GetDirectionName(actor.FacingDirection.Value)}");
             }
