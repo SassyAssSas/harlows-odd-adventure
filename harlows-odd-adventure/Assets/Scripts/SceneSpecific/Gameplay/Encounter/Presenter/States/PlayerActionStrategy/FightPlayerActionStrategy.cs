@@ -34,7 +34,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var awaiters = new RoutineAwaiter[actions.Length];
 
             for (int i = 0; i < actions.Length; i++) {
-                var characterModel = _sessionModel.PartyMembers[actions[i].CharacterId];
+                var characterModel = _sessionModel.PartyMembers[actions[i].CharacterOrderId];
 
                 var reticleQueueSettings = new ReticleQueueSettings(
                     amount: 1,

@@ -42,6 +42,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public SoulExplosionView SoulExplosion { get; private set; }
 
+        [field: SerializeField]
+        public TensionPointsBarView TensionPointsBar { get; private set; }
+
         private readonly DoubleIdCollection<EnemyView> spawnedEnemyViews = new();
         public IReadOnlyDoubleIdCollection<EnemyView> EnemyViews => spawnedEnemyViews;
 
@@ -56,7 +59,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private readonly DoubleIdCollection<EffectIconGroupView> spawnedEffectIconViews = new();
         public IReadOnlyDoubleIdCollection<EffectIconGroupView> EffectIconViews => spawnedEffectIconViews;
-
 
         private EnemyView.Pool _enemyViewPool;
         private SlashView.Pool _slashViewPool;

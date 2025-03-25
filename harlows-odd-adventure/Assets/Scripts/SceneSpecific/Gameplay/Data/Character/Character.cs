@@ -31,5 +31,9 @@ namespace Violoncello.Harlow.Gameplay {
         public bool Equals(Character other) {
             return Id == other.Id;
         }
+
+        public void OnValidate() {
+            Skills ??= Array.Empty<Skill>();
+        }
     }
 }

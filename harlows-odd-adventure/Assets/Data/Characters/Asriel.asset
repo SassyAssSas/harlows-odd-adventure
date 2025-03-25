@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a9d28761b6a27b4697ffae8cfbea425, type: 3}
   m_Name: Asriel
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 0
+  <Id>k__BackingField: 2
   <Name>k__BackingField: Asriel
   <Class>k__BackingField: HEALER
   <AnimatorController>k__BackingField: {fileID: 9100000, guid: 4c8da531902effa42adc4b71ec14000b, type: 2}
@@ -20,3 +20,5 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 21300000, guid: 1cee292409823824e81f983dcee262ee, type: 3}
   <Soul>k__BackingField: 7
   <AssociatedColor>k__BackingField: {r: 0, g: 0.88235295, b: 0.03529412, a: 1}
+  <Skills>k__BackingField:
+  - {fileID: 11400000, guid: 0001a2a45a88e6f4c81a42f62e838403, type: 2}

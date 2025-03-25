@@ -49,6 +49,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Background.sprite = encounter.Background;
             _view.Stats.UpdateContent();
+            _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
 
             _view.Cover.Hide(0.5f);
 
@@ -71,7 +72,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.DespawnAllEffectIconGroups();
             _view.DespawnAllEnemies();
-            _model.Clear();
+            _model.Reset();
 
             _audioPlayer.Stop(encounter.Music.Name);
 

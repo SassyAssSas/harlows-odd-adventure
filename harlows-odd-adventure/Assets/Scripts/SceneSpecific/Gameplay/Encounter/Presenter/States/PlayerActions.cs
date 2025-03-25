@@ -17,30 +17,30 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private readonly List<DefendPlayerAction> _defendActions = new();
         public IReadOnlyList<DefendPlayerAction> DefendActions => _defendActions;
 
-        private Queue<IList> _addedActions = new();
+        private Stack<IList> _addedActions = new();
 
         public void Add(FightPlayerAction action) {
             _fightActions.Add(action);
-            _addedActions.Enqueue(_fightActions);
+            _addedActions.Push(_fightActions);
         }
 
         public void Add(SkillPlayerAction action) {
             _skillActions.Add(action);
-            _addedActions.Enqueue(_skillActions);
+            _addedActions.Push(_skillActions);
         }
 
         public void Add(ItemPlayerAction action) {
             _itemActions.Add(action);
-            _addedActions.Enqueue(_itemActions);
+            _addedActions.Push(_itemActions);
         }
 
         public void Add(DefendPlayerAction action) {
             _defendActions.Add(action);
-            _addedActions.Enqueue(_defendActions);
+            _addedActions.Push(_defendActions);
         }
 
         public void RemoveLastAddedAction() {
-            if (_addedActions.TryDequeue(out IList list)) {
+            if (_addedActions.TryPop(out IList list)) {
                 list.RemoveAt(list.Count - 1);
             }
         }

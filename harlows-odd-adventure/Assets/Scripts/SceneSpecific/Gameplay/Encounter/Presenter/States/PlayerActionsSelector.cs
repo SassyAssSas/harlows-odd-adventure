@@ -14,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private AudioPlayer _audioPlayer;
         private EncounterAudioConfig _audioConfig;
 
+        private int initialTensionPoints;
+        private int[] initialCharactersMana;
+
         private const int FightMainActionId = 0;
         private const int SkillMainActionId = 1;
         private const int ItemMainActionId = 2;
@@ -38,6 +41,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {
             playerActions = new();
+            initialTensionPoints = _model.TensionPoints;
+            initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
+                                                              .ToArray();
 
             var alivePartyMembersIds = _sessionModel.PartyMembers.Select((item, index) => index)
                                                                  .Where(i => _sessionModel.PartyMembers[i].Health > 0)
@@ -83,6 +89,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 if (!mainConfirmedSelection) {
                     playerActions.RemoveLastAddedAction();
                     aliveCharacterId--;
+
+                    UpdateTensitonAndManaPoints();
                     continue;
                 }
 
@@ -126,6 +134,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private IEnumerator<Routine> SelectSkillActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
             var character = _sessionModel.PartyMembers[characterId];
+            
+            var blockSelectionCondition = new Func<int, bool>((id) => {
+                var skill = character.Skills[id];
+
+                return skill.ManaCost > character.Mana || skill.TensionPointsCost > _model.TensionPoints;
+            });
 
             var onButtonSwitch = new Action<int, int>((previousId, currentId) => _view.Textbox.BottomDescription.text = character.Skills[currentId].ShortDescription);
 
@@ -138,20 +152,25 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var skillSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
+                _view.Textbox.BottomDescription.gameObject.SetActive(true);
+
                 yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
                     confirmedSelection: skillConfirmedSelection,
                     selectedContentId: skillSelectedId,
                     cancellationToken: cancellationToken,
                     onButtonSwitch: onButtonSwitch,
+                    blockSelectionCondition: blockSelectionCondition,
                     hideSelfAfterSelection: true
                 ));
+
+                _view.Textbox.BottomDescription.gameObject.SetActive(false);
 
                 if (!skillConfirmedSelection) {
                     confirmedSelection.Value = false;
                     break;
                 }
 
-                var skillTargetConfirmedSelection = new HeapContainer<bool>();
+               var skillTargetConfirmedSelection = new HeapContainer<bool>();
 
                 var skill = character.Skills[skillSelectedId.Value];
                 var skillStrategy = skill.CreateStrategy(_view, _model, _sessionModel, character, _audioPlayer, _audioConfig);
@@ -164,8 +183,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
+                _model.TensionPoints -= skill.TensionPointsCost;
+                character.Mana -= skill.ManaCost;
+
                 yield return Routine.NextFrame();
             }
+
+            UpdateTensitonAndManaPoints();
         }
 
         private IEnumerator<Routine> SelectItemActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
@@ -272,21 +296,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.Textbox.BottomDescription.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
-            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
-
-            _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
-                ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
-            });
-
-            yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
-                confirmedSelection: confirmedSelection,
-                selectedContentId: selectedId,
-                cancellationToken: cancellationToken,
-                hideSelfAfterSelection: true
-            ));
-        }
-
         private IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
             _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
                 var enemyModel = _model.Enemies.GetAtOrderId(id);
@@ -302,5 +311,27 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             ));
         }
 
+        private void UpdateTensitonAndManaPoints() {
+            var totalUsedTensionPoints = playerActions.SkillActions.Count > 0
+                ? playerActions.SkillActions.Select(a => a.SkillStrategy.GetSkill())
+                                            .Select(s => s.TensionPointsCost)
+                                            .Aggregate((total, next) => total + next)
+                : 0;
+
+            _model.TensionPoints = initialTensionPoints - totalUsedTensionPoints;
+
+            for (int i = 0; i < initialCharactersMana.Length; i++) {
+                var characterModel = _sessionModel.PartyMembers[i];
+                var usedMana = playerActions.SkillActions.FirstOrDefault(s => s.CharacterOrderId == i)?
+                                                         .SkillStrategy
+                                                         .GetSkill()
+                                                         .ManaCost ?? 0;
+
+                characterModel.Mana = initialCharactersMana[i] - usedMana;
+            }
+
+            _view.TensionPointsBar.SetValue(_model.TensionPoints);
+            _view.Stats.UpdateContent();
+        }
     }
 }

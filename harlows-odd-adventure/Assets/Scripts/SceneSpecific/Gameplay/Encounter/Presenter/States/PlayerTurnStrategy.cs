@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.Windows;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    public class PlayerTurnStrategy {
+    public class PlayerTurnStrategy : IDisposable {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
@@ -61,7 +60,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _defendPlayerActionStrategy = defendPlayerActionStrategy;
         }
 
-        private void OnDestroy() {
+        public void Dispose() {
             input.Disable();
             input.Dispose();
         }
@@ -94,6 +93,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(_defendPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.DefendActions.ToArray()));
 
             yield return Routine.WaitForSubroutine(_skillPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.SkillActions.ToArray()));
+
+            if (_model.Enemies.Count == 0) {
+                result.Value = EncounterTurnResult.Victory;
+                yield return Routine.WaitForSubroutine(VictoryRoutine(cancellationToken));
+
+                yield break;
+            }
 
             yield return Routine.WaitForSubroutine(_fightPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.FightActions.ToArray()));
 

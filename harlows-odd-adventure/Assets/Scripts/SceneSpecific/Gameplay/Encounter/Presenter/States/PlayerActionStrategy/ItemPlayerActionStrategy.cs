@@ -28,7 +28,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             foreach (var action in actions) {
-                var character = _sessionModel.PartyMembers[action.CharacterId];
+                var character = _sessionModel.PartyMembers[action.CharacterOrderId];
                 var targetCharacter = _sessionModel.PartyMembers[action.TargetPartyMemberId];
                 var item = _sessionModel.FoodItems[action.ItemId].Item;
 

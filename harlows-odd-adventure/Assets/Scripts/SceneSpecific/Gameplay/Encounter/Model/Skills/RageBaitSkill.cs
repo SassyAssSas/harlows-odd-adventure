@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
-    public class EncounterTurn {
+    public class RageBaitSkill : MonoBehaviour {
         
     }
 }
