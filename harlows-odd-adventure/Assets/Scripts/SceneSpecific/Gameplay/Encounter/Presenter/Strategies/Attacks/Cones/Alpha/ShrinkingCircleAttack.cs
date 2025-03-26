@@ -5,7 +5,7 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "New Attack", menuName = "Project/Attacks/Shrinking Circle")]
+    [CreateAssetMenu(fileName = "shrinking-circle-attack-strategy", menuName = "Project/Attacks/Shrinking Circle")]
     public class ShrinkingCircleAttack : AttackStrategy {
         [SerializeField]
         private GameObject _trafficConeBulletPrefab;
@@ -68,9 +68,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var angleOffset = Random.Range(0f, 359f);
 
-            var moveClockwise = Random.value > 0f;
+            var moveClockwise = Random.value > 0.5f;
 
-            var spawnedBullets = new List<BulletMetadata>(conesToSpawn);
+            var spawnedBullets = new List<GameObject>(conesToSpawn);
 
             for (int i = 0; i < conesToSpawn; i++) {
                 var angle = step * i + angleOffset;
@@ -79,7 +79,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Quaternion.Euler(0f, 0f, angle - 90f)
                     : Quaternion.Euler(0f, 0f, angle + 90f);
 
-                spawnedBullets.Add(new(Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, dodgeBox.transform)));
+                spawnedBullets.Add(Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, dodgeBox.transform));
             }
 
             var elapsedTime = 0f;
@@ -103,22 +103,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         : Quaternion.Euler(0f, 0f, angle + circularDistance + 90f + Mathf.Lerp(0f, 90f, elapsedTime));
                         
 
-                    spawnedBullets[i].Bullet.transform.SetPositionAndRotation(position, rotation);
+                    spawnedBullets[i].transform.SetPositionAndRotation(position, rotation);
                 }
 
                 yield return Routine.NextFrame();
             }
 
             foreach (var metadata in spawnedBullets) {
-                Destroy(metadata.Bullet); // TODO: Use pool
-            }
-        }
-
-        private class BulletMetadata {
-            public GameObject Bullet { get; private set; }
-
-            public BulletMetadata(GameObject bullet) {
-                Bullet = bullet;
+                Destroy(metadata);
             }
         }
     }

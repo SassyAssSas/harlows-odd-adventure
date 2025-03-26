@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
+    [RequireComponent(typeof(SpriteRenderer))]
     public class DodgeBox : PixelPerfectMonobehaviour {
         [SerializeField]
         private Soul _soul;
@@ -14,6 +16,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private SoundConfig _hurtSfx;
+
+        private SpriteRenderer _spriteRendererBuffer;
+        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
+        public Vector2 Size {
+            get => SpriteRenderer.size;
+        }
 
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {

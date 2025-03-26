@@ -92,6 +92,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSubroutine(_defendPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.DefendActions.ToArray()));
 
+            yield return Routine.NextFrame();
+
             yield return Routine.WaitForSubroutine(_skillPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.SkillActions.ToArray()));
 
             if (_model.Enemies.Count == 0) {
