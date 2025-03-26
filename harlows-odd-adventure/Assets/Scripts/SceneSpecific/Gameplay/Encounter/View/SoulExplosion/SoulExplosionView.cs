@@ -6,12 +6,16 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
+    [RequireComponent(typeof(RectTransform), typeof(ParticleSystem), typeof(Image))]
     public class SoulExplosionView : MonoBehaviour {
         [SerializeField]
         private SoundConfig _soulBreakSfx;
 
         [SerializeField]
         private SoundConfig _soulShatterSfx;
+
+        private RectTransform _rectTransformBuffer;
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private Image _imageBuffer;
         private Image Image => this.GetComponentBuffer(ref _imageBuffer);
@@ -26,7 +30,8 @@ namespace Violoncello.Harlow.Gameplay {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> ShowRoutine() {
+        public IEnumerator<Routine> ShowRoutine(Vector2 soulPosition) {
+            RectTransform.position = soulPosition;
             Image.enabled = true;
 
             _audioPlayer.PlayOneShot(_soulBreakSfx.Name);

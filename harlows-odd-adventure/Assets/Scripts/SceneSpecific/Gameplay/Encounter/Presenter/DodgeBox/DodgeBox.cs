@@ -20,13 +20,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> PerformProjectileAttack(AttackStrategy attack, Action<Bullet> onHit = null, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformProjectileAttack(AttackStrategy attack, Action<Bullet, Vector2> onHit = null, CancellationToken cancellationToken = default) {
             gameObject.SetActive(true);
             _soul.gameObject.SetActive(true);
 
             _soul.SetRawPosition3D(RawPosition);
 
-            var awaiter = Routine.Run(attack.PerformAttackRoutine(_soul, cancellationToken));
+            var awaiter = Routine.Run(attack.PerformAttackRoutine(this, _soul, cancellationToken));
 
             while (!awaiter.IsComplete && !cancellationToken.IsCancellationRequested) {
                 _soul.Move();
@@ -35,7 +35,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     Routine.Run(_soul.InvincibilityRoutine(cancellationToken));
                     _audioPlayer.PlayOneShot(_hurtSfx.Name);
 
-                    onHit?.Invoke(bullet);
+                    onHit?.Invoke(bullet, _soul.RoundPosition);
                 }
 
                 yield return Routine.NextFrame();

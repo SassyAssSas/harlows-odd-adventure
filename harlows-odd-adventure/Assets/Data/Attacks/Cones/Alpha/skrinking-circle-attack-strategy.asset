@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b9384f87dc678c4882b34ae6d3a89ff, type: 3}
+  m_Name: skrinking-circle-attack-strategy
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  _trafficConeBulletPrefab: {fileID: 7239908946042069601, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _fullCircleConesAmount: 24
+  _holeSizeConesAmount: 5
+  _startRadius: 4
+  _circularMovementDistance: 80
+  _shrinkTimeSeconds: 1.25
+  _spawnDelayTimeSeconds: 1
+  _circlesAmount: 12
+  _attackTimeSeconds: 8

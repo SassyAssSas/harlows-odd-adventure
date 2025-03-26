@@ -3,12 +3,11 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow.Gameplay {
-    public class EncounterEnemyTurnState {
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    public class EnemyTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
         private GameOver _gameOver;
@@ -19,8 +18,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         private EncounterAudioConfig _audioConfig;
 
+        private Vector2 lastHitSoulPosition;
+
         [Inject]
-        public EncounterEnemyTurnState(
+        public EnemyTurnState(
             EncounterView view,
             EncounterModel model,
             EncounterAudioConfig audioConfig,
@@ -48,14 +49,21 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(DealGuaranteedDamageRoutine(targets, cancellationToken));
 
-                if (!_sessionModel.PartyMembers.Any(c => c.Health != 0)) {
-                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(cancellationToken));
+                if (!AnyPartyMemberAlive()) {
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(Vector2.zero, cancellationToken));
 
                     result.Value = EncounterTurnResult.Defeat;
                     yield break;
                 }
 
-                yield return Routine.WaitForSubroutine(PeformProjectileAttack(cancellationToken));
+                yield return Routine.WaitForSubroutine(PeformProjectileAttack(targets, cancellationToken));
+
+                if (!AnyPartyMemberAlive()) {
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(lastHitSoulPosition, cancellationToken)); 
+
+                    result.Value = EncounterTurnResult.Defeat;
+                    yield break;
+                }
             }
 
             UpdateStatusEffects();
@@ -129,7 +137,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        private IEnumerator<Routine> PeformProjectileAttack(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> PeformProjectileAttack(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
             var firstEnemy = _model.Enemies.GetAtOrderId(0); // TEMP
 
             var attackStrategyId = UnityEngine.Random.Range(0, firstEnemy.Config.Attacks.Length);
@@ -139,28 +147,57 @@ namespace Violoncello.Harlow.Gameplay {
 
             _view.Textbox.Hide();
 
-            var onHit = new Action<Bullet>((bullet) => {
+            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            var onHit = new Action<Bullet, Vector2>((bullet, soulPosition) => {
+                lastHitSoulPosition = soulPosition;
+
+                foreach (var target in targets) {
+                    var character = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
+
+                    character.CharacterModel.Damage(firstEnemy.ProjectileDamage);
+                }
+
+                _view.Stats.UpdateContent();
+
+                if (!AnyPartyMemberAlive()) {
+                    cts?.Cancel();
+                    cts?.Dispose();
+                    cts = null;
+                }
             });
 
-            yield return Routine.WaitForSubroutine(_view.Dodgebox.PerformProjectileAttack(attack, onHit, cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Dodgebox.PerformProjectileAttack(attack, onHit, cts.Token));
+
+            if (!AnyPartyMemberAlive()) {
+                yield break;
+            }
+
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
 
             _view.Textbox.Show();
 
             yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(new Vector2(578f, 140f), cancellationToken));
         }
 
-        private IEnumerator<Routine> ShowGameOverScreenRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> ShowGameOverScreenRoutine(Vector2 soulPosition, CancellationToken cancellationToken) {
             _audioPlayer.StopBackgroundMusic();
 
             _view.Cover.Show(0f);
 
-            yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine());
+            yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine(soulPosition));
 
             yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
 
             _view.DespawnAllEnemies();
 
             yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
+        }
+
+        private bool AnyPartyMemberAlive() {
+            return _sessionModel.PartyMembers.Any(c => c.Health != 0);
         }
 
         private readonly struct EnemyIdCharacterIdPair {

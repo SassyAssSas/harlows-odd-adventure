@@ -73,23 +73,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void Move() {
-            var movementDirection = new Vector3();
-
-            if (input.Player.MoveUp.inProgress) { // I was lazy to add a new input action just for this
-                movementDirection.y++;
-            }
-
-            if (input.Player.MoveDown.inProgress) {
-                movementDirection.y--;
-            }
-
-            if (input.Player.MoveLeft.inProgress) {
-                movementDirection.x--;
-            }
-
-            if (input.Player.MoveRight.inProgress) {
-                movementDirection.x++;
-            }
+            var movementDirection = input.Player.Move.ReadValue<Vector2>();
 
             var movementSpeed = input.Player.X.inProgress
                 ? _preciseMovementSpeed

@@ -92,6 +92,14 @@ namespace Violoncello.Harlow.Gameplay {
             Config = character;
         }
 
+        public void Damage(int value) {
+            Health = Mathf.Clamp(Health - value, 0, MaxHealth);
+        }
+
+        public void Heal(int value) {
+            Health = Mathf.Clamp(Health + value, 0, MaxHealth);
+        }
+
         public int GetTotalAttack() {
             return GetTotalEquipmentAttack() + Attack;
         }

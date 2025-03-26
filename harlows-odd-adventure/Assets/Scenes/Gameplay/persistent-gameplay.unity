@@ -23892,7 +23892,7 @@ MonoBehaviour:
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
   _invincibilityFrames: 5
-  _invincibilityFrameDurationSeconds: 0.4
+  _invincibilityFrameDurationSeconds: 0.2
 --- !u!61 &623016484
 BoxCollider2D:
   m_ObjectHideFlags: 0

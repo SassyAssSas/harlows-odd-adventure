@@ -15,7 +15,7 @@ namespace Violoncello.Harlow.Gameplay {
         private EncounterAudioConfig _audioConfig;
 
         public override void InstallBindings() {
-            Container.BindInterfacesAndSelfTo<EncounterEnemyTurnState>()
+            Container.BindInterfacesAndSelfTo<EnemyTurnState>()
                     .AsTransient();
 
             Container.BindInterfacesAndSelfTo<PlayerTurnStrategy>()

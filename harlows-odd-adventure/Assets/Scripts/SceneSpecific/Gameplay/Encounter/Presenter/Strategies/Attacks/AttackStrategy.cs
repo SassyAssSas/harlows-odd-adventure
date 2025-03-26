@@ -12,6 +12,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             BoxSize = new Vector2(4f, 3.5f);
         }
 
-        public abstract IEnumerator<Routine> PerformAttackRoutine(Soul soul, CancellationToken cancellationToken = default);
+        public abstract IEnumerator<Routine> PerformAttackRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default);
     }
 }
