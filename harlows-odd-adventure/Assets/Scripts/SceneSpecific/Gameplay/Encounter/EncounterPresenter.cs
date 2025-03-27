@@ -42,12 +42,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _sessionModel = sessionModel;
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, Sprite background, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
             var previousCamera = Camera.current;
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
 
-            _view.Background.sprite = encounter.Background;
+            _view.Background.sprite = background;
             _view.Stats.UpdateContent();
             _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
 

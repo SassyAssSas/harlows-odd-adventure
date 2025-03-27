@@ -1,15 +1,20 @@
-using System.Collections.Generic;
-using System.Threading;
+using System.Linq;
 using UnityEngine;
-using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     public class CharaPartyInteraction : PartyMemberInteraction {
         [SerializeField]
-        private bool _fulfilled;
+        private Equipment _requiredItem;
+
+        [SerializeField]
+        private bool _forceConditionFulfilled;
 
         protected override bool IsConditionFulfilled() {
-            return _fulfilled;
+            return SessionModel.EquipmentItems.Any(p => p.Item == _requiredItem) || _forceConditionFulfilled;
+        }
+
+        protected override void OnFirstInteractionFinished() {
+            SessionModel.TalkedToChara = true;
         }
     }
 }

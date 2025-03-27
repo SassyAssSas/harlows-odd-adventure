@@ -2097,7 +2097,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: 2.05}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -3081,7 +3080,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: 0, y: 2.05}
   _keepPlayerX: 1
   _keepPlayerY: 0
@@ -3142,9 +3140,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2008513865}
+  - component: {fileID: 2008513866}
   m_Layer: 0
   m_Name: Root
-  m_TagString: Untagged
+  m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3167,6 +3166,18 @@ Transform:
   - {fileID: 1881569183}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2008513866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008513864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9893a34dda4680e41b22c210c92a93fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2063980604
 GameObject:
   m_ObjectHideFlags: 0

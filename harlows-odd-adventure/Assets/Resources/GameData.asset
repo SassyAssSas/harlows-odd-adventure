@@ -16,6 +16,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}
   - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
   - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
+  - {fileID: 11400000, guid: 25f2a43cd2f4f6a45b1d4150945541ee, type: 2}
   _foodItems:
   - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
   - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}

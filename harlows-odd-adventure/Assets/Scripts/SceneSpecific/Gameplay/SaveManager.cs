@@ -82,6 +82,9 @@ namespace Violoncello.Harlow.Gameplay {
                 PlaytimeSeconds = seconds,
                 KilledStageTrafficCone = _sessionModel.KilledStageTrafficCone,
                 KilledDiningRoomTrashcan = _sessionModel.KilledDiningRoomTrashcan,
+                TalkedToAsriel = _sessionModel.TalkedToAsriel,
+                TalkedToChara = _sessionModel.TalkedToChara,
+                WasKnifeBoxOpened = _sessionModel.WasKnifeBoxOpened,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
                     CharacterId = characterModel.Config.Id,
                     Health = characterModel.Health,
@@ -135,7 +138,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private bool WasSaveFileManuallyEdited(SaveFile saveFile) {
-            return true; // TEMP
+            return false; // TEMP
         }
 
         private void ValidateSettingsFile(SettingsFile settings) {
@@ -197,6 +200,12 @@ namespace Violoncello.Harlow.Gameplay {
 
             _sessionModel.Gold.Value = save.Gold;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
+
+            _sessionModel.KilledStageTrafficCone = save.KilledStageTrafficCone;
+            _sessionModel.KilledDiningRoomTrashcan = save.KilledDiningRoomTrashcan;
+            _sessionModel.TalkedToChara = save.TalkedToChara;
+            _sessionModel.TalkedToAsriel = save.TalkedToAsriel;
+            _sessionModel.WasKnifeBoxOpened = save.WasKnifeBoxOpened;
 
             var length = Math.Min(3, save.PartyMembers.Length);
 

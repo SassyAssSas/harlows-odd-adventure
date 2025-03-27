@@ -1691,7 +1691,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -1700,7 +1699,6 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  _preenconterDialoague: {fileID: 0}
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
 --- !u!61 &320986584
 BoxCollider2D:
@@ -5878,14 +5876,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _firstInteractionDialogue: {fileID: 11400000, guid: 3badeeb22e28d414ea8581d7d06ebcc9, type: 2}
   _secondaryInteractionCondititionFulfulledDialogue: {fileID: 11400000, guid: 63fcbe019d8140047a8c6b8b66b85151, type: 2}
   _secondaryInteractionCondititionNotFulfulledDialogue: {fileID: 11400000, guid: dc2528c9c42e51a42a475097374ea330, type: 2}
   _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
   _character: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
   <Interacted>k__BackingField: 0
-  _fulfilled: 0
+  _requiredItem: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
+  _forceConditionFulfilled: 0
 --- !u!1 &1015302150
 GameObject:
   m_ObjectHideFlags: 0
@@ -7204,7 +7202,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _playerRelativePosition: {x: -1.25, y: 0}
   _keepPlayerX: 0
   _keepPlayerY: 1
@@ -8373,9 +8370,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2008513865}
+  - component: {fileID: 2008513866}
   m_Layer: 0
   m_Name: Root
-  m_TagString: Untagged
+  m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8398,6 +8396,19 @@ Transform:
   - {fileID: 447834088}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2008513866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008513864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43446fbff47872f4d927d21c2eb603db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _charaInteraction: {fileID: 980210735}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

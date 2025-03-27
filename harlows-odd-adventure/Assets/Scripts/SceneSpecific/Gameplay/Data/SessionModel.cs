@@ -32,12 +32,13 @@ namespace Violoncello.Harlow.Gameplay {
         public int PreSessionPlaytimeSeconds { get; set; }
 
         public bool KilledStageTrafficCone { get; set; }
-
         public bool KilledDiningRoomTrashcan { get; set; }
 
         public bool TalkedToChara { get; set; }
         public bool TalkedToAsriel { get; set; }
         
+        public bool WasKnifeBoxOpened { get; set; }
+
         private void Awake() {
             FoodItems ??= new();
             EquipmentItems ??= new();
@@ -48,13 +49,21 @@ namespace Violoncello.Harlow.Gameplay {
         public void Reset() {
             Gold.Value = 0;
             CurrentRoom = null;
-         //   FoodItems.Clear();
-         //   EquipmentItems.Clear();
-         //   KeyItems.Clear();
+            FoodItems.Clear();
+            EquipmentItems.Clear();
+            KeyItems.Clear();
             PartyMembers.Clear();
             SessionStartDateTime = default;
             PreSessionPlaytimeMinutes = 0;
             PreSessionPlaytimeSeconds = 0;
+
+            KilledStageTrafficCone = false;
+            KilledDiningRoomTrashcan = false;
+
+            TalkedToChara = false;
+            TalkedToAsriel = false;
+
+            WasKnifeBoxOpened = false;
         }
     }
 }

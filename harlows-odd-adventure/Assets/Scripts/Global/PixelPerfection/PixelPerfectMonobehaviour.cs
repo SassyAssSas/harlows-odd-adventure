@@ -7,7 +7,6 @@ namespace Violoncello.Harlow {
         private float _pixelLength;
         protected float PixelLength => _pixelLength;
 
-        [SerializeField]
         private Vector3 rawPosition;
         private Vector3 roundPosition;
 

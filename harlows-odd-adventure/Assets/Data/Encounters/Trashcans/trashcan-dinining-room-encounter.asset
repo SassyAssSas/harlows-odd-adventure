@@ -10,17 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
-  m_Name: first-encounter
+  m_Name: trashcan-dinining-room-encounter
   m_EditorClassIdentifier: 
-  <Music>k__BackingField: {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
-  <IntroDialogue>k__BackingField: {fileID: 11400000, guid: 10084154ba4da1d4195ca417a72065c3, type: 2}
+  <Music>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
+  <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: 
-    <CharactersPerSecond>k__BackingField: 0
+    <Text>k__BackingField: '* Prepare to get thrashed!'
+    <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
   <TextPool>k__BackingField: []
-  <Background>k__BackingField: {fileID: 21300000, guid: e99b034d379f31b40815abad7027c6f7, type: 3}
+  <Background>k__BackingField: {fileID: 0}
+  <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 14e162714681c804591aa90d78e51d16, type: 2}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: d569af888841c634d9da4887aedb8018, type: 2}
     <Position>k__BackingField: {x: 0, y: 110}

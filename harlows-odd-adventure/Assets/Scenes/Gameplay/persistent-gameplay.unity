@@ -1052,7 +1052,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
   _characterConfig:
@@ -16959,7 +16958,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
   _followerDistance: 1
@@ -18043,7 +18041,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  rawPosition: {x: 0, y: 0, z: 0}
   _soul: {fileID: 623016483}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
 --- !u!60 &406355065
@@ -23330,7 +23327,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
 --- !u!20 &601187562
 Camera:
   m_ObjectHideFlags: 0
@@ -23887,7 +23883,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  rawPosition: {x: 0, y: 0, z: 0}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
@@ -33153,7 +33148,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
 --- !u!20 &970125726
 Camera:
   m_ObjectHideFlags: 0
@@ -36710,8 +36704,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _minEncounterDistanceThreshold: 20
-  _maxEncounterDistanceThreshold: 25
+  _minEncounterDistanceThreshold: 100000000
+  _maxEncounterDistanceThreshold: 1e+9
   _party: {fileID: 2055146067}
   _encounterHarlowView: {fileID: 496942500}
   _soul: {fileID: 1224523663}
@@ -39588,7 +39582,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1191524822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56347,7 +56340,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
 --- !u!4 &1777866076
 Transform:
   m_ObjectHideFlags: 0
@@ -57673,7 +57665,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  rawPosition: {x: 0, y: 0, z: 0}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
   _followerDistance: 1

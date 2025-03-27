@@ -7,11 +7,15 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class DialogueInteraction : MonoBehaviour, IInteractable {
-        [Inject]
-        private Textbox _textbox;
-
         [SerializeField]
         private Dialogue _dialogue;
+
+        private Textbox _textbox;
+
+        [Inject]
+        private void Construct(Textbox textbox) {
+            _textbox = textbox;
+        }
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();

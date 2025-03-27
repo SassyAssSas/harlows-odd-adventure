@@ -132,9 +132,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.NextFrame();
             }
 
-            yield return Routine.WaitForSeconds(0.1f);   
+            yield return Routine.WaitForSeconds(0.1f);
 
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, result, cancellationToken));
+            var background = encounter.OverrideRoomBackground
+                ? encounter.Background
+                : _sessionModel.CurrentRoom.EncounterBackground;
+
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, background, result, cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);

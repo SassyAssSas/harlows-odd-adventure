@@ -21,6 +21,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private Character _character;
+        public Character Character => _character;
 
         [field: SerializeField]
         public bool Interacted { get; set; }
@@ -29,6 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
         private Textbox _textbox;
         private PartyManager _partyManager;
         private SessionModel _sessionModel;
+        protected SessionModel SessionModel => _sessionModel;
 
         [Inject]
         private void Construct(Textbox textbox, PartyManager party, AudioPlayer audioPlayer, SessionModel sessionModel) {
@@ -40,6 +42,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected abstract bool IsConditionFulfilled();
 
+        protected virtual void OnFirstInteractionFinished() {
+            
+        }
+
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();
 
@@ -47,6 +53,7 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_firstInteractionDialogue, cancellationToken));
 
                 Interacted = true;
+                OnFirstInteractionFinished();
             }
             else {
                 var conditionFulfilled = IsConditionFulfilled();

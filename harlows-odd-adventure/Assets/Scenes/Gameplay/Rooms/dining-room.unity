@@ -1281,7 +1281,7 @@ GameObject:
   - component: {fileID: 147418696}
   - component: {fileID: 147418698}
   m_Layer: 7
-  m_Name: CattyAndBrattyShop
+  m_Name: Shop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4417,12 +4417,12 @@ GameObject:
   - component: {fileID: 849828221}
   - component: {fileID: 849828223}
   m_Layer: 7
-  m_Name: FullTrashcan
+  m_Name: Trashcan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &849828219
 Transform:
   m_ObjectHideFlags: 0
@@ -4557,12 +4557,11 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: 
-      <CharactersPerSecond>k__BackingField: 0
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  _preenconterDialoague: {fileID: 0}
-  _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
+      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?"
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  _encounter: {fileID: 11400000, guid: 3253ab81aa9a18844b45433aeb5b3d16, type: 2}
   _shop: {fileID: 147418693}
   _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}
   _playerTargetPosition: {x: -5.7, y: 1.5}
@@ -5761,7 +5760,7 @@ GameObject:
   - component: {fileID: 1609609881}
   - component: {fileID: 1609609880}
   m_Layer: 7
-  m_Name: Plant-BL (1)
+  m_Name: Jukebox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10786,12 +10785,12 @@ GameObject:
   - component: {fileID: 1876986707}
   - component: {fileID: 1876986708}
   m_Layer: 7
-  m_Name: First-Cone
+  m_Name: FirstTrafficCone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1876986705
 Transform:
   m_ObjectHideFlags: 0
@@ -10926,11 +10925,10 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: 
-      <CharactersPerSecond>k__BackingField: 0
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  _preenconterDialoague: {fileID: 0}
+      <Text>k__BackingField: "* Engage the traffic cone\n  motherfucker?"
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: fc648e5c53c7b1b42b572ff227ecf644, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
   _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}
 --- !u!1 &1881569182
@@ -11077,9 +11075,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2008513865}
+  - component: {fileID: 2008513866}
   m_Layer: 0
   m_Name: Root
-  m_TagString: Untagged
+  m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11102,6 +11101,21 @@ Transform:
   - {fileID: 414035817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2008513866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008513864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa7061c2828ce864faf2ac9e7ec6583d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _firstTrafficCone: {fileID: 1876986704}
+  _trashcan: {fileID: 849828218}
+  _shop: {fileID: 147418693}
 --- !u!1 &2063980604
 GameObject:
   m_ObjectHideFlags: 0
