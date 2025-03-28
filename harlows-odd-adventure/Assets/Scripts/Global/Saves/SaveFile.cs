@@ -40,6 +40,12 @@ namespace Violoncello.Harlow.Global.Saves {
         [JsonProperty("knife-box-opened")]
         public bool WasKnifeBoxOpened { get; set; }
 
+        [JsonProperty("toyspear-box-opened")]
+        public bool WasToySpearBoxOpened { get; set; }
+
+        [JsonProperty("jamburgers-box-opened")]
+        public bool WasJamburgersBoxOpened { get; set; }
+
         public SaveFile() {
             PartyMembers = Array.Empty<PartyMember>();
         }

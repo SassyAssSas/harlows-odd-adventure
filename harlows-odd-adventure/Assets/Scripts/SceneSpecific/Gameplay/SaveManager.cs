@@ -85,6 +85,8 @@ namespace Violoncello.Harlow.Gameplay {
                 TalkedToAsriel = _sessionModel.TalkedToAsriel,
                 TalkedToChara = _sessionModel.TalkedToChara,
                 WasKnifeBoxOpened = _sessionModel.WasKnifeBoxOpened,
+                WasToySpearBoxOpened = _sessionModel.WasToySpearBoxOpened,
+                WasJamburgersBoxOpened = _sessionModel.WasJamburgersBoxOpened,
                 PartyMembers = _sessionModel.PartyMembers.Select(characterModel => new SaveFile.PartyMember() {
                     CharacterId = characterModel.Config.Id,
                     Health = characterModel.Health,
@@ -206,6 +208,8 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.TalkedToChara = save.TalkedToChara;
             _sessionModel.TalkedToAsriel = save.TalkedToAsriel;
             _sessionModel.WasKnifeBoxOpened = save.WasKnifeBoxOpened;
+            _sessionModel.WasJamburgersBoxOpened = save.WasJamburgersBoxOpened;
+            _sessionModel.WasToySpearBoxOpened = save.WasToySpearBoxOpened;
 
             var length = Math.Min(3, save.PartyMembers.Length);
 

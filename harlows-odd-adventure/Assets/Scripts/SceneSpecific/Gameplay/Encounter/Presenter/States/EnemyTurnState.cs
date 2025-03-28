@@ -50,7 +50,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.WaitForSubroutine(DealGuaranteedDamageRoutine(targets, cancellationToken));
 
                 if (!AnyPartyMemberAlive()) {
-                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(Vector2.zero, cancellationToken));
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(Vector2.zero, false, cancellationToken));
 
                     result.Value = EncounterTurnResult.Defeat;
                     yield break;
@@ -59,7 +59,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.WaitForSubroutine(PeformProjectileAttack(targets, cancellationToken));
 
                 if (!AnyPartyMemberAlive()) {
-                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(lastHitSoulPosition, cancellationToken)); 
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(lastHitSoulPosition, true, cancellationToken)); 
 
                     result.Value = EncounterTurnResult.Defeat;
                     yield break;
@@ -127,7 +127,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 characterModelWrapper.CharacterModel.Health = Mathf.Max(characterModelWrapper.CharacterModel.Health - damage, 0);
 
                 _view.Stats.UpdateContent();
-                _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
+
+                if (AnyPartyMemberAlive()) {
+                    _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
+                }
+                else {
+                    break;
+                }
 
                 yield return Routine.WaitForSeconds(0.5f);
 
@@ -182,12 +188,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(new Vector2(578f, 140f), cancellationToken));
         }
 
-        private IEnumerator<Routine> ShowGameOverScreenRoutine(Vector2 soulPosition, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> ShowGameOverScreenRoutine(Vector2 soulPosition, bool soulWorldPosition, CancellationToken cancellationToken) {
             _audioPlayer.StopBackgroundMusic();
 
             _view.Cover.Show(0f);
 
-            yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine(soulPosition));
+            yield return Routine.WaitForSubroutine(_view.SoulExplosion.ShowRoutine(soulPosition, soulWorldPosition));
 
             yield return Routine.WaitForSubroutine(_gameOver.ShowRoutine(cancellationToken));
 

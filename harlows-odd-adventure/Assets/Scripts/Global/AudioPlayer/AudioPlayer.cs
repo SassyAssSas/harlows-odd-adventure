@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
@@ -9,18 +10,20 @@ namespace Violoncello.Harlow {
         [SerializeField]
         private SoundConfig[] _soundConfigs;
 
-        private Dictionary<string, Sound> _sounds;
-
-        private Dictionary<SoundType, List<Sound>> _groupedSounds;
-
         [SerializeField, Min(0)]
         private float _dialogueVolume;
 
         [SerializeField, Min(0)]
         private float _easeSpeed;
 
+        private Dictionary<string, Sound> _sounds;
+
+        private Dictionary<SoundType, List<Sound>> _groupedSounds;
+
         private Sound backgroundMusic;
         public string CurrentBackgroundMusicName => backgroundMusic.Name;
+
+        private CancellationTokenSource backgroundMusicRoutinesCts;
 
         private SettingsModel _settingsModel;
 
@@ -49,6 +52,9 @@ namespace Violoncello.Harlow {
             _settingsModel.MusicVolume.ValueChanged -= OnSettingsMusicVolumeChanged;
             _settingsModel.SfxVolume.ValueChanged -= OnSettingsSFXVolumeChanged;
             _settingsModel.VoiceVolume.ValueChanged -= OnSettingsVoiceVolumeChanged;
+
+            backgroundMusicRoutinesCts?.Cancel();
+            backgroundMusicRoutinesCts?.Dispose();
         }
 
         private void Awake() {
@@ -90,6 +96,14 @@ namespace Violoncello.Harlow {
                     sound.GroupVolume = value;
                 }
             }
+        }
+
+        public void PlayScheduled(string soundName, double time) {
+            if (!TryGetSound(soundName, out Sound sound)) {
+                return;
+            }
+
+            sound.PlayScheduled(time);
         }
 
         public void Play(string soundName) {
@@ -209,6 +223,10 @@ namespace Violoncello.Harlow {
         }
 
         public void StopBackgroundMusic() {
+            backgroundMusicRoutinesCts?.Cancel();
+            backgroundMusicRoutinesCts?.Dispose();
+            backgroundMusicRoutinesCts = null;
+
             backgroundMusic?.Stop();
         }
 
@@ -236,6 +254,37 @@ namespace Violoncello.Harlow {
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultRoutine() {
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(1f, _easeSpeed));
+        }
+
+        public IEnumerator<Routine> PlayBuildupAndLoopBackgroundMusicRoutine(string buildupSoundName, string loopSoundName, CancellationToken cancellationToken) {
+            backgroundMusicRoutinesCts?.Cancel();
+            backgroundMusicRoutinesCts?.Dispose();
+            backgroundMusicRoutinesCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSubroutine(PlayBuildupAndLoopBackgroundMusicInternalRoutine(buildupSoundName, loopSoundName, backgroundMusicRoutinesCts.Token));
+        }
+
+        public IEnumerator<Routine> PlayBuildupAndLoopBackgroundMusicInternalRoutine(string buildupSoundName, string loopSoundName, CancellationToken cancellationToken) {
+            if (!TryGetSound(buildupSoundName, out Sound buildupSound) ||
+                !TryGetSound(loopSoundName, out Sound loopSound) ||
+                cancellationToken.IsCancellationRequested
+            ) {
+                yield break;
+            }
+
+            backgroundMusic = buildupSound;
+            backgroundMusic.PlayOneShot();
+
+            loopSound.PlayScheduled(AudioSettings.dspTime + buildupSound.SoundConfig.AudioClip.length);
+
+            yield return Routine.WaitUntil(() => loopSound.IsPlaying);
+
+            backgroundMusic = loopSound;
+
+            yield return Routine.WaitUntil(() => cancellationToken.IsCancellationRequested);
+
+            buildupSound.Stop();
+            loopSound.Stop();
         }
 
         private bool TryGetSound(string soundName, out Sound sound) {

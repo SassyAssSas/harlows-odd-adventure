@@ -30,8 +30,15 @@ namespace Violoncello.Harlow.Gameplay {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> ShowRoutine(Vector2 soulPosition) {
-            RectTransform.position = soulPosition;
+        public IEnumerator<Routine> ShowRoutine(Vector2 soulPosition, bool useWorldPosition) {
+            if (useWorldPosition) {
+                RectTransform.position = soulPosition;
+            }
+            else {
+                RectTransform.anchoredPosition = soulPosition;
+            }
+
+          
             Image.enabled = true;
 
             _audioPlayer.PlayOneShot(_soulBreakSfx.Name);

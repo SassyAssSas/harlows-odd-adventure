@@ -6,7 +6,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]
     public class Encounter : ScriptableObject {
         [field: SerializeField]
-        public SoundConfig Music { get; private set; }
+        public SoundConfig MusicBuildup { get; private set; }
+
+        [field: SerializeField]
+        public SoundConfig MusicLoop { get; private set; }
 
         [field: SerializeField]
         public Dialogue IntroDialogue { get; private set; }

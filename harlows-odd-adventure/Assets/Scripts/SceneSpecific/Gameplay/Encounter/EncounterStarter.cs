@@ -12,6 +12,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField, Min(1)]
         private float _maxEncounterDistanceThreshold;
+
         [SerializeField]
         private PartyManager _party;
 
@@ -63,6 +64,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> AttemptStartEncounterRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
+            if (!_sessionModel.KilledStageTrafficCone) {
+                yield break;
+            }
+
             if (_player.IsMoving.Value) {
                 playerMovedDistance += Vector2.Distance(playerPreviousPosition, _player.RawPosition);
 

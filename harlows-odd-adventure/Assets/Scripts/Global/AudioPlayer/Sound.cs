@@ -12,6 +12,8 @@ namespace Violoncello.Harlow {
         public float FixedVolume => SoundConfig.Volume;
         public SoundType Type => SoundConfig.SoundType;
 
+        public bool IsPlaying => _audioSource.isPlaying;
+
         private float _groupVolume;
         public float GroupVolume {
             get => _groupVolume;
@@ -42,6 +44,8 @@ namespace Violoncello.Harlow {
             SoundConfig = soundConfig;
             _audioSource = audioSource;
         }
+
+        public void PlayScheduled(double time) => _audioSource.PlayScheduled(time);
 
         public void Play() => _audioSource.Play();
 

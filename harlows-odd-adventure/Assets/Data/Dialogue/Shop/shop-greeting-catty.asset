@@ -15,7 +15,7 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 21300000, guid: ab72e1f4b44f6264e8c8a130d30534b2, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* BUY OUR SHIT, HARLOW!'
+      <Text>k__BackingField: '* BUY OUR SHIT HARLOW!'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

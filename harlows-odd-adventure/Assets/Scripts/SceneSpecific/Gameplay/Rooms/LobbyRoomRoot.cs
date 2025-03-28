@@ -1,19 +1,9 @@
 using UnityEngine;
 
-namespace Violoncello.Harlow.Gameplay
-{
-    public class LobbyRoomRoot : MonoBehaviour
-    {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
+namespace Violoncello.Harlow.Gameplay {
+    public class LobbyRoomRoot : RoomRoot {
+        public override void Initialize() {
+            
         }
     }
 }

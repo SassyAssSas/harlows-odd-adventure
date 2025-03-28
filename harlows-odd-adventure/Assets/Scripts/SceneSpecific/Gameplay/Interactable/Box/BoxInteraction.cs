@@ -44,6 +44,8 @@ namespace Violoncello.Harlow.Gameplay {
         private SessionModel _sessionModel;
         protected SessionModel SessionModel => _sessionModel;
 
+        public event Action<BoxInteraction> OnOpened;
+
         [Inject]
         private void Construct(Textbox textbox, SessionModel sessionModel) {
             _textbox = textbox;
@@ -56,12 +58,10 @@ namespace Violoncello.Harlow.Gameplay {
             WasOpened = _wasOpened;
         }
 
-        protected virtual void OnOpened() {
-            
-        }
-
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             if (!_wasOpened) {
+                WasOpened = true;
+
                 var line = new DialogueLine(new TextLine($"* (You found {_item.Name}.)", 25, textSfx: _textSfx));
 
                 yield return Routine.WaitForSubroutine(ShowDialogueRoutine(line, cancellationToken));
@@ -80,9 +80,7 @@ namespace Violoncello.Harlow.Gameplay {
                         throw new NotImplementedException($"Unhandled case: {_item.GetType()}");
                 }
 
-                WasOpened = true;
-
-                OnOpened();
+                OnOpened.Invoke(this);
             }
             else {
                 var line = new DialogueLine(new TextLine($"* (It's empty.)", 25, textSfx: _textSfx));

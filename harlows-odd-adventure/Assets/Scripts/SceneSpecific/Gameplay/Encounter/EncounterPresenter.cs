@@ -53,10 +53,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Cover.Hide(0.5f);
 
-            var previousBackgroundMusic = _audioPlayer.CurrentBackgroundMusicName; 
+            _audioPlayer.StopBackgroundMusic();
 
-            _audioPlayer.SetBackgroundMusic(encounter.Music.Name);
-            _audioPlayer.PlayBackgroundMusic();
+            var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
+            var musicCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            if (encounter.MusicBuildup != null) {
+                Routine.Run(_audioPlayer.PlayBuildupAndLoopBackgroundMusicRoutine(encounter.MusicBuildup.Name, encounter.MusicLoop.Name, musicCts.Token));
+            }
+            else {
+                _audioPlayer.SetBackgroundMusic(encounter.MusicLoop.Name);
+                _audioPlayer.PlayBackgroundMusic();
+            }
 
             SpawnEnemies(encounter);
             SpawnStatusEffectIcons();
@@ -64,8 +72,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, result, cancellationToken));
 
-            _audioPlayer.StopBackgroundMusic();
-            _audioPlayer.SetBackgroundMusic(previousBackgroundMusic);
+            musicCts.Cancel();
+            musicCts.Dispose();
+
+            _audioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
 
             yield return Routine.WaitForSubroutine(_view.Cover.ShowRoutine(0.5f));
             yield return Routine.WaitForSeconds(0.2f);
@@ -73,8 +83,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.DespawnAllEffectIconGroups();
             _view.DespawnAllEnemies();
             _model.Reset();
-
-            _audioPlayer.Stop(encounter.Music.Name);
 
             Camera.SetupCurrent(previousCamera);
             _camera.enabled = false;

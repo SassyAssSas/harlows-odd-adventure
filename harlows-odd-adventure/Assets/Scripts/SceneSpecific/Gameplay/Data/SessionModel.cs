@@ -36,7 +36,9 @@ namespace Violoncello.Harlow.Gameplay {
 
         public bool TalkedToChara { get; set; }
         public bool TalkedToAsriel { get; set; }
-        
+
+        public bool WasToySpearBoxOpened { get; set; }
+        public bool WasJamburgersBoxOpened { get; set; }
         public bool WasKnifeBoxOpened { get; set; }
 
         private void Awake() {
