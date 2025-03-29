@@ -15,9 +15,9 @@ MonoBehaviour:
   <Name>k__BackingField: Traffic Cone GAMMA
   <MaxHealth>k__BackingField: 100
   <Defense>k__BackingField: 0
-  <MinAttack>k__BackingField: 0
-  <MaxAttack>k__BackingField: 0
-  <ProjectileDamage>k__BackingField: 0
+  <MinAttack>k__BackingField: 2
+  <MaxAttack>k__BackingField: 5
+  <ProjectileDamage>k__BackingField: 3
   <Sprite>k__BackingField: {fileID: 21300000, guid: c81709ee205ef2349bcd6025081c4097, type: 3}
   <Gold>k__BackingField: 5
   <Experience>k__BackingField: 10

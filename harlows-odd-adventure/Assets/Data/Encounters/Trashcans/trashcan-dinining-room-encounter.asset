@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: trashcan-dinining-room-encounter
   m_EditorClassIdentifier: 
-  <Music>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
+  <MusicBuildup>k__BackingField: {fileID: 0}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
     <Text>k__BackingField: '* Prepare to get thrashed!'
