@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/bootstrap.unity
     guid: f19e8d2fffd6e5847a4a260efe3379f2
   - enabled: 1
+    path: Assets/Scenes/disclaimer.unity
+    guid: 3bb798c2ae655f74a8678956e5e6baad
+  - enabled: 1
     path: Assets/Scenes/main-menu.unity
     guid: 308872b711fced24c8af38d8d00ccccd
   - enabled: 1

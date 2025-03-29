@@ -211,6 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b8f6e617fc3a0744b324e68fd852a5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _nextSceneName: disclaimer
 --- !u!4 &1530390293
 Transform:
   m_ObjectHideFlags: 0

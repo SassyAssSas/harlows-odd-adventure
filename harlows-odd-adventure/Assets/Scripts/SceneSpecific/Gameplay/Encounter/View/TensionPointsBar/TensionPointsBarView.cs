@@ -91,6 +91,10 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.NextFrame();
             }
+
+            _mainFilling.color = Value == 100
+               ? _maxColor
+               : _defaultColor;
         }
 
         private IEnumerator<Routine> AnimateIncreaseRoutine(int fromValue, int toValue, CancellationToken cancellationToken) {

@@ -6,6 +6,10 @@ using Zenject;
 
 namespace Violoncello.Harlow {
     public class Bootstrap : MonoBehaviour {
+        [SerializeField]
+        private string _nextSceneName;
+
+
         private SettingsModel _settingsModel;
 
         [Inject]
@@ -22,7 +26,7 @@ namespace Violoncello.Harlow {
         }
 
         private void Start() {
-            SceneManager.LoadScene("main-menu");
+            SceneManager.LoadScene(_nextSceneName);
         }
 
         private void InitializeSettingsModel(SettingsFile settings) {

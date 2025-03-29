@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-batlle-gamma-cone
   _auidoClip: {fileID: 8300000, guid: e73053b28997af5418a49ac7339d6340, type: 3}
-  _volume: 0.2
+  _volume: 0.5
   <SoundType>k__BackingField: 0

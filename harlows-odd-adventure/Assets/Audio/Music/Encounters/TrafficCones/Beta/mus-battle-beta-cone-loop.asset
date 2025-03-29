@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-battle-beta-cone-loop
   _auidoClip: {fileID: 8300000, guid: ecd205beb87b67e40b9366622273706f, type: 3}
-  _volume: 0.2
+  _volume: 0.5
   <SoundType>k__BackingField: 0

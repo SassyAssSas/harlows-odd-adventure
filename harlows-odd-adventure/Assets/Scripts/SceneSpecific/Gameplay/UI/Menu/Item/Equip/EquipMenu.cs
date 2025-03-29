@@ -115,13 +115,16 @@ namespace Violoncello.Harlow.Gameplay {
                         ? $" (x{filteredEquipment[id].Amount})"
                         : string.Empty;
 
-                    ((TextButton)button).Text = $"{name}{amount}";
+                    ((LabelValueButton)button).SetTextAndValue(name, amount);
                 });
 
                 var itemSelectionConfirmed = new HeapContainer<bool>();
                 var itemSelectedContentId = new HeapContainer<int>();
 
-                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(itemSelectionConfirmed, itemSelectedContentId));
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(
+                    confirmedSelection: itemSelectionConfirmed, 
+                    selectedContentId: itemSelectedContentId
+                ));
 
                 _pieceSelector.gameObject.SetActive(true);
                 _itemSelector.gameObject.SetActive(false);

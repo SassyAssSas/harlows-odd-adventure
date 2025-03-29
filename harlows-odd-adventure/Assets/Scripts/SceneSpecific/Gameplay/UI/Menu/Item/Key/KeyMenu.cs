@@ -74,7 +74,12 @@ namespace Violoncello.Harlow.Gameplay {
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.NextFrame();
 
-                yield return Routine.WaitForSubroutine(_itemButtonSelector.SelectButtonRoutine(itemConfirmedSelection, itemSelectedButtonId, cancellationToken, keepButtonSelectedOnConfirm: true));
+                yield return Routine.WaitForSubroutine(_itemButtonSelector.SelectButtonRoutine(
+                    confirmedSelection: itemConfirmedSelection,
+                    selectedContentId: itemSelectedButtonId,
+                    cancellationToken: cancellationToken,
+                    keepButtonSelectedOnConfirm: true
+                ));
 
                 if (!itemConfirmedSelection) {
                     break;
@@ -85,8 +90,13 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var actionBlockSelectionCondition = new Func<int, bool>((id) => id == 2); // Block drop
 
-                yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(actionConfirmedSelection, actionSelectedButtonId, cancellationToken, blockSelectionCondition: actionBlockSelectionCondition));
-
+                yield return Routine.WaitForSubroutine(_actionButtonSelector.SelectButtonRoutine(
+                    confirmedSelection: actionConfirmedSelection,
+                    selectedContentId: actionSelectedButtonId,
+                    cancellationToken:cancellationToken, 
+                    blockSelectionCondition: actionBlockSelectionCondition
+                ));
+               
                 if (!actionConfirmedSelection) {
                     continue;
                 }
