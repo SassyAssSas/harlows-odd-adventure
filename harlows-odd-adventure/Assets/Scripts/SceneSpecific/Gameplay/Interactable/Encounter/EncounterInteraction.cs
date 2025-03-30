@@ -8,7 +8,10 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
-    public class EncounterInteraction : PixelPerfectMonobehaviour, IInteractable {
+    public abstract class EncounterInteraction<TDerived> : PixelPerfectMonobehaviour, IInteractable where TDerived : EncounterInteraction<TDerived> {
+        [SerializeField]
+        private bool _canFlee;
+
         [SerializeField]
         private bool _requireConfirmation;
 
@@ -21,11 +24,15 @@ namespace Violoncello.Harlow.Gameplay {
         private Textbox _textbox;
         private EncounterStarter _encounterStarter;
 
+        public event Action<TDerived> OnVictory;
+
         [Inject]
         private void Construct(Textbox textbox, EncounterStarter encounterStarter) {
             _textbox = textbox;
             _encounterStarter = encounterStarter;
         }
+
+        protected abstract IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken);
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();
@@ -51,11 +58,11 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, cancellationToken));
 
-            yield return Routine.WaitForSubroutine(OnEncounterFinished(result, cancellationToken));
-        }
+            if (result.Value == EncounterResult.Victory) {
+                OnVictory?.Invoke(this as TDerived);
+            }
 
-        protected virtual IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken) {
-            yield break;
+            yield return Routine.WaitForSubroutine(OnEncounterFinished(result, cancellationToken));
         }
     }
 }

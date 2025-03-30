@@ -32,7 +32,28 @@ namespace Violoncello.Harlow.Gameplay {
         public int PreSessionPlaytimeSeconds { get; set; }
 
         public bool KilledStageTrafficCone { get; set; }
+        public bool KilledStageCamera { get; set; }
+
+        public bool KilledDiningRoomCamera { get; set; }
         public bool KilledDiningRoomTrashcan { get; set; }
+
+        public bool KilledBoneZoneCamera { get; set; }
+
+        public bool KilledKitchenCamera { get; set; }
+        public bool KilledKitchenTrashcan { get; set; }
+
+        public bool KilledLobbyCamera { get; set; }
+        public bool KilledLobbyTrashcan { get; set; }
+
+        public bool KilledArcadeCornerCamera { get; set; }
+        public bool KilledArcadeCornerTrashcan { get; set; }
+
+        public bool KilledRightVentCamera { get; set; }
+
+        public bool KilledLeftHallwayCamera { get; set; }
+        public bool KilledLeftHallwayTrashcan { get; set; }
+
+        public bool KilledMenRestroomCamera { get; set; }
 
         public bool TalkedToChara { get; set; }
         public bool TalkedToAsriel { get; set; }

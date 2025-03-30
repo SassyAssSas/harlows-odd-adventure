@@ -75,6 +75,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             musicCts.Cancel();
             musicCts.Dispose();
 
+            _audioPlayer.StopBackgroundMusic();
             _audioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
 
             yield return Routine.WaitForSubroutine(_view.Cover.ShowRoutine(0.5f));

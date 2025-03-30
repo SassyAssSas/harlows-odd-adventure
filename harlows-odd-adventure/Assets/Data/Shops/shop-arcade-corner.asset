@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502246a84a5ef6e47ac03d487704ab9f, type: 3}
+  m_Name: shop-arcade-corner
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 0
+  <Background>k__BackingField: {fileID: 21300000, guid: 31a7312e8d3eb98478d7df92f3f68889, type: 3}
+  <FoodItems>k__BackingField:
+  - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
+  - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
+  - {fileID: 11400000, guid: fa5e54c952a2e134b8bef6c1c7f2b2e5, type: 2}
+  - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
+  <EquipmentItems>k__BackingField:
+  - {fileID: 11400000, guid: 53187d9246886524bb9aa87f07cfdf39, type: 2}
+  - {fileID: 11400000, guid: 0478c7a170e7f4d44a1cf484c1130682, type: 2}
+  - {fileID: 11400000, guid: 7fe8b17978bfed34c96f682e5d0c11a2, type: 2}
+  - {fileID: 11400000, guid: 42874ac12e94a1449994ed3c5b0a5ded, type: 2}
+  - {fileID: 11400000, guid: d54d99f1f1864f841ae439b354367385, type: 2}
+  - {fileID: 11400000, guid: a1e0291384f645c409d2745f5ff3f8d7, type: 2}
+  - {fileID: 11400000, guid: 0fd02f5cfa8e39647a27d42d8406faa4, type: 2}
+  - {fileID: 11400000, guid: 3b000d69257c878429963a6574e331a5, type: 2}
+  <Skills>k__BackingField: []
+  <BrattyGreetingTextLine>k__BackingField:
+    <Text>k__BackingField: "* Harlow!\n* Buy our\n  shit!"
+    <CharactersPerSecond>k__BackingField: 25
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  <CattyGreetingTextLine>k__BackingField:
+    <Text>k__BackingField: "* Yeah!\n* Buy our\n  shit!"
+    <CharactersPerSecond>k__BackingField: 25
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

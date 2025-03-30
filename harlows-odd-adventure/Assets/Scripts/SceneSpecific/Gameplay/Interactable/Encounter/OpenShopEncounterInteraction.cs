@@ -7,7 +7,7 @@ using Zenject;
 using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
-    public class OpenShopEncounterInteraction : EncounterInteraction {
+    public class OpenShopEncounterInteraction : EncounterInteraction<OpenShopEncounterInteraction> {
         [SerializeField]
         private GameObject _shop;
 
@@ -17,15 +17,13 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Vector2 _playerTargetPosition;
 
-        private SessionModel _sessionModel;
         private AudioPlayer _audioPlayer;
         private Cover _cover;
         private Player _player;
         private PartyManager _partyManager;
 
         [Inject]
-        private void Construct(SessionModel sessionModel, Player player, PartyManager partyManager, AudioPlayer audioPlayer, Cover cover) {
-            _sessionModel = sessionModel;
+        private void Construct(Player player, PartyManager partyManager, AudioPlayer audioPlayer, Cover cover) {
             _audioPlayer = audioPlayer;
             _cover = cover;
             _player = player;
@@ -54,8 +52,6 @@ namespace Violoncello.Harlow.Gameplay {
             
             _cover.Hide(0f);
             _audioPlayer.PlayOneShot(_lightFlickerSfx.Name);
-            
-            _sessionModel.KilledDiningRoomTrashcan = true;
         }
     }
 }

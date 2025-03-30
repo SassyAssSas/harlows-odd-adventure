@@ -135,6 +135,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             fleeSuccessed.Value = UnityEngine.Random.value <= chance;
 
             if (fleeSuccessed.Value) {
+                _audioPlayer.StopBackgroundMusic();
+
                 _view.NarrationTextTyper.SetTextImmediately("  Nigerundayooooo!\n\n" +
                                                             "* The secret technique!");
 
