@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
-  m_Name: camera-male-restroom
+  m_Name: camera-men-restroom
   m_EditorClassIdentifier: 
   <MusicBuildup>k__BackingField: {fileID: 11400000, guid: 9fac716c3c28bdd47a9e5ade8e76c5ac, type: 2}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 9758df212551e0c4aa895a4c0a797d72, type: 2}
@@ -25,8 +25,8 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <Background>k__BackingField: {fileID: 21300000, guid: e99b034d379f31b40815abad7027c6f7, type: 3}
-  <OverrideRoomBackground>k__BackingField: 1
+  <Background>k__BackingField: {fileID: 0}
+  <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 06a42701d2f183943b5e6fb15c8533c8, type: 2}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 8f8015bb0bc706f4c8383e1a486d8a6a, type: 2}
     <Position>k__BackingField: {x: 0, y: 110}

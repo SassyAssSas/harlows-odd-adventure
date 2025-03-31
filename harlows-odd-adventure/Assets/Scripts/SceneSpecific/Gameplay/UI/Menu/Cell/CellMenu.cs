@@ -79,9 +79,13 @@ namespace Violoncello.Harlow.Gameplay {
 
             saveFiles = SaveService.LoadSaveFiles();
 
-            _settingsButtonSelector.SetButtonsContent(_settingsModel.SettingsCount, (id, button) => ((LabelValueButton)button).SetTextAndValue(_settingsModel[id].Name, _settingsModel[id].GetValueString()));
+            _settingsButtonSelector.SetButtonsContent(_settingsModel.SettingsCount, (id, button)  => {
+                ((LabelValueButton)button).SetTextAndValue(_settingsModel[id].Name, _settingsModel[id].GetValueString());
+            });
 
-            _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]));
+            _saveSlotButtonSelector.SetButtonsContent(saveFiles.Length, (id, button) => {
+                ((SaveSlotButton)button).Initialize(id + 1, saveFiles[id]);
+            });
 
             var navigationConfirmedSelection = new HeapContainer<bool>();
             var navigationSelectedId = new HeapContainer<int>();
@@ -245,7 +249,12 @@ namespace Violoncello.Harlow.Gameplay {
             var settingSelectedId = new HeapContainer<int>();
             
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_settingsButtonSelector.SelectButtonRoutine(settingConfirmedSelection, settingSelectedId, cancellationToken, onSelectionChanged));
+                yield return Routine.WaitForSubroutine(_settingsButtonSelector.SelectButtonRoutine(
+                    confirmedSelection: settingConfirmedSelection, 
+                    selectedContentId: settingSelectedId, 
+                    cancellationToken: cancellationToken, 
+                    onButtonSwitch: onSelectionChanged
+                ));
 
                 if (!settingConfirmedSelection) {
                     break;

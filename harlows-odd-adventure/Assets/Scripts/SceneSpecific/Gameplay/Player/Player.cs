@@ -41,6 +41,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         private RoomExit currentFrameHitRoomExit;
         private CameraBoundsSwitchTrigger currentFrameHitCameraBoundsSwitchTrigger;
+        private Trigger currentFrameHitTrigger;
 
         private InputService input;
         private CancellationTokenSource cts;
@@ -83,12 +84,20 @@ namespace Violoncello.Harlow.Gameplay {
                         throw new MissingComponentException("GameObject on Exit layer is missing the RoomExit component.");
                     }
                     break;
-                case Layers.Trigger:
-                    if (collision.gameObject.TryGetComponent(out CameraBoundsSwitchTrigger trigger)) {
-                        currentFrameHitCameraBoundsSwitchTrigger = trigger;
+                case Layers.CameraTrigger:
+                    if (collision.gameObject.TryGetComponent(out CameraBoundsSwitchTrigger cameraTrigger)) {
+                        currentFrameHitCameraBoundsSwitchTrigger = cameraTrigger;
                     }
                     else {
-                        throw new MissingComponentException("GameObject on Trigger layer is missing the Trigger component.");
+                        throw new MissingComponentException("GameObject on CameraTrigger layer is missing the CameraBoundsSwitchTrigger component.");
+                    }
+                    break;
+                case Layers.Trigger:
+                    if (collision.gameObject.TryGetComponent(out Trigger trigger)) {
+                        currentFrameHitTrigger = trigger;
+                    }
+                    else {
+                        throw new MissingComponentException("GameObject on Trigger layer is missing an ITrigger component.");
                     }
                     break;
             }
@@ -105,6 +114,12 @@ namespace Violoncello.Harlow.Gameplay {
         public void Warp(Vector2 position) {
             RawPosition = position;
             previousRawPosition = position;
+        }
+
+        public bool WasTriggerHitThisFrame(out Trigger trigger) {
+            trigger = currentFrameHitTrigger;
+
+            return trigger != null;
         }
 
         public bool WasRoomExitTriggerHitThisFrame(out RoomExit exit) {
@@ -196,6 +211,7 @@ namespace Violoncello.Harlow.Gameplay {
         public void UpdateLateUpdateValues() {
             currentFrameHitRoomExit = null;
             currentFrameHitCameraBoundsSwitchTrigger = null;
+            currentFrameHitTrigger = null;
         }
 
         private float Normalize(float number) {

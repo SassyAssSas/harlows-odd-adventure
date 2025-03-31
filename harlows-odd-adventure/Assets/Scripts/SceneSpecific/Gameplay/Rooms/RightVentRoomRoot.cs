@@ -6,26 +6,44 @@ namespace Violoncello.Harlow.Gameplay {
         private CameraEncounterInteraction _camera;
 
         [SerializeField]
-        private GameObject _susTrigger;
+        private Trigger _susTrigger;
 
         [SerializeField]
-        private GameObject _regretTrigger;
-
-        public override void Initialize() {
-            _camera.gameObject.SetActive(!SessionModel.KilledMenRestroomCamera);
-            
-        }
+        private Trigger _regretTriggers;
 
         private void Awake() {
             _camera.OnVictory += OnDefeatedCamera;
+            _susTrigger.OnPerformComplete += OnSusPerformed;
+            _regretTriggers.OnPerformComplete += OnRegretPerformed;
         }
 
         private void OnDestroy() {
             _camera.OnVictory -= OnDefeatedCamera;
+            _susTrigger.OnPerformComplete -= OnSusPerformed;
+            _regretTriggers.OnPerformComplete -= OnRegretPerformed;
+        }
+
+        public override void Initialize() {
+            _camera.gameObject.SetActive(!SessionModel.KilledMenRestroomCamera);
+
+            _susTrigger.gameObject.SetActive(!SessionModel.HitRightVentSusTrigger);
+            _regretTriggers.gameObject.SetActive(SessionModel.HitRightVentSusTrigger && !SessionModel.HitRightVentRegretTrigger);
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {
             SessionModel.KilledMenRestroomCamera = true;
+        }
+
+        private void OnSusPerformed(Trigger sender) {
+            _susTrigger.gameObject.SetActive(false);
+            SessionModel.HitRightVentSusTrigger = true;
+
+            _regretTriggers.gameObject.SetActive(true);
+        }
+
+        private void OnRegretPerformed(Trigger sender) {
+            _regretTriggers.gameObject.SetActive(false);
+            SessionModel.HitRightVentRegretTrigger = true;
         }
     }
 }

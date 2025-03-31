@@ -38,6 +38,8 @@ namespace Violoncello.Harlow.Gameplay {
         public bool KilledDiningRoomTrashcan { get; set; }
 
         public bool KilledBoneZoneCamera { get; set; }
+        public bool InteractedBoneZoneStickyNote { get; set; }
+        public bool InteractedBoneZoneStageSteal { get; set; }
 
         public bool KilledKitchenCamera { get; set; }
         public bool KilledKitchenTrashcan { get; set; }
@@ -49,6 +51,8 @@ namespace Violoncello.Harlow.Gameplay {
         public bool KilledArcadeCornerTrashcan { get; set; }
 
         public bool KilledRightVentCamera { get; set; }
+        public bool HitRightVentSusTrigger { get; set; }
+        public bool HitRightVentRegretTrigger { get; set; }
 
         public bool KilledLeftHallwayCamera { get; set; }
         public bool KilledLeftHallwayTrashcan { get; set; }

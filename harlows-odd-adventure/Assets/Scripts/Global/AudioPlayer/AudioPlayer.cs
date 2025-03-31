@@ -248,6 +248,10 @@ namespace Violoncello.Harlow {
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(0f, _easeSpeed));
         }
 
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine(float speed) {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(0f, speed));
+        }
+
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDialogueRoutine() {
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(_dialogueVolume, _easeSpeed));
         }

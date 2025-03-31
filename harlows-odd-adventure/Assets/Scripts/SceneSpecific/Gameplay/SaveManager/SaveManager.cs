@@ -80,10 +80,38 @@ namespace Violoncello.Harlow.Gameplay {
                 RoomId = _sessionModel.CurrentRoom.Id,
                 PlaytimeMinutes = minutes,
                 PlaytimeSeconds = seconds,
+
                 KilledStageTrafficCone = _sessionModel.KilledStageTrafficCone,
+                KilledStageCamera = _sessionModel.KilledStageCamera,
+
                 KilledDiningRoomTrashcan = _sessionModel.KilledDiningRoomTrashcan,
+                KilledDiningRoomCamera = _sessionModel.KilledDiningRoomCamera,
+
+                KilledBoneZoneCamera = _sessionModel.KilledBoneZoneCamera,
+                InteractedBoneZoneStageSteal = _sessionModel.InteractedBoneZoneStageSteal,
+                InteractedBoneZoneStickyNote = _sessionModel.InteractedBoneZoneStickyNote,
+
+                KilledKitchenCamera = _sessionModel.KilledKitchenCamera,
+                KilledKitchenTrashcan = _sessionModel.KilledKitchenTrashcan,
+
+                KilledLobbyCamera = _sessionModel.KilledLobbyCamera,
+                KilledLobbyTrashcan = _sessionModel.KilledLobbyTrashcan,
+
+                KilledMenRestroomCamera = _sessionModel.KilledMenRestroomCamera,
+
+                KilledArcadeCornerCamera = _sessionModel.KilledArcadeCornerCamera,
+                KilledArcadeCornerTrashcan = _sessionModel.KilledArcadeCornerTrashcan,
+
+                KilledLeftHallwayCamera = _sessionModel.KilledLeftHallwayCamera,
+                KilledLeftHallwayTrashcan = _sessionModel.KilledLeftHallwayTrashcan,
+
+                KilledRightVentCamera = _sessionModel.KilledRightVentCamera,
+                HitRightVentRegretTrigger = _sessionModel.HitRightVentRegretTrigger,
+                HitRightVentSusTrigger = _sessionModel.HitRightVentSusTrigger,
+
                 TalkedToAsriel = _sessionModel.TalkedToAsriel,
                 TalkedToChara = _sessionModel.TalkedToChara,
+
                 WasKnifeBoxOpened = _sessionModel.WasKnifeBoxOpened,
                 WasToySpearBoxOpened = _sessionModel.WasToySpearBoxOpened,
                 WasJamburgersBoxOpened = _sessionModel.WasJamburgersBoxOpened,
@@ -203,10 +231,37 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.Gold.Value = save.Gold;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
 
+            _sessionModel.KilledStageCamera = save.KilledStageCamera;
             _sessionModel.KilledStageTrafficCone = save.KilledStageTrafficCone;
+
+            _sessionModel.KilledDiningRoomCamera = save.KilledDiningRoomCamera;
             _sessionModel.KilledDiningRoomTrashcan = save.KilledDiningRoomTrashcan;
+
+            _sessionModel.KilledBoneZoneCamera = save.KilledBoneZoneCamera;
+            _sessionModel.InteractedBoneZoneStageSteal = save.InteractedBoneZoneStageSteal;
+            _sessionModel.InteractedBoneZoneStickyNote = save.InteractedBoneZoneStickyNote;
+
+            _sessionModel.KilledKitchenCamera = save.KilledKitchenCamera;
+            _sessionModel.KilledKitchenTrashcan = save.KilledKitchenTrashcan;
+
+            _sessionModel.KilledLobbyCamera = save.KilledLobbyCamera;
+            _sessionModel.KilledLobbyTrashcan = save.KilledLobbyTrashcan;
+
+            _sessionModel.KilledMenRestroomCamera = save.KilledMenRestroomCamera;
+
+            _sessionModel.KilledArcadeCornerCamera = save.KilledArcadeCornerCamera;
+            _sessionModel.KilledArcadeCornerTrashcan = save.KilledArcadeCornerTrashcan;
+
+            _sessionModel.KilledLeftHallwayCamera = save.KilledLeftHallwayCamera;
+            _sessionModel.KilledLeftHallwayTrashcan = save.KilledLeftHallwayTrashcan;
+
+            _sessionModel.KilledRightVentCamera = save.KilledRightVentCamera;
+            _sessionModel.HitRightVentRegretTrigger = save.HitRightVentRegretTrigger;
+            _sessionModel.HitRightVentSusTrigger = save.HitRightVentSusTrigger;
+
             _sessionModel.TalkedToChara = save.TalkedToChara;
             _sessionModel.TalkedToAsriel = save.TalkedToAsriel;
+
             _sessionModel.WasKnifeBoxOpened = save.WasKnifeBoxOpened;
             _sessionModel.WasJamburgersBoxOpened = save.WasJamburgersBoxOpened;
             _sessionModel.WasToySpearBoxOpened = save.WasToySpearBoxOpened;

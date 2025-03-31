@@ -36705,6 +36705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _enableEncounters: 0
   _minEncounterDistanceThreshold: 20
   _maxEncounterDistanceThreshold: 25
   _party: {fileID: 2055146067}

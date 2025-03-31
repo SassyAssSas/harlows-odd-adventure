@@ -3522,7 +3522,8 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  _encounter: {fileID: 11400000, guid: 97386f73ea5a1ee4cad4f6e850ac02f2, type: 2}
+  _encounter: {fileID: 11400000, guid: 8cfc80d928746d6498fd43385263a8fa, type: 2}
+  disappearAfterDefeat: 0
 --- !u!61 &1725351703
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -7,6 +7,9 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterStarter : MonoBehaviour {
+        [SerializeField]
+        private bool _enableEncounters;
+
         [SerializeField, Min(1)]
         private float _minEncounterDistanceThreshold;
 
@@ -41,12 +44,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Player _player;
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
+        private PartyManager _partyManager;
 
         [Inject]
-        private void Construct(Player player, SessionModel sessionModel, AudioPlayer audioPlayer) {
+        private void Construct(Player player, SessionModel sessionModel, AudioPlayer audioPlayer, PartyManager partyManager) {
             _player = player;
             _sessionModel = sessionModel;
             _audioPlayer = audioPlayer;
+            _partyManager = partyManager;
         }
 
         private void Start() {
@@ -64,7 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> AttemptStartEncounterRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
-            if (!_sessionModel.KilledStageTrafficCone) {
+            if (!_sessionModel.KilledStageTrafficCone || !_enableEncounters) {
                 yield break;
             }
 
@@ -147,6 +152,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);
+
+            _partyManager.WarpToPlayer();
 
             _cover.Hide(0.5f);
 

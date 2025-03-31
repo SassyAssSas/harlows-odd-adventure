@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
-  m_Name: camera-ruins
+  m_Name: camera-kitchen
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Camera
+  <Name>k__BackingField: Kitchen Camera
   <MaxHealth>k__BackingField: 20
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 4

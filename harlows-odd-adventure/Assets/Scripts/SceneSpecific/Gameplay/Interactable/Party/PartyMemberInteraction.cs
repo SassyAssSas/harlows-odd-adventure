@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using System;
 
 namespace Violoncello.Harlow.Gameplay {
     public abstract class PartyMemberInteraction : PixelPerfectMonobehaviour, IInteractable {
@@ -26,6 +27,9 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public bool Interacted { get; set; }
 
+        public event Action<PartyMemberInteraction> OnFirstInteractionComplete;
+        public event Action<PartyMemberInteraction> OnRequitSuccess;
+
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
         private PartyManager _partyManager;
@@ -42,10 +46,6 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected abstract bool IsConditionFulfilled();
 
-        protected virtual void OnFirstInteractionFinished() {
-            
-        }
-
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
             _textbox.Show();
 
@@ -53,7 +53,8 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_firstInteractionDialogue, cancellationToken));
 
                 Interacted = true;
-                OnFirstInteractionFinished();
+
+                OnFirstInteractionComplete?.Invoke(this);
             }
             else {
                 var conditionFulfilled = IsConditionFulfilled();
@@ -64,6 +65,8 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(AddPartyMemberRoutine(cancellationToken));
 
                     gameObject.SetActive(false);
+
+                    OnRequitSuccess?.Invoke(this);
                 }
                 else {
                     yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_secondaryInteractionCondititionNotFulfulledDialogue, cancellationToken));

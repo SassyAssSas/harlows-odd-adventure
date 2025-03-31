@@ -25,8 +25,8 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <Background>k__BackingField: {fileID: 21300000, guid: e99b034d379f31b40815abad7027c6f7, type: 3}
-  <OverrideRoomBackground>k__BackingField: 1
+  <Background>k__BackingField: {fileID: 0}
+  <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 06a42701d2f183943b5e6fb15c8533c8, type: 2}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 827e3d81dc8e144448ecbd30382c02e9, type: 2}
     <Position>k__BackingField: {x: 0, y: 110}

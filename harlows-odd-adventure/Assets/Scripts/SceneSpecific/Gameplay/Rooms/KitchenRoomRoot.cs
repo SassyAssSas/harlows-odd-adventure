@@ -13,21 +13,23 @@ namespace Violoncello.Harlow.Gameplay {
         private GameObject _shop;
 
         [SerializeField]
-        private PartyMemberInteraction _charaInteraction;
+        private PartyMemberInteraction _chara;
 
         private void Awake() {
+            _chara.OnFirstInteractionComplete -= OnCharaFirstInteraction;
             _camera.OnVictory += OnDefeatedCamera;
             _trashcan.OnVictory += OnDefeatedTrashcan;
         }
 
         private void OnDestroy() {
+            _chara.OnFirstInteractionComplete -= OnCharaFirstInteraction;
             _camera.OnVictory -= OnDefeatedCamera;
             _trashcan.OnVictory -= OnDefeatedTrashcan;
         }
 
         public override void Initialize() {
-            _charaInteraction.gameObject.SetActive(!SessionModel.PartyMembers.Any(m => m.Config == _charaInteraction.Character));
-            _charaInteraction.Interacted = SessionModel.TalkedToChara;
+            _chara.gameObject.SetActive(!SessionModel.PartyMembers.Any(m => m.Config == _chara.Character));
+            _chara.Interacted = SessionModel.TalkedToChara;
 
             _camera.gameObject.SetActive(!SessionModel.KilledKitchenCamera);
 
@@ -42,6 +44,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void OnDefeatedTrashcan(OpenShopEncounterInteraction sender) {
             SessionModel.KilledDiningRoomTrashcan = true;
+        }
+
+        private void OnCharaFirstInteraction(PartyMemberInteraction sender) {
+            SessionModel.TalkedToChara = true;
         }
     }
 }

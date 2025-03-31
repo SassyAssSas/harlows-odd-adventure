@@ -94,6 +94,18 @@ namespace Violoncello.Harlow.Gameplay {
                     _encounterStarter.ResetWalkedDistanceCounter();
 
                     yield return Routine.WaitForSubroutine(exit.PerformRoomSwitchRoutine());
+
+                    yield return Routine.NextFrame();
+
+                    continue;
+                }
+
+                if (_player.WasTriggerHitThisFrame(out Trigger trigger)) {
+                    yield return Routine.WaitForSubroutine(trigger.PerformRoutine(cancellationToken));
+
+                    yield return Routine.NextFrame();
+
+                    continue;
                 }
 
                 yield return Routine.WaitForSubroutine(_player.AttemptInteractRoutine(cancellationToken));
@@ -159,11 +171,13 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSeconds(0.25f, cancellationToken);
 
-            _textbox.Show();
+            if (_projectModel.CurrentSaveFileID == -1) {
+                _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_introDialogue, cancellationToken));
+                yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_introDialogue, cancellationToken));
 
-            _textbox.Hide();
+                _textbox.Hide();
+            }
         }
     }
 }

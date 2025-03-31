@@ -8569,7 +8569,7 @@ MonoBehaviour:
   _camera: {fileID: 2091401715}
   _trashcan: {fileID: 320986585}
   _shop: {fileID: 558007546}
-  _charaInteraction: {fileID: 980210735}
+  _chara: {fileID: 980210735}
 --- !u!1 &2091401713
 GameObject:
   m_ObjectHideFlags: 0

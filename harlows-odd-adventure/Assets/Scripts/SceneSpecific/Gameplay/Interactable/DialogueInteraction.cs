@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using System;
 
 namespace Violoncello.Harlow.Gameplay {
     public class DialogueInteraction : MonoBehaviour, IInteractable {
@@ -11,6 +12,8 @@ namespace Violoncello.Harlow.Gameplay {
         private Dialogue _dialogue;
 
         private Textbox _textbox;
+
+        public event Action<DialogueInteraction> Performed;
 
         [Inject]
         private void Construct(Textbox textbox) {
@@ -24,6 +27,8 @@ namespace Violoncello.Harlow.Gameplay {
                 _dialogue, cancellationToken));
 
             _textbox.Hide();
+
+            Performed?.Invoke(this);
         }
     }
 }

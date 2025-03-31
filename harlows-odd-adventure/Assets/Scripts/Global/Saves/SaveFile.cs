@@ -25,11 +25,68 @@ namespace Violoncello.Harlow.Global.Saves {
         [JsonProperty("party-members")]
         public PartyMember[] PartyMembers { get; set; }
 
+        [JsonProperty("killed-stage-camera")]
+        public bool KilledStageCamera { get; set; }
+
         [JsonProperty("killed-stage-traffic-cone")]
         public bool KilledStageTrafficCone { get; set; }
 
+
+        [JsonProperty("killed-dining-room-camera")]
+        public bool KilledDiningRoomCamera { get; set; }
+
         [JsonProperty("killed-dining-room-trashcan")]
         public bool KilledDiningRoomTrashcan { get; set; }
+
+
+        [JsonProperty("killed-bone-zone-camera")]
+        public bool KilledBoneZoneCamera { get; set; }
+
+        [JsonProperty("interacted-bone-zone-sticky-note")]
+        public bool InteractedBoneZoneStickyNote { get; set; }
+
+        [JsonProperty("interacted-bone-zone-stage-steal")]
+        public bool InteractedBoneZoneStageSteal { get; set; }
+
+
+        [JsonProperty("killed-kitchen-camera")]
+        public bool KilledKitchenCamera { get; set; }
+
+        [JsonProperty("killed-kitchen-trashcan")]
+        public bool KilledKitchenTrashcan { get; set; }
+
+
+        [JsonProperty("killed-lobby-camera")]
+        public bool KilledLobbyCamera { get; set; }
+
+        [JsonProperty("killed-lobby-trashcan")]
+        public bool KilledLobbyTrashcan { get; set; }
+
+
+        [JsonProperty("killed-arcade-corner-camera")]
+        public bool KilledArcadeCornerCamera { get; set; }
+
+        [JsonProperty("killed-arcade-corner-trashcan")]
+        public bool KilledArcadeCornerTrashcan { get; set; }
+
+
+        [JsonProperty("killed-right-vent-camera")]
+        public bool KilledRightVentCamera { get; set; }
+
+        [JsonProperty("hit-right-vent-trigger")]
+        public bool HitRightVentSusTrigger { get; set; }
+
+        [JsonProperty("hit-right-vent-regret-trigger")]
+        public bool HitRightVentRegretTrigger { get; set; }
+
+        [JsonProperty("killed-left-hallway-camera")]
+        public bool KilledLeftHallwayCamera { get; set; }
+
+        [JsonProperty("killed-left-hallway-trashcan")]
+        public bool KilledLeftHallwayTrashcan { get; set; }
+
+        [JsonProperty("killed-men-restroom-camera")]
+        public bool KilledMenRestroomCamera { get; set; }
 
         [JsonProperty("talked-to-chara")]
         public bool TalkedToChara { get; set; }

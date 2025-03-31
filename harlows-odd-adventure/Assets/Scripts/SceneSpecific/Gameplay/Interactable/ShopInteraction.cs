@@ -17,9 +17,10 @@ namespace Violoncello.Harlow.Gameplay {
         private Textbox _textbox;
         private ShopMenu _shopMenu;
         private Cover _cover;
+        private PartyManager _partyManager;
 
         [Inject]
-        private void Construct(Textbox textbox, ShopMenu shopMenu, Cover cover) {
+        private void Construct(Textbox textbox, ShopMenu shopMenu, Cover cover, PartyManager partyManager) {
             _textbox = textbox;
             _shopMenu = shopMenu;
             _cover = cover;
@@ -42,6 +43,8 @@ namespace Violoncello.Harlow.Gameplay {
             yield return Routine.WaitForSubroutine(_shopMenu.OpenRoutine(_shopConfig, cancellationToken));
 
             camera.enabled = true;
+
+            _partyManager.WarpToPlayer();
 
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
         }

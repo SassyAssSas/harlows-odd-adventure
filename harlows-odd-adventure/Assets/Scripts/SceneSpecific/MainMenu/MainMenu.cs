@@ -25,6 +25,12 @@ namespace Violoncello.Harlow {
         [SerializeField]
         private ListButtonSelector _navigationButtonsSelector;
 
+        [SerializeField]
+        private SettingsMenu _settingsMenu;
+
+        [SerializeField]
+        private ContinueMenu _continueMenu;
+
         private AudioPlayer _audioPlayer;
         private ProjectModel _projectModel;
 
@@ -44,6 +50,7 @@ namespace Violoncello.Harlow {
 
             NoSavesNavigationButtonsContent = new TextBehaviourPair[] {
                 new("New Game", OnNewGameButtonPressed),
+                new("Settings", OnSettingsButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
                 new("Exit", OnExitButtonPressed)
             };
@@ -51,6 +58,7 @@ namespace Violoncello.Harlow {
             HasSavesNavigationButtonsContent = new TextBehaviourPair[] {
                 new("Continue", OnContinueButtonPressed),
                 new("New Game", OnNewGameButtonPressed),
+                new("Settings", OnSettingsButtonPressed),
                 new("Credits", OnCreditsButtonPressed),
                 new("Exit", OnExitButtonPressed)
             };
@@ -89,14 +97,54 @@ namespace Violoncello.Harlow {
         private IEnumerator<Routine> OnNewGameButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
             _projectModel.CurrentSaveFileID = -1;
 
+            finishExecution.Value = true;
+
+            yield return Routine.WaitForSubroutine(StartGameRoutine(cancellationToken));
+        }
+
+        private IEnumerator<Routine> OnContinueButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+            Hide();
+            _continueMenu.Show();
+
+            yield return Routine.WaitForSubroutine(_continueMenu.BrowseRoutine(cancellationToken, this));
+
+            finishExecution.Value = _continueMenu.DidSelectSaveFile;
+
+            if (!finishExecution) {
+                _continueMenu.Hide();
+                Show();
+            }
+        }
+
+        private IEnumerator<Routine> OnSettingsButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+            Hide();
+            _settingsMenu.Show();
+
+            yield return Routine.WaitForSubroutine(_settingsMenu.BrowseRoutine(cancellationToken, this));
+
+            _settingsMenu.Hide();
+            Show();
+        }
+
+        private IEnumerator<Routine> OnCreditsButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+            yield break;
+        }
+
+        private IEnumerator<Routine> OnExitButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
+            Debug.Log("Quitting the appliaction.");
+
+            Application.Quit();
+
+            yield break;
+        }
+
+        private IEnumerator<Routine> StartGameRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(1f));
 
             Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDeafRoutine());
 
             var asyncOperation = SceneManager.LoadSceneAsync("persistent-gameplay", LoadSceneMode.Single);
             asyncOperation.allowSceneActivation = false;
-
-            finishExecution.Value = true;
 
             _intro.SetActive(true);
 
@@ -113,22 +161,6 @@ namespace Violoncello.Harlow {
             yield return Routine.WaitForSeconds(_gameLoadingSleepTime);
 
             asyncOperation.allowSceneActivation = true;
-        }
-
-        private IEnumerator<Routine> OnContinueButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
-            yield break;
-        }
-
-        private IEnumerator<Routine> OnCreditsButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
-            yield break;
-        }
-
-        private IEnumerator<Routine> OnExitButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
-            Debug.Log("Quitting the appliaction.");
-
-            Application.Quit();
-
-            yield break;
         }
 
         private class TextBehaviourPair {
