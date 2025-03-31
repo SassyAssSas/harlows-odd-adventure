@@ -15632,6 +15632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _camera: {fileID: 970125726}
   _actionButtonMenu: {fileID: 221291285}
+  _background: {fileID: 1921367781}
   _cover: {fileID: 1201843073}
   _backgroundMusic: {fileID: 11400000, guid: d283f42bd2f5c4245937730ce9df3e65, type: 2}
 --- !u!225 &333095897

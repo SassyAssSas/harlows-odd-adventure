@@ -24,6 +24,7 @@ namespace Violoncello.Harlow.Gameplay {
             _textbox = textbox;
             _shopMenu = shopMenu;
             _cover = cover;
+            _partyManager = partyManager;
         }
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {

@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using UnityEngine.UI;
 
 namespace Violoncello.Harlow.Gameplay.Shop {
     public class ShopMenu : MonoBehaviour {
@@ -12,6 +13,9 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         [SerializeField]
         private ShopActionMenu _actionButtonMenu;
+
+        [SerializeField]
+        private Image _background;
 
         [SerializeField]
         private Cover _cover;
@@ -29,6 +33,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> OpenRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
+            _background.sprite = shopConfig.Background;
+
             _cover.Hide(0.5f);
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
