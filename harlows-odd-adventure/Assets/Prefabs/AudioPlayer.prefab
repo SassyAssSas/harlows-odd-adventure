@@ -48,8 +48,6 @@ MonoBehaviour:
   _soundConfigs:
   - {fileID: 11400000, guid: 1bb266c8afa48d7419a453bb9f9055ec, type: 2}
   - {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
-  - {fileID: 11400000, guid: 18610ba83747c1b40a839914ced35bac, type: 2}
-  - {fileID: 11400000, guid: 86e231c16a8f4c449bdc6443c1289d75, type: 2}
   - {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
   - {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
   - {fileID: 11400000, guid: 2e386785bfa409f409536538a9872db4, type: 2}
@@ -182,6 +180,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3d08fc0855c912946aa704f53db47a9f, type: 2}
   - {fileID: 11400000, guid: 735b429ce4085f6418f4e22823bc5b2e, type: 2}
   - {fileID: 11400000, guid: 5c68032797af34c43b8a0e826b35229b, type: 2}
+  - {fileID: 11400000, guid: 47052560d8d62e848b4fba8f6da970b3, type: 2}
+  - {fileID: 11400000, guid: baeb8677db5ed9f47b5a3f3a087f39a5, type: 2}
+  - {fileID: 11400000, guid: a4d395349dae563449b3f85040a07596, type: 2}
+  - {fileID: 11400000, guid: 9eca02af78d76af4da2a393ada79b87e, type: 2}
+  - {fileID: 11400000, guid: ff649a8cbc9842c4287b441d6d8b87e1, type: 2}
+  - {fileID: 11400000, guid: a0d5e294de9c2a247aac1b565e7a78d0, type: 2}
+  - {fileID: 11400000, guid: 08a28fca88465e341adbf3c527de0717, type: 2}
+  - {fileID: 11400000, guid: c6221b33d1d831942b77a1d5463865fe, type: 2}
+  - {fileID: 11400000, guid: 2a79672914bec214d8c84db643a79b91, type: 2}
+  - {fileID: 11400000, guid: 07d5324df866a0e4ea5043e62ec29fe5, type: 2}
+  - {fileID: 11400000, guid: e87824d8da3184644ad1988cc77636d0, type: 2}
+  - {fileID: 11400000, guid: 5117b441e8d7b564089931e7f2b9d4d0, type: 2}
+  - {fileID: 11400000, guid: 9d59c1f09b0f25844b84003bcef3e9da, type: 2}
   _dialogueVolume: 0.5
   _easeSpeed: 0.5
 --- !u!81 &6021252346615942919

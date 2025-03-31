@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
+  m_Name: traffic-cone-orange
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Orange Traffic Cone
+  <MaxHealth>k__BackingField: 100
+  <Defense>k__BackingField: 4
+  <MinAttack>k__BackingField: 2
+  <MaxAttack>k__BackingField: 3
+  <ProjectileDamage>k__BackingField: 4
+  <Sprite>k__BackingField: {fileID: -1168087085, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
+  <Gold>k__BackingField: 5
+  <Experience>k__BackingField: 10
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
+  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
+  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}

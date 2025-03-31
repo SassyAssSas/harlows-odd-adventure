@@ -19,5 +19,5 @@ MonoBehaviour:
 
         * He comes.'
       <CharactersPerSecond>k__BackingField: 25
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 9d59c1f09b0f25844b84003bcef3e9da, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
