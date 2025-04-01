@@ -150,7 +150,6 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                 EquipmentSlot.Weapon => "Weapon",
                 EquipmentSlot.Armor => "Armor",
                 EquipmentSlot.Shield => "Shield",
-                EquipmentSlot.Boost => "Boost",
                 _ => throw new NotImplementedException(),
             };
         }

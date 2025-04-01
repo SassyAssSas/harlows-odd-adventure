@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
   m_Name: diamond-spear
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 3
-  <Name>k__BackingField: Platinum Spear
-  <ShortName>k__BackingField: Platinum Spear
-  <ShortestName>k__BackingField: PlatSpear
-  <BuyPrice>k__BackingField: 0
-  <SellPrice>k__BackingField: 0
+  <Id>k__BackingField: 36
+  <Name>k__BackingField: Diamond Spear
+  <ShortName>k__BackingField: Diamond Spear
+  <ShortestName>k__BackingField: DmdSpear
+  <BuyPrice>k__BackingField: 320
+  <SellPrice>k__BackingField: 160
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -31,7 +31,7 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Attack>k__BackingField: 8
+  <Attack>k__BackingField: 64
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

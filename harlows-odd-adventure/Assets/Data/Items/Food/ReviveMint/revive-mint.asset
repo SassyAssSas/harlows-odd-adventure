@@ -25,7 +25,7 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Heals 50% HP\n* Revives a\n    fallen ally."
+  <ShopDescription>k__BackingField: "* Heals 25% HP\n* Revives a\n    fallen ally."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Got it\n  from a\n  dark\n  place."
     <CharactersPerSecond>k__BackingField: 25
@@ -33,5 +33,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
-  <RestoreHealth>k__BackingField: 50
+  <RestoreHealth>k__BackingField: 25
   <RestoreHealthInPercents>k__BackingField: 1
+  <CanBeUsedOnDead>k__BackingField: 1
+  <ClearsStatusEffects>k__BackingField: 0

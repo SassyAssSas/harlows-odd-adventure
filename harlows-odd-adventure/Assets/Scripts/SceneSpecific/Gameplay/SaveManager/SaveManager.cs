@@ -81,6 +81,10 @@ namespace Violoncello.Harlow.Gameplay {
                 PlaytimeMinutes = minutes,
                 PlaytimeSeconds = seconds,
 
+                FoodItems = _sessionModel.FoodItems.Select(p => new SaveFile.ItemAmount(p.Item.Id, p.Amount)).ToArray(),
+                EquipmentItems = _sessionModel.EquipmentItems.Select(p => new SaveFile.ItemAmount(p.Item.Id, p.Amount)).ToArray(),
+                KeyItems = _sessionModel.KeyItems.Select(p => new SaveFile.ItemAmount(p.Item.Id, p.Amount)).ToArray(),
+
                 KilledStageTrafficCone = _sessionModel.KilledStageTrafficCone,
                 KilledStageCamera = _sessionModel.KilledStageCamera,
 
@@ -122,8 +126,7 @@ namespace Violoncello.Harlow.Gameplay {
                     Experience = characterModel.Experience,
                     WeaponId = characterModel.Weapon != null ? characterModel.Weapon.Id : -1,
                     ArmorId = characterModel.Armor != null ? characterModel.Armor.Id : -1,
-                    ShieldId = characterModel.Shield != null ? characterModel.Shield.Id : -1,
-                    BoostId = characterModel.Boost != null ? characterModel.Boost.Id : -1,
+                    ShieldId = characterModel.Shield != null ? characterModel.Shield.Id : -1
                 }).ToArray(),
             };
         }
@@ -133,7 +136,9 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId) {
-            var settings = SaveService.LoadSettingsFile();
+            var settings = new HeapContainer<SettingsFile>();
+
+            yield return Routine.WaitForSubroutine(SaveService.LoadSettingsFileRoutine(settings));
             var save = saveFileId != -1
                 ? SaveService.LoadSaveFile(saveFileId)
                 : GetNewSaveFile();
@@ -142,7 +147,6 @@ namespace Violoncello.Harlow.Gameplay {
 
             ValidateSettingsFile(settings);
 
-            InitializeSettingsModel(settings);
             InitializeSessionModel(save);
             InitializePlayer(save);
             InitializeCamera(save);
@@ -152,15 +156,6 @@ namespace Violoncello.Harlow.Gameplay {
             _encounterStarter.ResetWalkedDistanceCounter();
 
             yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
-        }
-
-        private void InitializeSettingsModel(SettingsFile settings) {
-            _settingsModel.AutoRun.Value = settings.AutoRun;
-            _settingsModel.MusicVolume.Value = settings.MusicVolume;
-            _settingsModel.SfxVolume.Value = settings.SfxVolume;
-            _settingsModel.VoiceVolume.Value = settings.VoiceVolume;
-            _settingsModel.WindowScale.Value = settings.WindowScale;
-            _settingsModel.TTSVoiceDubbing.Value = settings.TTSVoiceDubbing;
         }
 
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
@@ -231,6 +226,18 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.Gold.Value = save.Gold;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
 
+            foreach (var pair in save.FoodItems) {
+                _sessionModel.FoodItems.Add(_gameData.FoodItems[pair.ItemId], pair.Amount);
+            }
+
+            foreach (var pair in save.EquipmentItems) {
+                _sessionModel.EquipmentItems.Add(_gameData.Equipment[pair.ItemId], pair.Amount);
+            }
+
+            foreach (var pair in save.KeyItems) {
+                _sessionModel.KeyItems.Add(_gameData.KeyItems[pair.ItemId], pair.Amount);
+            }
+
             _sessionModel.KilledStageCamera = save.KilledStageCamera;
             _sessionModel.KilledStageTrafficCone = save.KilledStageTrafficCone;
 
@@ -278,8 +285,7 @@ namespace Violoncello.Harlow.Gameplay {
                     Experience = partyMember.Experience,
                     Weapon = partyMember.WeaponId != -1 ? _gameData.Equipment[partyMember.WeaponId] : null,
                     Armor = partyMember.ArmorId != -1 ? _gameData.Equipment[partyMember.ArmorId] : null,
-                    Shield = partyMember.ShieldId != -1 ? _gameData.Equipment[partyMember.ShieldId] : null,
-                    Boost = partyMember.BoostId != -1 ? _gameData.Equipment[partyMember.BoostId] : null,
+                    Shield = partyMember.ShieldId != -1 ? _gameData.Equipment[partyMember.ShieldId] : null
                 });
             }
         }

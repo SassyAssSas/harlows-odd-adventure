@@ -6,12 +6,9 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     public class CameraEncounterInteraction : EncounterInteraction<CameraEncounterInteraction> {
-        [SerializeField]
-        private bool disappearAfterDefeat = true;
-
         protected override IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken) {
             if (result == EncounterResult.Victory) {
-                gameObject.SetActive(!disappearAfterDefeat);
+                gameObject.SetActive(false);
             }        
        
             yield break;

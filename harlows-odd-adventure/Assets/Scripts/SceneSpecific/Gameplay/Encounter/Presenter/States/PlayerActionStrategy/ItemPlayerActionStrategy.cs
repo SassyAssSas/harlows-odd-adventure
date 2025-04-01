@@ -32,7 +32,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var targetCharacter = _sessionModel.PartyMembers[action.TargetPartyMemberId];
                 var item = _sessionModel.FoodItems[action.ItemId].Item;
 
-                targetCharacter.Health = Mathf.Clamp(targetCharacter.Health + item.RestoreHealth, 0, targetCharacter.MaxHealth);
+                var restoreHealth = item.RestoreHealthInPercents
+                    ? Mathf.RoundToInt(item.RestoreHealth / 100f * targetCharacter.MaxHealth)
+                    : item.RestoreHealth;
+
+                targetCharacter.Health = Mathf.Clamp(targetCharacter.Health + restoreHealth, 0, targetCharacter.MaxHealth);
                 targetCharacter.Mana = Mathf.Clamp(targetCharacter.Mana + item.RestoreMana, 0, 100);
 
                 _sessionModel.FoodItems.RemoveAt(action.ItemId, 1);

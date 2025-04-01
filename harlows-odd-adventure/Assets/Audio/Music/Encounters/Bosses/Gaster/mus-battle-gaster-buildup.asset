@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-battle-gaster-buildup
   _auidoClip: {fileID: 8300000, guid: d6b37f28b9c4cfc48a20d59118a3a693, type: 3}
-  _volume: 0.75
+  _volume: 0.5
   <SoundType>k__BackingField: 0

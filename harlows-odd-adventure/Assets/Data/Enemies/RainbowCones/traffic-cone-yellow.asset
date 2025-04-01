@@ -13,15 +13,14 @@ MonoBehaviour:
   m_Name: traffic-cone-yellow
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Yellow Traffic Cone
-  <MaxHealth>k__BackingField: 100
+  <MaxHealth>k__BackingField: 200
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 2
-  <MaxAttack>k__BackingField: 3
-  <ProjectileDamage>k__BackingField: 4
+  <MinAttack>k__BackingField: 107
+  <MaxAttack>k__BackingField: 111
+  <ProjectileDamage>k__BackingField: 6
   <Sprite>k__BackingField: {fileID: -2056103899, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
-  <Gold>k__BackingField: 5
-  <Experience>k__BackingField: 10
+  <Gold>k__BackingField: 0
+  <Experience>k__BackingField: 0
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
   - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
-  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}

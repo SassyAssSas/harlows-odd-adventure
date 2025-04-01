@@ -56,7 +56,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var result = new HeapContainer<EncounterResult>();
 
-            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, canFlee: _canFlee, cancellationToken: cancellationToken));
 
             if (result.Value == EncounterResult.Victory) {
                 OnVictory?.Invoke(this as TDerived);

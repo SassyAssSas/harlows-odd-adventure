@@ -28,7 +28,7 @@ namespace Violoncello.Harlow.Gameplay {
         public bool Interacted { get; set; }
 
         public event Action<PartyMemberInteraction> OnFirstInteractionComplete;
-        public event Action<PartyMemberInteraction> OnRequitSuccess;
+        public event Action<PartyMemberInteraction> OnRecruitSuccess;
 
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
@@ -66,7 +66,9 @@ namespace Violoncello.Harlow.Gameplay {
 
                     gameObject.SetActive(false);
 
-                    OnRequitSuccess?.Invoke(this);
+                    OnRecruited();
+
+                    OnRecruitSuccess?.Invoke(this);
                 }
                 else {
                     yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_secondaryInteractionCondititionNotFulfulledDialogue, cancellationToken));
@@ -99,6 +101,10 @@ namespace Violoncello.Harlow.Gameplay {
             yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);
 
             _audioPlayer.SoftResumeBackgroundMusic();
+        }
+
+        protected virtual void OnRecruited() {
+            
         }
     }
 }

@@ -25,6 +25,15 @@ namespace Violoncello.Harlow.Global.Saves {
         [JsonProperty("party-members")]
         public PartyMember[] PartyMembers { get; set; }
 
+        [JsonProperty("food-items")]
+        public ItemAmount[] FoodItems { get; set; } = Array.Empty<ItemAmount>();
+
+        [JsonProperty("equipment-items")]
+        public ItemAmount[] EquipmentItems { get; set; } = Array.Empty<ItemAmount>();
+
+        [JsonProperty("key-items")]
+        public ItemAmount[] KeyItems { get; set; } = Array.Empty<ItemAmount>();
+
         [JsonProperty("killed-stage-camera")]
         public bool KilledStageCamera { get; set; }
 
@@ -105,6 +114,19 @@ namespace Violoncello.Harlow.Global.Saves {
 
         public SaveFile() {
             PartyMembers = Array.Empty<PartyMember>();
+        }
+
+        public class ItemAmount {
+            [JsonProperty("id")]
+            public int ItemId { get; set; }
+
+            [JsonProperty("amount")]
+            public int Amount { get; set; }
+
+            public ItemAmount(int id, int amount) {
+                ItemId = id;
+                Amount = amount;
+            }
         }
 
         public class PartyMember {

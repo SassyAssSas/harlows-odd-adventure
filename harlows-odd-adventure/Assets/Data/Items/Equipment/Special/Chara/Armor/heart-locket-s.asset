@@ -16,8 +16,8 @@ MonoBehaviour:
   <Name>k__BackingField: Heart Locket S
   <ShortName>k__BackingField: H.Locket S
   <ShortestName>k__BackingField: H.Locket S
-  <BuyPrice>k__BackingField: 0
-  <SellPrice>k__BackingField: 0
+  <BuyPrice>k__BackingField: 160
+  <SellPrice>k__BackingField: 80
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -32,7 +32,7 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 0
-  <Defense>k__BackingField: 99
+  <Defense>k__BackingField: 32
   <Slot>k__BackingField: 1
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:

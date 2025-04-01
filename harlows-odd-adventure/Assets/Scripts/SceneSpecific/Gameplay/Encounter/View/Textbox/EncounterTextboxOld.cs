@@ -22,6 +22,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private RectTransform _rectTransformBuffer;
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
+        public void SetSize(Vector2 size) {
+            RectTransform.sizeDelta = size;
+        }
+
         public IEnumerator<Routine> ChangeSizeRoutine(Vector2 targetSize, CancellationToken cancellationToken) {
             var startSize = RectTransform.sizeDelta;
 

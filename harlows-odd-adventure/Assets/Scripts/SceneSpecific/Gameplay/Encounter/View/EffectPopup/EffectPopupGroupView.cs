@@ -55,7 +55,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public class Pool : MonoMemoryPool<Vector2, EffectPopupGroupView> {
             protected override void Reinitialize(Vector2 position, EffectPopupGroupView view) {
-                view.transform.position = position;
+                view.RectTransform.anchoredPosition = position;
                 view.CanvasGroup.alpha = 1f;
                 view.nextFreeViewId = 0;
 

@@ -65,6 +65,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b70e92fd478e85142ad085f68ed54eca, type: 2}
   - {fileID: 11400000, guid: c2710f9cea4ef494788c58e8859a18b6, type: 2}
   - {fileID: 11400000, guid: 3d35c176af5104840a8dee6e9b15c0d5, type: 2}
+  - {fileID: 11400000, guid: d54d99f1f1864f841ae439b354367385, type: 2}
+  - {fileID: 11400000, guid: 1d4fe69f03edc964e89445fdcf71ff7a, type: 2}
+  - {fileID: 11400000, guid: 7483eeb1227b0f4499b0811bdb3fe011, type: 2}
+  - {fileID: 11400000, guid: bfeda1a1ed5524b4e82faf479be4b230, type: 2}
+  - {fileID: 11400000, guid: 8de7233bbfdd15e4390a94777007ae0d, type: 2}
   _keyItems:
   - {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
   _rooms:

@@ -65,14 +65,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, bool canFlee, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
             UpdatePartyMembers();
 
             _currentEncounter = encounter;
 
             var actions = new HeapContainer<PlayerActions>();
 
-            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, cancellationToken));
+            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, canFlee, cancellationToken));
 
             playerActions = actions.Value;
 
@@ -137,8 +137,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             if (fleeSuccessed.Value) {
                 _audioPlayer.StopBackgroundMusic();
 
-                _view.NarrationTextTyper.SetTextImmediately("  Nigerundayooooo!\n\n" +
-                                                            "* The secret technique!");
+                _view.NarrationTextTyper.SetTextImmediately("\n* The secret technique!");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
                 yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
@@ -181,7 +180,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var line = new TextLine(
                 text: $"* YOU WON!\n" +
-                      $"* You earned {experience} EXP and {gold} gold.\n" +
+                      $"* You got {experience} EXP and {gold} gold.\n" +
                       (leveledUp ? "* Your party has leveled up!" : string.Empty),
                 charactersPerSecond: 25,
                 textSfx: _audioConfig.TextSfx

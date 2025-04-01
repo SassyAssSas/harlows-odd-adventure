@@ -16,8 +16,8 @@ MonoBehaviour:
   <Name>k__BackingField: Trash Can Lid S
   <ShortName>k__BackingField: Trash Can Lid S
   <ShortestName>k__BackingField: Trash Can Lid S
-  <BuyPrice>k__BackingField: 10
-  <SellPrice>k__BackingField: 5
+  <BuyPrice>k__BackingField: 80
+  <SellPrice>k__BackingField: 40
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -32,7 +32,7 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 0
-  <Defense>k__BackingField: 4
+  <Defense>k__BackingField: 16
   <Slot>k__BackingField: 2
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []

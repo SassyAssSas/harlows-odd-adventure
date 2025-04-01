@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01ce9f056e238f45bf78b30f13909b6, type: 3}
+  m_Name: men-restroom-sink-interaction
+  m_EditorClassIdentifier: 
+  <Lines>k__BackingField:
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* Why am I so short\n  in this simulation?"
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1af56c4f2cf818b45ac01b3443af2655, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* I can barely reach\n  the sink"
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 57cce948c7caf774aa3ea1b676361536, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* Would you rather\n  piss in the sink or\n  sink in
+        piss?"
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: bba124de0db667f44bbbf8b464ce6029, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
+  - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* Asriel shut the\n  fuck up."
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 3870119140b1920418dbde0c48fb3f76, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

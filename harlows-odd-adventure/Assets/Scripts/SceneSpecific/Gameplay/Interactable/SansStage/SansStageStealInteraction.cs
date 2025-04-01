@@ -26,15 +26,17 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public bool Interacted { get; set; }
 
+        private SessionModel _sessionModel;
         private Textbox _textbox;
         private Cover _cover;
 
         public event Action<SansStageStealInteraction> ItemStolen;
 
         [Inject]
-        private void Construct(Textbox textbox, Cover cover) {
+        private void Construct(SessionModel sessionModel, Textbox textbox, Cover cover) {
             _textbox = textbox;
             _cover = cover;
+            _sessionModel = sessionModel;
         }
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
@@ -48,6 +50,8 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_stealingDialogue, cancellationToken));
 
                 var line = new DialogueLine(new TextLine($"* (You found a {_item.Name}.)", 25, textSfx: _textSfx));
+
+                _sessionModel.KeyItems.Add(_item, 1);
 
                 yield return Routine.WaitForSubroutine(ShowDialogueLineRoutine(line, cancellationToken));
 

@@ -17,7 +17,6 @@ MonoBehaviour:
   <FoodItems>k__BackingField:
   - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
   - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
-  - {fileID: 11400000, guid: fa5e54c952a2e134b8bef6c1c7f2b2e5, type: 2}
   - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
   <EquipmentItems>k__BackingField:
   - {fileID: 11400000, guid: 53187d9246886524bb9aa87f07cfdf39, type: 2}
@@ -27,7 +26,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d54d99f1f1864f841ae439b354367385, type: 2}
   - {fileID: 11400000, guid: a1e0291384f645c409d2745f5ff3f8d7, type: 2}
   - {fileID: 11400000, guid: 0fd02f5cfa8e39647a27d42d8406faa4, type: 2}
-  - {fileID: 11400000, guid: 3b000d69257c878429963a6574e331a5, type: 2}
   <Skills>k__BackingField: []
   <BrattyGreetingTextLine>k__BackingField:
     <Text>k__BackingField: "* Harlow!\n* Buy our\n  shit!"

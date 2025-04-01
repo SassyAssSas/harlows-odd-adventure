@@ -16,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay {
         private PartyMemberInteraction _chara;
 
         private void Awake() {
-            _chara.OnFirstInteractionComplete -= OnCharaFirstInteraction;
+            _chara.OnFirstInteractionComplete += OnCharaFirstInteraction;
             _camera.OnVictory += OnDefeatedCamera;
             _trashcan.OnVictory += OnDefeatedTrashcan;
         }
@@ -43,7 +43,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnDefeatedTrashcan(OpenShopEncounterInteraction sender) {
-            SessionModel.KilledDiningRoomTrashcan = true;
+            SessionModel.KilledKitchenTrashcan = true;
         }
 
         private void OnCharaFirstInteraction(PartyMemberInteraction sender) {

@@ -46,7 +46,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var result = new HeapContainer<EncounterResult>();
 
-            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, true, false, cancellationToken));
         }
 
         private IEnumerator<Routine> ShowDialogueRoutine(Dialogue dialogue, CancellationToken cancellationToken = default) {

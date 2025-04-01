@@ -15,7 +15,7 @@ MonoBehaviour:
   <Id>k__BackingField: 3
   <Name>k__BackingField: Ricky Milk
   <ShortName>k__BackingField: Ricky Milk
-  <ShortestName>k__BackingField: Ricky Milk
+  <ShortestName>k__BackingField: R.Milk
   <BuyPrice>k__BackingField: 25
   <SellPrice>k__BackingField: 12
   <Description>k__BackingField:
@@ -38,3 +38,5 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
+  <CanBeUsedOnDead>k__BackingField: 0
+  <ClearsStatusEffects>k__BackingField: 1

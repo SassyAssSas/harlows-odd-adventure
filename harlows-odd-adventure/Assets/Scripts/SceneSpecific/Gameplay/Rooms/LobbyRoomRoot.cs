@@ -20,14 +20,14 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void Awake() {
             _asriel.OnFirstInteractionComplete += OnAsrielFirstInteraction;
-            _asriel.OnRequitSuccess += OnReqruitedAsriel;
+            _asriel.OnRecruitSuccess += OnReqruitedAsriel;
             _camera.OnVictory += OnDefeatedCamera;
             _trashcan.OnVictory += OnDefeatedTrashcan;
         }
 
         private void OnDestroy() {
             _asriel.OnFirstInteractionComplete -= OnAsrielFirstInteraction;
-            _asriel.OnRequitSuccess -= OnReqruitedAsriel;
+            _asriel.OnRecruitSuccess -= OnReqruitedAsriel;
             _camera.OnVictory -= OnDefeatedCamera;
             _trashcan.OnVictory -= OnDefeatedTrashcan;
         }

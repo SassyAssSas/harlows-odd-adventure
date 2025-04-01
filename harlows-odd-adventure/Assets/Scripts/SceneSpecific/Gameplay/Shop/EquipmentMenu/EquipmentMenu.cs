@@ -106,7 +106,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             onButtonSwitch.Invoke(0, 0);
 
             var blockSelectionCondition = new Func<int, bool>((id) => {
-                return _sessionModel.Gold.Value < _shopConfig.FoodItems[id].BuyPrice;
+                return _sessionModel.Gold.Value < items[id].BuyPrice;
             });
 
             var confirmedSelection = new HeapContainer<bool>();
@@ -117,7 +117,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                     confirmedSelection: confirmedSelection, 
                     selectedContentId: selectedContentId, 
                     cancellationToken: cancellationToken,
-                    onButtonSwitch: onButtonSwitch, 
+                    onButtonSwitch: onButtonSwitch,
+                    blockSelectionCondition: blockSelectionCondition,
                     hideMarkerAfterConfirm: false
                 ));
 

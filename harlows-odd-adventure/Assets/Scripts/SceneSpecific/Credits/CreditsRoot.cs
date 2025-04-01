@@ -70,7 +70,11 @@ namespace Violoncello.Harlow {
             _audioPlayer.StopBackgroundMusic();
             _audioPlayer.PlayOneShot(_backgroundMusic.Name);
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(0.5f);
+
+            Routine.Run(FadeInRoutine(_title, 0.5f, cancellationToken));
+
+            yield return Routine.WaitForSeconds(0.5f);
 
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             Routine.Run(_ornament.MoveRoutine(cts.Token));
@@ -107,6 +111,20 @@ namespace Violoncello.Harlow {
                     : 1f;
 
                 cover.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, elapsedTime);
+            }
+        }
+
+        private IEnumerator<Routine> FadeInRoutine(CanvasGroup canvasGroup, float timeSeconds, CancellationToken cancellationToken) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                yield return Routine.NextFrame();
+
+                elapsedTime = _coverMoveTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
+                    : 1f;
+
+                canvasGroup.alpha = elapsedTime;
             }
         }
 

@@ -1,14 +1,15 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Violoncello.Harlow.Global.Saves;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow {
     public class Bootstrap : MonoBehaviour {
         [SerializeField]
         private string _nextSceneName;
-
 
         private SettingsModel _settingsModel;
 
@@ -17,15 +18,19 @@ namespace Violoncello.Harlow {
             _settingsModel = settingsModel;
         }
 
-        private void Awake() {
-            var settings = SaveService.LoadSettingsFile();
+        private void Start() {
+            Routine.Run(StartRoutine);
+        }
+
+        private IEnumerator<Routine> StartRoutine() {
+            var settings = new HeapContainer<SettingsFile>();
+
+            yield return Routine.WaitForSubroutine(SaveService.LoadSettingsFileRoutine(settings));
 
             ValidateSettingsFile(settings);
 
             InitializeSettingsModel(settings);
-        }
 
-        private void Start() {
             SceneManager.LoadScene(_nextSceneName);
         }
 
@@ -35,6 +40,7 @@ namespace Violoncello.Harlow {
             _settingsModel.SfxVolume.Value = settings.SfxVolume;
             _settingsModel.VoiceVolume.Value = settings.VoiceVolume;
             _settingsModel.WindowScale.Value = settings.WindowScale;
+            _settingsModel.TTSVoiceDubbing.Value = settings.TTSVoiceDubbing;
         }
 
         private void ValidateSettingsFile(SettingsFile settings) {

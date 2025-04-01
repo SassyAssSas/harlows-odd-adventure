@@ -42,7 +42,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _sessionModel = sessionModel;
         }
 
-        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, Sprite background, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, Sprite background, bool canFlee, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
             var previousCamera = Camera.current;
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
@@ -50,6 +50,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.Background.sprite = background;
             _view.Stats.UpdateContent();
             _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
+
+            _view.Textbox.Show();
+            _view.Textbox.SetSize(new(578, 140));
 
             _view.Cover.Hide(0.5f);
 
@@ -70,7 +73,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SpawnStatusEffectIcons();
             AddPartyMembers();
 
-            yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, result, cancellationToken));
+            yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, canFlee, result, cancellationToken));
 
             musicCts.Cancel();
             musicCts.Dispose();
@@ -110,13 +113,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        private IEnumerator<Routine> RunTurnsRoutine(Encounter encounter, HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> RunTurnsRoutine(Encounter encounter, bool canFlee, HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
             var turnResult = new HeapContainer<EncounterTurnResult>();
 
             var turn = 0;
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_playerTurnState.PerformRoutine(encounter, turn, turnResult, cancellationToken));
+                yield return Routine.WaitForSubroutine(_playerTurnState.PerformRoutine(encounter, turn, canFlee, turnResult, cancellationToken));
 
                 if (turnResult.Value.FinishedEncounter) {
                     result.Value = turnResult.Value.EncounterResult;

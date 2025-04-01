@@ -50,21 +50,26 @@ namespace Violoncello.Harlow.Gameplay {
 
             _trashcan.gameObject.SetActive(!SessionModel.KilledDiningRoomTrashcan);
             _shop.SetActive(SessionModel.KilledDiningRoomTrashcan);
+
+            _stageCamera.gameObject.SetActive(!SessionModel.KilledStageCamera);
+
+            _diningRoomCamera.gameObject.SetActive(!SessionModel.KilledDiningRoomCamera);
+
+            _toySpearBoxInteraction.WasOpened = SessionModel.WasToySpearBoxOpened;
+
+            _jamburgersBoxInteraction.WasOpened = SessionModel.WasJamburgersBoxOpened;
         }
 
         private void OnDefeatedStageCamera(CameraEncounterInteraction sender) {
             SessionModel.KilledStageCamera = true;
-            sender.gameObject.SetActive(false);
         }
 
         private void OnDefeatedStageTrafficCone(StageTrafficConeEncounterInteraction sender) {
             SessionModel.KilledStageTrafficCone = true;
-            sender.gameObject.SetActive(false);
         }
 
         private void OnDefeatedDiningRoomCamera(CameraEncounterInteraction sender) {
             SessionModel.KilledDiningRoomCamera = true;
-            sender.gameObject.SetActive(false);
         }
 
         private void OnDefeatedTrashcan(OpenShopEncounterInteraction sender) {

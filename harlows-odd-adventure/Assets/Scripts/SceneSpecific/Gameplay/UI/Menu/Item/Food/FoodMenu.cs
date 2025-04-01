@@ -124,12 +124,19 @@ namespace Violoncello.Harlow.Gameplay {
             var characterSelectedButtonId = new HeapContainer<int>();
 
             var pair = _sessionModel.FoodItems[itemId];
-            var characterBlockSelectionCondition = new Func<int, bool>((id) => pair.Amount < 1); 
+            var characterBlockSelectionCondition = new Func<int, bool>((id) => {
+                return pair.Amount < 1 || (!pair.Item.CanBeUsedOnDead && _sessionModel.PartyMembers[id].Health == 0);
+            }); 
 
             while (!cancellationToken.IsCancellationRequested) {
                 UpdateFeedCharactersButtonsContent();
 
-                yield return Routine.WaitForSubroutine(_feedCharacterSelector.SelectButtonRoutine(characterConfirmedSelection, characterSelectedButtonId, cancellationToken, blockSelectionCondition: characterBlockSelectionCondition));
+                yield return Routine.WaitForSubroutine(_feedCharacterSelector.SelectButtonRoutine(
+                    confirmedSelection: characterConfirmedSelection,
+                    selectedContentId: characterSelectedButtonId,
+                    cancellationToken: cancellationToken,
+                    blockSelectionCondition: characterBlockSelectionCondition
+                ));
 
                 if (!characterConfirmedSelection) {
                     break;
@@ -137,7 +144,11 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var characterModel = _sessionModel.PartyMembers[characterSelectedButtonId.Value];
 
-                characterModel.Health = Mathf.Min(characterModel.Health + pair.Item.RestoreHealth, characterModel.MaxHealth);
+                var restoreHealth = pair.Item.RestoreHealthInPercents
+                   ? Mathf.RoundToInt(pair.Item.RestoreHealth / 100f * characterModel.MaxHealth)
+                   : pair.Item.RestoreHealth;
+
+                characterModel.Health = Mathf.Min(characterModel.Health + restoreHealth, characterModel.MaxHealth);
                 characterModel.Mana = Mathf.Min(characterModel.Mana + pair.Item.RestoreMana, 100);
 
                 _sessionModel.FoodItems.RemoveAt(itemId, 1);

@@ -42,13 +42,6 @@ namespace Violoncello.Harlow.Gameplay {
             set => _shieldDisplay.text = value;
         }
 
-        [SerializeField]
-        private TextMeshProUGUI _boostDisplay;
-        public string Boost {
-            get => _boostDisplay.text;
-            set => _boostDisplay.text = value;
-        }
-
         public void Initialize(CharacterModel data) {
             const string ItemMissingText = "(None)";
 
@@ -87,10 +80,6 @@ namespace Violoncello.Harlow.Gameplay {
             else {
                 Shield = ItemMissingText;
             }
-
-            Boost = data.Boost != null
-                ? $"{data.Weapon.Name}"
-                : ItemMissingText;
         }
     }
 }

@@ -27,15 +27,12 @@ namespace Violoncello.Harlow.Gameplay {
         public Equipment Shield { get; set; }
 
         [field: SerializeField]
-        public Equipment Boost { get; set; }
-
-        [field: SerializeField]
         public int Experience { get; set; }
 
         public int MaxHealth => Level == 20 ? 99 : 16 + Level * 4;
         public int Attack => Level * 2 - 2;
         public int Defense => Level / 4;
-        public Equipment[] Equipment => new Equipment[4] { Weapon, Armor, Shield, Boost };
+        public Equipment[] Equipment => new Equipment[3] { Weapon, Armor, Shield };
         public int Level { 
             get {
                 for (int i = 0; i < LevelExperienceChart.Length - 1; i++) {
@@ -142,9 +139,6 @@ namespace Violoncello.Harlow.Gameplay {
                     break;
                 case EquipmentSlot.Shield:
                     Shield = replacement;
-                    break;
-                case EquipmentSlot.Boost:
-                    Boost = replacement;
                     break;
             }
         }

@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: camera-kitchen
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Kitchen Camera
-  <MaxHealth>k__BackingField: 20
+  <MaxHealth>k__BackingField: 300
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 4
-  <MaxAttack>k__BackingField: 8
+  <MinAttack>k__BackingField: 15
+  <MaxAttack>k__BackingField: 19
   <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
-  <Gold>k__BackingField: 25
-  <Experience>k__BackingField: 12
+  <Gold>k__BackingField: 100
+  <Experience>k__BackingField: 180
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
+  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}

@@ -12,5 +12,9 @@ namespace Violoncello.Harlow.Gameplay {
         protected override bool IsConditionFulfilled() {
             return SessionModel.KeyItems.Any(p => p.Item == _requiredItem) || _forceConditionFulfilled;
         }
+
+        protected override void OnRecruited() {
+            SessionModel.KeyItems.Remove(_requiredItem, 1);
+        }
     }
 }

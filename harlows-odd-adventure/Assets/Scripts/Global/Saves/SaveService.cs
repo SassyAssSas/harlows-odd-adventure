@@ -69,7 +69,7 @@ namespace Violoncello.Harlow.Global.Saves {
             yield return Routine.WaitUntil(() => task.IsCompleted);
         }
 
-        public static SettingsFile LoadSettingsFile() {
+        public static IEnumerator<Routine> LoadSettingsFileRoutine(HeapContainer<SettingsFile> settingsFile) {
             var path = GetSettingsFilePath();
 
             SettingsFile settingsData;
@@ -80,17 +80,17 @@ namespace Violoncello.Harlow.Global.Saves {
             else {
                 settingsData = GetNewSettingsFile();
 
-                Routine.Run(SaveSettingsRoutine(settingsData));
+                yield return Routine.WaitForSubroutine(SaveSettingsRoutine(settingsData));
             }
 
-            return settingsData;
+            settingsFile.Value = settingsData;
         }
 
         public static IEnumerator<Routine> SaveSettingsRoutine(SettingsFile settingsData) {
             var path = GetSettingsFilePath();
 
             var text = JsonConvert.SerializeObject(settingsData);
-
+            
             var task = File.WriteAllTextAsync(path, JsonConvert.SerializeObject(settingsData, Formatting.Indented));
 
             yield return Routine.WaitUntil(() => task.IsCompleted);

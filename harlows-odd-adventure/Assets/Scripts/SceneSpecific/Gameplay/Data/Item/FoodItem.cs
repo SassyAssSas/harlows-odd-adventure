@@ -15,6 +15,12 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public bool RestoreHealthInPercents { get; private set; }
 
+        [field: SerializeField]
+        public bool CanBeUsedOnDead { get; private set; }
+
+        [field: SerializeField]
+        public bool ClearsStatusEffects { get; private set; }
+
         private void OnValidate() {
             if (RestoreHealthInPercents) {
                 RestoreHealth = Mathf.Clamp(RestoreHealth, 0, 100);

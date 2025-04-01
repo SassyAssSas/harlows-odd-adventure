@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
   m_Name: diamond-knife
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 12
-  <Name>k__BackingField: Bronze Knife
-  <ShortName>k__BackingField: Bronze Knife
-  <ShortestName>k__BackingField: BrnzKnife
-  <BuyPrice>k__BackingField: 20
-  <SellPrice>k__BackingField: 10
+  <Id>k__BackingField: 35
+  <Name>k__BackingField: Diamond Knife
+  <ShortName>k__BackingField: Diamond Knife
+  <ShortestName>k__BackingField: DmdKnife
+  <BuyPrice>k__BackingField: 320
+  <SellPrice>k__BackingField: 160
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -31,7 +31,7 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Attack>k__BackingField: 12
+  <Attack>k__BackingField: 64
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

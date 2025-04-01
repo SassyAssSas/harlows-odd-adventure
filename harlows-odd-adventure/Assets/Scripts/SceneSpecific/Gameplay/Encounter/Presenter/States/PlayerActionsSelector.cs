@@ -39,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioConfig = audioConfig;
         }
 
-        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, bool canFlee, CancellationToken cancellationToken) {
             playerActions = new();
             initialTensionPoints = _model.TensionPoints;
             initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
@@ -58,6 +58,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var mainBlockSelectionCondition = new Func<int, bool>((id) => id switch {
                 SkillMainActionId => _sessionModel.PartyMembers[characterOrderId].Skills.Length == 0,
                 ItemMainActionId => _sessionModel.FoodItems.Count == 0,
+                FleeActionId => !canFlee,
                 _ => false,
             });
 
@@ -248,6 +249,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
+                var targetPartyMemberBlockSelectionCondition = new Func<int, bool>((id) => {
+                    return !items[itemSelectedId.Value].Item.CanBeUsedOnDead && _sessionModel.PartyMembers[id].Health == 0;
+                });
+
                 var selectedTargetPartyMemberId = new HeapContainer<int>();
                 var confirmedTargetPartyMemberSelection = new HeapContainer<bool>();
 
@@ -259,7 +264,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     confirmedSelection: confirmedTargetPartyMemberSelection,
                     selectedContentId: selectedTargetPartyMemberId,
                     cancellationToken: cancellationToken,
-                    hideSelfAfterSelection: true
+                    hideSelfAfterSelection: true,
+                    blockSelectionCondition: targetPartyMemberBlockSelectionCondition
                 ));
 
                 if (confirmedTargetPartyMemberSelection) {

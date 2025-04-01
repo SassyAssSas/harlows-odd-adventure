@@ -17,7 +17,7 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Harlow...
 
-        * My son...'
+        * My child...'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a4d395349dae563449b3f85040a07596, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -35,7 +35,8 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Oh, my son.\n* I know exactly what\n  you were doing."
+      <Text>k__BackingField: "* Oh, my child.\n* I know exactly what\n  you were
+        doing."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a0d5e294de9c2a247aac1b565e7a78d0, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -72,7 +73,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Your genocides against\n  mine, son!"
+      <Text>k__BackingField: "* Your genocides against\n  mine, Harlow!"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5117b441e8d7b564089931e7f2b9d4d0, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

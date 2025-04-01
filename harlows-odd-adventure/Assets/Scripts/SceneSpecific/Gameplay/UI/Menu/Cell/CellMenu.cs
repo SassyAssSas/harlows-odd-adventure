@@ -218,6 +218,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var saveFile = _saveManager.CreateSaveFileFromCurrentSession();
 
                 saveFiles[slotId] = saveFile;
+                _projectModel.CurrentSaveFileID = slotId;
 
                 yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(saveFile, slotId));
             }

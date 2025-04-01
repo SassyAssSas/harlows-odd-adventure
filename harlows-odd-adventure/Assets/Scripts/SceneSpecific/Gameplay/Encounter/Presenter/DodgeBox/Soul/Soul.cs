@@ -22,6 +22,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private float _invincibilityFrameDurationSeconds;
 
+        [SerializeField]
+        private Color _defaultColor = new Color32(213, 53, 217, 255);
+
+        [SerializeField]
+        private Color _darkColor = new Color32(143, 28, 147, 255);
+
         private SpriteRenderer _spriteRendererBuffer;
         private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
@@ -85,9 +91,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {
             IsInvincible = true;
 
-            var defaultColor = SpriteRenderer.color;
-            var darkenedColor = SpriteRenderer.color.But(a: 0.68f);
-
             var isDarkened = false;
 
             if (_invincibilityFrameDurationSeconds == 0f) {
@@ -99,13 +102,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 isDarkened = !isDarkened;
 
                 SpriteRenderer.color = isDarkened
-                    ? darkenedColor
-                    : defaultColor;
+                    ? _darkColor
+                    : _defaultColor;
 
                 yield return Routine.WaitForSeconds(_invincibilityFrameDurationSeconds);
             }
 
-            SpriteRenderer.color = defaultColor;
+            SpriteRenderer.color = _defaultColor;
 
             IsInvincible = false;
         }

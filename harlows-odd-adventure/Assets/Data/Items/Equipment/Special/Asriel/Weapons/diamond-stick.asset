@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: diamond-stick
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 34
-  <Name>k__BackingField: Bronze Stick
-  <ShortName>k__BackingField: Bronze Stick
-  <ShortestName>k__BackingField: BrnzStick
-  <BuyPrice>k__BackingField: 20
-  <SellPrice>k__BackingField: 10
+  <Name>k__BackingField: Diamond Stick
+  <ShortName>k__BackingField: Diamond Stick
+  <ShortestName>k__BackingField: DmdStick
+  <BuyPrice>k__BackingField: 320
+  <SellPrice>k__BackingField: 160
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -31,7 +31,7 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Attack>k__BackingField: 8
+  <Attack>k__BackingField: 64
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

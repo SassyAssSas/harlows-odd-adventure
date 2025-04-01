@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnOpenedKnifeBox(BoxInteraction boxInteraction) {
-            SessionModel.WasToySpearBoxOpened = true;
+            SessionModel.WasKnifeBoxOpened = true;
         }
     }
 }

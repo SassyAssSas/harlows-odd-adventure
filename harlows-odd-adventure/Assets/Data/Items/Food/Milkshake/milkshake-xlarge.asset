@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 7
   <Name>k__BackingField: X-Large Milkshake
-  <ShortName>k__BackingField: XL Milkshake
-  <ShortestName>k__BackingField: XL-MShake
-  <BuyPrice>k__BackingField: 5
-  <SellPrice>k__BackingField: 2
+  <ShortName>k__BackingField: XL-Milkshake
+  <ShortestName>k__BackingField: XL-Shake
+  <BuyPrice>k__BackingField: 40
+  <SellPrice>k__BackingField: 20
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -36,3 +36,5 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
+  <CanBeUsedOnDead>k__BackingField: 0
+  <ClearsStatusEffects>k__BackingField: 0

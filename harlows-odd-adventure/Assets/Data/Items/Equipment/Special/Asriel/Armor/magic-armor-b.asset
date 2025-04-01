@@ -16,8 +16,8 @@ MonoBehaviour:
   <Name>k__BackingField: Magic Armor B
   <ShortName>k__BackingField: MgcArmor B
   <ShortestName>k__BackingField: M.Armor B
-  <BuyPrice>k__BackingField: 20
-  <SellPrice>k__BackingField: 10
+  <BuyPrice>k__BackingField: 40
+  <SellPrice>k__BackingField: 20
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -31,8 +31,8 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Attack>k__BackingField: 8
-  <Defense>k__BackingField: 0
+  <Attack>k__BackingField: 0
+  <Defense>k__BackingField: 8
   <Slot>k__BackingField: 1
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:

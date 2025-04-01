@@ -24,5 +24,5 @@ MonoBehaviour:
   <Background>k__BackingField: {fileID: 0}
   <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: d569af888841c634d9da4887aedb8018, type: 2}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: d556c65379a0f9b48b023d25d4bc4675, type: 2}
     <Position>k__BackingField: {x: 0, y: 110}
