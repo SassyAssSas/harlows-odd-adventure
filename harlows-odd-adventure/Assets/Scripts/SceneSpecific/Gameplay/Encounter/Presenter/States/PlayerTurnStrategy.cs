@@ -158,14 +158,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 gold += enemy.EnemyConfig.Gold;
             }
 
-            _sessionModel.Gold.Value += Mathf.Clamp(gold, 0, Constants.MaxGold - _sessionModel.Gold);
+            _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);
 
             var leveledUp = false;
 
             foreach (var member in _sessionModel.PartyMembers) {
                 var level = member.Level;
 
-                member.Experience += experience;
+                member.Experience = Mathf.Clamp(member.Experience + experience, 0, Constants.MaxExperience);
 
                 if (member.Level != level) {
                     leveledUp = true;

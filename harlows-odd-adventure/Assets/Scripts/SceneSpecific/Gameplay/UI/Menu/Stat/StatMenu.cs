@@ -52,8 +52,6 @@ namespace Violoncello.Harlow.Gameplay {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken) {
             gameObject.SetActive(true);
 
-            _statsDisplay.Initialize(_playerData.PartyMembers[0]);
-
             if (_playerData.PartyMembers.Count > 1) {
                 var marker = _playerData.PartyMembers.Count == 2
                     ? _characterSelector2Marker
@@ -76,6 +74,8 @@ namespace Violoncello.Harlow.Gameplay {
                     _statsDisplay.Initialize(_playerData.PartyMembers[currentId]);
                     marker.color = _playerData.PartyMembers[currentId].AssociatedColor;
                 });
+
+                onSelectionSwitch?.Invoke(0, 0);
 
                 var confirmedSelection = new HeapContainer<bool>();
                 var selectedId = new HeapContainer<int>();

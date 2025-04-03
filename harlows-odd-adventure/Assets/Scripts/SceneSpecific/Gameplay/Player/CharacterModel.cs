@@ -52,7 +52,7 @@ namespace Violoncello.Harlow.Gameplay {
                     }
                 }
 
-                return -1;
+                return 0;
             }
         }
 

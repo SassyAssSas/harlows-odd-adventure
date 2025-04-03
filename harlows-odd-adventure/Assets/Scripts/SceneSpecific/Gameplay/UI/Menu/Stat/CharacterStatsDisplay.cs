@@ -41,7 +41,9 @@ namespace Violoncello.Harlow.Gameplay {
             set {
                 _experience = value;
 
-                _expDisplay.text = value.ToString();
+                _expDisplay.text = value >= Constants.MaxExperience
+                    ? "(MAX!)"
+                    : value.ToString();
             }
         }
 
@@ -139,8 +141,9 @@ namespace Violoncello.Harlow.Gameplay {
             Avatar = data.Config.MenuAvatar;
             Name = data.Config.Name;
             Level = data.Level;
+
             Experience = data.Experience;
-            NextExperience = data.NextExperience;;
+            NextExperience = data.NextExperience;
 
             MaxHealth = data.MaxHealth;
             Health = data.Health;
