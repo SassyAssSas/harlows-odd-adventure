@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Gameplay {
-    [RequireComponent(typeof(CanvasGroup))]
+    [RequireComponent(typeof(CanvasGroup), typeof(RectTransform))]
     public class DifficultyView : MonoBehaviour {
         [SerializeField]
         private DifficultyIconPair[] _difficultyIcons;
@@ -16,6 +16,9 @@ namespace Violoncello.Harlow.Gameplay {
 
         private CanvasGroup _canvasGroupBuffer;
         private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+
+        private RectTransform _rectTransformBuffer;
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private Difficulty _difficulty;
         public Difficulty Difficulty {
@@ -39,6 +42,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             if (pair != null) {
                 Image.sprite = pair.Icon;
+                Image.SetNativeSize();
             }
             else {
                 Debug.LogWarning($"Icon for \"{difficulty}\" not found.");

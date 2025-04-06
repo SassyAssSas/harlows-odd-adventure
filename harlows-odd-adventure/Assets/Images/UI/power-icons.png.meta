@@ -1,0 +1,354 @@
+fileFormatVersion: 2
+guid: a8078dcdfaee90d4abd8b9f5dd500b06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2638585379765132534
+    second: power-icons_0
+  - first:
+      213: -5251425641019810772
+    second: power-icons_1
+  - first:
+      213: 4750146525309608434
+    second: power-icons_2
+  - first:
+      213: -7277071162475919585
+    second: power-icons_3
+  - first:
+      213: -10874335067070063
+    second: power-icons_4
+  - first:
+      213: -9014350993058322205
+    second: power-icons_5
+  - first:
+      213: -6044362363936784857
+    second: power-icons_6
+  - first:
+      213: -5532163994762428604
+    second: power-icons_7
+  - first:
+      213: 597241746547944974
+    second: power-icons_8
+  - first:
+      213: -8665411773308678833
+    second: power-icons_9
+  - first:
+      213: 284293384377753154
+    second: power-icons_10
+  - first:
+      213: -2026495871148299982
+    second: power-icons_11
+  - first:
+      213: -2517595197569736248
+    second: power-icons_12
+  - first:
+      213: -8635587788506288567
+    second: power-icons_13
+  - first:
+      213: 8706918308630191240
+    second: power-icons_14
+  - first:
+      213: 8831933221826293548
+    second: power-icons_15
+  - first:
+      213: 24528761945801644
+    second: power-icons_16
+  - first:
+      213: 9146909151914985179
+    second: power-icons_17
+  - first:
+      213: 1691704641628037131
+    second: power-icons_18
+  - first:
+      213: 5553898016289195259
+    second: power-icons_19
+  - first:
+      213: 8294599160265091645
+    second: power-icons_20
+  - first:
+      213: 3984752979665610395
+    second: power-icons_21
+  - first:
+      213: 7536969419464152094
+    second: power-icons_22
+  - first:
+      213: -8377404433655911556
+    second: power-icons_23
+  - first:
+      213: -3649466515467616477
+    second: power-icons_24
+  - first:
+      213: 1403839631807955864
+    second: power-icons_25
+  - first:
+      213: 5357558511168255475
+    second: power-icons_26
+  - first:
+      213: -6964498849046691761
+    second: power-icons_27
+  - first:
+      213: 7321705180698975201
+    second: power-icons_28
+  - first:
+      213: -4248118272106850727
+    second: power-icons_29
+  - first:
+      213: -1882167057478798054
+    second: power-icons_30
+  - first:
+      213: -4766499925635137237
+    second: power-icons_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ruins
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 36
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a036f81b39cd16bd0800000000000000
+      internalID: -2638585379765132534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snowdin
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 51
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6e2c792bc299aa4ea34ceba7ed63e77
+      internalID: -5251425641019810772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterfall
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 65
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052ebc97b49a57941983d37058f5ae3b
+      internalID: 4750146525309608434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hotland
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 50
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f48320620520c9a41a1efe4a76bc0129
+      internalID: -7277071162475919585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: core
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 29
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 640332506e2f30446a5513f25d83ae87
+      internalID: -10874335067070063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f718596ad9d0b3b4c9748e27aa42fced
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      core: -10874335067070063
+      hotland: -7277071162475919585
+      ruins: -2638585379765132534
+      snowdin: -5251425641019810772
+      waterfall: 4750146525309608434
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
