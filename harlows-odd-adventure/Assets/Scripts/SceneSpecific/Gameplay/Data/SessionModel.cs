@@ -4,6 +4,7 @@ using System;
 
 namespace Violoncello.Harlow.Gameplay {
     public class SessionModel : MonoBehaviour {
+        [field: SerializeField]
         public Observable<int> Gold { get; private set; } = new();
 
         private Room _currentRoom;

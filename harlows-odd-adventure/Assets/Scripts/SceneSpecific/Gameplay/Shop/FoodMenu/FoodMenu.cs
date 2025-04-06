@@ -14,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         [SerializeField]
         private ItemInfoView _itemInfoView;
 
+        [SerializeField]
+        private ItemAmountView _itemAmountDisplay;
+
         private ShopConfig _shopConfig;
 
         private SessionModel _sessionModel;
@@ -28,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public IEnumerator<Routine> BrowseRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
             _itemSelector.gameObject.SetActive(true);
-
+            _itemAmountDisplay.gameObject.SetActive(true);
             _shopConfig = shopConfig;
 
             _itemSelector.SetButtonsContent(_shopConfig.FoodItems.Length, (id, button) => {
@@ -36,12 +39,19 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             });
 
             var blockSelectionCondition = new Func<int, bool>((id) => {
-                return _sessionModel.Gold.Value < _shopConfig.FoodItems[id].BuyPrice;
+                var item = _shopConfig.FoodItems[id];
+
+                return _sessionModel.Gold.Value < item.BuyPrice ||
+                       _sessionModel.FoodItems.GetAmountOf(item) >= 99;
             });
 
             var onButtonSwitch = new Action<int, int>((previous, current) => {
-                _itemInfoView.Initialize(_shopConfig.FoodItems[current]);
-                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_shopConfig.FoodItems[current].CattyDescription, false));
+                var item = _shopConfig.FoodItems[current];
+
+                _itemInfoView.Initialize(item);
+                _itemAmountDisplay.Amount = _sessionModel.FoodItems.GetAmountOf(item);
+
+                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(item.CattyDescription, false));
             });
 
             onButtonSwitch.Invoke(0, 0);
@@ -66,8 +76,11 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                     break;   
                 }
 
-                _sessionModel.Gold.Value -= _shopConfig.FoodItems[selectedId].BuyPrice;
-                _sessionModel.FoodItems.Add(_shopConfig.FoodItems[selectedId], 1);
+                var selectedItem = _shopConfig.FoodItems[selectedId];
+
+                _sessionModel.Gold.Value -= selectedItem.BuyPrice;
+                _sessionModel.FoodItems.Add(selectedItem, 1);
+                _itemAmountDisplay.Amount++;
 
                 yield return Routine.NextFrame();
             }
@@ -75,7 +88,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             Routine.Run(_itemInfoView.MoveOutRoutine(cancellationToken));
 
             _cattyItemDescriptionText.Clear();
-
+            _itemAmountDisplay.gameObject.SetActive(false);
             _itemSelector.gameObject.SetActive(false);
         }
     }

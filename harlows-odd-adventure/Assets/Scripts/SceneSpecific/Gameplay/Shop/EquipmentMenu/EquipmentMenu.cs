@@ -22,6 +22,10 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         [SerializeField]
         private ItemInfoView _itemInfoView;
 
+
+        [SerializeField]
+        private ItemAmountView _itemAmountDisplay;
+
         [SerializeField]
         private TextTyper _cattyItemDescriptionText;
 
@@ -96,17 +100,23 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         private IEnumerator<Routine> SelectItemRoutine(Equipment[] items, CancellationToken cancellationToken) {
+            _itemAmountDisplay.gameObject.SetActive(true);
             Routine.Run(_itemInfoView.MoveInRoutine(cancellationToken));
 
             var onButtonSwitch = new Action<int, int>((previous, current) => {
-                _itemInfoView.Initialize(items[current]);
-                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(items[current].CattyDescription, false, cancellationToken));
+                var item = items[current];
+
+                _itemInfoView.Initialize(item);
+                _itemAmountDisplay.Amount = _sessionModel.EquipmentItems.GetAmountOf(item);
+
+                Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(item.CattyDescription, false));
             });
 
             onButtonSwitch.Invoke(0, 0);
 
             var blockSelectionCondition = new Func<int, bool>((id) => {
-                return _sessionModel.Gold.Value < items[id].BuyPrice;
+                return _sessionModel.Gold.Value < items[id].BuyPrice ||
+                       _sessionModel.EquipmentItems.GetAmountOf(items[id]) >= 99;
             });
 
             var confirmedSelection = new HeapContainer<bool>();
@@ -128,12 +138,14 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
                 _sessionModel.Gold.Value -= items[selectedContentId].BuyPrice;
                 _sessionModel.EquipmentItems.Add(items[selectedContentId], 1);
+                _itemAmountDisplay.Amount++;
 
                 yield return Routine.NextFrame();
             }
 
             Routine.Run(_itemInfoView.MoveOutRoutine(cancellationToken));
             _cattyItemDescriptionText.Clear();
+            _itemAmountDisplay.gameObject.SetActive(false);
         }
 
         private void Enable() {

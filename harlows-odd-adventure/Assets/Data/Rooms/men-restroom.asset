@@ -19,9 +19,9 @@ MonoBehaviour:
   <Bounds>k__BackingField:
   - m_Center: {x: 27, y: -29, z: 0}
     m_Extent: {x: 8, y: 6, z: 0}
-  <Difficulty>k__BackingField: 2
+  <Difficulty>k__BackingField: 3
   <Encounters>k__BackingField:
-  - {fileID: 11400000, guid: ff7cd89c7681deb45890318a65fbfaec, type: 2}
-  - {fileID: 11400000, guid: c4d43140547676e45967850eb9386e9c, type: 2}
-  - {fileID: 11400000, guid: 44b5702976a75874c85943f6c01f7cbe, type: 2}
+  - {fileID: 11400000, guid: 6c0763bb7ad434d44aebd6f016f367ec, type: 2}
+  - {fileID: 11400000, guid: abcece4579c8da7479bc3f8f4744cd60, type: 2}
+  - {fileID: 11400000, guid: eaadf4c5d5aa002468239321f23e879b, type: 2}
   <EncounterBackground>k__BackingField: {fileID: 21300000, guid: da5fb602f3475ee4ebdfc5057ef4c321, type: 3}

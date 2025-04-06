@@ -83,6 +83,17 @@ namespace Violoncello.Harlow.Gameplay {
             _backingList.Clear();
         }
 
+        public int GetAmountOf(T item) {
+            var pair = _backingList.FirstOrDefault(p => p.Item == item);
+
+            if (pair != null) {
+                return pair.Amount;
+            }
+            else {
+                return 0;
+            }
+        }
+
         public IEnumerator<ItemAmountPair<T>> GetEnumerator() {
             return _backingList.GetEnumerator();
         }
