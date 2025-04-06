@@ -8,12 +8,6 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class KeyMenu : Menu {
-        [Inject]
-        private Textbox _textbox;
-
-        [Inject]
-        private SessionModel _playerData;
-
         [SerializeField]
         private ListButtonSelector _itemButtonSelector;
 
@@ -22,16 +16,35 @@ namespace Violoncello.Harlow.Gameplay {
 
         private bool inPreviewMode;
 
+        private const int MaxNameWidth = 186;
+
+        private Textbox _textbox;
+        private SessionModel _sessionModel;
+
+        [Inject]
+        private void Construct(Textbox textbox, SessionModel sessionModel) {
+            _textbox = textbox;
+            _sessionModel = sessionModel;
+        }
+
         public override void UpdateContent() {
             _itemButtonSelector.SetButtonsContent(
-                sourceLength: _playerData.KeyItems.Count,
+                sourceLength: _sessionModel.KeyItems.Count,
                 bindItem: (id, button) => {
-                    var name = _playerData.KeyItems[id].Item.ShortName;
-                    var amount = _playerData.KeyItems[id].Amount > 1
-                        ? $"(x{_playerData.KeyItems[id].Amount})"
+                    var pair = _sessionModel.FoodItems[id];
+                    var labelValueButton = (LabelValueButton)button;
+
+                    var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth
+                        ? pair.Item.Name
+                        : labelValueButton.GetTextDisplayPreferredSize(pair.Item.ShortName).x <= MaxNameWidth
+                            ? pair.Item.ShortName
+                            : pair.Item.ShortestName;
+
+                    var amount = pair.Amount > 1
+                        ? $"(x{pair.Amount})"
                         : string.Empty;
 
-                    ((LabelValueButton)button).SetTextAndValue(name, amount);
+                    labelValueButton.SetTextAndValue(name, amount);
                 }
             );
         }
@@ -102,8 +115,8 @@ namespace Violoncello.Harlow.Gameplay {
                 }
 
                 yield return actionSelectedButtonId.Value switch {
-                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken, true)),
-                    1 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_playerData.KeyItems[itemSelectedButtonId.Value].Item.Description, cancellationToken, false)),
+                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken, true)),
+                    1 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.Description, cancellationToken, false)),
                     _ => throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}")
                 };
             }

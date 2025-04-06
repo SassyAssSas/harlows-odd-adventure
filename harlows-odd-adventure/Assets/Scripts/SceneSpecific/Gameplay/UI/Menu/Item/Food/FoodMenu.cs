@@ -28,6 +28,8 @@ namespace Violoncello.Harlow.Gameplay {
 
         private bool inPreviewMode;
 
+        private const int MaxNameWidth = 186;
+
         private void Start() {
             _feedCharacterSelector.gameObject.SetActive(false);
         }
@@ -181,12 +183,20 @@ namespace Violoncello.Harlow.Gameplay {
             _itemButtonSelector.SetButtonsContent(
                 sourceLength: _sessionModel.FoodItems.Count,
                 bindItem: (id, button) => {
-                    var name = _sessionModel.FoodItems[id].Item.ShortName;
-                    var amount = _sessionModel.FoodItems[id].Amount > 1
-                        ? $"(x{_sessionModel.FoodItems[id].Amount})"
+                    var pair = _sessionModel.FoodItems[id];
+                    var labelValueButton = (LabelValueButton)button;
+
+                    var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth
+                        ? pair.Item.Name
+                        : labelValueButton.GetTextDisplayPreferredSize(pair.Item.ShortName).x <= MaxNameWidth
+                            ? pair.Item.ShortName
+                            : pair.Item.ShortestName;
+
+                    var amount = pair.Amount > 1
+                        ? $"(x{pair.Amount})"
                         : string.Empty;
 
-                    ((LabelValueButton)button).SetTextAndValue(name, amount);
+                    labelValueButton.SetTextAndValue(name, amount);
                 }
             );
         }

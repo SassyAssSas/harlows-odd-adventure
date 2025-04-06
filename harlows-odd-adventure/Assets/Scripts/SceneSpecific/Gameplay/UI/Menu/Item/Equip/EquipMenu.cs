@@ -9,9 +9,6 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class EquipMenu : Menu {
-        [Inject]
-        private SessionModel _playerData;
-
         [SerializeField]
         private ListButtonSelector _characterSelector;
 
@@ -26,10 +23,19 @@ namespace Violoncello.Harlow.Gameplay {
 
         private bool inPreviewMode;
 
+        private const int MaxNameWidth = 186;
+
+        private SessionModel _sessionModel;
+
+        [Inject]
+        private void Construct(SessionModel sessionModel) {
+            _sessionModel = sessionModel;
+        }
+
         public override void UpdateContent() {
             _characterSelector.SetButtonsContent(
-                sourceLength: _playerData.PartyMembers.Count,
-                bindItem: (id, button) => ((CharacterEquipmentButton)button).Initialize(_playerData.PartyMembers[id])
+                sourceLength: _sessionModel.PartyMembers.Count,
+                bindItem: (id, button) => ((CharacterEquipmentButton)button).Initialize(_sessionModel.PartyMembers[id])
             );
         }
 
@@ -77,7 +83,7 @@ namespace Violoncello.Harlow.Gameplay {
                 }
                 _characterSelector.gameObject.SetActive(false);
 
-                yield return Routine.WaitForSubroutine(EquipMenuRoutine(_playerData.PartyMembers[characterSelectedContentId.Value], cancellationToken));
+                yield return Routine.WaitForSubroutine(EquipMenuRoutine(_sessionModel.PartyMembers[characterSelectedContentId.Value], cancellationToken));
 
                 _characterSelector.gameObject.SetActive(true);
             }
@@ -93,7 +99,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             InitializePieceSelectionMenu(data);
 
-            var blockSelectionCondition = new Func<int, bool>((id) => !_playerData.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Config)));
+            var blockSelectionCondition = new Func<int, bool>((id) => !_sessionModel.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Config)));
 
             while (!cancellationToken.IsCancellationRequested) {
                 yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition));
@@ -106,16 +112,23 @@ namespace Violoncello.Harlow.Gameplay {
                 _itemSelector.gameObject.SetActive(true);
 
                 var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _playerData.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Config)).ToArray();
-
+                var filteredEquipment = _sessionModel.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Config)).ToArray();
 
                 _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
-                    var name = filteredEquipment[id].Item.ShortName;
-                    var amount = filteredEquipment[id].Amount > 1
-                        ? $" (x{filteredEquipment[id].Amount})"
+                    var pair = filteredEquipment[id];
+                    var labelValueButton = (LabelValueButton)button;
+
+                    var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth
+                        ? pair.Item.Name
+                        : labelValueButton.GetTextDisplayPreferredSize(pair.Item.ShortName).x <= MaxNameWidth
+                            ? pair.Item.ShortName
+                            : pair.Item.ShortestName;
+
+                    var amount = pair.Amount > 1
+                        ? $"(x{pair.Amount})"
                         : string.Empty;
 
-                    ((LabelValueButton)button).SetTextAndValue(name, amount);
+                    labelValueButton.SetTextAndValue(name, amount);
                 });
 
                 var itemSelectionConfirmed = new HeapContainer<bool>();
@@ -137,11 +150,11 @@ namespace Violoncello.Harlow.Gameplay {
                     filteredEquipment[itemSelectedContentId.Value].Amount--;
                 }
                 else {
-                    _playerData.EquipmentItems.Remove(filteredEquipment[itemSelectedContentId.Value].Item, 1);
+                    _sessionModel.EquipmentItems.Remove(filteredEquipment[itemSelectedContentId.Value].Item, 1);
                 }
 
                 if (data.Equipment[pieceSelectedContentId.Value] != null) {
-                    _playerData.EquipmentItems.Add(data.Equipment[pieceSelectedContentId.Value], 1);
+                    _sessionModel.EquipmentItems.Add(data.Equipment[pieceSelectedContentId.Value], 1);
                 }
 
                 data.ReplaceEquipmentInSlot(selectedSlot, filteredEquipment[itemSelectedContentId.Value].Item);

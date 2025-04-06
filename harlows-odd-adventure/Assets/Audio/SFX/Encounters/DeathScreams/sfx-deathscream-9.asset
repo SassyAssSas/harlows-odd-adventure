@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
   m_Name: sfx-deathscream-9
   m_EditorClassIdentifier: 
+  _matchNameAndAudioFileName: 1
   _name: sfx-deathscream-9
-  _auidoClip: {fileID: 8300000, guid: 9d07b68ab60435a449d062af47e6f351, type: 3}
+  _auidoClip: {fileID: 8300000, guid: b55839d26ad289e439ab31eb1aad207a, type: 3}
   _volume: 0.3
   <SoundType>k__BackingField: 1

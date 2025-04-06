@@ -21,8 +21,10 @@ MonoBehaviour:
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* \"L-Milkshake\" - Restores 50 MN\n* Someone mixed
-        up Ham and Jam\n  and now we have to eat this."
+      <Text>k__BackingField: '* "XL-MShake" - Restores 50 MN
+
+        * It''s chocolate
+        flavored.'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

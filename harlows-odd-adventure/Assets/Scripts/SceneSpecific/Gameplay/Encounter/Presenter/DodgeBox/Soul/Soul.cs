@@ -39,22 +39,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public bool IsInvincible { get; private set; }
 
-        private Vector2 boxHitboxSize;
-
         protected override void Awake() {
             base.Awake();
 
             input = new();
-
-            boxHitboxSize = new Vector2(_hitboxRadius * 2, _hitboxRadius * 2);
         }
 
         private void OnEnable() {
-            input.Enable();
+            input.Player.Enable();
         }
 
         private void OnDisable() {
-            input.Disable();
+            input.Player.Disable();
         }
 
         private void OnDestroy() {
@@ -80,7 +76,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public void Move() {
             var movementDirection = input.Player.Move.ReadValue<Vector2>();
-
+            
             var movementSpeed = input.Player.X.inProgress
                 ? _preciseMovementSpeed
                 : _movementSpeed;

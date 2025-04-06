@@ -77,6 +77,10 @@ namespace Violoncello.Harlow.Global.UI {
             }
         }
 
+        public Vector2 GetTextDisplayPreferredSize(string value) {
+            return TextMeshPro.GetPreferredValues(value);
+        }
+
         private void UpdateColor() {
             var color = Selected && ChangeColorOnSelection
                 ? SelectedColor
@@ -86,8 +90,6 @@ namespace Violoncello.Harlow.Global.UI {
         }
         
         private void UpdateDisplayText() {
-            
-
             var prefix = PrependAsterisk
                 ? Selected
                     ? GetSpacePrefix()
