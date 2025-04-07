@@ -19,7 +19,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var character = _sessionModel.PartyMembers[action.CharacterOrderId];
                 var skill = action.SkillStrategy.GetSkill();
 
-                View.Textbox.Text.SetNarrationText($"* {character.Name} uses {skill.Name}!");
+                View.Textbox.Text.SetNarrationText($"* {character.Name} uses {skill.Name}!", true);
 
                 yield return Routine.WaitForSubroutine(action.SkillStrategy.PerformSkillRoutine(cancellationToken));
 

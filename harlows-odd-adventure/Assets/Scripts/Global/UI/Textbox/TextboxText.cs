@@ -52,10 +52,14 @@ namespace Violoncello.Harlow.Global.UI {
             _buttonAlignedTextDisplay.SetTextImmediately(text);
         }
 
-        public void SetNarrationText(string text) {
+        public void SetNarrationText(string text, bool format = false) {
             Clear();
 
-            _narrationTextDisplay.SetTextImmediately(text);
+            _narrationTextDisplay.SetTextImmediately(text, format);
+        }
+
+        public string FormatNarrationText(string raw) {
+            return _narrationTextDisplay.FormatText(raw);
         }
 
         public IEnumerator<Routine> TypeDialogueLineRoutine(DialogueLine dialogueLine, bool skippable = true, CancellationToken cancellationToken = default) {

@@ -108,8 +108,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var enemyModel = _model.Enemies.GetAtFixedId(pair.EnemyFixedId);
                 var enemyView = _view.EnemyViews.GetAtFixedId(pair.EnemyFixedId);
 
-                _view.NarrationTextTyper.SetTextImmediately($"* {enemyModel.Name} attacks\n" +
-                                                            $"  {characterModelWrapper.CharacterModel.Name}!");
+                var text = _view.NarrationTextTyper.FormatText($"* {enemyModel.Name} attacks {characterModelWrapper.CharacterModel.Name}!");
+
+                _view.NarrationTextTyper.SetTextImmediately(text);
 
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyChargingUp.Name);
 
@@ -131,9 +132,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 if (AnyPartyMemberAlive()) {
                     _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
-                    _view.NarrationTextTyper.SetTextImmediately($"* {enemyModel.Name} attacks\n" +
-                                                                $"  {characterModelWrapper.CharacterModel.Name}!\n" +
-                                                                $"* {characterModelWrapper.CharacterModel.Name} takes {damage} damage!");
+                    _view.NarrationTextTyper.SetTextImmediately(text + $"\n* {characterModelWrapper.CharacterModel.Name} takes {damage} damage!");
                 }
                 else {
                     break;

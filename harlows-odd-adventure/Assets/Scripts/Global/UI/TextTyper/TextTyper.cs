@@ -1,3 +1,4 @@
+using Codice.CM.Client.Differences;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -8,10 +9,13 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Global.UI {
-    [RequireComponent(typeof(TextMeshProUGUI))]
+    [RequireComponent(typeof(TextMeshProUGUI), typeof(RectTransform))]
     public class TextTyper : MonoBehaviour {
         private TextMeshProUGUI _tmpBuffer;
         private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
+
+        private RectTransform _rectTransformBuffer;
+        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private InputService input;
 
@@ -51,7 +55,32 @@ namespace Violoncello.Harlow.Global.UI {
             TextMeshPro.text = string.Empty;
         }
 
-        public void SetTextImmediately(string text) {
+        public string FormatText(string raw) {
+            if (raw == string.Empty) {
+                return raw;
+            }
+
+            var words = raw.Replace(System.Environment.NewLine, string.Empty).Split(' ');
+            var text = words[0];
+            string buffer;
+
+            for (int i = 1; i < words.Length; i++) {
+                buffer = text + " " + words[i];
+
+                text = TextMeshPro.GetPreferredValues(buffer).x <= RectTransform.rect.width
+                    ? buffer
+                    : $"{text}\n" +
+                      $"  {words[i]}";
+            }
+
+            return text;
+        }
+
+        public void SetTextImmediately(string text, bool format = false) {
+            if (format) {
+                text = FormatText(text);
+            }
+
             TextMeshPro.text = text;
         }
 
