@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
+using static UnityEngine.GraphicsBuffer;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "rage-bait-harlow-skill", menuName = "Project/Skills/Harlow/Rage Bait")]
@@ -28,9 +29,31 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                yield return Routine.WaitForSubroutine(View.Textbox.Text.TypeDialogueLineRoutine(Skill.Insult, true, cancellationToken));
+                yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(Skill.Insult, cancellationToken, adjustBackgroundMusicVolume: false));
 
+                var awaiters = new List<RoutineAwaiter>();
 
+                var success = Random.value <= Skill.StatusEffectChance;
+                var turns = Random.Range(Skill.StatusEffect.MinLastsTurns, Skill.StatusEffect.MaxLastsTurns + 1);
+
+                foreach (var enemy in Model.Enemies) {
+                    var popup = View.SpawnEffectPopupOnEnemyOrderId(enemy.FixedId, enemy.OrderId);
+
+                    if (success) {
+                        awaiters.Add(Routine.Run(popup.StackEffectRoutine(Skill.Icon, cancellationToken)));
+
+                        Model.Enemies.GetAtOrderId(enemy.OrderId).StatusEffects.Add(Skill.StatusEffect, turns);
+                    }
+                    else {
+                        awaiters.Add(Routine.Run(popup.StackNoEffectRoutine(cancellationToken)));
+                    }
+                }
+
+                yield return Routine.WaitForAll(awaiters);
+
+                yield return Routine.WaitForSeconds(0.25f);
+
+                Routine.Run(View.AnimateAndDespawnAllEffectPopups());
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {

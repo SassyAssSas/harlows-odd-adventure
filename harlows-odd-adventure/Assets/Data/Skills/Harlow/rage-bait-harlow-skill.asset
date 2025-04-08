@@ -19,14 +19,14 @@ MonoBehaviour:
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 10
   <UnlockLevel>k__BackingField: 4
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}
+  <StatusEffect>k__BackingField: {fileID: 11400000, guid: 7e34cd1692cfc2b4c9c12299168af7e5, type: 2}
   <StatusEffectChance>k__BackingField: 1
   <EffectSound>k__BackingField: {fileID: 0}
   <Icon>k__BackingField: {fileID: 21300000, guid: 5c92870ca09e3644db85926cd627e34f, type: 3}
   <Insult>k__BackingField:
-    <Avatar>k__BackingField: {fileID: 0}
+    <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: 
-      <CharactersPerSecond>k__BackingField: 0
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <Text>k__BackingField: '* Your mom.'
+      <CharactersPerSecond>k__BackingField: 25
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: f325b7d844a33244187d4710c96ad567, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

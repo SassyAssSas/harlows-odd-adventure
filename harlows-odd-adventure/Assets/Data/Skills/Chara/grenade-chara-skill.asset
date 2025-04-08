@@ -15,7 +15,7 @@ MonoBehaviour:
   <Name>k__BackingField: Grenade
   <ShortName>k__BackingField: Grenade
   <Description>k__BackingField: 
-  <ShortDescription>k__BackingField: Damages all enemies.
+  <ShortDescription>k__BackingField: Damages all foes.
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 25
   <UnlockLevel>k__BackingField: 0

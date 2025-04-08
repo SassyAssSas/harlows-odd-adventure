@@ -49,7 +49,6 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(DisappearDeadEnemiesRoutine());
 
                 Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
-                Routine.Run(View.AnimateAndDespawnAllEffectPopups());
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {

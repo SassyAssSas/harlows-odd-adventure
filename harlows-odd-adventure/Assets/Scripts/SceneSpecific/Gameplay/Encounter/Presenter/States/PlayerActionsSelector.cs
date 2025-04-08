@@ -146,6 +146,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var skill = character.Skills[currentId];
 
                 _view.SkillDescription.SetAllValues(skill.TensionPointsCost, skill.ManaCost, skill.ShortDescription);
+                _view.TensionPointsBar.StartPreview(skill.TensionPointsCost);
             });
 
             onButtonSwitch.Invoke(0, 0);
@@ -169,6 +170,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ));
 
                 _view.SkillDescription.gameObject.SetActive(false);
+                _view.TensionPointsBar.StopPreview();
 
                 if (!skillConfirmedSelection) {
                     confirmedSelection.Value = false;
