@@ -5,7 +5,7 @@ using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
-    [CreateAssetMenu(fileName = "heal-skill", menuName = "Project/Skills/Heal")]
+    [CreateAssetMenu(fileName = "heal-prayer-asriel-skill", menuName = "Project/Skills/Asriel/Heal")]
     public class HealSkill : Skill {
         [field: SerializeField]
         public float HealPercentage { get; set; }

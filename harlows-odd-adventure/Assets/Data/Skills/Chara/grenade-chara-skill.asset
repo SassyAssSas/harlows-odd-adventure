@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f0cfa0c88ef5643a175cbc9d11a074, type: 3}
+  m_Name: grenade-chara-skill
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Grenade
+  <ShortName>k__BackingField: Grenade
+  <Description>k__BackingField: 
+  <ShortDescription>k__BackingField: Damages all enemies.
+  <TensionPointsCost>k__BackingField: 25
+  <ManaCost>k__BackingField: 25
+  <UnlockLevel>k__BackingField: 0
+  <StatusEffect>k__BackingField: {fileID: 0}
+  <StatusEffectChance>k__BackingField: 0
+  <EffectSound>k__BackingField: {fileID: 11400000, guid: abe59b382c9e8034ca6a235aa3c8d975, type: 2}
+  <MinDamage>k__BackingField: 0
+  <MaxDamage>k__BackingField: 0

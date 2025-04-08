@@ -428,7 +428,8 @@ MonoBehaviour:
   - {fileID: 3958493634801397535}
   - {fileID: 947457999858598193}
   - {fileID: 4335228577207468129}
-  _noEffectIcon: {fileID: -1311747210, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  _noEffectIcon: {fileID: 21300000, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
+  _immuneIcon: {fileID: 21300000, guid: d1d69f5bf4a5e4d4fbdde5273a01326a, type: 3}
 --- !u!225 &8750763520630076262
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -438,6 +439,6 @@ CanvasGroup:
   m_GameObject: {fileID: 6789783722018870542}
   m_Enabled: 1
   m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0

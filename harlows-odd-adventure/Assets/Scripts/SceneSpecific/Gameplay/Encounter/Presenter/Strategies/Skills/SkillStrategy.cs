@@ -56,10 +56,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             ));
         }
 
-        protected void DamageEnemy(int enemyOrderId, CharacterModel attacker, CancellationToken cancellationToken) {
+        protected void DamageEnemy(int enemyOrderId, int damage, CharacterModel attacker, bool accountEnemyDefense = true, CancellationToken cancellationToken = default) {
             var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
 
-            var damage = Mathf.RoundToInt(attacker.GetTotalAttack() + 10) - enemyModel.Defense;
+            if (accountEnemyDefense) {
+                damage -= enemyModel.Defense;
+            }
+
             if (damage < 0) {
                 damage = 0;
             }

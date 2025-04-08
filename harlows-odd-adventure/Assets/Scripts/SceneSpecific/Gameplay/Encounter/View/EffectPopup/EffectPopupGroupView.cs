@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
@@ -15,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private Sprite _noEffectIcon;
+
+        [SerializeField]
+        private Sprite _immuneIcon;
 
         private RectTransform _rectTransformBuffer;
         private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
@@ -30,6 +32,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public IEnumerator<Routine> StackNoEffectRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(_noEffectIcon, cancellationToken));
+        }
+
+        public IEnumerator<Routine> StackImmuneRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(_immuneIcon, cancellationToken));
         }
 
         private IEnumerator<Routine> StackEffectInternalRoutine(Sprite sprite, CancellationToken cancellationToken = default) {

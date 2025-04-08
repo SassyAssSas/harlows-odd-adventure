@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
   m_Name: mus-main-menu
   m_EditorClassIdentifier: 
+  _matchNameAndAudioFileName: 1
   _name: mus-main-menu
   _auidoClip: {fileID: 8300000, guid: 16ff45bcadbf187469eba09051476304, type: 3}
-  _volume: 0.5
+  _volume: 1
   <SoundType>k__BackingField: 0

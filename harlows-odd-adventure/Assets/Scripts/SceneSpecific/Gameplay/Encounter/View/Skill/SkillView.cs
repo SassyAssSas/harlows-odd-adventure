@@ -20,7 +20,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Animator.Play(_animationName);
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSecondsRealtime(Animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSecondsRealtime(Animator.GetCurrentAnimatorClipInfo(0)[0].clip.length);
         }
 
         public class Pool : MonoMemoryPool<Vector2, string, SkillView> {

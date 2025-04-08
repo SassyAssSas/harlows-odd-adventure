@@ -6,6 +6,7 @@ namespace Violoncello.Harlow.Gameplay {
     public enum Effect {
         None = 0,
         SkipTurn = 1,
-        Damage = 2
+        Damage = 2,
+        HarlowBait = 4
     }
 }

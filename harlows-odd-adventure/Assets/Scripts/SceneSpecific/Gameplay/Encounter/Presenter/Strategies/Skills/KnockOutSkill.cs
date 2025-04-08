@@ -6,7 +6,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
-    [CreateAssetMenu(fileName = "knock-out", menuName = "Project/Skills/Knock Out")]
+    [CreateAssetMenu(fileName = "knock-out-chara-skill", menuName = "Project/Skills/Chara/Knock Out")]
     public class KnockOutSkill : Skill {
         [field: Header("Enemy targeted")]
         [field: SerializeField]
@@ -14,24 +14,6 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public Sprite Icon { get; private set; }
-
-        [field: SerializeField]
-        public float MinDamage { get; private set; }
-
-        [field: SerializeField]
-        public float MaxDamage { get; private set; }
-
-        protected override void OnValidate() {
-            base.OnValidate();
-
-            if (MinDamage < 0) {
-                MinDamage = 0;
-            }
-
-            if (MaxDamage < MinDamage) {
-                MaxDamage = MinDamage;
-            }
-        }
 
         public override SkillStrategy CreateStrategy(
             EncounterView view,
@@ -69,7 +51,9 @@ namespace Violoncello.Harlow.Gameplay {
                 var success = Random.value <= Skill.StatusEffectChance;
                 var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
 
-                DamageEnemy(targetId, CharacterModel, cancellationToken);
+                var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
+
+                DamageEnemy(targetId, damage, CharacterModel, cancellationToken: cancellationToken);
 
                 if (success) {
                     yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill.Icon, cancellationToken));

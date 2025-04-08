@@ -121,7 +121,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
 
                 var defense = characterModelWrapper.IsDefending
-                    ? Mathf.RoundToInt(characterModelWrapper.CharacterModel.GetTotalDefense() * 0.33f)
+                    ? Mathf.RoundToInt(characterModelWrapper.CharacterModel.GetTotalDefense() * 1.33f)
                     : characterModelWrapper.CharacterModel.GetTotalDefense();
 
                 damage = Mathf.Max(damage - defense, 1);
