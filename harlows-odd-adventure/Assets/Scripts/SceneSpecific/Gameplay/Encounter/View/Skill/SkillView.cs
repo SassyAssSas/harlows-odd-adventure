@@ -20,6 +20,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Animator.Play(_animationName);
 
             yield return Routine.NextFrame();
+            yield return Routine.NextFrame();
             yield return Routine.WaitForSecondsRealtime(Animator.GetCurrentAnimatorClipInfo(0)[0].clip.length);
         }
 

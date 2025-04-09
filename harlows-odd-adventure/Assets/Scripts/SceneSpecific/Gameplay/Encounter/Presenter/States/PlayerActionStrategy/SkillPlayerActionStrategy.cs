@@ -23,8 +23,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSubroutine(action.SkillStrategy.PerformSkillRoutine(cancellationToken));
 
-                UpdateStatusEffects();
-
                 yield return Routine.WaitForSeconds(0.1f);
 
                 View.Textbox.Text.Clear();
@@ -33,13 +31,5 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        private void UpdateStatusEffects() {
-            foreach (var enemy in Model.Enemies) {
-                enemy.Item.StatusEffects.SkipTurn();
-
-                View.EffectIconViews.GetAtOrderId(enemy.OrderId)
-                                    .Reinitialize(enemy.Item.StatusEffects);
-            }
-        }
     }
 }

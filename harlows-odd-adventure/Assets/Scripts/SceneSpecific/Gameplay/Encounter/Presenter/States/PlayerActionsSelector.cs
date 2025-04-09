@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using System.Linq;
+using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class PlayerActionsSelector {
@@ -65,6 +66,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             CancellationTokenSource displayLineCts = null;
 
             while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
+                mainSelectedId.Value = 0;
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
                 _view.Stats.SetSelectedCharacter(characterOrderId);
@@ -282,6 +284,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             confirmedSelection.Value = true;
             playerActions.Add(new DefendPlayerAction(characterId));
 
+            _model.TensionPoints = Mathf.Clamp(_model.TensionPoints + 16, 0, 100);
+            _view.TensionPointsBar.SetValue(_model.TensionPoints);
+
             yield break;
         }
 
@@ -292,7 +297,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ((TextButton)button).Text = "Flee";
             });
 
-            _view.Textbox.BottomDescription.text = "(All your turns will be skipped)";
+            _view.Textbox.BottomDescription.text = "(Your turn will be skipped.)";
 
             var selectedId = new HeapContainer<int>();
 
@@ -324,13 +329,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void UpdateTensitonAndManaPoints() {
-            var totalUsedTensionPoints = playerActions.SkillActions.Count > 0
-                ? playerActions.SkillActions.Select(a => a.SkillStrategy.GetSkill())
-                                            .Select(s => s.TensionPointsCost)
-                                            .Aggregate((total, next) => total + next)
-                : 0;
+            var tensionPointsDelta = 0;
 
-            _model.TensionPoints = initialTensionPoints - totalUsedTensionPoints;
+            if (playerActions.SkillActions.Count > 0) {
+                tensionPointsDelta -= playerActions.SkillActions.Select(a => a.SkillStrategy.GetSkill())
+                                                                    .Select(s => s.TensionPointsCost)
+                                                                    .Aggregate((total, next) => total + next);
+            }
+
+            tensionPointsDelta += playerActions.DefendActions.Count * 16;
+
+            _model.TensionPoints = initialTensionPoints + tensionPointsDelta;
 
             for (int i = 0; i < initialCharactersMana.Length; i++) {
                 var characterModel = _sessionModel.PartyMembers[i];

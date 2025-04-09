@@ -148,6 +148,8 @@ namespace Violoncello.Harlow.Gameplay {
 
             _mainFilling.rectTransform.sizeDelta = _mainFilling.rectTransform.sizeDelta.But(y: targetHeight);
 
+            _mainFilling.color = _defaultColor;
+
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _decreaseAnimationTimeSeconds > 0f
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _decreaseAnimationTimeSeconds)
@@ -199,6 +201,10 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.NextFrame();
             }
+
+            _mainFilling.color = Value == 100
+                ? _maxColor
+                : _defaultColor;
 
             _whiteStretch.sizeDelta = _whiteStretch.sizeDelta.But(y: 0);
         }

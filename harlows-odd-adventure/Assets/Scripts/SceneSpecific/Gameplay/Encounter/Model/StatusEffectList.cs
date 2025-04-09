@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
     public class StatusEffectList : IEnumerable<StatusEffect> {
@@ -22,6 +23,10 @@ namespace Violoncello.Harlow.Gameplay {
             else {
                 _backingList.Add(new(statusEffectConfig, turns));
             }
+        }
+
+        public void Remove(Effect effect) {
+            _backingList.RemoveAll(e => e.Config.Effects.HasFlag(effect));
         }
 
         public void Remove(StatusEffectConfig statusEffectConfig) {
@@ -48,12 +53,16 @@ namespace Violoncello.Harlow.Gameplay {
 
                 effect.TurnsLeft--;
 
-                if (effect.TurnsLeft < 1) {
+                if (effect.TurnsLeft <= 0) {
                     toRemove.Add(effect.Config);
                 }
             }
 
             Remove(toRemove.ToArray());
+        }
+
+        public bool HasEffect(Effect effect) {
+            return _backingList.Any(s => s.Config.Effects.HasFlag(effect));
         }
 
         public IEnumerator<StatusEffect> GetEnumerator() {

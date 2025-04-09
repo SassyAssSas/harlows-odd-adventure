@@ -70,11 +70,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void UpdateStatusEffects() {
-            foreach (var enemy in _model.Enemies) {
-                enemy.Item.StatusEffects.SkipTurn();
+            foreach (var meta in _model.Enemies) {
+                meta.Item.StatusEffects.SkipTurn();
 
-                _view.EffectIconViews.GetAtOrderId(enemy.OrderId)
-                                     .Reinitialize(enemy.Item.StatusEffects);
+                _view.EffectIconViews.GetAtOrderId(meta.OrderId)
+                                     .Reinitialize(meta.Item.StatusEffects);
+
+                var harlow = _model.PartyMembers.First();
+
+                if (harlow.Item.CharacterModel.Health == 0) {
+                    meta.Item.StatusEffects.Remove(Effect.HarlowBait);
+                }
             }
         }
 
@@ -90,7 +96,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var pairs = new List<EnemyIdCharacterIdPair>();
 
             foreach (var enemyFixedId in enabledEnemies) {
-                var characterFixedId = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+                var characterFixedId = _model.Enemies.GetAtFixedId(enemyFixedId).StatusEffects.HasEffect(Effect.HarlowBait)
+                    ? 0
+                    : aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
 
                 pairs.Add(new(enemyFixedId, characterFixedId));
             }

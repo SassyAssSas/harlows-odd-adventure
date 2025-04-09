@@ -94,7 +94,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Name = _playerData.PartyMembers[id].Name;
             Level = _playerData.PartyMembers[id].Level;
         }
-        
+
         private IEnumerator<Routine> MoveSelectionMarkerRoutine(int id, CancellationToken cancellationToken = default) {
             var startX = _characterInfoDisplays[selectedCharacterId].RectTransform.anchoredPosition.x;
             var targetX = _characterInfoDisplays[id].RectTransform.anchoredPosition.x + _markerOffset;

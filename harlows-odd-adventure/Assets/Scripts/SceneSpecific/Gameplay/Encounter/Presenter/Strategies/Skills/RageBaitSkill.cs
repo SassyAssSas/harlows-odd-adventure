@@ -43,6 +43,9 @@ namespace Violoncello.Harlow.Gameplay {
                         awaiters.Add(Routine.Run(popup.StackEffectRoutine(Skill.Icon, cancellationToken)));
 
                         Model.Enemies.GetAtOrderId(enemy.OrderId).StatusEffects.Add(Skill.StatusEffect, turns);
+
+                        View.EffectIconViews.GetAtOrderId(enemy.OrderId)
+                                            .Reinitialize(enemy.Item.StatusEffects);
                     }
                     else {
                         awaiters.Add(Routine.Run(popup.StackNoEffectRoutine(cancellationToken)));
