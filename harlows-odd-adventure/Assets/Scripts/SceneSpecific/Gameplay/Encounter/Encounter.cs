@@ -29,6 +29,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public EnemyPositionPair[] Enemies { get; private set; }
 
+        [field: SerializeField]
+        public AttackStrategy[] Attacks { get; private set; }
+
         [Serializable]
         public class EnemyPositionPair {
             [field: SerializeField]

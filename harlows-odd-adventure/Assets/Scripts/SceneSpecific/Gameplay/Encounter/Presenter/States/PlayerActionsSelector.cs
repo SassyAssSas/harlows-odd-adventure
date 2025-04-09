@@ -66,7 +66,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             CancellationTokenSource displayLineCts = null;
 
             while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
-                mainSelectedId.Value = 0;
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
                 _view.Stats.SetSelectedCharacter(characterOrderId);
@@ -117,6 +116,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
+                mainSelectedId.Value = 0;
                 aliveCharacterId++;
             }
 

@@ -29,8 +29,5 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [field: SerializeField]
         public int Experience { get; private set; }
-
-        [field: SerializeField]
-        public AttackStrategy[] Attacks { get; private set; }
     }
 }

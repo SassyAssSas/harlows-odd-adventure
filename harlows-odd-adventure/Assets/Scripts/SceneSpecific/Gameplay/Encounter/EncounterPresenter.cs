@@ -20,14 +20,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EncounterView _view;
         private EncounterModel _model;
 
-        private PlayerTurnStrategy _playerTurnState;
+        private PlayerTurnState _playerTurnState;
         private EnemyTurnState _enemyTurnState;
 
         [Inject]
         private void Construct(
             EncounterView view,
             EncounterModel model, 
-            PlayerTurnStrategy playerTurnState,
+            PlayerTurnState playerTurnState,
             EnemyTurnState enemyTurnState,
             AudioPlayer audioPlayer,
             SessionModel sessionModel

@@ -8,7 +8,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    public class PlayerTurnStrategy : IDisposable {
+    public class PlayerTurnState : IDisposable {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
@@ -30,7 +30,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private DefendPlayerActionStrategy _defendPlayerActionStrategy;
 
         [Inject]
-        public PlayerTurnStrategy(
+        public PlayerTurnState(
             EncounterView view,
             EncounterModel model,
             EncounterAudioConfig audioConfig,

@@ -28,3 +28,6 @@ MonoBehaviour:
     <Position>k__BackingField: {x: -80, y: 110}
   - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
     <Position>k__BackingField: {x: 80, y: 110}
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
+  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}

@@ -20,6 +20,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Vector2 lastHitSoulPosition;
 
+        private Encounter _encounter;
+
         [Inject]
         public EnemyTurnState(
             EncounterView view,
@@ -42,6 +44,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
+            _encounter = encounter;
+
             var targets = SelectTargets();
 
             if (targets.Count > 0) { // Might skip turn completely depending on the status effects
@@ -70,17 +74,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void UpdateStatusEffects() {
+            var harlow = _model.PartyMembers.FirstOrDefault().Item;
+            var isHarlowDead = harlow == null || harlow.CharacterModel.Health == 0;
+
             foreach (var meta in _model.Enemies) {
                 meta.Item.StatusEffects.SkipTurn();
 
-                _view.EffectIconViews.GetAtOrderId(meta.OrderId)
-                                     .Reinitialize(meta.Item.StatusEffects);
-
-                var harlow = _model.PartyMembers.First();
-
-                if (harlow.Item.CharacterModel.Health == 0) {
+                if (isHarlowDead) {
                     meta.Item.StatusEffects.Remove(Effect.HarlowBait);
                 }
+
+                _view.EffectIconViews.GetAtOrderId(meta.OrderId)
+                                     .Reinitialize(meta.Item.StatusEffects);
             }
         }
 
@@ -113,6 +118,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
 
                 var characterModelWrapper = _model.PartyMembers.GetAtFixedId(pair.CharacterFixedId);
+                if (characterModelWrapper.CharacterModel.Health == 0) {
+                    characterModelWrapper = _model.PartyMembers.FirstOrDefault(c => c.Item.CharacterModel.Health != 0).Item;
+
+                    if (characterModelWrapper == null) {
+                        break;
+                    }
+                }
+
                 var enemyModel = _model.Enemies.GetAtFixedId(pair.EnemyFixedId);
                 var enemyView = _view.EnemyViews.GetAtFixedId(pair.EnemyFixedId);
 
@@ -155,10 +168,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> PeformProjectileAttack(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
-            var firstEnemy = _model.Enemies.GetAtOrderId(0); // TEMP
+            if (_encounter.Attacks.Length == 0) {
+                Debug.LogWarning("This encounter has no attacks.");
+                yield break;
+            }
 
-            var attackStrategyId = UnityEngine.Random.Range(0, firstEnemy.Config.Attacks.Length);
-            var attack = firstEnemy.Config.Attacks[attackStrategyId];
+            var attackStrategyId = UnityEngine.Random.Range(0, _encounter.Attacks.Length);
+            var attack = _encounter.Attacks[attackStrategyId];
 
             yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(attack.BoxSize * 40f, cancellationToken));
 
@@ -171,8 +187,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 foreach (var target in targets) {
                     var character = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
+                    var enemy = _model.Enemies.GetAtFixedId(target.EnemyFixedId);
 
-                    character.CharacterModel.Damage(firstEnemy.ProjectileDamage);
+                    if (character.CharacterModel.Health == 0) {
+                        var aliveCharacter = _model.PartyMembers.FirstOrDefault(c => c.Item.CharacterModel.Health != 0).Item;    
+
+                        if (aliveCharacter != null) {
+                            aliveCharacter.CharacterModel.Damage(enemy.ProjectileDamage);
+                        }
+                    }
+                    else {
+                        character.CharacterModel.Damage(enemy.ProjectileDamage);
+                    }
                 }
 
                 _view.Stats.UpdateContent();
