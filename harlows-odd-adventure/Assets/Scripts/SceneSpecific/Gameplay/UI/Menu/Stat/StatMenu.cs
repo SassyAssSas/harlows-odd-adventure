@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using static Codice.CM.Common.CmCallContext;
 
 namespace Violoncello.Harlow.Gameplay {
     public class StatMenu : Menu {
@@ -70,18 +71,23 @@ namespace Violoncello.Harlow.Gameplay {
                     imageButton.SelectedColor = _playerData.PartyMembers[id].Config.AssociatedColor;
                 });
 
-                var onSelectionSwitch = new Action<int, int>((previousId, currentId) => {
+                var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
                     _statsDisplay.Initialize(_playerData.PartyMembers[currentId]);
                     marker.color = _playerData.PartyMembers[currentId].AssociatedColor;
                 });
 
-                onSelectionSwitch?.Invoke(0, 0);
+                onButtonSwitch?.Invoke(0, 0);
 
                 var confirmedSelection = new HeapContainer<bool>();
                 var selectedId = new HeapContainer<int>();
 
                 while (!cancellationToken.IsCancellationRequested) {
-                    yield return Routine.WaitForSubroutine(characterSelector.SelectButtonRoutine(confirmedSelection, selectedId, cancellationToken, onSelectionSwitch));
+                    yield return Routine.WaitForSubroutine(characterSelector.SelectButtonRoutine(
+                        confirmedSelection: confirmedSelection,
+                        selectedContentId: selectedId, 
+                        cancellationToken: cancellationToken, 
+                        onButtonSwitch: onButtonSwitch
+                    ));
 
                     if (!confirmedSelection) {
                         break;
@@ -93,6 +99,8 @@ namespace Violoncello.Harlow.Gameplay {
                 characterSelector.gameObject.SetActive(false);
             }
             else {
+                _statsDisplay.Initialize(_playerData.PartyMembers[0]);
+
                 while (!cancellationToken.IsCancellationRequested) {
                     if (input.Player.X.WasPressedThisFrame()) {
                         break;
