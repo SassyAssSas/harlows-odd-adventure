@@ -44,9 +44,10 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private float _previewFickerCycleTimeSeconds;
 
-        public int Value { get; private set; }
+        [SerializeField]
+        private int _barFullHeight = 158;
 
-        private const int FullSize = 156;
+        public int Value { get; private set; }
 
         private CancellationTokenSource animationCts;
         private CancellationTokenSource previewCts;
@@ -223,7 +224,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private int PercentageToHeight(int percentage) {
-            return Mathf.RoundToInt(percentage / 100f * FullSize);
+            return Mathf.RoundToInt(percentage / 100f * _barFullHeight);
         }
     }
 }

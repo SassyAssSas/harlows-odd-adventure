@@ -20,6 +20,7 @@ MonoBehaviour:
   _holeSizeBulletAmount: 3
   _wallSpawnDelayTimeSeconds: 0.75
   _wallMovementTimeSeconds: 1.5
+  _bulletsFadeInTimeSeconds: 0.35
   _attackTimeSeconds: 8
   _wallMargin: 0.6
   _holeMarginBulletsAmount: 1

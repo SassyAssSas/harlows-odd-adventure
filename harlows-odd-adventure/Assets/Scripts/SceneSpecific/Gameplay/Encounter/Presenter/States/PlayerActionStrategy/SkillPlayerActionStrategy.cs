@@ -30,6 +30,5 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.WaitForSeconds(0.1f);
             }
         }
-
     }
 }

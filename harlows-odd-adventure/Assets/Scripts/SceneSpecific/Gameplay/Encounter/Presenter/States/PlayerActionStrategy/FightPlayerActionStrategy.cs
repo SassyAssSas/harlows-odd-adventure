@@ -28,7 +28,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield break;
             }
 
-            View.ReticleTarget.Show();
+            View.ReticleTarget.gameObject.SetActive(true);
             View.ReticleTarget.ResetBackground();
 
             var awaiters = new RoutineAwaiter[actions.Length];
@@ -43,7 +43,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     firstSpawnDelaySeconds: Random.Range(0, 0.15f) + i * 0.33f,
                     spawnDelaySeconds: 0,
                     spawnSide: (ReticleSpawnSide)Random.Range(0, 2),
-                    color: characterModel.AssociatedColor,
+                    color: _sessionModel.PartyMembers.Count == 1
+                        ? Color.white
+                        : characterModel.AssociatedColor,
                     hitSoundName: string.Empty
                 );
 
@@ -83,9 +85,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
             Routine.Run(View.AnimateAndDespawnAllEffectPopups());
 
-            yield return Routine.WaitForSubroutine(View.ReticleTarget.ShirnkBackgroundRoutine(cancellationToken));
+            yield return Routine.WaitForSubroutine(View.ReticleTarget.DisappearRoutine(cancellationToken));
 
-            View.ReticleTarget.Hide();
+            View.ReticleTarget.gameObject.SetActive(false);
         }
 
         private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, CharacterModel characterModel, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using static Codice.Client.BaseCommands.QueryParser;
 
 namespace Violoncello.Harlow {
     public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdICollectionItem<T>> {
@@ -61,6 +62,13 @@ namespace Violoncello.Harlow {
 
         public T GetAtOrderId(int orderId) {
             return _itemsList[orderId];
+        }
+
+        public DoubleIdICollectionItem<T> GetAtOrderIdWithMeta(int orderId) {
+            var item = _itemsList[orderId];
+            var fixedId = _fixedIdsList[orderId];
+
+            return new(fixedId, orderId, item);
         }
 
         public void SetAtOrderId(int orderId, T value) {

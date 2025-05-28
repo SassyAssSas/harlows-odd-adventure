@@ -33,6 +33,9 @@ namespace Violoncello.Harlow {
         [SerializeField]
         private float _coverMoveTimeSeconds;
 
+        [SerializeField]
+        private CreditsPage[] _credits;
+
         private CancellationTokenSource cts;
 
         private AudioPlayer _audioPlayer;
@@ -87,12 +90,24 @@ namespace Violoncello.Harlow {
 
             yield return Routine.WaitForSubroutine(MoveCoverRoutine(_rightCover, CoverAboveScreenHeight, CoverScreenHeight, cancellationToken));
 
-
-
             cts.Cancel();
             cts.Dispose();
 
             yield return Routine.WaitForSubroutine(MoveCoverRoutine(_leftCover, CoverScreenHeight, CoverBelowScreenHeight, cancellationToken));
+
+            yield return Routine.WaitForSeconds(0.1f);
+
+            foreach (var page in _credits) {
+                yield return Routine.WaitForSubroutine(page.ShowRoutine(cancellationToken));
+
+                if (cancellationToken.IsCancellationRequested) {
+                    break;
+                }
+
+                yield return Routine.WaitForSeconds(0.5f);
+            }
+
+
         }
 
         private IEnumerator<Routine> MoveCoverRoutine(RectTransform cover, int startHeight, int targetHeight, CancellationToken cancellationToken) {

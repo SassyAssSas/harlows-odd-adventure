@@ -14,13 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Grenade
   <ShortName>k__BackingField: Grenade
-  <Description>k__BackingField: 
-  <ShortDescription>k__BackingField: Damages all foes.
+  <Description>k__BackingField: Chara throws a grenade that deals damage to all the
+    enemies.
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 25
   <UnlockLevel>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 0}
   <StatusEffectChance>k__BackingField: 0
   <EffectSound>k__BackingField: {fileID: 11400000, guid: abe59b382c9e8034ca6a235aa3c8d975, type: 2}
-  <MinDamage>k__BackingField: 0
-  <MaxDamage>k__BackingField: 0
+  <TotalAttackMultiplier>k__BackingField: 0.75

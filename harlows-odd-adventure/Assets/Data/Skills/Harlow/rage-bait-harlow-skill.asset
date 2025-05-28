@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Rage Bait
   <ShortName>k__BackingField: Rage Bait
-  <Description>k__BackingField: Baits to attack Harlow.
-  <ShortDescription>k__BackingField: 
+  <Description>k__BackingField: Harlow baits the enemies to target them instead of
+    other party members for a few turns or until Harlow dies.
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 10
   <UnlockLevel>k__BackingField: 4

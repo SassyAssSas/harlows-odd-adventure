@@ -13,7 +13,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             PartyMembers = new();
 
             FleeAttempts = 0;
-            TensionPoints = 50;
+            TensionPoints = 0;
         }
 
         public void Reset() {
@@ -21,16 +21,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             PartyMembers.Clear();
 
             FleeAttempts = 0;
-            TensionPoints = 50;
+            TensionPoints = 0;
         }
 
         public class CharacterModelWrapper {
-            public CharacterModel CharacterModel { get; }
-            public bool IsDefending { get; set;  }
+            public CharacterModel Model { get; }
+            public bool IsDefending { get; set; }
+            public bool IsTargeted { get; set; }
             public List<StatusEffect> StatusEffects { get; }
-            
+
             public CharacterModelWrapper(CharacterModel charactererModel) {
-                CharacterModel = charactererModel;
+                Model = charactererModel;
                 StatusEffects = new();
             }
         }

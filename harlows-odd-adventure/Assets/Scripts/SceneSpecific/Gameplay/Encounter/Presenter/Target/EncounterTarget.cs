@@ -46,9 +46,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private InputService input;
 
-        private LinkedList<ReticleMetadata> allReticles;
+        private LinkedList<ReticleMetadata> allActiveReticles;
 
         private float backgroundDefaultWidth;
+
+        private CancellationTokenSource reticleFlickerCts;
+        private List<ReticleView> spawnedReticles;
 
         private ReticleView.Pool _reticlePool;
         private AudioPlayer _audioPlayer;
@@ -64,7 +67,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             backgroundDefaultWidth = _background.sizeDelta.x;
 
-            allReticles = new();
+            allActiveReticles = new();
+            spawnedReticles = new();
         }
 
         private void OnEnable() {
@@ -87,20 +91,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _reticleMovementSpeed = 5f;
         }
 
-        public void Show() {
-            gameObject.SetActive(true);
-        }
-
-        public void Hide() {
-            gameObject.SetActive(false); 
-        }
-
         public void ResetBackground() {
             _background.sizeDelta = _background.sizeDelta.But(x: backgroundDefaultWidth);
         }
 
-        public IEnumerator<Routine> ShirnkBackgroundRoutine(CancellationToken cancellationToken) {
+        public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken) {
             var elapsedTime = 0f;
+
+            DespawnAllReticles();
 
             while (elapsedTime != 1 && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _backgroundShrinkTimeSeconds > 0
@@ -114,6 +112,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> HitRoutine(HeapContainer<float> accuracyContainer, ReticleQueueSettings reticleQueueSettings, CancellationToken cancellationToken, Action<int, float> OnHit = null) {
+            reticleFlickerCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
             var accuracy = 0f;
             var accuracyWeightPerReticle = 1f / reticleQueueSettings.Amount;
 
@@ -130,23 +130,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             while (hits != reticleQueueSettings.Amount && !cancellationToken.IsCancellationRequested) {
                 if (localReticles.Count > 0) {
                     var closestLocalReticle = localReticles.First.Value;
-                    var closestReticle = allReticles.First.Value;
+                    var closestReticle = allActiveReticles.First.Value;
 
                     foreach (var reticle in localReticles) {
-                        reticle.View.RectTransform.anchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
+                        reticle.View.PixelPerfectRectTransform.RawAnchoredPosition += Time.deltaTime * _reticleMovementSpeed * movementDirection;
                     }
 
-                    if (Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x) >= _centerBorderDistance) {
+                    if (Mathf.Abs(closestLocalReticle.View.PixelPerfectRectTransform.RawAnchoredPosition.x) >= _centerBorderDistance) {
                         yield return Routine.NextFrame();
 
-                        allReticles.RemoveFirst();
+                        allActiveReticles.RemoveFirst();
                         localReticles.RemoveFirst();
 
                         hits++;
 
                         OnHit?.Invoke(hits, 0f);
 
-                        Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
+                        Routine.Run(closestLocalReticle.View.FlickerRoutine(reticleFlickerCts.Token));
 
                         continue;
                     }
@@ -155,10 +155,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         if (closestLocalReticle.View == closestReticle.View) {
                             yield return Routine.NextFrame();
 
-                            allReticles.RemoveFirst();
+                            allActiveReticles.RemoveFirst();
                             localReticles.RemoveFirst();
 
-                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x));
+                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.PixelPerfectRectTransform.RawAnchoredPosition.x));
 
                             accuracy += accuracyWeightPerReticle * reticleAccuracy;
 
@@ -169,16 +169,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                             if (!string.IsNullOrEmpty(reticleQueueSettings.HitSoundName)) {
                                 _audioPlayer.PlayOneShot(reticleQueueSettings.HitSoundName);
                             }
-                            
-                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
+
+                            Routine.Run(closestLocalReticle.View.FlickerRoutine(reticleFlickerCts.Token));
 
                             continue;
                         }
 
                         const float middleWidth = 20f;
 
-                        var closestLocalReticleX = closestLocalReticle.View.RectTransform.anchoredPosition.x;
-                        var closestReticleX = closestReticle.View.RectTransform.anchoredPosition.x;
+                        var closestLocalReticleX = closestLocalReticle.View.PixelPerfectRectTransform.RawAnchoredPosition.x;
+                        var closestReticleX = closestReticle.View.PixelPerfectRectTransform.RawAnchoredPosition.x;
 
                         var distanceFromEachOther = Mathf.Abs(closestReticleX - closestLocalReticleX);
                         var closeToMiddle = Mathf.Abs(closestReticleX) < middleWidth / 2 || Mathf.Abs(closestLocalReticleX) < middleWidth / 2;
@@ -187,10 +187,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         if (distanceFromEachOther < middleWidth && (closeToMiddle || followingSameDirection)) {
                             yield return Routine.NextFrame();
 
-                            allReticles.Remove(closestLocalReticle);
+                            allActiveReticles.Remove(closestLocalReticle);
                             localReticles.RemoveFirst();
 
-                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.RectTransform.anchoredPosition.x));
+                            var reticleAccuracy = Mathf.InverseLerp(_centerBorderDistance, 0, Mathf.Abs(closestLocalReticle.View.PixelPerfectRectTransform.RawAnchoredPosition.x));
 
                             accuracy += accuracyWeightPerReticle * reticleAccuracy;
 
@@ -202,7 +202,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                             hits++;
 
-                            Routine.Run(ReticleDisappearAndDespawn(closestLocalReticle.View, cancellationToken));
+                            Routine.Run(closestLocalReticle.View.FlickerRoutine(reticleFlickerCts.Token));
 
                             continue;
                         }
@@ -247,16 +247,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var metadata = new ReticleMetadata(reticle, settings.SpawnSide);
 
                 reticles.AddLast(metadata);
-                allReticles.AddLast(metadata);
+                allActiveReticles.AddLast(metadata);
+                spawnedReticles.Add(reticle);
 
                 yield return Routine.WaitForSeconds(settings.SpawnDelaySeconds);
             }
         }
 
-        private IEnumerator<Routine> ReticleDisappearAndDespawn(ReticleView reticle, CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(reticle.DisappearRoutine(cancellationToken));
+        private void DespawnAllReticles() {
+            reticleFlickerCts?.Cancel();
+            reticleFlickerCts?.Dispose();
+            reticleFlickerCts = null;
 
-            _reticlePool.Despawn(reticle);
+            foreach (var reticle in spawnedReticles) {
+                _reticlePool.Despawn(reticle);
+            }
+
+            spawnedReticles.Clear();
         }
 
         private readonly struct ReticleMetadata {

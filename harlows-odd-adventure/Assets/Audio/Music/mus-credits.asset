@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-credits
   _auidoClip: {fileID: 8300000, guid: 58057e330e4fd4349988d6cd0922df88, type: 3}
-  _volume: 0.5
+  _volume: 1
   <SoundType>k__BackingField: 0

@@ -7,14 +7,26 @@ namespace Violoncello.Harlow {
         [SerializeField]
         private float _pixelLength;
 
-        private Vector3 _rawPosition;
-        private Vector3 _position;
+        private Vector2 _rawPosition;
+        private Vector2 _position;
 
-        public Vector3 RawAnchoredPosition => _rawPosition;
-        public Vector3 RoundAnchoredPosition => _position;
+        public Vector2 RawAnchoredPosition {
+            get => _rawPosition;
+            set {
+                _rawPosition = value;
+
+                _position = _pixelLength <= 0
+                    ? value
+                    : value.RoundToNearestMultiple(_pixelLength);
+
+                RectTransform.anchoredPosition = _position;
+            }
+        }
+
+        public Vector2 RoundAnchoredPosition => _position;
 
         private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         protected virtual void Awake() {
             if (_pixelLength == 0f) {
@@ -34,7 +46,7 @@ namespace Violoncello.Harlow {
             RectTransform.anchoredPosition = _position;
         }
 
-        public void PixelPerfectMove(Vector3 movement) {
+        public void PixelPerfectMove(Vector2 movement) {
             SetRawAnchoredPosition(RawAnchoredPosition + movement);
         }
     }

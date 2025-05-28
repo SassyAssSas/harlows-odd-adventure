@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
@@ -13,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private Dialogue _heComesDialogue;
+
+        [SerializeField]
+        private Dialogue _postEncounterDialogue;
 
         [SerializeField]
         private Encounter _encounter;
@@ -46,7 +50,32 @@ namespace Violoncello.Harlow.Gameplay {
 
             var result = new HeapContainer<EncounterResult>();
 
-            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(_encounter, result, true, false, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterStarter.ForceStartEncounterRoutine(
+                encounter: _encounter,
+                result: result,
+                cancellationToken: cancellationToken,
+                harlowInTheMiddle: true, 
+                canFlee: false,
+                hideCoverAfterwards: false,
+                resumeBackgroundMusicAfterwards: false
+            ));
+
+            if (result != EncounterResult.Victory) {
+                yield break;
+            }
+
+            yield return Routine.WaitForSeconds(1f);
+
+            yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_postEncounterDialogue, cancellationToken));
+
+            var asyncOperation = SceneManager.LoadSceneAsync("credits");
+            asyncOperation.allowSceneActivation = false;
+
+            yield return Routine.WaitForSeconds(2f);
+
+            asyncOperation.allowSceneActivation = true;
+
+            yield return Routine.WaitForAsyncOperation(asyncOperation);
         }
 
         private IEnumerator<Routine> ShowDialogueRoutine(Dialogue dialogue, CancellationToken cancellationToken = default) {

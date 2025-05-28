@@ -40,7 +40,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public EncounterTarget ReticleTarget { get; private set; }
 
         [field: SerializeField]
-        public EncounterInfoDisplay Stats { get; private set; }
+        public EncounterInfoView Stats { get; private set; }
 
         [field: SerializeField]
         public SoulExplosionView SoulExplosion { get; private set; }

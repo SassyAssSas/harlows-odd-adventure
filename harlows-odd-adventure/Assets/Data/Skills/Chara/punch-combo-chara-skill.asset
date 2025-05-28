@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Punch Combo
   <ShortName>k__BackingField: Punch Combo
-  <Description>k__BackingField: Knock Out
-  <ShortDescription>k__BackingField: Might knock out.
+  <Description>k__BackingField: Chara performs a series of punches that deal some
+    damage and might knock out the enemy for a few turns.
   <TensionPointsCost>k__BackingField: 50
   <ManaCost>k__BackingField: 25
   <UnlockLevel>k__BackingField: 1

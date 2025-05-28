@@ -65,6 +65,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             CancellationTokenSource displayLineCts = null;
 
+            _view.Stats.SetSelectedCharacter(0, false);
+
             while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
@@ -120,7 +122,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 aliveCharacterId++;
             }
 
-            _view.Stats.SetSelectedCharacter(0);
+            _view.Stats.HideSelection();
 
             selectedActions.Value = playerActions;
         }
@@ -147,7 +149,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
                 var skill = character.Skills[currentId];
 
-                _view.SkillDescription.SetAllValues(skill.TensionPointsCost, skill.ManaCost, skill.ShortDescription);
+                _view.SkillDescription.SetAllValues(skill.TensionPointsCost, skill.ManaCost, skill.Description);
                 _view.TensionPointsBar.StartPreview(skill.TensionPointsCost);
             });
 

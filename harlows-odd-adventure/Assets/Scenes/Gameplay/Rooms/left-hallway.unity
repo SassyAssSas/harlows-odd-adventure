@@ -364,6 +364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _preEncounterDialogue: {fileID: 11400000, guid: 9d5d5af3dccc24c4ba8fe810156ca31e, type: 2}
   _heComesDialogue: {fileID: 11400000, guid: d8b6b0ba20ddd0642ba5c5e2cb657820, type: 2}
+  _postEncounterDialogue: {fileID: 11400000, guid: 33281791815ec6f49916acc678ee7dff, type: 2}
   _encounter: {fileID: 11400000, guid: a65f9495f833ecb46ae72b8fa502ccc0, type: 2}
 --- !u!1 &96655210
 GameObject:
@@ -1967,7 +1968,7 @@ Transform:
   m_GameObject: {fileID: 1189311254}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.625, y: -8.2, z: 0}
+  m_LocalPosition: {x: -19.525, y: -8.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

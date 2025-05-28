@@ -5,10 +5,8 @@ using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(RectTransform))]
-    public class EncounterCharacterInfoDisplay : MonoBehaviour {
-        private RectTransform _rectTransormBuffer;
-        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransormBuffer);
-
+    public class EncounterPartyMemberInfoDisplay : MonoBehaviour {
+        [Header("Positions")]
         [SerializeField]
         private Vector2 _positionForFullSize;
 
@@ -18,6 +16,34 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Vector2 _positionForThirdSize;
 
+        [Header("Sizes")]
+        [SerializeField]
+        private Vector2 _fullSize = new Vector2(180f, 31f);
+
+        [SerializeField]
+        private Vector2 _halfSize = new Vector2(180f, 31f);
+
+        [SerializeField]
+        private Vector2 _thirdSize = new Vector2(138f, 31f);
+
+        [Header("Other")]
+        [SerializeField]
+        private PartyMemberTargetView _targetMarker;
+        private bool _isTarget;
+        public bool IsTarget {
+            get => _isTarget;
+            set {
+                _isTarget = value;
+
+                if (value) {
+                    _targetMarker.Show();
+                }
+                else {
+                    _targetMarker.Hide();
+                }
+            }
+        }
+
         [SerializeField]
         private Image _icon;
         public Sprite Icon {
@@ -25,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             set => _icon.sprite = value;
         }
 
-        private Color IconColor {
+        public Color Color {
             get => _icon.color;
             set => _icon.color = value;
         }
@@ -80,9 +106,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        private RectTransform _rectTransormBuffer;
+        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransormBuffer);
+
         public void Initialize(CharacterModel data, CharacterInfoDisplaySize size) {
             Icon = data.Icon;
-            IconColor = data.AssociatedColor;
+            Color = data.AssociatedColor;
             MaxHealth = data.MaxHealth;
             Health = data.Health;
             Mana = data.Mana;
@@ -92,9 +121,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Vector2 CharacterInfoDisplaySizeToVector2(CharacterInfoDisplaySize size) {
             return size switch {
-                CharacterInfoDisplaySize.Full => new Vector2(180f, 31f),
-                CharacterInfoDisplaySize.Half => new Vector2(180f, 31f),
-                CharacterInfoDisplaySize.Third => new Vector2(138f, 31f),
+                CharacterInfoDisplaySize.Full => _fullSize,
+                CharacterInfoDisplaySize.Half => _halfSize,
+                CharacterInfoDisplaySize.Third => _thirdSize,
                 _ => throw new System.NotImplementedException($"Unhandled size: {size}"),
             };
         }

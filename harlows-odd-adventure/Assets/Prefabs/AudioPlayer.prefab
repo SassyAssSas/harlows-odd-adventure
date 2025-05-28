@@ -202,6 +202,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dc86161614a448a49aa847d4328e0686, type: 2}
   - {fileID: 11400000, guid: abe59b382c9e8034ca6a235aa3c8d975, type: 2}
   - {fileID: 11400000, guid: f325b7d844a33244187d4710c96ad567, type: 2}
+  - {fileID: 11400000, guid: dbcf5f5e7b2d8a842a8e2a6616cb5b76, type: 2}
+  - {fileID: 11400000, guid: 731b43c0d7c363842989f358f6331d1c, type: 2}
+  - {fileID: 11400000, guid: 0596da9fca6498f499782d6be94c3aa7, type: 2}
+  - {fileID: 11400000, guid: a4c7378300e451b49a3f4ca6d1b2af04, type: 2}
+  - {fileID: 11400000, guid: 47b1fb75310a9d249a861249891f5dc1, type: 2}
+  - {fileID: 11400000, guid: 2b774ed7b86b90e4ea495ca59a9c2e31, type: 2}
+  - {fileID: 11400000, guid: 3a15cc52776fe8e4187bb59f7a1966a4, type: 2}
+  - {fileID: 11400000, guid: cfeb686ebbaf77741bd14a578cb008bc, type: 2}
   _dialogueVolume: 0.5
   _easeSpeed: 0.5
 --- !u!81 &6021252346615942919

@@ -12,10 +12,7 @@ namespace Violoncello.Harlow.Gameplay {
         public SoundConfig EffectSound { get; private set; }
 
         [field: SerializeField]
-        public float MinDamage { get; private set; }
-
-        [field: SerializeField]
-        public float MaxDamage { get; private set; }
+        public float TotalAttackMultiplier { get; private set; }
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
@@ -35,7 +32,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                     awaiters.Add(Routine.Run(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(0, enemy.OrderId, "grenade", cancellationToken)));
 
-                    var damage = CharacterModel.GetTotalAttack() + 10;
+                    var damage = Mathf.RoundToInt((CharacterModel.GetTotalAttack() + 10f) * Skill.TotalAttackMultiplier);
 
                     DamageEnemy(enemy.OrderId, damage, CharacterModel, cancellationToken: cancellationToken);
 

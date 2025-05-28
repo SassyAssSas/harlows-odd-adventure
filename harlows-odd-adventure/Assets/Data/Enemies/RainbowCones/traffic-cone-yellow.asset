@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: traffic-cone-yellow
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Yellow Traffic Cone
+  <Name>k__BackingField: Justice Cone
   <MaxHealth>k__BackingField: 200
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 107
@@ -21,6 +21,3 @@ MonoBehaviour:
   <Sprite>k__BackingField: {fileID: -2056103899, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
   <Gold>k__BackingField: 0
   <Experience>k__BackingField: 0
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}

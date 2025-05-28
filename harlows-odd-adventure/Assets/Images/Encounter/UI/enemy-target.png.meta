@@ -1,19 +1,13 @@
 fileFormatVersion: 2
-guid: 23f541435edb0c944b685427b9b2d477
+guid: e6abe25ee4c28dc40857098852637d50
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2373859716041522212
-    second: selected-enemy-marker_0
+      213: 3687423000704668616
+    second: enemy-target_0
   - first:
-      213: 8027566838510617669
-    second: selected-enemy-marker_1
-  - first:
-      213: -8127358230247310963
-    second: selected-enemy-marker_2
-  - first:
-      213: 5732697411162695663
-    second: selected-enemy-marker_3
+      213: 2818271639114534452
+    second: enemy-target_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -57,11 +51,11 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 40
-  spriteBorder: {x: 16, y: 16, z: 16, w: 16}
+  spriteBorder: {x: 36, y: 11, z: 11, w: 36}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -135,13 +129,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: selected-enemy-marker_0
+      name: enemy-target_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 11
-        width: 9
-        height: 9
+        y: 37
+        width: 36
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,42 +144,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42cb341a5d4a1f020800000000000000
-      internalID: 2373859716041522212
+      spriteID: 8c35b9daeab5c2330800000000000000
+      internalID: 3687423000704668616
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: selected-enemy-marker_1
+      name: enemy-target_1
       rect:
         serializedVersion: 2
-        x: 11
-        y: 11
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 544812cf185a76f60800000000000000
-      internalID: 8027566838510617669
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: selected-enemy-marker_2
-      rect:
-        serializedVersion: 2
-        x: 0
+        x: 37
         y: 0
-        width: 9
-        height: 9
+        width: 11
+        height: 11
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,30 +166,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d89f2cb00c2d53f80800000000000000
-      internalID: -8127358230247310963
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: selected-enemy-marker_3
-      rect:
-        serializedVersion: 2
-        x: 11
-        y: 0
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fe7672d1ce1ae8f40800000000000000
-      internalID: 5732697411162695663
+      spriteID: 43ecaf9bf138c1720800000000000000
+      internalID: 2818271639114534452
       vertices: []
       indices: 
       edges: []
@@ -236,10 +186,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      selected-enemy-marker_0: 2373859716041522212
-      selected-enemy-marker_1: 8027566838510617669
-      selected-enemy-marker_2: -8127358230247310963
-      selected-enemy-marker_3: 5732697411162695663
+      enemy-target_0: 3687423000704668616
+      enemy-target_1: 2818271639114534452
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

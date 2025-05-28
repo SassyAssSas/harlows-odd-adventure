@@ -1,14 +1,15 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "walls-attack-strategy", menuName = "Project/Attacks/Walls")]
     public class WallsAttackStrategy : AttackStrategy {
         [SerializeField]
-        private PixelPerfectMonobehaviour _trafficConeBulletPrefab;
+        private Bullet _trafficConeBulletPrefab;
 
         [SerializeField]
         private int _wallsAmount;
@@ -29,6 +30,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _wallMovementTimeSeconds;
 
         [SerializeField]
+        private float _bulletsFadeInTimeSeconds;
+
+        [SerializeField]
         private float _attackTimeSeconds;
 
         [SerializeField]
@@ -36,6 +40,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private int _holeMarginBulletsAmount;
+
+        private Side previousSide;
 
         public override IEnumerator<Routine> PerformAttackRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -54,15 +60,45 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                var side = (Side)UnityEngine.Random.Range(0, 3);
-
-                Routine.Run(SpawnWallRoutine(dodgeBox, side, cancellationToken));
+                Routine.Run(RunWallLifecycleRoutine(dodgeBox, cancellationToken));
 
                 yield return Routine.WaitForSeconds(_wallSpawnDelayTimeSeconds, cancellationToken);
             }
         }
 
-        private IEnumerator<Routine> SpawnWallRoutine(DodgeBox dodgeBox, Side side, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> RunWallLifecycleRoutine(DodgeBox dodgeBox, CancellationToken cancellationToken) {
+            var side = PickNonRepeatingSide();
+            var bullets = SpawnRandomWall(dodgeBox, side);
+
+            Routine.Run(AnimateFadeInRoutine(bullets, cancellationToken));
+
+            yield return Routine.WaitForSubroutine(MoveBulletsRoutine(bullets, cancellationToken));
+
+            yield return Routine.WaitForSubroutine(AnimateFadeOutRoutine(bullets, cancellationToken));
+
+            foreach (var metadata in bullets) {
+                Destroy(metadata.Bullet.gameObject);
+            }
+        }
+
+        private Side PickNonRepeatingSide() {
+            var side = (Side)UnityEngine.Random.Range(0, 3);
+            if (side == previousSide) {
+                side = side switch {
+                    Side.Top => Side.Bottom,
+                    Side.Bottom => Side.Left,
+                    Side.Left => Side.Right,
+                    Side.Right => Side.Top,
+                    _ => throw new NotImplementedException($"Unhandled case: {side}")
+                };
+            }
+
+            previousSide = side;
+
+            return side;
+        }
+
+        private List<BulletMetadata> SpawnRandomWall(DodgeBox dodgeBox, Side side) {
             Vector2 startEdgePosition;
             Vector2 endEdgePosition;
 
@@ -104,8 +140,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     throw new System.NotImplementedException($"Unhandled case: {side}");
             }
 
-            var spawnedBullets = new List<BulletMetadata>();
-            var holeIndex = Random.Range(_holeMarginBulletsAmount + 1, bulletsAmount - _holeMarginBulletsAmount * 2);
+            var bullets = new List<BulletMetadata>();
+            var holeIndex = UnityEngine.Random.Range(1, bulletsAmount - _holeMarginBulletsAmount - 2);
 
             for (int i = 0; i < bulletsAmount; i++) {
                 if (i >= holeIndex && i < holeIndex + _holeSizeBulletAmount) {
@@ -120,37 +156,74 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, dodgeBox.transform);
                 var metadata = new BulletMetadata(bullet, spawnPosition, targetPosition);
 
-                spawnedBullets.Add(metadata);
+                bullets.Add(metadata);
             }
 
+            return bullets;
+        }
+
+        private IEnumerator<Routine> AnimateFadeInRoutine(List<BulletMetadata> bullets, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _wallMovementTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _wallMovementTimeSeconds) 
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeInTimeSeconds)
                     : 1f;
 
-                for (int i = 0; i < spawnedBullets.Count; i++) {
-                    var metadata = spawnedBullets[i];
+                for (int i = 0; i < bullets.Count; i++) {
+                    var metadata = bullets[i];
 
-                    metadata.PixelPerfectComponent.RawPosition = Vector2.Lerp(metadata.SpawnPosition, metadata.TargetPosition, elapsedTime);
+                    metadata.Bullet.SpriteRenderer.color = metadata.Bullet.SpriteRenderer.color.But(a: elapsedTime);
                 }
 
                 yield return Routine.NextFrame();
             }
+        }
 
-            foreach (var metadata in spawnedBullets) {
-                Destroy(metadata.PixelPerfectComponent.gameObject);
+        private IEnumerator<Routine> AnimateFadeOutRoutine(List<BulletMetadata> bullets, CancellationToken cancellationToken) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _wallMovementTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeInTimeSeconds)
+                    : 1f;
+
+                for (int i = 0; i < bullets.Count; i++) {
+                    var metadata = bullets[i];
+
+                    metadata.Bullet.SpriteRenderer.color = metadata.Bullet.SpriteRenderer.color.But(a: 1f - elapsedTime);
+                }
+
+                yield return Routine.NextFrame();
+            }
+        }
+
+        private IEnumerator<Routine> MoveBulletsRoutine(List<BulletMetadata> bullets, CancellationToken cancellationToken) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _wallMovementTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _wallMovementTimeSeconds)
+                    : 1f;
+
+                for (int i = 0; i < bullets.Count; i++) {
+                    var metadata = bullets[i];
+                    var t = Easing.InBack(elapsedTime);
+
+                    metadata.Bullet.RawPosition = Vector2.LerpUnclamped(metadata.SpawnPosition, metadata.TargetPosition, t);
+                }
+
+                yield return Routine.NextFrame();
             }
         }
 
         private class BulletMetadata {
-            public PixelPerfectMonobehaviour PixelPerfectComponent { get; }
+            public Bullet Bullet { get; }
             public Vector2 SpawnPosition { get; }
             public Vector2 TargetPosition { get; }
-
-            public BulletMetadata(PixelPerfectMonobehaviour gameObject, Vector2 spawnPosition, Vector2 targetPosition) {
-                PixelPerfectComponent = gameObject;
+            
+            public BulletMetadata(Bullet bullet, Vector2 spawnPosition, Vector2 targetPosition) {
+                Bullet = bullet;
                 SpawnPosition = spawnPosition;
                 TargetPosition = targetPosition;
             }

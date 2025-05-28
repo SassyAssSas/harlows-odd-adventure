@@ -86,18 +86,42 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
                 var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
 
-                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result, false, true, cancellationToken: cancellationToken));
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result,cancellationToken));
             }
         }
 
-        public IEnumerator<Routine> ForceStartEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, bool harlowInTheMiddle = false, bool canFlee = true, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> ForceStartEncounterRoutine(
+            Encounter encounter,
+            HeapContainer<EncounterResult> result,
+            CancellationToken cancellationToken = default,
+            bool harlowInTheMiddle = false,
+            bool canFlee = true,
+            bool hideCoverAfterwards = true,
+            bool resumeBackgroundMusicAfterwards = true
+        ) {
             ResetWalkedDistanceCounter();
             RegenerateDistanceThreshold();
 
-            yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result, harlowInTheMiddle, canFlee, cancellationToken));
+            yield return Routine.WaitForSubroutine(StartEncounterRoutine(
+                encounter: encounter,
+                result: result,
+                cancellationToken: cancellationToken,
+                harlowInTheMiddle: harlowInTheMiddle,
+                canFlee: canFlee,
+                hideCoverAfterwards: hideCoverAfterwards,
+                resumeBackgroundMusicAfterwards: resumeBackgroundMusicAfterwards
+            ));
         }
 
-        private IEnumerator<Routine> StartEncounterRoutine(Encounter encounter, HeapContainer<EncounterResult> result, bool harlowInTheMiddle, bool canFlee, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> StartEncounterRoutine(
+            Encounter encounter,
+            HeapContainer<EncounterResult> result,
+            CancellationToken cancellationToken = default,
+            bool harlowInTheMiddle = false,
+            bool canFlee = true,
+            bool hideCoverAfterwards = true,
+            bool resumeBackgroundMusicAfterwards = true
+        ) {
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -162,12 +186,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _partyManager.WarpToPlayer();
 
-            _cover.Hide(0.5f);
+            if (hideCoverAfterwards) {
+                _cover.Hide(0.5f);
+            }
 
-            _audioPlayer.PlayOrResumeBackgroundMusic();
-            _audioPlayer.SetBackgroundMusicVolume(0f);
+            if (resumeBackgroundMusicAfterwards) {
+                _audioPlayer.PlayOrResumeBackgroundMusic();
+                _audioPlayer.SetBackgroundMusicVolume(0f);
 
-            Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
+                Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
+            }
         }
     }
 }

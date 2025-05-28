@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8908291100500297898
 RectTransform:
   m_ObjectHideFlags: 0
@@ -88,13 +88,14 @@ GameObject:
   - component: {fileID: 1563393231933521909}
   - component: {fileID: 3241364552256437934}
   - component: {fileID: 230505201113278150}
+  - component: {fileID: 2306516468481430112}
   m_Layer: 0
   m_Name: ReticleView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3336856337446805376
 RectTransform:
   m_ObjectHideFlags: 0
@@ -179,8 +180,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _normal: {fileID: 3737897332693287829, guid: 58398721a83b54d48979a92d81a5bcd0, type: 3}
   _inverted: {fileID: 1870476834, guid: 58398721a83b54d48979a92d81a5bcd0, type: 3}
+  _flickerDelayTimeSeconds: 0.1
   _disappearTimeSeconds: 0.5
   _disappearSizeMultiplier: 1.5
   _halfSizePosition: {x: 0, y: 32.5}
   _thirdSizePosition: {x: 0, y: 43}
-  _size: 0
+--- !u!114 &2306516468481430112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6800786653802087360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b435e9085c0a9a04897e4bc401d43cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _pixelLength: 1

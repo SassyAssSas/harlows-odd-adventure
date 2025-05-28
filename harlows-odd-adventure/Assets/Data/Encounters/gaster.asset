@@ -27,18 +27,19 @@ MonoBehaviour:
   <Enemies>k__BackingField:
   - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: cb5bd6d6fe2da3541a2fd79d35f45748, type: 2}
     <Position>k__BackingField: {x: 0, y: 100}
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 7d4665ee5d6dfcc4f8c231e195df2960, type: 2}
-    <Position>k__BackingField: {x: -140, y: 50}
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 85779bdf88e402540abb9c561a3fdac7, type: 2}
-    <Position>k__BackingField: {x: -220, y: 115}
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: ae322cde7c58b2f41a04f85d830367a4, type: 2}
-    <Position>k__BackingField: {x: -150, y: 185}
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 31bde4175958d4041a86c5f95b814885, type: 2}
-    <Position>k__BackingField: {x: 150, y: 185}
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 2c29ef67d97646a4f9ff80f901327605, type: 2}
-    <Position>k__BackingField: {x: 220, y: 115}
   - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: e14e6568147330d498814063f3e0ad9a, type: 2}
-    <Position>k__BackingField: {x: 140, y: 50}
+    <Position>k__BackingField: {x: 150, y: 50}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 7d4665ee5d6dfcc4f8c231e195df2960, type: 2}
+    <Position>k__BackingField: {x: -150, y: 50}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 85779bdf88e402540abb9c561a3fdac7, type: 2}
+    <Position>k__BackingField: {x: -230, y: 115}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: ae322cde7c58b2f41a04f85d830367a4, type: 2}
+    <Position>k__BackingField: {x: -160, y: 155}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 31bde4175958d4041a86c5f95b814885, type: 2}
+    <Position>k__BackingField: {x: 160, y: 155}
+  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 2c29ef67d97646a4f9ff80f901327605, type: 2}
+    <Position>k__BackingField: {x: 230, y: 115}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
   - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
+  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}

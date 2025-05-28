@@ -47,15 +47,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _camera.enabled = true;
             Camera.SetupCurrent(_camera);
 
-            _view.Background.sprite = background;
-            _view.Stats.UpdateContent();
-            _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
-
-            _view.Textbox.Show();
-            _view.Textbox.SetSize(new(578, 140));
-
-            _view.Cover.Hide(0.5f);
-
             _audioPlayer.StopBackgroundMusic();
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
@@ -72,6 +63,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SpawnEnemies(encounter);
             SpawnStatusEffectIcons();
             AddPartyMembers();
+
+            _view.Background.sprite = background;
+            _view.Stats.UpdateContent();
+            _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
+
+            _view.Textbox.Show();
+            _view.Textbox.SetSize(new(578, 140));
+
+            _view.Cover.Hide(0.5f);
 
             yield return Routine.WaitForSubroutine(RunTurnsRoutine(encounter, canFlee, result, cancellationToken));
 
