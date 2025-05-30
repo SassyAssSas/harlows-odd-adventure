@@ -18,7 +18,7 @@ MonoBehaviour:
   _bulletsPerHorizontalWall: 11
   _bulletsPerVerticalWall: 9
   _holeSizeBulletAmount: 3
-  _wallSpawnDelayTimeSeconds: 0.75
+  _wallSpawnDelayTimeSeconds: 0.65
   _wallMovementTimeSeconds: 1.5
   _bulletsFadeInTimeSeconds: 0.35
   _attackTimeSeconds: 8

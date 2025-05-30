@@ -151,12 +151,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  rawPosition: {x: 0, y: 0, z: 0}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
   _invincibilityFrames: 5
   _invincibilityFrameDurationSeconds: 0.2
+  _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
+  _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
 --- !u!212 &778301915
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -425,7 +426,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  rawPosition: {x: 0, y: 0, z: 0}
   _soul: {fileID: 778301914}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
 --- !u!212 &1061151808
@@ -636,7 +636,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  rawPosition: {x: 0, y: 0, z: 0}
   _keyframes: []
 --- !u!1 &1705584751
 GameObject:
@@ -837,7 +836,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dodgebox: {fileID: 1061151807}
   _soul: {fileID: 778301914}
-  _attackStrategy: {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
+  _attackStrategy: {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
