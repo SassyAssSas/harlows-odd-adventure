@@ -6,8 +6,8 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "walls-attack-strategy", menuName = "Project/Attacks/Walls")]
-    public class WallsAttackStrategy : AttackStrategy {
+    [CreateAssetMenu(fileName = "walls-attack-strategy", menuName = "Project/Attacks/Alpha Cone/Walls")]
+    public class WallsAttackStrategy : TimedAttackStrategy {
         [SerializeField]
         private Bullet _trafficConeBulletPrefab;
 
@@ -33,9 +33,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _bulletsFadeInTimeSeconds;
 
         [SerializeField]
-        private float _attackTimeSeconds;
-
-        [SerializeField]
         private float _wallMargin;
 
         [SerializeField]
@@ -43,32 +40,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Side previousSide;
 
-        public override IEnumerator<Routine> PerformAttackRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            Routine.Run(PerformAttackInternalRoutine(dodgeBox, soul, cts.Token));
-
-            yield return Routine.WaitForSeconds(_attackTimeSeconds);
-
-            cts.Cancel();
-            cts.Dispose();
-        }
-
-        private IEnumerator<Routine> PerformAttackInternalRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _wallsAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;
                 }
 
-                Routine.Run(RunWallLifecycleRoutine(dodgeBox, cancellationToken));
+                Routine.Run(RunWallLifecycleRoutine(cancellationToken));
 
                 yield return Routine.WaitForSeconds(_wallSpawnDelayTimeSeconds, cancellationToken);
             }
         }
 
-        private IEnumerator<Routine> RunWallLifecycleRoutine(DodgeBox dodgeBox, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> RunWallLifecycleRoutine(CancellationToken cancellationToken) {
             var side = PickNonRepeatingSide();
-            var bullets = SpawnRandomWall(dodgeBox, side);
+            var bullets = SpawnRandomWall(side);
 
             Routine.Run(AnimateFadeInRoutine(bullets, cancellationToken));
 
@@ -98,7 +84,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return side;
         }
 
-        private List<BulletMetadata> SpawnRandomWall(DodgeBox dodgeBox, Side side) {
+        private List<BulletMetadata> SpawnRandomWall(Side side) {
             Vector2 startEdgePosition;
             Vector2 endEdgePosition;
 
@@ -109,29 +95,29 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             switch (side) {
                 case Side.Top:
-                    startEdgePosition = dodgeBox.RoundPosition + new Vector2(-dodgeBox.Size.x + _wallMargin, dodgeBox.Size.y) / 2;
-                    endEdgePosition = dodgeBox.RoundPosition + new Vector2(dodgeBox.Size.x - _wallMargin, dodgeBox.Size.y) / 2;
+                    startEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x + _wallMargin, DodgeBox.Size.y) / 2;
+                    endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x - _wallMargin, DodgeBox.Size.y) / 2;
                     movementDirection = Vector2.down;
                     spawnRotation = Quaternion.Euler(0f, 0f, 180f);
                     bulletsAmount = _bulletsPerHorizontalWall;
                     break;
                 case Side.Bottom:
-                    startEdgePosition = dodgeBox.RoundPosition + new Vector2(-dodgeBox.Size.x + _wallMargin, -dodgeBox.Size.y) / 2;
-                    endEdgePosition = dodgeBox.RoundPosition + new Vector2(dodgeBox.Size.x - _wallMargin, -dodgeBox.Size.y) / 2;
+                    startEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x + _wallMargin, -DodgeBox.Size.y) / 2;
+                    endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x - _wallMargin, -DodgeBox.Size.y) / 2;
                     movementDirection = Vector2.up;
                     spawnRotation = Quaternion.Euler(0f, 0f, 0f);
                     bulletsAmount = _bulletsPerHorizontalWall;
                     break;
                 case Side.Left:
-                    startEdgePosition = dodgeBox.RoundPosition + new Vector2(-dodgeBox.Size.x, dodgeBox.Size.y - _wallMargin) / 2;
-                    endEdgePosition = dodgeBox.RoundPosition + new Vector2(-dodgeBox.Size.x, -dodgeBox.Size.y + _wallMargin) / 2;
+                    startEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x, DodgeBox.Size.y - _wallMargin) / 2;
+                    endEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x, -DodgeBox.Size.y + _wallMargin) / 2;
                     movementDirection = Vector2.right;
                     spawnRotation = Quaternion.Euler(0f, 0f, -90f);
                     bulletsAmount = _bulletsPerVerticalWall;
                     break;
                 case Side.Right:
-                    startEdgePosition = dodgeBox.RoundPosition + new Vector2(dodgeBox.Size.x, dodgeBox.Size.y - _wallMargin) / 2;
-                    endEdgePosition = dodgeBox.RoundPosition + new Vector2(dodgeBox.Size.x, -dodgeBox.Size.y + _wallMargin) / 2;
+                    startEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x, DodgeBox.Size.y - _wallMargin) / 2;
+                    endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x, -DodgeBox.Size.y + _wallMargin) / 2;
                     movementDirection = Vector2.left;
                     spawnRotation = Quaternion.Euler(0f, 0f, 90f);
                     bulletsAmount = _bulletsPerVerticalWall;
@@ -151,9 +137,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var t = i / ((float)bulletsAmount - 1);
 
                 var spawnPosition = Vector2.Lerp(startEdgePosition, endEdgePosition, t);
-                var targetPosition = spawnPosition + movementDirection * dodgeBox.Size;
+                var targetPosition = spawnPosition + movementDirection * DodgeBox.Size;
 
-                var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, dodgeBox.transform);
+                var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, DodgeBox.transform);
                 var metadata = new BulletMetadata(bullet, spawnPosition, targetPosition);
 
                 bullets.Add(metadata);
@@ -166,7 +152,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var elapsedTime = 0f;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _wallMovementTimeSeconds > 0
+                elapsedTime = _bulletsFadeInTimeSeconds > 0
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeInTimeSeconds)
                     : 1f;
 
@@ -184,7 +170,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var elapsedTime = 0f;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _wallMovementTimeSeconds > 0
+                elapsedTime = _bulletsFadeInTimeSeconds > 0
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeInTimeSeconds)
                     : 1f;
 

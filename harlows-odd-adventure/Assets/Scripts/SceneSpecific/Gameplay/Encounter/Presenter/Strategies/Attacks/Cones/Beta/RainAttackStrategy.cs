@@ -4,10 +4,13 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "rain-attack-strategy", menuName = "Project/Attacks/Rain")]
-    public class RainAttackStrategy : AttackStrategy {
+    [CreateAssetMenu(fileName = "rain-attack-strategy", menuName = "Project/Attacks/Beta Cone/Rain")]
+    public class RainAttackStrategy : TimedAttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
+
+        [SerializeField]
+        private SoundConfig _throwSfx;
 
         [SerializeField, Min(1)]
         private int _bigConeFrequency;
@@ -25,7 +28,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _acceleration;
 
         [SerializeField]
-        private float _attackTimeSeconds = 8f;
+        private float _bulletFadeInTimeSeconds;
 
         [SerializeField]
         private float _maxFallSpeed;
@@ -33,21 +36,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<BulletMetadata> bulletsMetadata = new();
         private float previousHorizontalOffset;
 
-        public override IEnumerator<Routine> PerformAttackRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            Routine.Run(PerformAttackInternalRoutine(dodgeBox, soul, cts.Token));
-
-            yield return Routine.WaitForSeconds(_attackTimeSeconds);
-
-            cts.Cancel();
-            cts.Dispose();
-        }
-
-        private IEnumerator<Routine> PerformAttackInternalRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForAll(
                 Routine.Run(MoveConesRoutine(cancellationToken)),
-                Routine.Run(SpawnConesRoutine(dodgeBox, cancellationToken))
+                Routine.Run(SpawnConesRoutine(cancellationToken))
             );
 
             foreach (var metadata in bulletsMetadata) {
@@ -57,7 +49,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bulletsMetadata.Clear();
         }
 
-        private IEnumerator<Routine> SpawnConesRoutine(DodgeBox dodgeBox, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> SpawnConesRoutine(CancellationToken cancellationToken = default) {
             var delay = 1f / _conesPerSecond;
             var iteration = 0;
 
@@ -70,7 +62,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 previousHorizontalOffset = horizontalOffset;
 
-                var spawnPosition = dodgeBox.RawPosition + new Vector2(horizontalOffset, 2f);
+                var spawnPosition = DodgeBox.RawPosition + new Vector2(horizontalOffset, 2f);
 
                 var bullet = Instantiate(_bulletPrefab, spawnPosition, Quaternion.Euler(0f, 0f, -180f));
 
@@ -82,6 +74,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var metadata = new BulletMetadata(bullet, velocity);
 
                 bulletsMetadata.Add(metadata);
+
+                Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
+
+                AudioPlayer.PlayOneShot(_throwSfx.Name);
 
                 iteration++;
 

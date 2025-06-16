@@ -3,6 +3,7 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Tools {
     public class AttackBuilderRoot : MonoBehaviour {
@@ -15,7 +16,14 @@ namespace Violoncello.Harlow.Gameplay.Tools {
         [SerializeField]
         private AttackStrategy _attackStrategy;
 
+        private AudioPlayer _audioPlayer;
+
         private CancellationTokenSource cts;
+
+        [Inject]
+        private void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
 
         private void Awake() {
             cts = new();
@@ -39,8 +47,10 @@ namespace Violoncello.Harlow.Gameplay.Tools {
 
             yield return Routine.NextFrame();
 
+            _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
+
             Routine.Run(UpdateRoutine(cancellationToken));
-            Routine.Run(_attackStrategy.PerformAttackRoutine(_dodgebox, _soul, cancellationToken));
+            Routine.Run(_attackStrategy.PerformAttackRoutine(cancellationToken));
         }
 
         private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {

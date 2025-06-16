@@ -5,10 +5,13 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "shrinking-circle-attack-strategy", menuName = "Project/Attacks/Shrinking Circle")]
-    public class ShrinkingCircleAttack : AttackStrategy {
+    [CreateAssetMenu(fileName = "shrinking-circle-attack-strategy", menuName = "Project/Attacks/Alpha Cone/Shrinking Circle")]
+    public class ShrinkingCircleAttack : TimedAttackStrategy {
         [SerializeField]
-        private GameObject _trafficConeBulletPrefab;
+        private Bullet _prefab;
+
+        [SerializeField, Min(0)]
+        private float _bulletFadeInTimeSeconds;
 
         [SerializeField, Min(0)]
         private int _fullCircleConesAmount;
@@ -31,38 +34,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private int _circlesAmount;
 
-        [SerializeField, Min(0)]
-        private float _attackTimeSeconds;
-
-        private CancellationTokenSource cts;
-
-        public override IEnumerator<Routine> PerformAttackRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken = default) {
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            Routine.Run(PerformAttackInternalRoutine(dodgeBox, soul, cts.Token));
-
-            yield return Routine.WaitForSeconds(_attackTimeSeconds);
-
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = null;
-        }
-
-        private IEnumerator<Routine> PerformAttackInternalRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _circlesAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;
                 }
 
-                Routine.Run(SpawnCircleRoutine(dodgeBox, soul, cts.Token));
+                Routine.Run(SpawnCircleRoutine(cancellationToken));
 
                 yield return Routine.WaitForSeconds(_spawnDelayTimeSeconds, cancellationToken);
             }
         }
 
-        private IEnumerator<Routine> SpawnCircleRoutine(DodgeBox dodgeBox, Soul soul, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SpawnCircleRoutine(CancellationToken cancellationToken) {
             var step = 360f / _fullCircleConesAmount;
             var conesToSpawn = _fullCircleConesAmount - _holeSizeConesAmount;
 
@@ -70,16 +54,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var moveClockwise = Random.value > 0.5f;
 
-            var spawnedBullets = new List<GameObject>(conesToSpawn);
+            var spawnedBullets = new List<Bullet>(conesToSpawn);
 
             for (int i = 0; i < conesToSpawn; i++) {
                 var angle = step * i + angleOffset;
-                var spawnPosition = Quaternion.Euler(0f, 0f, angle) * new Vector2(0f, _startRadius) + dodgeBox.RoundPosition3D;
+                var spawnPosition = Quaternion.Euler(0f, 0f, angle) * new Vector2(0f, _startRadius) + DodgeBox.RoundPosition3D;
                 var spawnRotation = moveClockwise
                     ? Quaternion.Euler(0f, 0f, angle - 90f)
                     : Quaternion.Euler(0f, 0f, angle + 90f);
 
-                spawnedBullets.Add(Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, dodgeBox.transform));
+                var bullet = Instantiate(_prefab, spawnPosition, spawnRotation, DodgeBox.transform);
+                Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
+
+                spawnedBullets.Add(bullet);
             }
 
             var elapsedTime = 0f;
@@ -95,13 +82,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 for (int i = 0; i < spawnedBullets.Count; i++) {
                     var angle = step * i + angleOffset;
                     var position = moveClockwise
-                        ? Quaternion.Euler(0f, 0f, angle - circularDistance) * new Vector2(0f, distanceFromCenter) + dodgeBox.RoundPosition3D
-                        : Quaternion.Euler(0f, 0f, angle + circularDistance) * new Vector2(0f, distanceFromCenter) + dodgeBox.RoundPosition3D;
+                        ? Quaternion.Euler(0f, 0f, angle - circularDistance) * new Vector2(0f, distanceFromCenter) + DodgeBox.RoundPosition3D
+                        : Quaternion.Euler(0f, 0f, angle + circularDistance) * new Vector2(0f, distanceFromCenter) + DodgeBox.RoundPosition3D;
 
                     var rotation = moveClockwise
                         ? Quaternion.Euler(0f, 0f, angle - circularDistance - 90f - Mathf.Lerp(0f, 90f, elapsedTime))
                         : Quaternion.Euler(0f, 0f, angle + circularDistance + 90f + Mathf.Lerp(0f, 90f, elapsedTime));
-                        
+
 
                     spawnedBullets[i].transform.SetPositionAndRotation(position, rotation);
                 }
@@ -109,8 +96,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.NextFrame();
             }
 
-            foreach (var metadata in spawnedBullets) {
-                Destroy(metadata);
+            foreach (var bullet in spawnedBullets) {
+                Destroy(bullet.gameObject);
             }
         }
     }

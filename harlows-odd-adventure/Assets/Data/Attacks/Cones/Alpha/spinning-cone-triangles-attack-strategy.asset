@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: spinning-cone-triangles-attack-strategy
   m_EditorClassIdentifier: 
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <AttackTimeSeconds>k__BackingField: 6
   _trafficConeBulletPrefab: {fileID: 7239908946042069601, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _circlesAmount: 8
   _spawnDelay: 1.25

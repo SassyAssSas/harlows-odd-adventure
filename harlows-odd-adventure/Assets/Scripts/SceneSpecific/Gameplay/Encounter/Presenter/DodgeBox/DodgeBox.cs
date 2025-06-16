@@ -34,7 +34,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _soul.SetRawPosition3D(RawPosition);
 
-            var awaiter = Routine.Run(attack.PerformAttackRoutine(this, _soul, cancellationToken));
+            attack.Initialize(_audioPlayer, this, _soul);
+
+            var awaiter = Routine.Run(attack.PerformAttackRoutine(cancellationToken));
 
             while (!awaiter.IsComplete && !cancellationToken.IsCancellationRequested) {
                 _soul.Move();
