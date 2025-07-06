@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 792897593c4bec242818a64e60256aab, type: 3}
+  m_Name: cone-papers-attack-strategy
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <AttackTimeSeconds>k__BackingField: 10.5
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _waveSpawnBounds:
+  - m_Center: {x: 0, y: 3, z: 0}
+    m_Extent: {x: 4, y: 1, z: 0}
+  _wavesAmount: 3
+  _bulletsPerWave: 10
+  _waveSpawnDelaySeconds: 3
+  _bulletFadeInTimeSeconds: 0.25
+  _bulletRotateTimeSeconds: 0.5
+  _bulletSpawnDelaySeconds: 0.05
+  _bulletSendDelaySeconds: 0.15
+  _bulletLifeTimeSeconds: 3
+  _bulletMaxMovementSpeed: 6
+  _bulletSpeedAcceleration: 8
+  _bulletBiasStep: 6

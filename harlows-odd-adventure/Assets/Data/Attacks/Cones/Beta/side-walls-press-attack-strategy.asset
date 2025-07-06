@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: side-walls-press-attack-strategy
   m_EditorClassIdentifier: 
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
-  <AttackTimeSeconds>k__BackingField: 4.5
+  <AttackTimeSeconds>k__BackingField: 5
   _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _bulletsPerWall: 5
   _verticalMargin: 0.4
@@ -22,6 +22,8 @@ MonoBehaviour:
   _wallWaveDensity: 2
   _wallWaveSpeed: 4
   _bulletMaxSpeed: 6.5
-  _bulletAccelerationTimeSeconds: 1.25
+  _bulletAccelerationTimeSeconds: 1.35
   _bulletLifeTime: 2
-  _shootDelayTimeSeconds: 0.35
+  _shotsBeforeLongDelay: 3
+  _shootDelayTimeSeconds: 0.3
+  _shootLongDelayTimeSeconds: 0.6

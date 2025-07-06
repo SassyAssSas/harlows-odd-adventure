@@ -41,7 +41,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _bulletLifeTime;
 
         [SerializeField]
+        private float _shotsBeforeLongDelay;
+
+        [SerializeField]
         private float _shootDelayTimeSeconds;
+
+        [SerializeField]
+        private float _shootLongDelayTimeSeconds;
 
         protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken) {
             var leftWall = SpawnLeftWall();
@@ -58,11 +64,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 Routine.Run(rightWall.FadeInRoutine(cancellationToken))
             );
 
-            for (int i = 0; i < _bulletsPerWall; i++) {
-                Routine.Run(leftWall.ShootRandomBulletRoutine(cancellationToken));
-                Routine.Run(rightWall.ShootRandomBulletRoutine(cancellationToken));
+            var shotsLeft = _bulletsPerWall;
 
-                yield return Routine.WaitForSeconds(_shootDelayTimeSeconds);
+            while (shotsLeft > 0) {
+                for (int k = 0; k < _shotsBeforeLongDelay; k++) {
+                    Routine.Run(leftWall.ShootRandomBulletRoutine(cancellationToken));
+                    Routine.Run(rightWall.ShootRandomBulletRoutine(cancellationToken));
+
+                    shotsLeft--;
+
+                    if (shotsLeft == 0) {
+                        break;
+                    }
+
+                    yield return Routine.WaitForSeconds(_shootDelayTimeSeconds);
+                }
+
+                yield return Routine.WaitForSeconds(_shootLongDelayTimeSeconds);
             }
         }
 

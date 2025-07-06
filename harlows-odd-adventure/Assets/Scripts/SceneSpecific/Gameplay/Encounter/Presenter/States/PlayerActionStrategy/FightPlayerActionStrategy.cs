@@ -10,6 +10,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private AudioPlayer _audioPlayer;
         private EncounterAudioConfig _audioConfig;
 
+        private const int MaxTensionPointsForHit = 5;
+
         public FightPlayerActionStrategy(
             EncounterView view,
             EncounterModel model,
@@ -129,6 +131,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
                 View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
             }
+
+            Model.TensionPoints += Mathf.RoundToInt(accuracy * MaxTensionPointsForHit);
+
+            View.TensionPointsBar.SetValue(Model.TensionPoints);
         }
     }
 }

@@ -1,11 +1,18 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterModel {
         public DoubleIdCollection<EnemyModel> Enemies { get; set; }
         public DoubleIdCollection<CharacterModelWrapper> PartyMembers { get; set; }
 
-        public int TensionPoints { get; set; }
+        private int _tensionPoints;
+        public int TensionPoints { 
+            get => _tensionPoints;
+            set => _tensionPoints = Mathf.Clamp(value, 0, 100);
+        }
+
+
         public int FleeAttempts { get; set; }
 
         public EncounterModel() {
