@@ -36,7 +36,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<BulletMetadata> bulletsMetadata = new();
         private float previousHorizontalOffset;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForAll(
                 Routine.Run(MoveConesRoutine(cancellationToken)),
                 Routine.Run(SpawnConesRoutine(cancellationToken))

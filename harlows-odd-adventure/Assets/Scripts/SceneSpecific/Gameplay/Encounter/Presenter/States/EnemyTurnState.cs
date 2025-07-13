@@ -167,7 +167,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 if (AnyPartyMemberAlive()) {
                     _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
-                    _view.NarrationTextTyper.SetTextImmediately(text + $"\n* {characterModelWrapper.Model.Name} takes {damage} damage!");
+
+                    text += characterModelWrapper.Model.Health > 0
+                        ? $"\n* {characterModelWrapper.Model.Name} takes {damage} damage!"
+                        : $"\n* {characterModelWrapper.Model.Name} is down!";
+
+                    _view.NarrationTextTyper.SetTextImmediately(text);
                 }
                 else {
                     break;
@@ -190,7 +195,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var attackStrategyId = UnityEngine.Random.Range(0, _encounter.Attacks.Length);
             var attack = _encounter.Attacks[attackStrategyId];
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(attack.BoxSize * 40f, cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Textbox.TransformRoutine(attack.BoxPosition * 40f, attack.BoxSize * 40f, cancellationToken));
 
             _view.Textbox.Hide();
 
@@ -224,7 +229,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
             });
 
-            yield return Routine.WaitForSubroutine(_view.Dodgebox.PerformProjectileAttack(attack, onHit, cts.Token));
+            yield return Routine.WaitForSubroutine(_view.Dodgebox.PerformProjectileAttackRoutine(attack, onHit, cts.Token));
 
             if (!AnyPartyMemberAlive()) {
                 yield break;
@@ -238,7 +243,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.ChangeSizeRoutine(new Vector2(578f, 140f), cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Textbox.TransformRoutine(new Vector2(0f, -78f), new Vector2(578f, 140f), cancellationToken));
         }
 
         private IEnumerator<Routine> ShowGameOverScreenRoutine(Vector2 soulPosition, bool soulWorldPosition, CancellationToken cancellationToken) {

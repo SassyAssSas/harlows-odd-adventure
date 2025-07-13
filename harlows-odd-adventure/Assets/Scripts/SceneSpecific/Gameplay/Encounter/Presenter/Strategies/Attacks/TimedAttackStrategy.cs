@@ -11,7 +11,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         protected sealed override IEnumerator<Routine> OnPerformAttack(CancellationToken cancellationToken) {
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            Routine.Run(OnPerformTimedAttack(cts.Token));
+            Routine.Run(OnPerformTimedAttackRoutine(cts.Token));
 
             yield return Routine.WaitForSeconds(AttackTimeSeconds);
 
@@ -19,6 +19,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts.Dispose();
         }
 
-        protected abstract IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken);
+        protected abstract IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken);
     }
 }

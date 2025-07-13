@@ -37,7 +37,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Bullet _prefab;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForAll(
                 Routine.Run(SpawnBulletsRoutine(cancellationToken))
             );

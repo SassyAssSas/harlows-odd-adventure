@@ -40,7 +40,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Side previousSide;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _wallsAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;

@@ -49,7 +49,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _shootLongDelayTimeSeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
             var leftWall = SpawnLeftWall();
             var rightWall = SpawnRightWall();
 

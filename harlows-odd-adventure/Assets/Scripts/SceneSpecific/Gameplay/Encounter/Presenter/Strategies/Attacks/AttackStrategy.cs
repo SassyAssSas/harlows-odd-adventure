@@ -2,12 +2,16 @@ using ModestTree;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public abstract class AttackStrategy : ScriptableObject {
         [field: SerializeField]
         public Vector2 BoxSize { get; protected set; }
+
+        [field: SerializeField]
+        public Vector2 BoxPosition { get; protected set; }
 
         public bool IsInitialized { get; private set; }
 
@@ -17,6 +21,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         protected virtual void Reset() {
             BoxSize = new Vector2(4f, 3.5f);
+            BoxPosition = new Vector2(0f, -1.95f);
+        }
+
+        protected virtual void OnValidate() {
+            if (BoxPosition.y - BoxSize.y / 2 < -3.7f) {
+                BoxPosition = BoxPosition.But(y: -3.7f + BoxSize.y / 2);
+            }
         }
 
         public void Initialize(AudioPlayer audioPlayer, DodgeBox dodgeBox, Soul soul) {

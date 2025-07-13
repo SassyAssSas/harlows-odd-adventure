@@ -28,4 +28,4 @@ MonoBehaviour:
   _bulletLifeTimeSeconds: 3
   _bulletMaxMovementSpeed: 6
   _bulletSpeedAcceleration: 8
-  _bulletBiasStep: 6
+  _bulletBiasStep: 4

@@ -23,6 +23,12 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         [SerializeField]
         private SoundConfig _backgroundMusic;
 
+        [SerializeField]
+        private Image _catty;
+
+        [SerializeField]
+        private Image _bratty;
+
         private ShopConfig _shopConfig;
 
         private AudioPlayer _audioPlayer;
@@ -34,6 +40,10 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public IEnumerator<Routine> OpenRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
             _background.sprite = shopConfig.Background;
+
+            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            Routine.Run(DanceRoutine(cts.Token));
 
             _cover.Hide(0.5f);
 
@@ -50,9 +60,68 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
             _camera.enabled = false;
 
+            cts.Cancel();
+            cts.Dispose();
+
             _audioPlayer.StopBackgroundMusic();
             _audioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
             _audioPlayer.SoftResumeBackgroundMusic();
+        }
+
+        private IEnumerator<Routine> DanceRoutine(CancellationToken cancellationToken) {
+            var cattyStartPosition = _catty.rectTransform.anchoredPosition;
+            var brattyStartPosition = _bratty.rectTransform.anchoredPosition;
+
+            var cattyTopPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, 5f);
+            var cattyDownPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, -5f);
+
+            var brattyTopPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, 5f);
+            var brattyDownPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, -5f);
+
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / 0.5f);
+
+                var t = Easing.OutExpo(elapsedTime);
+
+                _catty.rectTransform.anchoredPosition = Vector2.Lerp(cattyStartPosition, cattyDownPosition, t);
+                _bratty.rectTransform.anchoredPosition = Vector2.Lerp(brattyStartPosition, brattyTopPosition, t);
+
+                yield return Routine.NextFrame();
+            }
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSeconds(0.25f);
+
+                elapsedTime = 0f;
+
+                while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                    elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / 0.5f);
+
+                    var t = Easing.OutSine(elapsedTime);
+
+                    _catty.rectTransform.anchoredPosition = Vector2.Lerp(cattyDownPosition, cattyTopPosition, t);
+                    _bratty.rectTransform.anchoredPosition = Vector2.Lerp(brattyTopPosition, brattyDownPosition, t);
+
+                    yield return Routine.NextFrame();
+                }
+
+                yield return Routine.WaitForSeconds(0.25f);
+
+                elapsedTime = 0f;
+
+                while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                    elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / 0.5f);
+
+                    var t = Easing.OutSine(elapsedTime);
+
+                    _catty.rectTransform.anchoredPosition = Vector2.Lerp(cattyTopPosition, cattyDownPosition, t);
+                    _bratty.rectTransform.anchoredPosition = Vector2.Lerp(brattyDownPosition, brattyTopPosition, t);
+
+                    yield return Routine.NextFrame();
+                }
+            }
         }
     }
 }

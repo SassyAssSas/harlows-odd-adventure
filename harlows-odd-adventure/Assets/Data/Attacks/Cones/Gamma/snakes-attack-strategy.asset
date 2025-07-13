@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfa9a8cea9180de4cba1c2388efe273e, type: 3}
+  m_Name: snakes-attack-strategy
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 6, y: 3.5}
+  <AttackTimeSeconds>k__BackingField: 4
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _snakeSpawnDelaySeconds: 1.5
+  _snakesLength: 5
+  _snakesSpeed: 3.5
+  _snakeSineDensity: 0.8
+  _snakeSineIntensity: 0.8
+  _snakeTravelDistance: 9
+  _bulletFadeInTimeSeconds: 0.5
+  _snakeBulletsFadeInDelaySeconds: 0.2

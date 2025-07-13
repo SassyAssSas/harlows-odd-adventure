@@ -49,11 +49,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         private int previousBoundsId;
 
-        private void OnValidate() {
+        protected override void OnValidate() {
             _waveSpawnBounds ??= System.Array.Empty<Bounds>();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
             previousBoundsId = -1;
 
             for (int i = 0; i < _wavesAmount; i++) {

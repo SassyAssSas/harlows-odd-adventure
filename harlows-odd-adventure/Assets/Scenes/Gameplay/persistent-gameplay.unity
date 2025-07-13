@@ -15428,6 +15428,8 @@ MonoBehaviour:
   _background: {fileID: 1921367781}
   _cover: {fileID: 1201843073}
   _backgroundMusic: {fileID: 11400000, guid: d283f42bd2f5c4245937730ce9df3e65, type: 2}
+  _catty: {fileID: 1007626209}
+  _bratty: {fileID: 1979594102}
 --- !u!225 &333095897
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -17798,6 +17800,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _soul: {fileID: 623016483}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+  _borderWidth: 0.12
 --- !u!60 &406355065
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -34467,7 +34470,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -9, y: 80.999985}
+  m_AnchoredPosition: {x: -9, y: 73.00003}
   m_SizeDelta: {x: 214, y: 186}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1007626209
@@ -61955,7 +61958,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -193.00003, y: 100}
+  m_AnchoredPosition: {x: -193.00003, y: 92.000046}
   m_SizeDelta: {x: 230, y: 252}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1979594102

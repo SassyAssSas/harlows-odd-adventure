@@ -28,3 +28,5 @@ MonoBehaviour:
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 0947932561a5d644f8114912e9a0b079, type: 2}
+  - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
+  - {fileID: 11400000, guid: 47f55d9a92539f84aa3e673a99fc9561, type: 2}

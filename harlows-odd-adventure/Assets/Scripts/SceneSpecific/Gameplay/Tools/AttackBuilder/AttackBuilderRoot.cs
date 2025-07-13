@@ -49,16 +49,7 @@ namespace Violoncello.Harlow.Gameplay.Tools {
 
             _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
 
-            Routine.Run(UpdateRoutine(cancellationToken));
-            Routine.Run(_attackStrategy.PerformAttackRoutine(cancellationToken));
-        }
-
-        private IEnumerator<Routine> UpdateRoutine(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                _soul.Move();
-
-                yield return Routine.NextFrame();
-            }
+            Routine.Run(_dodgebox.PerformProjectileAttackRoutine(_attackStrategy, cancellationToken: cancellationToken));
         }
     }
 }

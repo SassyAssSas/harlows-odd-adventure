@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39f83787a6528c2489e93939101a54c4, type: 3}
+  m_Name: biased-shrinking-circles-attack-strategy
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <AttackTimeSeconds>k__BackingField: 6.8
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _startAttackDelay: 0.25
+  _circleSpawnDelaySeconds: 0.1
+  _bulletsPerCircle: 20
+  _startRadius: 4
+  _targetRadius: 0.8
+  _circleRotationAngles: 60
+  _circleShrinkTimeSeconds: 0.8
+  _circleShrinkedPhaseTimeSeconds: 0
+  _circleGrowTimeSeconds: 0.8

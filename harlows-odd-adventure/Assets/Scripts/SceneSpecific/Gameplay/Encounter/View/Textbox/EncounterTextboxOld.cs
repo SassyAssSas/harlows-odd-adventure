@@ -41,5 +41,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.NextFrame();
             }
         }
+
+        public IEnumerator<Routine> TransformRoutine(Vector2 anchoredPosition, Vector2 size, CancellationToken cancellationToken) {
+            var startPosition = RectTransform.anchoredPosition;
+            var startSize = RectTransform.sizeDelta;
+
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _changeSizeTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _changeSizeTimeSeconds)
+                    : 1f;
+
+                RectTransform.anchoredPosition = Vector2.Lerp(startPosition, anchoredPosition, elapsedTime);
+                RectTransform.sizeDelta = Vector2.Lerp(startSize, size, elapsedTime);
+
+                yield return Routine.NextFrame();
+            }
+        }
     }
 }

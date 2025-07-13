@@ -7,8 +7,39 @@ namespace Violoncello.Harlow {
         private float _pixelLength;
         protected float PixelLength => _pixelLength;
 
+        private Vector3 rawLocalPosition;
+        private Vector3 roundLocalPosition;
+
         private Vector3 rawPosition;
         private Vector3 roundPosition;
+
+        public Vector2 RawLocalPosition {
+            get => rawLocalPosition;
+            set {
+                var value3D = new Vector3(value.x, value.y, rawLocalPosition.z);
+
+                rawLocalPosition = value3D;
+                roundLocalPosition = value3D.RoundToNearestMultiple(PixelLength);
+
+                transform.localPosition = roundLocalPosition;
+
+                rawPosition = transform.position;
+                roundPosition = transform.position.RoundToNearestMultiple(PixelLength);
+            }
+        }
+
+        public Vector2 RawLocalPosition3D {
+            get => rawLocalPosition;
+            set {
+                rawLocalPosition = value;
+                roundLocalPosition = value.RoundToNearestMultiple(PixelLength);
+
+                transform.localPosition = roundLocalPosition;
+
+                rawPosition = transform.position;
+                roundPosition = transform.position.RoundToNearestMultiple(PixelLength);
+            }
+        }
 
         public Vector2 RawPosition {
             get => rawPosition;
@@ -19,6 +50,9 @@ namespace Violoncello.Harlow {
                 roundPosition = value3D.RoundToNearestMultiple(PixelLength);
 
                 transform.position = roundPosition;
+
+                rawLocalPosition = transform.localPosition;
+                roundLocalPosition = transform.localPosition.RoundToNearestMultiple(PixelLength);
             }
         }
 
@@ -31,12 +65,18 @@ namespace Violoncello.Harlow {
                 roundPosition = value.RoundToNearestMultiple(PixelLength);
 
                 transform.position = roundPosition;
+
+                rawLocalPosition = transform.localPosition;
+                roundLocalPosition = transform.localPosition.RoundToNearestMultiple(PixelLength);
             }
         }
 
         public Vector2 RoundPosition => roundPosition;
-        public Vector3 RoundPosition3D => roundPosition;
+        public Vector2 RoundLocalPosition => roundLocalPosition;
 
+        public Vector3 RoundPosition3D => roundPosition;
+        public Vector3 RoundLocalPosition3D => roundLocalPosition;
+        
         protected virtual void Awake() {
             if (_pixelLength == 0f) {
                 Debug.LogWarning($"Pixel Length wasn't set. PixelPerfectMonoBehaviour will not affect the object.", gameObject);

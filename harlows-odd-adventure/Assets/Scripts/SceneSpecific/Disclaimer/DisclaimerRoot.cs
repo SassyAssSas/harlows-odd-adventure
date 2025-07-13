@@ -45,8 +45,6 @@ namespace Violoncello.Harlow.Disclaimer {
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(1f));
 
-            yield return Routine.WaitForSeconds(1f, cancellationToken);
-
             yield return Routine.WaitForSubroutine(WaitForTimeOrInputRoutine(cancellationToken));
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(1f));

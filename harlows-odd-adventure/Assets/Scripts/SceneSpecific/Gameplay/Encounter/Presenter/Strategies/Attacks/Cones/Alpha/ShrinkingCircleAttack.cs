@@ -34,7 +34,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private int _circlesAmount;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttack(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _circlesAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;
