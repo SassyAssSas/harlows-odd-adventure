@@ -36,6 +36,10 @@ namespace Violoncello.Harlow {
             }
         }
 
+        private double _lastPlayTime = -MinSoundDelay - 1d;
+
+        private const double MinSoundDelay = 1d / 30d;
+
         private CancellationTokenSource cts;
 
         private AudioSource _audioSource;
@@ -55,7 +59,15 @@ namespace Violoncello.Harlow {
 
         public void Resume() => _audioSource.UnPause();
 
-        public void PlayOneShot() => _audioSource.PlayOneShot(_audioSource.clip);
+        public void PlayOneShot() {
+            if (_lastPlayTime > Time.timeAsDouble - MinSoundDelay) {
+                return;
+            }
+
+            _lastPlayTime = Time.timeAsDouble;
+
+            _audioSource.PlayOneShot(_audioSource.clip);
+        }
 
         public void PlayOrResume() {
             if (_audioSource.time != 0f) {
@@ -67,7 +79,11 @@ namespace Violoncello.Harlow {
         }
 
         public IEnumerator<Routine> PlayOneShotRoutine() {
-            _audioSource.PlayOneShot(_audioSource.clip);
+            if (_lastPlayTime <= Time.timeAsDouble - MinSoundDelay) {
+                _lastPlayTime = Time.timeAsDouble;
+
+                _audioSource.PlayOneShot(_audioSource.clip);
+            }
 
             yield return Routine.NextFrame();
             yield return Routine.WaitWhile(() => _audioSource.isPlaying);

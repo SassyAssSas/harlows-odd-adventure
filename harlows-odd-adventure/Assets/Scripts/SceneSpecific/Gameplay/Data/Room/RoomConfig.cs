@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 
@@ -27,9 +30,24 @@ namespace Violoncello.Harlow.Gameplay {
         public Difficulty Difficulty { get; private set; }
 
         [field: SerializeField]
-        public Encounter[] Encounters { get; private set; }
+        public EncounterLevelThreshold[] Encounters { get; private set; }
 
         [field: SerializeField]
         public Sprite EncounterBackground { get; private set; }
+
+        public List<Encounter> GetEncountersForLevel(int level) {
+            return Encounters.Where(p => p.MinLevel <= level)
+                             .Select(p => p.Encounter)
+                             .ToList();
+        }
+
+        [Serializable]
+        public class EncounterLevelThreshold { 
+            [field: SerializeField]
+            public Encounter Encounter { get; private set; }
+
+            [field: SerializeField]
+            public int MinLevel { get; private set; }
+        }
     }
 }

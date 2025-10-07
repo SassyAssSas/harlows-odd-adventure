@@ -12,23 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: camera-right-vent
   m_EditorClassIdentifier: 
-  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: 9fac716c3c28bdd47a9e5ade8e76c5ac, type: 2}
+  <MusicBuildup>k__BackingField: {fileID: 0}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 9758df212551e0c4aa895a4c0a797d72, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: '* Smile! You are being recorded!'
+    <Text>k__BackingField: '* Right Vent Camera appeared!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
   <TextPool>k__BackingField:
-  - <Text>k__BackingField: 
-    <CharactersPerSecond>k__BackingField: 0
+  - <Text>k__BackingField: '* Smile! You are being recorded!'
+    <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-    <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
   <Background>k__BackingField: {fileID: 0}
   <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 740209cc737ba74488f44d053af9f21a, type: 2}
+  - <Config>k__BackingField: {fileID: 11400000, guid: 740209cc737ba74488f44d053af9f21a, type: 2}
+    <Level>k__BackingField: 1
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}

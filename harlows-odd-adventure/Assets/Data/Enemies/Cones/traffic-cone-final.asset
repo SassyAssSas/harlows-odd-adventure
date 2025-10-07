@@ -15,8 +15,8 @@ MonoBehaviour:
   <Name>k__BackingField: Traffic Cone FINAL
   <MaxHealth>k__BackingField: 1200
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 52
-  <MaxAttack>k__BackingField: 57
+  <MinAttack>k__BackingField: 74
+  <MaxAttack>k__BackingField: 82
   <ProjectileDamage>k__BackingField: 6
   <Sprite>k__BackingField: {fileID: 21300000, guid: edb1c8f693e088642addea89ae8f6a84, type: 3}
   <Gold>k__BackingField: 80

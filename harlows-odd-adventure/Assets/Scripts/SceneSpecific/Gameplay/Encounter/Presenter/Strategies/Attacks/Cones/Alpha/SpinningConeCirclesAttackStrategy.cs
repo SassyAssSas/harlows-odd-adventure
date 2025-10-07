@@ -57,7 +57,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var angleOffset = step * i;
                 var position = Quaternion.Euler(0f, 0f, angleOffset) * new Vector2(0f, _circleRadius) + circleCenterPosition;
 
-                spawnedBullets.Add(Instantiate(_trafficConeBulletPrefab, position, new(), DodgeBox.transform));
+                var bullet = Instantiate(_trafficConeBulletPrefab, position, new(), DodgeBox.transform);
+                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+
+                spawnedBullets.Add(bullet);
             }
 
             var elapsedTime = 0f;
@@ -69,7 +72,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _circleExpandTimeSeconds)
                     : 1f;
 
-                var centerDistance = Mathf.Lerp(0f, _circleRadius, elapsedTime);
+                var centerDistanceT = Easing.OutQuad(elapsedTime);
+                var centerDistance = Mathf.Lerp(0f, _circleRadius, centerDistanceT);
 
                 angle = moveClockwise
                     ? elapsedTime * _circleRotationSpeed

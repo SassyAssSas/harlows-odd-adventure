@@ -72,7 +72,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var actions = new HeapContainer<PlayerActions>();
 
-            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, canFlee, cancellationToken));
+            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, canFlee, turn, cancellationToken));
 
             playerActions = actions.Value;
 
@@ -154,8 +154,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var gold = 0;
 
             foreach (var enemy in _currentEncounter.Enemies) {
-                experience += enemy.EnemyConfig.Experience;
-                gold += enemy.EnemyConfig.Gold;
+                experience += enemy.Config.Experience;
+                gold += enemy.Config.Gold;
             }
 
             _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);
@@ -181,7 +181,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var line = new TextLine(
                 text: $"* YOU WON!\n" +
                       $"* You got {experience} EXP and {gold} gold.\n" +
-                      (leveledUp ? "* Your party has leveled up!" : string.Empty),
+                      (leveledUp 
+                        ? _sessionModel.PartyMembers.Count == 1
+                            ? $"* {_sessionModel.PartyMembers[0].Name} has leveled up!"
+                            : "* Your party has leveled up!"
+                        : string.Empty),
                 charactersPerSecond: 25,
                 textSfx: _audioConfig.TextSfx
             );

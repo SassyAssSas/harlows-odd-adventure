@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4182e55b00c619c48b0753146e2ee22c, type: 3}
   m_Name: walls-attack-strategy
   m_EditorClassIdentifier: 
-  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.95}
   <AttackTimeSeconds>k__BackingField: 6
   _trafficConeBulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _wallsAmount: 12
-  _bulletsPerHorizontalWall: 11
+  _bulletsPerHorizontalWall: 9
   _bulletsPerVerticalWall: 9
   _holeSizeBulletAmount: 3
   _wallSpawnDelayTimeSeconds: 0.6

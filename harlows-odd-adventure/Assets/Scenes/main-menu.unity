@@ -5173,7 +5173,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _saveSlotButtonSelector: {fileID: 674560079}
   _cover: {fileID: 147497784}
-  _intro: {fileID: 1380913101}
   _introLoadingSleepTime: 0.75
   _gameLoadingSleepTime: 0.5
 --- !u!1 &1157526980
@@ -9460,9 +9459,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Harlow enters the simulation to have \na hardcore night of genocides.\n\nHe
+  m_text: "Harlow enters the simulation to have \na hardcore night of genocides.\n\nThey
     will need your help to git gud\nand fuck up all the cameras to avoid getting
-    caught by his dad.\n\n\n[Press Z/ENTER to continue]"
+    caught by their dad.\n\n\n[Press Z/ENTER to continue]"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}

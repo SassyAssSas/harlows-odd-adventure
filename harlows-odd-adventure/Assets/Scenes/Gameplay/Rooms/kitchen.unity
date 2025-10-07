@@ -6036,6 +6036,7 @@ MonoBehaviour:
   _secondaryInteractionCondititionFulfulledDialogue: {fileID: 11400000, guid: 63fcbe019d8140047a8c6b8b66b85151, type: 2}
   _secondaryInteractionCondititionNotFulfulledDialogue: {fileID: 11400000, guid: dc2528c9c42e51a42a475097374ea330, type: 2}
   _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
+  _characterLevel: 5
   _character: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
   <Interacted>k__BackingField: 0
   _requiredItem: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}

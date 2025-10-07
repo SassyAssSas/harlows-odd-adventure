@@ -30,25 +30,35 @@ namespace Violoncello.Harlow.Gameplay {
         public int Experience { get; set; }
 
         public int MaxHealth => Level == 20 ? 99 : 16 + Level * 4;
-        public int Attack => Level * 2 - 2;
-        public int Defense => Level / 4;
+        public int Attack => Mathf.FloorToInt((Level * 2 - 2) * Config.AttackMultiplier);
+        public int Defense => Mathf.FloorToInt((Level - 1) / 4);
+
         public Equipment[] Equipment => new Equipment[3] { Weapon, Armor, Shield };
+
         public int Level { 
             get {
-                for (int i = 0; i < LevelExperienceChart.Length - 1; i++) {
-                    if (Experience >= LevelExperienceChart[i] && Experience < LevelExperienceChart[i + 1]) {
+                for (int i = 0; i < LevelExperienceTable.Length - 1; i++) {
+                    if (Experience >= LevelExperienceTable[i] && Experience < LevelExperienceTable[i + 1]) {
                         return i + 1;
                     }
                 }
 
                 return 20;
             }
+            set {
+                if (value < 1 || value > 20) {
+                    Debug.LogError($"Level must be a value between 1 and 20 inclusively. You passed {value}. It will be clamped.");
+                    value = Mathf.Clamp(value, 1, 20);
+                }
+
+                Experience = LevelExperienceTable[value - 1];
+            }
         }
         public int NextExperience {
             get {
-                for (int i = 0; i < LevelExperienceChart.Length - 1; i++) {
-                    if (Experience >= LevelExperienceChart[i] && Experience < LevelExperienceChart[i + 1]) {
-                        return LevelExperienceChart[i + 1] - Experience;
+                for (int i = 0; i < LevelExperienceTable.Length - 1; i++) {
+                    if (Experience >= LevelExperienceTable[i] && Experience < LevelExperienceTable[i + 1]) {
+                        return LevelExperienceTable[i + 1] - Experience;
                     }
                 }
 
@@ -56,7 +66,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        private static readonly int[] LevelExperienceChart = new int[20] {
+        private static readonly int[] LevelExperienceTable = new int[20] {
             0,      // 1
             10,     // 2
             30,     // 3 
@@ -87,6 +97,16 @@ namespace Violoncello.Harlow.Gameplay {
 
         public CharacterModel(Character character) {
             Config = character;
+            Level = 1;
+            Health = MaxHealth;
+            Mana = 100;
+        }
+
+        public CharacterModel(Character character, int level) {
+            Config = character;
+            Level = level;
+            Health = MaxHealth;
+            Mana = 100;
         }
 
         public void Damage(int value) {

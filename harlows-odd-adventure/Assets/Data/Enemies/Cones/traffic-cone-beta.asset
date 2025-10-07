@@ -13,14 +13,11 @@ MonoBehaviour:
   m_Name: traffic-cone-beta
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone BETA
-  <MaxHealth>k__BackingField: 70
+  <MaxHealth>k__BackingField: 50
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 8
-  <MaxAttack>k__BackingField: 10
+  <MinAttack>k__BackingField: 4
+  <MaxAttack>k__BackingField: 5
   <ProjectileDamage>k__BackingField: 3
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}
-  <Gold>k__BackingField: 10
+  <Gold>k__BackingField: 8
   <Experience>k__BackingField: 24
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}

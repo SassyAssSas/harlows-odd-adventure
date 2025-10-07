@@ -16,7 +16,7 @@ MonoBehaviour:
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 11400000, guid: 10084154ba4da1d4195ca417a72065c3, type: 2}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: "* Traffic Cone ALPHA blocks\n  your way!"
+    <Text>k__BackingField: '* Traffic Cone ALPHA appeared!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
@@ -24,7 +24,8 @@ MonoBehaviour:
   <Background>k__BackingField: {fileID: 21300000, guid: e99b034d379f31b40815abad7027c6f7, type: 3}
   <OverrideRoomBackground>k__BackingField: 1
   <Enemies>k__BackingField:
-  - <EnemyConfig>k__BackingField: {fileID: 11400000, guid: 14e162714681c804591aa90d78e51d16, type: 2}
+  - <Config>k__BackingField: {fileID: 11400000, guid: 14e162714681c804591aa90d78e51d16, type: 2}
+    <Level>k__BackingField: 1
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}

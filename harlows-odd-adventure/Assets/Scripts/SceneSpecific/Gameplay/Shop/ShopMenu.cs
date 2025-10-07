@@ -33,6 +33,9 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         private AudioPlayer _audioPlayer;
 
+        [SerializeField]
+        private bool _dance;
+
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
             _audioPlayer = audioPlayer;
@@ -43,8 +46,10 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            Routine.Run(DanceRoutine(cts.Token));
-
+            if (_dance) {
+                Routine.Run(DanceRoutine(cts.Token));
+            }
+            
             _cover.Hide(0.5f);
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
@@ -72,11 +77,11 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             var cattyStartPosition = _catty.rectTransform.anchoredPosition;
             var brattyStartPosition = _bratty.rectTransform.anchoredPosition;
 
-            var cattyTopPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, 5f);
-            var cattyDownPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, -5f);
+            var cattyTopPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, 3f);
+            var cattyDownPosition = _catty.rectTransform.anchoredPosition + new Vector2(0f, -3f);
 
-            var brattyTopPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, 5f);
-            var brattyDownPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, -5f);
+            var brattyTopPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, 3f);
+            var brattyDownPosition = _bratty.rectTransform.anchoredPosition + new Vector2(0f, -3f);
 
             var elapsedTime = 0f;
 

@@ -15,11 +15,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public Sprite Sprite => _config.Sprite;
 
         public int Health { get; set; }
+        public int Level { get; set; }
         public StatusEffectList StatusEffects { get; private set; }
 
-        public EnemyModel(EnemyConfig config) {
+        public EnemyModel(EnemyConfig config, int level) {
             _config = config;
             Health = config.MaxHealth;
+            Level = level;
             StatusEffects = new();
         }
     }

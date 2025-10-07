@@ -21,6 +21,9 @@ namespace Violoncello.Harlow.Gameplay {
         private SoundConfig _partyEnterSound;
 
         [SerializeField]
+        private int _characterLevel;
+
+        [SerializeField]
         private Character _character;
         public Character Character => _character;
 
@@ -95,7 +98,12 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
 
-            _sessionModel.PartyMembers.Add(new(_character) { Health = 20, Mana = 100 });
+            var harlowLevel = SessionModel.PartyMembers[0].Level;
+            var level = Mathf.Min(_characterLevel, harlowLevel);
+
+            var characterModel = new CharacterModel(_character, level);
+            _sessionModel.PartyMembers.Add(characterModel);
+            
             _partyManager.AddFollower(_character);
 
             yield return Routine.WaitUntil(() => audioRoutineAwaiter.IsComplete);

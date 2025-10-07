@@ -44,6 +44,8 @@ namespace Violoncello.Harlow.Gameplay {
         private float _bulletFadeOutTimeSeconds;
 
         protected override void OnValidate() {
+            base.OnValidate();
+
             var totalFadeTimeSeconds = _bulletFadeInTimeSeconds + _bulletFadeOutTimeSeconds + 0.1f;
 
             if (totalFadeTimeSeconds > _bulletLifeTimeSeconds) {

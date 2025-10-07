@@ -40,7 +40,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioConfig = audioConfig;
         }
 
-        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, bool canFlee, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, bool canFlee, int turn, CancellationToken cancellationToken) {
             playerActions = new();
             initialTensionPoints = _model.TensionPoints;
             initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
@@ -67,14 +67,26 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Stats.SetSelectedCharacter(0, false);
 
+            var textLine = turn == 0 || encounter.TextPool.Length == 0
+                    ? encounter.IntroTextLine
+                    : encounter.TextPool[UnityEngine.Random.Range(0, encounter.TextPool.Length)];
+
+            var typeTextboxText = true;
+
             while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
                 _view.Stats.SetSelectedCharacter(characterOrderId);
 
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-                Routine.Run(_view.NarrationTextTyper.TypeTextRoutine(encounter.IntroTextLine, false, displayLineCts.Token));
+                
+                if (typeTextboxText) {
+                    typeTextboxText = false;
+                    Routine.Run(_view.NarrationTextTyper.TypeTextRoutine(textLine, false, displayLineCts.Token));
+                }
+                else {
+                    _view.NarrationTextTyper.SetTextImmediately(textLine.Text);
+                }
 
                 yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(
                     confirmedSelection: mainConfirmedSelection,
@@ -130,7 +142,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
             var enemySelectedId = new HeapContainer<int>();
 
-            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, enemySelectedId, cancellationToken));
+            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, enemySelectedId, characterId, cancellationToken));
 
             if (confirmedSelection) {
                 playerActions.Add(new FightPlayerAction(characterId, enemySelectedId));
@@ -255,30 +267,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                var targetPartyMemberBlockSelectionCondition = new Func<int, bool>((id) => {
-                    return !items[itemSelectedId.Value].Item.CanBeUsedOnDead && _sessionModel.PartyMembers[id].Health == 0;
-                });
-
-                var selectedTargetPartyMemberId = new HeapContainer<int>();
-                var confirmedTargetPartyMemberSelection = new HeapContainer<bool>();
-
-                _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
-                    ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
-                });
-
-                yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
-                    confirmedSelection: confirmedTargetPartyMemberSelection,
-                    selectedContentId: selectedTargetPartyMemberId,
-                    cancellationToken: cancellationToken,
-                    hideSelfAfterSelection: true,
-                    blockSelectionCondition: targetPartyMemberBlockSelectionCondition
-                ));
-
-                if (confirmedTargetPartyMemberSelection) {
-                    playerActions.Add(new ItemPlayerAction(characterId, selectedTargetPartyMemberId.Value, itemSelectedId.Value));
+                if (_sessionModel.PartyMembers.Count == 1) { // We don't need to select the character if there's only one of them
+                    playerActions.Add(new ItemPlayerAction(characterId, 0, itemSelectedId.Value));
                     confirmedSelection.Value = true;
                     break;
                 }
+                else {
+                    var targetPartyMemberBlockSelectionCondition = new Func<int, bool>((id) => {
+                        return !(items[itemSelectedId.Value].Item.CanBeUsedOnDead || _sessionModel.PartyMembers[id].Health != 0);
+                    });
+
+                    var selectedTargetPartyMemberId = new HeapContainer<int>();
+                    var confirmedTargetPartyMemberSelection = new HeapContainer<bool>();
+
+                    _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                        ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
+                    });
+
+                    yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                        confirmedSelection: confirmedTargetPartyMemberSelection,
+                        selectedContentId: selectedTargetPartyMemberId,
+                        cancellationToken: cancellationToken,
+                        hideSelfAfterSelection: true,
+                        blockSelectionCondition: targetPartyMemberBlockSelectionCondition
+                    ));
+
+                    if (confirmedTargetPartyMemberSelection) {
+                        playerActions.Add(new ItemPlayerAction(characterId, selectedTargetPartyMemberId.Value, itemSelectedId.Value));
+                        confirmedSelection.Value = true;
+                        break;
+                    }
+                }  
             }
         }
 
@@ -315,11 +334,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.Textbox.BottomDescription.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SelectEnemyRoutine( HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, int characterId, CancellationToken cancellationToken) {
+            var character = _sessionModel.PartyMembers[characterId];
+
             _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
                 var enemyModel = _model.Enemies.GetAtOrderId(id);
 
-                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth);
+                var enemyButton = (EncounterEnemyButton)button;
+
+                enemyButton.Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > character.Level);
             });
 
             yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(

@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using System.Linq;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterStarter : MonoBehaviour {
@@ -83,8 +84,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ResetWalkedDistanceCounter();
                 RegenerateDistanceThreshold();
 
-                var encounterId = Random.Range(0, _sessionModel.CurrentRoom.Encounters.Length);
-                var encounter = _sessionModel.CurrentRoom.Encounters[encounterId];
+                var encounters = _sessionModel.CurrentRoom.GetEncountersForLevel(_sessionModel.PartyMembers[0].Level);
+
+                if (encounters.Count == 0) {
+                    Debug.Log("Found no fitting encounters.");
+                    yield break;
+                }
+
+                var encounter = encounters[Random.Range(0, encounters.Count)];
 
                 yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result,cancellationToken));
             }

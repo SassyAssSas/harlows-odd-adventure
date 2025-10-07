@@ -50,6 +50,8 @@ namespace Violoncello.Harlow.Gameplay {
         private int previousBoundsId;
 
         protected override void OnValidate() {
+            base.OnValidate();
+
             _waveSpawnBounds ??= System.Array.Empty<Bounds>();
         }
 

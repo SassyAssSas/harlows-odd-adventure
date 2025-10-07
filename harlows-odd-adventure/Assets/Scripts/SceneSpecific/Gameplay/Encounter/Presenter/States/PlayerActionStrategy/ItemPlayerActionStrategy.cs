@@ -44,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
 
                 var text = character.Config.Id == targetCharacter.Config.Id
-                    ? View.Textbox.Text.FormatNarrationText($"{character.Name} uses the {item.Name}!")
+                    ? View.Textbox.Text.FormatNarrationText($"* {character.Name} uses the {item.Name}!")
                     : View.Textbox.Text.FormatNarrationText($"* {character.Name} gives {targetCharacter.Name} the {item.Name}!");;
 
                 View.Textbox.Text.SetNarrationText(text);

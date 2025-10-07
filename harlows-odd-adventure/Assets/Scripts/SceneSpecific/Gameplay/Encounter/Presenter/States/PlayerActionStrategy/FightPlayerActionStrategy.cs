@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Threading;
 using Violoncello.Routines;
 using UnityEngine;
-using ModestTree;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class FightPlayerActionStrategy : PlayerActionStrategy<FightPlayerAction> {
@@ -105,7 +104,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
 
-            var damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy) - enemyModel.Defense;
+            int damage;
+
+            if (characterModel.Level >= enemyModel.Level) {
+                damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy) - enemyModel.Defense;
+            }
+            else {
+                var difference = enemyModel.Level - characterModel.Level;
+                var multiplier = Mathf.Clamp01(1f - difference * 0.2f);
+
+                damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy * multiplier) - enemyModel.Defense;
+            }
+
             if (damage < 0) {
                 damage = 0;
             }

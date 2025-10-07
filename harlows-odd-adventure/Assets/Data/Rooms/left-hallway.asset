@@ -21,7 +21,10 @@ MonoBehaviour:
     m_Extent: {x: 8, y: 6, z: 0}
   <Difficulty>k__BackingField: 5
   <Encounters>k__BackingField:
-  - {fileID: 11400000, guid: 2d0b684d465d41643ac543b9080ee9c1, type: 2}
-  - {fileID: 11400000, guid: d53f83fa9adbc194291d29c4b6af09f3, type: 2}
-  - {fileID: 11400000, guid: 08e060e7fd4b3a543ae0c6880d6cdcb8, type: 2}
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: 2d0b684d465d41643ac543b9080ee9c1, type: 2}
+    <MinLevel>k__BackingField: 0
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: d53f83fa9adbc194291d29c4b6af09f3, type: 2}
+    <MinLevel>k__BackingField: 0
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: 08e060e7fd4b3a543ae0c6880d6cdcb8, type: 2}
+    <MinLevel>k__BackingField: 0
   <EncounterBackground>k__BackingField: {fileID: 21300000, guid: d912262d7a0da944e920940d3636f995, type: 3}

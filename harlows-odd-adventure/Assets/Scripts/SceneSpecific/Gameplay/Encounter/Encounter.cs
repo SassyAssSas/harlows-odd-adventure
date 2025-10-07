@@ -27,15 +27,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public bool OverrideRoomBackground { get; private set; }
 
         [field: SerializeField]
-        public EnemyPositionPair[] Enemies { get; private set; }
+        public Enemy[] Enemies { get; private set; }
 
         [field: SerializeField]
         public AttackStrategy[] Attacks { get; private set; }
 
         [Serializable]
-        public class EnemyPositionPair {
+        public class Enemy {
             [field: SerializeField]
-            public EnemyConfig EnemyConfig { get; private set; }
+            public EnemyConfig Config { get; private set; }
+
+            [field: SerializeField]
+            public int Level { get; private set; }
 
             [field: SerializeField]
             public Vector2 Position { get; private set; }

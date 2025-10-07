@@ -20,5 +20,6 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 21300000, guid: 2f8874ea655d0a14ca225e6baa227a8a, type: 3}
   <Soul>k__BackingField: 1
   <AssociatedColor>k__BackingField: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
+  <AttackMultiplier>k__BackingField: 1
   <Skills>k__BackingField:
   - {fileID: 11400000, guid: 476fe858f51df9a46a6d085af1c4fc0c, type: 2}

@@ -82,9 +82,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _barSlideAnimationTimeSeconds)
                     : 1f;
 
-                var t = Easing.OutExpo(elapsedTime);
+                var t = Mathf.Clamp01(Easing.OutExpo(elapsedTime) + 0.015f); // man
 
-                _healthBarView.FillingPercentage = Mathf.Lerp(startFilling, targetFilling, t);
+                _healthBarView.FillingPercentage = Mathf.Lerp(startFilling, targetFilling, t); 
 
                 yield return Routine.NextFrame();
             }

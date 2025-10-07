@@ -102,8 +102,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             for (int i = 0; i < encounter.Enemies.Length; i++) {
                 var enemy = encounter.Enemies[i];
 
-                _view.SpawnEnemy(i, enemy.Position, enemy.EnemyConfig.Sprite);
-                _model.Enemies.Add(i, new(enemy.EnemyConfig));
+                _view.SpawnEnemy(i, enemy.Position, enemy.Config.Sprite);
+                _model.Enemies.Add(i, new EnemyModel(enemy.Config, enemy.Level));
             }
         }
 
