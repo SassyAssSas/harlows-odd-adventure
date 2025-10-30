@@ -18,6 +18,7 @@ MonoBehaviour:
   <ShortestName>k__BackingField: Cloak B
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:

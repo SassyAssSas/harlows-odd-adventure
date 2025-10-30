@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3241148381925393748}
   - component: {fileID: 7069305722700836807}
+  - component: {fileID: -8420680955154508839}
   - component: {fileID: 8872027295359994428}
   - component: {fileID: 8807555577735224362}
   - component: {fileID: 1768271754921382145}
@@ -52,6 +53,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _scriptableObjectInstallers: []
   _monoInstallers:
+  - {fileID: -8420680955154508839}
   - {fileID: 1768271754921382145}
   - {fileID: 8807555577735224362}
   - {fileID: 7943051424787141539}
@@ -71,6 +73,19 @@ MonoBehaviour:
       _missingHandlerDefaultResponse: 2
       _requireStrictUnsubscribe: 0
       _defaultAsyncTickPriority: 1
+--- !u!114 &-8420680955154508839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256766059431929949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c230ab2ca7d8104c97c325c9977e308, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow::Violoncello.Harlow.DevelopmentSettingsInstaller
+  _component: {fileID: 11400000, guid: bfed3b5af61b8ff4798820a3bc51b298, type: 2}
 --- !u!114 &8872027295359994428
 MonoBehaviour:
   m_ObjectHideFlags: 0

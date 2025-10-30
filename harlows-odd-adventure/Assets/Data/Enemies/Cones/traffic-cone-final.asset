@@ -20,4 +20,6 @@ MonoBehaviour:
   <ProjectileDamage>k__BackingField: 6
   <Sprite>k__BackingField: {fileID: 21300000, guid: edb1c8f693e088642addea89ae8f6a84, type: 3}
   <Gold>k__BackingField: 80
+  <MinGoldReward>k__BackingField: 80
+  <MaxGoldReward>k__BackingField: 80
   <Experience>k__BackingField: 3000

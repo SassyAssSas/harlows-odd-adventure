@@ -18,6 +18,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private EncounterAudioConfig _audioConfig;
 
+        private DevelopmentSettings _developmentSettings;
+
         private Vector2 lastHitSoulPosition;
 
         private Encounter _encounter;
@@ -30,7 +32,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             AudioPlayer audioPlayer,
             SessionModel sessionModel,
             GameOver gameOver,
-            SaveManager saveManager
+            SaveManager saveManager,
+            DevelopmentSettings settings
         ) {
             _view = view;
             _model = model;
@@ -41,6 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _sessionModel = sessionModel;
             _gameOver = gameOver;
             _saveManager = saveManager;
+            _developmentSettings = settings;
         }
 
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
@@ -48,7 +52,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var targets = SelectTargets();
 
-            if (targets.Count > 0) { // Might skip turn completely depending on the status effects
+            if (targets.Count > 0 && !_developmentSettings.SkipEnemyTurns) { // Might skip turn completely depending on the status effects
                 yield return Routine.WaitForSeconds(0.25f);
 
                 yield return Routine.WaitForSubroutine(DealGuaranteedDamageRoutine(targets, cancellationToken));

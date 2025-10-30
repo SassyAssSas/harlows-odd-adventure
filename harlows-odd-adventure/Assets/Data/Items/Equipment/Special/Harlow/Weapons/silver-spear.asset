@@ -16,8 +16,9 @@ MonoBehaviour:
   <Name>k__BackingField: Silver Spear
   <ShortName>k__BackingField: Silver Spear
   <ShortestName>k__BackingField: SilvSpear
-  <BuyPrice>k__BackingField: 40
-  <SellPrice>k__BackingField: 20
+  <BuyPrice>k__BackingField: 80
+  <SellPrice>k__BackingField: 40
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:

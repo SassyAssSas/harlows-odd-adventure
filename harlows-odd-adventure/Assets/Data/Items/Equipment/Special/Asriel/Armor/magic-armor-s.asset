@@ -18,6 +18,7 @@ MonoBehaviour:
   <ShortestName>k__BackingField: M.Armor S
   <BuyPrice>k__BackingField: 320
   <SellPrice>k__BackingField: 160
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:

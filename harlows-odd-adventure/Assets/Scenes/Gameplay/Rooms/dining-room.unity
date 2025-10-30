@@ -3222,7 +3222,7 @@ Transform:
   m_GameObject: {fileID: 317726123}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: -10, z: 0}
+  m_LocalPosition: {x: 4.5, y: -9.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3291,8 +3291,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -6, y: 1.6249999}
-      - {x: -6, y: -2}
-      - {x: -5.2499995, y: -2.0000002}
+      - {x: -6, y: -2.75}
+      - {x: -5.2499995, y: -2.7500002}
       - {x: -5.2499995, y: 0.9999999}
       - {x: 2.5, y: 0.99999994}
       - {x: 2.5, y: 1.625}

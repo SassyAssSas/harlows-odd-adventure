@@ -4,9 +4,10 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
+using Violoncello.Routines;
 using Zenject;
+using static Codice.CM.Common.CmCallContext;
 
 namespace Violoncello.Harlow.Gameplay.Shop {
     public class EquipmentMenu : MonoBehaviour {
@@ -39,9 +40,39 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> BrowseRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
-            Enable();
-
             _shopConfig = shopConfig;
+
+            yield return _sessionModel.PartyMembers.Count == 1
+                ? Routine.WaitForSubroutine(SelectItemRoutine(cancellationToken))
+                : Routine.WaitForSubroutine(SelectCharacterAndItemRoutine(cancellationToken));
+        }
+
+        private IEnumerator<Routine> SelectItemRoutine(CancellationToken cancellationToken) {
+            gameObject.SetActive(true);
+            _itemSelector.gameObject.SetActive(true);
+
+            _itemSelector.Show();
+
+            var filteredItems = _shopConfig.EquipmentItems.Where(e => !e.UseWhitelist || e.EquipWhilelist.Contains(_sessionModel.PartyMembers[0].Config))
+                                                          .OrderBy(e => e.Slot)
+                                                          .ToArray();
+
+            _itemSelector.SetButtonsContent(filteredItems.Length, (id, button) => {
+                var item = filteredItems[id];
+
+                ((LabelValueButton)button).SetTextAndValue(item.Name, $"{item.BuyPrice} G");
+            });
+
+            yield return Routine.WaitForSubroutine(SelectItemRoutine(filteredItems, cancellationToken));
+
+            gameObject.SetActive(false);
+            _itemSelector.gameObject.SetActive(false);
+        }
+
+        private IEnumerator<Routine> SelectCharacterAndItemRoutine(CancellationToken cancellationToken) {
+            gameObject.SetActive(true);
+            _itemSelector.gameObject.SetActive(true);
+            _characterSelector.gameObject.SetActive(true);
 
             _itemSelector.ShowPreview();
 
@@ -96,7 +127,9 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                 yield return Routine.NextFrame();
             }
 
-            Disable();
+            gameObject.SetActive(false);
+            _itemSelector.gameObject.SetActive(false);
+            _characterSelector.gameObject.SetActive(false);
         }
 
         private IEnumerator<Routine> SelectItemRoutine(Equipment[] items, CancellationToken cancellationToken) {
@@ -146,18 +179,6 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             Routine.Run(_itemInfoView.MoveOutRoutine(cancellationToken));
             _cattyItemDescriptionText.Clear();
             _itemAmountDisplay.gameObject.SetActive(false);
-        }
-
-        private void Enable() {
-            gameObject.SetActive(true);
-            _characterSelector.gameObject.SetActive(true);
-            _itemSelector.gameObject.SetActive(true);
-        }
-
-        private void Disable() {
-            gameObject.SetActive(false);
-            _characterSelector.gameObject.SetActive(false);
-            _itemSelector.gameObject.SetActive(false);
         }
     }
 }

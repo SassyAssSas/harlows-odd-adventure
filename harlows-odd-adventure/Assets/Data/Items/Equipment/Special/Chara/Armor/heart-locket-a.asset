@@ -18,6 +18,7 @@ MonoBehaviour:
   <ShortestName>k__BackingField: H.Locket A
   <BuyPrice>k__BackingField: 160
   <SellPrice>k__BackingField: 80
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:

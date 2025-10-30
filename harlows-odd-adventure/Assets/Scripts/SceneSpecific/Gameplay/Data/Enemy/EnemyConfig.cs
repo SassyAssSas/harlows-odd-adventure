@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -25,7 +26,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public Sprite Sprite { get; private set; }
 
         [field: SerializeField, Min(0)]
-        public int Gold { get; private set; }
+        public int MinGoldReward { get; private set; }
+
+        [field: SerializeField, Min(0)]
+        public int MaxGoldReward { get; private set; }
 
         [field: SerializeField]
         public int Experience { get; private set; }

@@ -155,7 +155,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             foreach (var enemy in _currentEncounter.Enemies) {
                 experience += enemy.Config.Experience;
-                gold += enemy.Config.Gold;
+                gold += UnityEngine.Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
             }
 
             _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);

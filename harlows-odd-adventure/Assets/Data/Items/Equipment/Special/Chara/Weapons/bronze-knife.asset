@@ -16,8 +16,9 @@ MonoBehaviour:
   <Name>k__BackingField: Bronze Knife
   <ShortName>k__BackingField: Bronze Knife
   <ShortestName>k__BackingField: BrnzKnife
-  <BuyPrice>k__BackingField: 20
-  <SellPrice>k__BackingField: 10
+  <BuyPrice>k__BackingField: 40
+  <SellPrice>k__BackingField: 20
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
