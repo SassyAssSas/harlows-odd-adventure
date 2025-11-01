@@ -15,9 +15,10 @@ MonoBehaviour:
   <Id>k__BackingField: 29
   <Name>k__BackingField: Trash Can Lid B
   <ShortName>k__BackingField: Trash Can Lid B
-  <ShortestName>k__BackingField: Trash Can Lid B
+  <ShortestName>k__BackingField: Can Lid B
   <BuyPrice>k__BackingField: 40
   <SellPrice>k__BackingField: 20
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
