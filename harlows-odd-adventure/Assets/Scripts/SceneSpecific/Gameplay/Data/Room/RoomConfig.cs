@@ -35,6 +35,15 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public Sprite EncounterBackground { get; private set; }
 
+        [field: SerializeField]
+        public int AverageWalkDistanceForEncounter { get; private set; }
+
+        [field: SerializeField]
+        public int WalkDistanceForEncounterMargin { get; private set; }
+
+        [field: SerializeField]
+        public int IncreaseAverageDistanceAtLevel { get; private set; }
+
         public List<Encounter> GetFilteredEncounters(SessionModel sessionModel) {
             return Encounters.Where(c => c.FitsCondition(sessionModel))
                              .Select(c => c.Encounter)

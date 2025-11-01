@@ -4,7 +4,6 @@ using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
-using static UnityEngine.GraphicsBuffer;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "rage-bait-harlow-skill", menuName = "Project/Skills/Harlow/Rage Bait")]
@@ -16,7 +15,7 @@ namespace Violoncello.Harlow.Gameplay {
         public Sprite Icon { get; private set; }
 
         [field: SerializeField]
-        public DialogueLine Insult { get; private set; }
+        public DialogueLine[] Insults { get; private set; }
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
@@ -29,7 +28,9 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(Skill.Insult, cancellationToken, adjustBackgroundMusicVolume: false));
+                var insult = Skill.Insults[Random.Range(0, Skill.Insults.Length)];
+
+                yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(insult, cancellationToken, adjustBackgroundMusicVolume: false));
 
                 var awaiters = new List<RoutineAwaiter>();
 

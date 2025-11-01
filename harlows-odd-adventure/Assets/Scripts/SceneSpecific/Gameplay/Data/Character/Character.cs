@@ -29,6 +29,9 @@ namespace Violoncello.Harlow.Gameplay {
         public float AttackMultiplier { get; private set; }
 
         [field: SerializeField]
+        public int DefenseMultiplier { get; private set; }
+
+        [field: SerializeField]
         public Skill[] Skills { get; private set; }
 
         public bool Equals(Character other) {

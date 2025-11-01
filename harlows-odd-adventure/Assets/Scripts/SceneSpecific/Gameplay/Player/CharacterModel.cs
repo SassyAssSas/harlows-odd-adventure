@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         public int MaxHealth => Level == 20 ? 99 : 16 + Level * 4;
         public int Attack => Mathf.FloorToInt((Level * 2 - 2) * Config.AttackMultiplier);
-        public int Defense => Mathf.FloorToInt((Level - 1) / 4);
+        public int Defense => Mathf.FloorToInt((Level - 1) / 4) * Config.DefenseMultiplier;
 
         public Equipment[] Equipment => new Equipment[3] { Weapon, Armor, Shield };
 

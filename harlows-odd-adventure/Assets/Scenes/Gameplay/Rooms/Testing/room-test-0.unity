@@ -129,8 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 175759163}
   - component: {fileID: 175759165}
-  - component: {fileID: 175759166}
   - component: {fileID: 175759164}
+  - component: {fileID: 175759166}
   m_Layer: 7
   m_Name: Chara
   m_TagString: Untagged
@@ -190,7 +190,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0.03571429}
     oldSize: {x: 1, y: 1.4}
     newSize: {x: 1, y: 1.4}
     adaptiveTilingThreshold: 0.5
@@ -219,6 +219,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -240,6 +242,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -263,12 +266,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 175759162}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03b686667a441be4ba2042957a94b9df, type: 3}
+  m_Script: {fileID: 11500000, guid: d1d232c2a2366d242913c63095da4255, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  _partyEnterSound: {fileID: 11400000, guid: 42599ad351cc88d4b94795f43588b6b4, type: 2}
-  _character: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
-  _dialogue: {fileID: 11400000, guid: 5b4dd7633775ef248ba03dffb96cd678, type: 2}
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.CharaPartyInteraction
+  _pixelLength: 0
+  _firstInteractionDialogue: {fileID: 0}
+  _secondaryInteractionCondititionFulfulledDialogue: {fileID: 0}
+  _secondaryInteractionCondititionNotFulfulledDialogue: {fileID: 0}
+  _partyEnterSound: {fileID: 0}
+  _characterLevel: 0
+  _character: {fileID: 0}
+  <Interacted>k__BackingField: 0
+  _requiredItem: {fileID: 0}
+  _forceConditionFulfilled: 0
 --- !u!1 &252273927
 GameObject:
   m_ObjectHideFlags: 0
@@ -521,6 +531,8 @@ TilemapRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -542,6 +554,7 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 0
@@ -2128,8 +2141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ce27abb02619594086df7cc8b442401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerTargetPosition: {x: 0, y: -7}
-  _cameraTargetPosition: {x: 0, y: -12}
+  _pixelLength: 0
+  _playerRelativePosition: {x: 0, y: 0}
+  _keepPlayerX: 0
+  _keepPlayerY: 0
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: cf3cdb6ad88ac7042a20526bfef9546a, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: e17238575265d8f4da5d2c95bbd34320, type: 2}
 --- !u!61 &281467820
@@ -2323,6 +2338,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2344,6 +2361,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -2432,8 +2450,8 @@ GameObject:
   m_Component:
   - component: {fileID: 855308941}
   - component: {fileID: 855308943}
-  - component: {fileID: 855308944}
   - component: {fileID: 855308942}
+  - component: {fileID: 855308944}
   m_Layer: 7
   m_Name: Asriel
   m_TagString: Untagged
@@ -2493,7 +2511,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0.03571429}
     oldSize: {x: 1, y: 1.4}
     newSize: {x: 1, y: 1.4}
     adaptiveTilingThreshold: 0.5
@@ -2522,6 +2540,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2543,6 +2563,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -2566,12 +2587,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 855308940}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03b686667a441be4ba2042957a94b9df, type: 3}
+  m_Script: {fileID: 11500000, guid: 3df03b23151ca4543b8e7cacfcd535df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.AsrielPartyInteraction
+  _pixelLength: 0
+  _firstInteractionDialogue: {fileID: 11400000, guid: 747309dbb41f1404ebfaa947c35f68fb, type: 2}
+  _secondaryInteractionCondititionFulfulledDialogue: {fileID: 11400000, guid: 747309dbb41f1404ebfaa947c35f68fb, type: 2}
+  _secondaryInteractionCondititionNotFulfulledDialogue: {fileID: 11400000, guid: 747309dbb41f1404ebfaa947c35f68fb, type: 2}
   _partyEnterSound: {fileID: 11400000, guid: 42599ad351cc88d4b94795f43588b6b4, type: 2}
+  _characterLevel: 1
   _character: {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
-  _dialogue: {fileID: 11400000, guid: 747309dbb41f1404ebfaa947c35f68fb, type: 2}
+  <Interacted>k__BackingField: 0
+  _requiredItem: {fileID: 0}
+  _forceConditionFulfilled: 1
 --- !u!1 &1280336276
 GameObject:
   m_ObjectHideFlags: 0
@@ -2741,6 +2769,8 @@ TilemapRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2762,6 +2792,7 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 0
@@ -3620,6 +3651,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3641,6 +3674,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0

@@ -21,6 +21,7 @@ MonoBehaviour:
   <Soul>k__BackingField: 0
   <AssociatedColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
   <AttackMultiplier>k__BackingField: 1.5
+  <DefenseMultiplier>k__BackingField: 1
   <Skills>k__BackingField:
   - {fileID: 11400000, guid: a5a74080c253d094caa96fc683dcdf15, type: 2}
   - {fileID: 11400000, guid: 0f2a8030b26754f4590c3f5e178fac1f, type: 2}

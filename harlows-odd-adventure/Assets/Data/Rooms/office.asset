@@ -23,4 +23,9 @@ MonoBehaviour:
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}
     <MinLevel>k__BackingField: 0
+    <MinPartyMembersAmount>k__BackingField: 0
+    <Fulfillment>k__BackingField: 0
   <EncounterBackground>k__BackingField: {fileID: 4726522335782357095, guid: ab2942c09e0cd9d489082a1d5f8ce4ff, type: 3}
+  <AverageWalkDistanceForEncounter>k__BackingField: 30
+  <WalkDistanceForEncounterMargin>k__BackingField: 2
+  <IncreaseAverageDistanceAtLevel>k__BackingField: 999

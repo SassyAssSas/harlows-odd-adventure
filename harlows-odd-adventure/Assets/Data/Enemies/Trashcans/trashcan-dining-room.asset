@@ -15,11 +15,16 @@ MonoBehaviour:
   <Name>k__BackingField: Trashcan
   <MaxHealth>k__BackingField: 20
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 1
-  <MaxAttack>k__BackingField: 2
+  <MinAttack>k__BackingField: 3
+  <MaxAttack>k__BackingField: 4
   <ProjectileDamage>k__BackingField: 2
   <Sprite>k__BackingField: {fileID: 21300000, guid: 4191081a22b4bcd44910138d77601457, type: 3}
-  <Gold>k__BackingField: 12
-  <MinGoldReward>k__BackingField: 12
-  <MaxGoldReward>k__BackingField: 12
-  <Experience>k__BackingField: 6
+  <ReduceRewardsAtLevel>k__BackingField: 999
+  <MinGoldReward>k__BackingField: 15
+  <MaxGoldReward>k__BackingField: 15
+  <MinReducedGoldReward>k__BackingField: 0
+  <MaxReducedGoldReward>k__BackingField: 0
+  <MinExperienceReward>k__BackingField: 4
+  <MaxExperienceReward>k__BackingField: 6
+  <MinReducedExperienceReward>k__BackingField: 0
+  <MaxReducedExperienceReward>k__BackingField: 0

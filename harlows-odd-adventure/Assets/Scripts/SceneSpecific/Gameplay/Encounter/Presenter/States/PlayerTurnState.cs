@@ -130,7 +130,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
-            var chance = Mathf.Clamp01(0.5f + 0.1f * _model.FleeAttempts);
+            var chance = Mathf.Clamp01(0.5f + (_model.FleeAttempts * 0.1f));
 
             fleeSuccessed.Value = UnityEngine.Random.value <= chance;
 
@@ -154,9 +154,31 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var gold = 0;
 
             foreach (var enemy in _currentEncounter.Enemies) {
-                experience += enemy.Config.Experience;
-                gold += UnityEngine.Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
+                var reduceRewards = _sessionModel.PartyMembers.All(m => m.Level >= enemy.Config.ReduceRewardsAtLevel);
+
+                experience += reduceRewards
+                    ? UnityEngine.Random.Range(enemy.Config.MinReducedExperienceReward, enemy.Config.MaxReducedExperienceReward)
+                    : UnityEngine.Random.Range(enemy.Config.MinExperienceReward, enemy.Config.MaxExperienceReward);
+
+                gold += reduceRewards
+                    ? UnityEngine.Random.Range(enemy.Config.MinReducedGoldReward, enemy.Config.MaxReducedGoldReward)
+                    : UnityEngine.Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
             }
+
+            // Bonus gold for fighting multiple enemies
+            var enemyAmountBonus = _currentEncounter.Enemies.Length switch {
+                2 => Mathf.RoundToInt(gold * 0.08f),
+                3 => Mathf.RoundToInt(gold * 0.15f),
+                _ => 0
+            };
+
+            // Bonus gold for keeping tension points
+            var tensionBonus = Mathf.RoundToInt(gold * ((_model.TensionPoints - (_model.TensionPoints % 10)) * 0.01f));
+
+            gold += enemyAmountBonus + tensionBonus;
+
+            _model.TensionPoints = 0;
+            _view.TensionPointsBar.SetValue(0);
 
             _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);
 

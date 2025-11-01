@@ -18,6 +18,7 @@ MonoBehaviour:
   <ShortestName>k__BackingField: M-JBurg
   <BuyPrice>k__BackingField: 10
   <SellPrice>k__BackingField: 5
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -26,7 +27,7 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Heals 24 HP\n* Weird but\n    not too bad."
+  <ShopDescription>k__BackingField: "* Heals 25 HP\n* Weird but\n    not too bad."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
     <CharactersPerSecond>k__BackingField: 25
@@ -34,7 +35,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
-  <RestoreHealth>k__BackingField: 24
+  <RestoreHealth>k__BackingField: 25
   <RestoreHealthInPercents>k__BackingField: 0
   <CanBeUsedOnDead>k__BackingField: 0
   <ClearsStatusEffects>k__BackingField: 0

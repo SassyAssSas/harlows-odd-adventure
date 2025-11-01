@@ -18,10 +18,12 @@ MonoBehaviour:
   <ShortestName>k__BackingField: RevMint
   <BuyPrice>k__BackingField: 25
   <SellPrice>k__BackingField: 12
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: 
+      <Text>k__BackingField: "* \"Revive Mint\" - revives a\n  fallen ally. Restores
+        25% HP. \n* A green minty crystal."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

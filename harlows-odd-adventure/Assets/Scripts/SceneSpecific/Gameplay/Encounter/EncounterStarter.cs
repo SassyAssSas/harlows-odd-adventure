@@ -11,12 +11,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private bool _enableEncounters;
 
-        [SerializeField, Min(1)]
-        private float _minEncounterDistanceThreshold;
-
-        [SerializeField, Min(1)]
-        private float _maxEncounterDistanceThreshold;
-
         [SerializeField]
         private PartyManager _party;
 
@@ -66,7 +60,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void RegenerateDistanceThreshold() {
-            encounterDistanceThreshold = Random.Range(_minEncounterDistanceThreshold, _maxEncounterDistanceThreshold);
+            var margin = Random.Range(-_sessionModel.CurrentRoom.WalkDistanceForEncounterMargin, _sessionModel.CurrentRoom.WalkDistanceForEncounterMargin);
+            var averageDistance = _sessionModel.PartyMembers.All(m => m.Level >= _sessionModel.CurrentRoom.IncreaseAverageDistanceAtLevel)
+                ? _sessionModel.CurrentRoom.AverageWalkDistanceForEncounter * 3f
+                : _sessionModel.CurrentRoom.AverageWalkDistanceForEncounter;
+
+            encounterDistanceThreshold = averageDistance + margin;
         }
 
         public IEnumerator<Routine> AttemptStartEncounterRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
-  m_Name: vc-harlow-your-mom
+  m_Name: vc-harlow-rage-bait-0
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
-  _name: vc-harlow-your-mom
-  _auidoClip: {fileID: 8300000, guid: 68ab1fdf5f5cf10428cf31e65ff2c7ad, type: 3}
+  _name: vc-harlow-rage-bait-0
+  _auidoClip: {fileID: 8300000, guid: 2a3741427cf44cd499d79a93a20a4a4b, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2

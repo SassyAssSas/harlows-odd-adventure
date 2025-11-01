@@ -226,11 +226,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var textItems = new List<string>(2);
 
                 if (items[currentId].Item.RestoreHealth != 0) {
-                    textItems.Add($"{items[currentId].Item.RestoreHealth} HP");
+                    var text = items[currentId].Item.RestoreHealthInPercents
+                        ? $"{items[currentId].Item.RestoreHealth}% HP"
+                        : $"{items[currentId].Item.RestoreHealth} HP";
+
+                    textItems.Add(text);
                 }
 
                 if (items[currentId].Item.RestoreMana != 0) {
-                    textItems.Add($"{items[currentId].Item.RestoreMana} MANA");
+                    var text = items[currentId].Item.RestoreHealthInPercents
+                        ? $"{items[currentId].Item.RestoreMana}% MANA"
+                        : $"{items[currentId].Item.RestoreMana} MANA";
+
+                    textItems.Add(text);
                 }
 
                 _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";

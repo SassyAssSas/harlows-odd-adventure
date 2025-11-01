@@ -25,13 +25,35 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public Sprite Sprite { get; private set; }
 
+        [field: SerializeField]
+        public int ReduceRewardsAtLevel { get; private set; }
+
+        [field: Header("Regular Gold Reward")]
         [field: SerializeField, Min(0)]
         public int MinGoldReward { get; private set; }
 
         [field: SerializeField, Min(0)]
         public int MaxGoldReward { get; private set; }
 
+        [field: Header("Reduced Gold Reward")]
+        [field: SerializeField, Min(0)]
+        public int MinReducedGoldReward { get; private set; }
+
+        [field: SerializeField, Min(0)]
+        public int MaxReducedGoldReward { get; private set; }
+
+        [field: Header("Regular Experience Reward")]
         [field: SerializeField]
-        public int Experience { get; private set; }
+        public int MinExperienceReward { get; private set; }
+
+        [field: SerializeField]
+        public int MaxExperienceReward { get; private set; }
+
+        [field: Header("Reduced Experience Reward")]
+        [field: SerializeField]
+        public int MinReducedExperienceReward { get; private set; }
+
+        [field: SerializeField]
+        public int MaxReducedExperienceReward { get; private set; }
     }
 }
