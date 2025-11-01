@@ -96,6 +96,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSubroutine(View.ReticleTarget.HitRoutine(accuracy, reticlesQueueSettings, cancellationToken));
 
+            // Forgiving slight inaccuracy
+            if (accuracy >= 0.975f) {
+                accuracy.Value = 1f;
+            }
+
             View.SpawnSlashOnEnemyOrderId(id, enemyOrderId, characterModel.AssociatedColor);
 
             _audioPlayer.PlayOneShot(_audioConfig.SlashSfx.Name);

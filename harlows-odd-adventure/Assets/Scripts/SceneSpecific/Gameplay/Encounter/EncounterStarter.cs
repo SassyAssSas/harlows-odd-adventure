@@ -84,7 +84,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ResetWalkedDistanceCounter();
                 RegenerateDistanceThreshold();
 
-                var encounters = _sessionModel.CurrentRoom.GetEncountersForLevel(_sessionModel.PartyMembers[0].Level);
+                var encounters = _sessionModel.CurrentRoom.GetFilteredEncounters(_sessionModel);
 
                 if (encounters.Count == 0) {
                     Debug.Log("Found no fitting encounters.");

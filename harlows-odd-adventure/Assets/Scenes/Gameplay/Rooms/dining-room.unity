@@ -4887,7 +4887,7 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the trashcan\n  motherfucker?"
+      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -5239,6 +5239,8 @@ MonoBehaviour:
   _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   _closedSprite: {fileID: -6834524911116659543, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
   _openSprite: {fileID: 5045073161074915229, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
+  _preInteractionDialogue: {fileID: 0}
+  _postInteractionDialogue: {fileID: 0}
   _wasOpened: 0
 --- !u!212 &1093938842
 SpriteRenderer:
@@ -6713,6 +6715,8 @@ MonoBehaviour:
   _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   _closedSprite: {fileID: -6834524911116659543, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
   _openSprite: {fileID: 5045073161074915229, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
+  _preInteractionDialogue: {fileID: 0}
+  _postInteractionDialogue: {fileID: 11400000, guid: 8d8cff3e269ad8c4ca60c5b7cfdd96b4, type: 2}
   _wasOpened: 0
 --- !u!212 &1689573580
 SpriteRenderer:

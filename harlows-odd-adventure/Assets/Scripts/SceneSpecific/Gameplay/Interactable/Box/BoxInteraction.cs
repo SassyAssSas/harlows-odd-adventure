@@ -26,6 +26,12 @@ namespace Violoncello.Harlow.Gameplay {
         private Sprite _openSprite;
 
         [SerializeField]
+        private Dialogue _preInteractionDialogue;
+
+        [SerializeField]
+        private Dialogue _postInteractionDialogue;
+
+        [SerializeField]
         private bool _wasOpened;
         public bool WasOpened {
             get => _wasOpened;
@@ -59,12 +65,18 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+            _textbox.Show();
+
             if (!_wasOpened) {
                 WasOpened = true;
 
+                if (_preInteractionDialogue != null) {
+                    yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_preInteractionDialogue, cancellationToken));
+                }
+
                 var line = new DialogueLine(new TextLine($"* (You found {_item.Name}.)", 25, textSfx: _textSfx));
 
-                yield return Routine.WaitForSubroutine(ShowDialogueRoutine(line, cancellationToken));
+                yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken));
 
                 switch (_item) {
                     case FoodItem foodItem:
@@ -80,19 +92,17 @@ namespace Violoncello.Harlow.Gameplay {
                         throw new NotImplementedException($"Unhandled case: {_item.GetType()}");
                 }
 
+                if (_postInteractionDialogue != null) {
+                    yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_postInteractionDialogue, cancellationToken));
+                }
+
                 OnOpened.Invoke(this);
             }
             else {
                 var line = new DialogueLine(new TextLine($"* (It's empty.)", 25, textSfx: _textSfx));
 
-                yield return Routine.WaitForSubroutine(ShowDialogueRoutine(line, cancellationToken));
+                yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken));
             }
-        }
-
-        private IEnumerator<Routine> ShowDialogueRoutine(DialogueLine line, CancellationToken cancellationToken = default) {
-            _textbox.Show();
-
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken));
 
             _textbox.Hide();
         }

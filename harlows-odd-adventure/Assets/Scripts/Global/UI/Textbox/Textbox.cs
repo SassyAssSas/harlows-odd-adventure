@@ -49,7 +49,7 @@ namespace Violoncello.Harlow.Global.UI {
 
         public IEnumerator<Routine> PlayDialogue(Dialogue dialogue, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true) {
             _textboxText.Clear();
-            
+
             if (adjustBackgroundMusicVolume) {
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
             }

@@ -11,5 +11,9 @@ namespace Violoncello.Routines {
         }
 
         public static implicit operator T(HeapContainer<T> b) => b.Value;
+
+        public override string ToString() {
+            return Value.ToString();
+        }
     }
 }

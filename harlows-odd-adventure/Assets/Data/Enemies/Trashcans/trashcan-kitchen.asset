@@ -16,10 +16,9 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 80
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 10
-  <MaxAttack>k__BackingField: 12
+  <MaxAttack>k__BackingField: 11
   <ProjectileDamage>k__BackingField: 5
   <Sprite>k__BackingField: {fileID: 21300000, guid: 4191081a22b4bcd44910138d77601457, type: 3}
-  <Gold>k__BackingField: 20
   <MinGoldReward>k__BackingField: 20
   <MaxGoldReward>k__BackingField: 20
   <Experience>k__BackingField: 12

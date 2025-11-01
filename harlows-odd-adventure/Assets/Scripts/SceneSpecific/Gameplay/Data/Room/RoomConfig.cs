@@ -30,24 +30,43 @@ namespace Violoncello.Harlow.Gameplay {
         public Difficulty Difficulty { get; private set; }
 
         [field: SerializeField]
-        public EncounterLevelThreshold[] Encounters { get; private set; }
+        public ConditionalEncounter[] Encounters { get; private set; }
 
         [field: SerializeField]
         public Sprite EncounterBackground { get; private set; }
 
-        public List<Encounter> GetEncountersForLevel(int level) {
-            return Encounters.Where(p => p.MinLevel <= level)
-                             .Select(p => p.Encounter)
+        public List<Encounter> GetFilteredEncounters(SessionModel sessionModel) {
+            return Encounters.Where(c => c.FitsCondition(sessionModel))
+                             .Select(c => c.Encounter)
                              .ToList();
         }
 
         [Serializable]
-        public class EncounterLevelThreshold { 
+        public class ConditionalEncounter { 
             [field: SerializeField]
             public Encounter Encounter { get; private set; }
 
             [field: SerializeField]
             public int MinLevel { get; private set; }
+
+            [field: SerializeField]
+            public int MinPartyMembersAmount { get; private set; }
+
+            [field: SerializeField]
+            public ConditionsFulfillment Fulfillment { get; private set; }
+
+            public bool FitsCondition(SessionModel sessionModel) {
+                return Fulfillment switch {
+                    ConditionsFulfillment.All => sessionModel.PartyMembers.Count >= MinPartyMembersAmount && sessionModel.PartyMembers.Any(m => m.Level >= MinLevel),
+                    ConditionsFulfillment.Any => sessionModel.PartyMembers.Count >= MinPartyMembersAmount || sessionModel.PartyMembers.Any(m => m.Level >= MinLevel),
+                    _ => throw new NotImplementedException($"Unhandled case: {Fulfillment}"),
+                };
+            }
+
+            public enum ConditionsFulfillment {
+                All = 0,
+                Any = 1
+            }
         }
     }
 }
