@@ -47,10 +47,14 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private int _barFullHeight = 158;
 
+        [SerializeField]
+        private float _changeColorTimeSeconds;
+
         public int Value { get; private set; }
 
         private CancellationTokenSource animationCts;
         private CancellationTokenSource previewCts;
+    
 
         private void OnDestroy() {
             previewCts?.Cancel();
@@ -149,7 +153,13 @@ namespace Violoncello.Harlow.Gameplay {
 
             _mainFilling.rectTransform.sizeDelta = _mainFilling.rectTransform.sizeDelta.But(y: targetHeight);
 
-            _mainFilling.color = _defaultColor;
+            var startColor = fromValue == 100
+                    ? _maxColor
+                    : _defaultColor;
+
+            var targetColor = toValue == 100
+                    ? _maxColor
+                    : _defaultColor;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _decreaseAnimationTimeSeconds > 0f
@@ -164,12 +174,10 @@ namespace Violoncello.Harlow.Gameplay {
                 _decorations.sizeDelta = _decorations.sizeDelta.But(y: height);
                 _valueDisplay.Value = value;
 
+                _mainFilling.color = Color.Lerp(startColor, targetColor, elapsedTime);
+
                 yield return Routine.NextFrame();
             }
-
-            _mainFilling.color = Value == 100
-               ? _maxColor
-               : _defaultColor;
         }
 
         private IEnumerator<Routine> AnimateIncreaseRoutine(int fromValue, int toValue, CancellationToken cancellationToken) {
@@ -186,6 +194,14 @@ namespace Violoncello.Harlow.Gameplay {
 
             var startWhiteHeight = targetFillingHeight - PercentageToHeight(fromValue);
 
+            var startColor = fromValue == 100
+                    ? _maxColor
+                    : _defaultColor;
+
+            var targetColor = toValue == 100
+                    ? _maxColor
+                    : _defaultColor;
+
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _decreaseAnimationTimeSeconds > 0f
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _decreaseAnimationTimeSeconds)
@@ -197,15 +213,13 @@ namespace Violoncello.Harlow.Gameplay {
                 var value = Mathf.RoundToInt(Mathf.Lerp(fromValue, toValue, t));
 
                 _whiteStretch.sizeDelta = _whiteStretch.sizeDelta.But(y: height);
-                
+
                 _valueDisplay.Value = value;
+
+                _mainFilling.color = Color.Lerp(startColor, targetColor, elapsedTime);
 
                 yield return Routine.NextFrame();
             }
-
-            _mainFilling.color = Value == 100
-                ? _maxColor
-                : _defaultColor;
 
             _whiteStretch.sizeDelta = _whiteStretch.sizeDelta.But(y: 0);
         }

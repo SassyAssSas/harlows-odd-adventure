@@ -42,3 +42,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
   - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
   - {fileID: 11400000, guid: 3963faca3535b57479c0e05cddd63538, type: 2}
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 1
+    _items:
+    - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
+    - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
+  <HarlowInsults>k__BackingField: []

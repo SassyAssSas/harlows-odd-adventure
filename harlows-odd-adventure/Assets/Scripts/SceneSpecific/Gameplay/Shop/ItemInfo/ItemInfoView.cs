@@ -91,6 +91,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public void Initialize(Skill skill) {
             _description.gameObject.SetActive(true);
+
             foreach (var view in _charactersStatsDeltaViews) {
                 view.gameObject.SetActive(false);
             }
@@ -101,6 +102,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public void Initialize(FoodItem foodItem) {
             _description.gameObject.SetActive(true);
+
             foreach (var view in _charactersStatsDeltaViews) {
                 view.gameObject.SetActive(false);
             }
@@ -110,6 +112,17 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public void Initialize(Equipment equipmentItem) {
+            switch (equipmentItem) {
+                case BoostItem boost:
+                    InitializeWithBoost(boost);
+                    break;
+                default:
+                    InitializeWithEquipment(equipmentItem);
+                    break;
+            }
+        }
+
+        private void InitializeWithEquipment(Equipment equipmentItem) {
             _description.gameObject.SetActive(false);
 
             _title.text = GetEquipmentTitle(equipmentItem.Slot);
@@ -145,11 +158,23 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             }
         }
 
+        private void InitializeWithBoost(BoostItem boostItem) {
+            _description.gameObject.SetActive(true);
+
+            foreach (var view in _charactersStatsDeltaViews) {
+                view.gameObject.SetActive(false);
+            }
+
+            _title.text = GetEquipmentTitle(EquipmentSlot.Boost);
+            _description.text = boostItem.ShopDescription;
+        }
+
         private string GetEquipmentTitle(EquipmentSlot slot) {
             return slot switch {
                 EquipmentSlot.Weapon => "Weapon",
                 EquipmentSlot.Armor => "Armor",
                 EquipmentSlot.Shield => "Shield",
+                EquipmentSlot.Boost => "Boost",
                 _ => throw new NotImplementedException(),
             };
         }

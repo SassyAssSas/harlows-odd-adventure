@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: mus-battle-omega-cone
   _auidoClip: {fileID: 8300000, guid: 18e6bc9777ef196499c1c7086797588a, type: 3}
-  _volume: 0.5
+  _volume: 0.4
   <SoundType>k__BackingField: 0

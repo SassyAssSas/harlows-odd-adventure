@@ -126,7 +126,8 @@ namespace Violoncello.Harlow.Gameplay {
                     Experience = characterModel.Experience,
                     WeaponId = characterModel.Weapon != null ? characterModel.Weapon.Id : -1,
                     ArmorId = characterModel.Armor != null ? characterModel.Armor.Id : -1,
-                    ShieldId = characterModel.Shield != null ? characterModel.Shield.Id : -1
+                    ShieldId = characterModel.Shield != null ? characterModel.Shield.Id : -1,
+                    BoostId = characterModel.Boost != null ? characterModel.Boost.Id : -1
                 }).ToArray(),
             };
         }
@@ -285,7 +286,8 @@ namespace Violoncello.Harlow.Gameplay {
                     Experience = partyMember.Experience,
                     Weapon = partyMember.WeaponId != -1 ? _gameData.Equipment[partyMember.WeaponId] : null,
                     Armor = partyMember.ArmorId != -1 ? _gameData.Equipment[partyMember.ArmorId] : null,
-                    Shield = partyMember.ShieldId != -1 ? _gameData.Equipment[partyMember.ShieldId] : null
+                    Shield = partyMember.ShieldId != -1 ? _gameData.Equipment[partyMember.ShieldId] : null,
+                    Boost = partyMember.BoostId != -1 ? _gameData.Equipment[partyMember.BoostId] as BoostItem: null
                 });
             }
         }

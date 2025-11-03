@@ -24,7 +24,7 @@ MonoBehaviour:
   <MaxGoldReward>k__BackingField: 15
   <MinReducedGoldReward>k__BackingField: 0
   <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 4
-  <MaxExperienceReward>k__BackingField: 6
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinExperienceReward>k__BackingField: 20
+  <MaxExperienceReward>k__BackingField: 20
+  <MinReducedExperienceReward>k__BackingField: 20
+  <MaxReducedExperienceReward>k__BackingField: 20

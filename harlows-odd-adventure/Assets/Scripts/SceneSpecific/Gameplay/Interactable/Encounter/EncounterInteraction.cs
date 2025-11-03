@@ -22,6 +22,8 @@ namespace Violoncello.Harlow.Gameplay {
         private Encounter _encounter;
 
         private Textbox _textbox;
+        protected Textbox Textbox => _textbox;
+
         private EncounterStarter _encounterStarter;
 
         public event Action<TDerived> OnVictory;

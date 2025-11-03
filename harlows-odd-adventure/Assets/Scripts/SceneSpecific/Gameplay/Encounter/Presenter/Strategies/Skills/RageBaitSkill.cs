@@ -28,7 +28,10 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                var insult = Skill.Insults[Random.Range(0, Skill.Insults.Length)];
+                var insultId = Random.Range(0, Skill.Insults.Length + Model.Encounter.HarlowInsults.Length);
+                var insult = insultId < Skill.Insults.Length
+                    ? Skill.Insults[insultId]
+                    : Model.Encounter.HarlowInsults[insultId - Skill.Insults.Length];
 
                 yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(insult, cancellationToken, adjustBackgroundMusicVolume: false));
 

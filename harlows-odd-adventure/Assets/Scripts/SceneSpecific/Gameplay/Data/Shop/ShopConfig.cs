@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Violoncello.Harlow.Global.UI;
 
@@ -21,5 +22,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public TextLine CattyGreetingTextLine { get; private set; }
+
+        public void OnValidate() {
+            FoodItems ??= Array.Empty<FoodItem>();
+            EquipmentItems ??= Array.Empty<Equipment>();
+            Skills ??= Array.Empty<Skill>();
+        }
     }
 }

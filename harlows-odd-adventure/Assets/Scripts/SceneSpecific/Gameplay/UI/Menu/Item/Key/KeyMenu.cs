@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay {
             _itemButtonSelector.SetButtonsContent(
                 sourceLength: _sessionModel.KeyItems.Count,
                 bindItem: (id, button) => {
-                    var pair = _sessionModel.FoodItems[id];
+                    var pair = _sessionModel.KeyItems[id];
                     var labelValueButton = (LabelValueButton)button;
 
                     var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth

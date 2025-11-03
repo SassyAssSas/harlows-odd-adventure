@@ -18,10 +18,11 @@ MonoBehaviour:
   <ShortestName>k__BackingField: M-Shake
   <BuyPrice>k__BackingField: 10
   <SellPrice>k__BackingField: 5
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* "M-MShake" - Restores 25 MN
+      <Text>k__BackingField: '* "M-MShake" - Restores 25% MN
 
         * It''s chocolate
         flavored.'
@@ -35,7 +36,7 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 25
-  <RestoreManaInPercents>k__BackingField: 0
+  <RestoreManaInPercents>k__BackingField: 1
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
   <CanBeUsedOnDead>k__BackingField: 0

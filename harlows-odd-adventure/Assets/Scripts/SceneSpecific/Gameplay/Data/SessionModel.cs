@@ -146,5 +146,21 @@ namespace Violoncello.Harlow.Gameplay {
                    KilledLeftHallwayCamera &&
                    KilledRightVentCamera;
         }
+
+        public void AddItem(Item item, int amount) {
+            switch (item) {
+                case FoodItem foodItem:
+                    FoodItems.Add(foodItem, amount);
+                    break;
+                case Equipment equipment:
+                    EquipmentItems.Add(equipment, amount);
+                    break;
+                case KeyItem keyItem:
+                    KeyItems.Add(keyItem, amount);
+                    break;
+                default:
+                    throw new NotImplementedException($"Unhandled item type {item.GetType()}");
+            }
+        }
     }
 }

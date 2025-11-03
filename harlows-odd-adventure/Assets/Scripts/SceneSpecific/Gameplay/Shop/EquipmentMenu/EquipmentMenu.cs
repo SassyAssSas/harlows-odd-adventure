@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Harlow.Global.UI;
@@ -23,6 +24,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         [SerializeField]
         private ItemInfoView _itemInfoView;
 
+        [SerializeField]
+        private TextMeshProUGUI _description;
 
         [SerializeField]
         private ItemAmountView _itemAmountDisplay;

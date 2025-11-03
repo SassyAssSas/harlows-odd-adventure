@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
-  m_Name: camera-stage
+  m_Name: camera-dining-room
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Stage Camera
-  <MaxHealth>k__BackingField: 200
+  <Name>k__BackingField: Dining Room Camera
+  <MaxHealth>k__BackingField: 100
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 8
-  <MaxAttack>k__BackingField: 11
-  <ProjectileDamage>k__BackingField: 3
+  <MinAttack>k__BackingField: 11
+  <MaxAttack>k__BackingField: 12
+  <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 100
-  <MaxGoldReward>k__BackingField: 100
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 0
-  <MaxExperienceReward>k__BackingField: 0
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 60
+  <MaxGoldReward>k__BackingField: 70
+  <MinReducedGoldReward>k__BackingField: 60
+  <MaxReducedGoldReward>k__BackingField: 70
+  <MinExperienceReward>k__BackingField: 20
+  <MaxExperienceReward>k__BackingField: 25
+  <MinReducedExperienceReward>k__BackingField: 20
+  <MaxReducedExperienceReward>k__BackingField: 25

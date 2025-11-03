@@ -15,5 +15,5 @@ MonoBehaviour:
   _matchNameAndAudioFileName: 1
   _name: sfx-text-1
   _auidoClip: {fileID: 8300000, guid: 307c04b3130ff68428cd8aae6e29e1a2, type: 3}
-  _volume: 1
+  _volume: 0.75
   <SoundType>k__BackingField: 1

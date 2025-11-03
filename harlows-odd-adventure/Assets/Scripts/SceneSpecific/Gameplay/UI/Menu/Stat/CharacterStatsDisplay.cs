@@ -137,6 +137,13 @@ namespace Violoncello.Harlow.Gameplay {
             set => _shieldDisplay.text = value;
         }
 
+        [SerializeField]
+        private TextMeshProUGUI _boostDisplay;
+        public string Boost {
+            get => _boostDisplay.text;
+            set => _boostDisplay.text = value;
+        }
+
         public void Initialize(CharacterModel data) {
             Avatar = data.Config.MenuAvatar;
             Name = data.Config.Name;
@@ -149,7 +156,7 @@ namespace Violoncello.Harlow.Gameplay {
             Health = data.Health;
 
             Mana = data.Mana;
-
+            
             _attackDisplay.SetMainAndAdditionValues(data.Attack, data.GetTotalEquipmentAttack());
             _defenseDisplay.SetMainAndAdditionValues(data.Defense, data.GetTotalEquipmentDefense());
 
@@ -165,6 +172,10 @@ namespace Violoncello.Harlow.Gameplay {
 
             Shield = data.Shield != null
                 ? data.Shield.Name
+                : ItemMissingText;
+
+            Boost = data.Boost != null
+                ? data.Boost.Name
                 : ItemMissingText;
         }
     }

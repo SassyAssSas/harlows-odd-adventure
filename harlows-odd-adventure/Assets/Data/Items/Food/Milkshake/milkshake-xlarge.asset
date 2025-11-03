@@ -18,6 +18,7 @@ MonoBehaviour:
   <ShortestName>k__BackingField: XL-Shake
   <BuyPrice>k__BackingField: 40
   <SellPrice>k__BackingField: 20
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -36,7 +37,7 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 100
-  <RestoreManaInPercents>k__BackingField: 0
+  <RestoreManaInPercents>k__BackingField: 1
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
   <CanBeUsedOnDead>k__BackingField: 0

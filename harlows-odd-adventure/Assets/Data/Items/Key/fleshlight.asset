@@ -18,10 +18,12 @@ MonoBehaviour:
   <ShortestName>k__BackingField: 
   <BuyPrice>k__BackingField: 0
   <SellPrice>k__BackingField: 0
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Obviously used. Try not to\n  touch it too much."
+      <Text>k__BackingField: "* \"Fleshlight\" - key item.\n* Obviously used. Try
+        not to\n  touch it too much."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

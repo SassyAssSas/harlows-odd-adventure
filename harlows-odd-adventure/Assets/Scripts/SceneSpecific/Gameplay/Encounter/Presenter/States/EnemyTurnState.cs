@@ -160,7 +160,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
 
                 var defense = characterModelWrapper.IsDefending
-                    ? Mathf.RoundToInt(characterModelWrapper.Model.GetTotalDefense() * 1.33f)
+                    ? characterModelWrapper.Model.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.Model.Defense) * 1.5f)
                     : characterModelWrapper.Model.GetTotalDefense();
 
                 damage = Mathf.Max(damage - defense, 1);
@@ -211,16 +211,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 foreach (var target in targets) {
                     var character = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
                     var enemy = _model.Enemies.GetAtFixedId(target.EnemyFixedId);
+                    var damage = character.IsDefending
+                        ? Mathf.Max(1, Mathf.RoundToInt(enemy.ProjectileDamage * 0.4f))
+                        : enemy.ProjectileDamage;
 
                     if (character.Model.Health == 0) {
                         var aliveCharacter = _model.PartyMembers.FirstOrDefault(c => c.Item.Model.Health != 0).Item;    
 
                         if (aliveCharacter != null) {
-                            aliveCharacter.Model.Damage(enemy.ProjectileDamage);
+                            aliveCharacter.Model.Damage(damage);
                         }
                     }
                     else {
-                        character.Model.Damage(enemy.ProjectileDamage);
+                        character.Model.Damage(damage);
                     }
                 }
 

@@ -1,3 +1,4 @@
+using ModestTree;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private EncounterAudioConfig _audioConfig;
 
-        private Encounter _currentEncounter;
+        private Encounter _encounter;
 
         private PlayerActions playerActions;
         private InputService input;
@@ -68,7 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, bool canFlee, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
             UpdatePartyMembers();
 
-            _currentEncounter = encounter;
+            _encounter = encounter;
 
             var actions = new HeapContainer<PlayerActions>();
 
@@ -153,7 +154,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var experience = 0;
             var gold = 0;
 
-            foreach (var enemy in _currentEncounter.Enemies) {
+            foreach (var enemy in _encounter.Enemies) {
                 var reduceRewards = _sessionModel.PartyMembers.All(m => m.Level >= enemy.Config.ReduceRewardsAtLevel);
 
                 experience += reduceRewards
@@ -166,7 +167,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             // Bonus gold for fighting multiple enemies
-            var enemyAmountBonus = _currentEncounter.Enemies.Length switch {
+            var enemyAmountBonus = _encounter.Enemies.Length switch {
                 2 => Mathf.RoundToInt(gold * 0.08f),
                 3 => Mathf.RoundToInt(gold * 0.15f),
                 _ => 0
@@ -195,28 +196,50 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
             }
 
+            var lines = new List<string>() {
+                "* YOU WON!\n",
+                $"* You got {experience} EXP and {gold} gold.\n",
+            };
+
             if (leveledUp) {
+                if (_sessionModel.PartyMembers.Count == 1) {
+                    lines.Add($"* {_sessionModel.PartyMembers[0].Name} has leveled up!\n");
+                }
+                else {
+                    lines.Add("* Your party has leveled up!\n");
+                }
+
                 _view.Stats.UpdateContent();
                 _audioPlayer.PlayOneShot(_audioConfig.LevelUpSfx.Name);
             }
 
-            var line = new TextLine(
-                text: $"* YOU WON!\n" +
-                      $"* You got {experience} EXP and {gold} gold.\n" +
-                      (leveledUp 
-                        ? _sessionModel.PartyMembers.Count == 1
-                            ? $"* {_sessionModel.PartyMembers[0].Name} has leveled up!"
-                            : "* Your party has leveled up!"
-                        : string.Empty),
-                charactersPerSecond: 25,
-                textSfx: _audioConfig.TextSfx
-            );
+            if (_encounter.ItemDropTable.TryGetDrop(out Item item)) {
+                lines.Add($"* You got a {item.Name}!\n");
 
-            yield return Routine.WaitForSubroutine(_view.NarrationTextTyper.TypeTextRoutine(line, false, cancellationToken));
-            
+                _sessionModel.AddItem(item, 1);
+            }
+
+            var textLinesAmount = Mathf.CeilToInt(lines.Count / 2);
+
             input.Enable();
 
-            yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+            for (int i = 0; i < textLinesAmount; i++) {
+                var text = string.Empty;
+
+                for (int j = i * 3; j < Mathf.Min(lines.Count, i * 3 + 3); j++) {
+                    text += lines[j];
+                }
+
+                var line = new TextLine(
+                    text: text,
+                    charactersPerSecond: 25,
+                    textSfx: _audioConfig.TextSfx
+                );
+
+                yield return Routine.WaitForSubroutine(_view.NarrationTextTyper.TypeTextRoutine(line, false, cancellationToken));
+
+                yield return Routine.WaitUntil(input.Player.Z.WasPressedThisFrame);
+            }
 
             input.Disable();
         }

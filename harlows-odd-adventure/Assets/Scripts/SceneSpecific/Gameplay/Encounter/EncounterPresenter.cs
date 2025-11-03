@@ -4,6 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
+using System.Linq;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterPresenter : MonoBehaviour {
@@ -63,6 +64,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SpawnEnemies(encounter);
             SpawnStatusEffectIcons();
             AddPartyMembers();
+
+            _model.Encounter = encounter;
+            _model.TensionPoints = _sessionModel.PartyMembers.Select(m => m.Boost != null ? m.Boost.StartTensionPointsAddition : 0)
+                                                             .Sum();
 
             _view.Background.sprite = background;
             _view.Stats.UpdateContent();

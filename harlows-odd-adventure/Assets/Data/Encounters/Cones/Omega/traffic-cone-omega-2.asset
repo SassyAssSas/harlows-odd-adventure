@@ -32,3 +32,11 @@ MonoBehaviour:
     <Position>k__BackingField: {x: 80, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 99bb2c0751d0f984aa123e2b27ff40fb, type: 2}
+  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
+  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0.1
+    _items:
+    - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
+    - {fileID: 11400000, guid: 3e46864d7c6f97941b9c06660629c1a6, type: 2}
+  <HarlowInsults>k__BackingField: []

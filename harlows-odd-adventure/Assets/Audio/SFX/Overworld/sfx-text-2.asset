@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
   m_Name: sfx-text-2
   m_EditorClassIdentifier: 
+  _matchNameAndAudioFileName: 1
   _name: sfx-text-2
   _auidoClip: {fileID: 8300000, guid: af3a6b65bd41b134a9c1278771df6fa4, type: 3}
   _volume: 0.5
