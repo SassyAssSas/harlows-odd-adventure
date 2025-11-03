@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: camera-kitchen
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Kitchen Camera
+  <Name>k__BackingField: Camera
   <MaxHealth>k__BackingField: 1000
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 20
+  <MinAttack>k__BackingField: 22
   <MaxAttack>k__BackingField: 24
   <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}

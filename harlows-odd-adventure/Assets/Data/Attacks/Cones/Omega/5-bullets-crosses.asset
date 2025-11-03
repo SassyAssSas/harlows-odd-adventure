@@ -15,7 +15,7 @@ MonoBehaviour:
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.95}
   <AttackTimeSeconds>k__BackingField: 6
-  _delaySeconds: 1
+  _delaySeconds: 1.25
   _bulletsPerBatch: 5
   _spawnDistance: 2.25
   _bulletFadeTimeSeconds: 0.25
@@ -23,5 +23,5 @@ MonoBehaviour:
   _bulletChargeDistance: 0.25
   _bulletLifetime: 2
   _maxMovementSpeed: 4.5
-  _maxSpeedAccelerationTimeSeconds: 0.25
+  _maxSpeedAccelerationTimeSeconds: 0.15
   _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}

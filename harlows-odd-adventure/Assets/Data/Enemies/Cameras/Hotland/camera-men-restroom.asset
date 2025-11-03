@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: camera-men-restroom
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Men Restroom Camera
-  <MaxHealth>k__BackingField: 300
+  <Name>k__BackingField: Camera
+  <MaxHealth>k__BackingField: 2000
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 8
   <MaxAttack>k__BackingField: 11

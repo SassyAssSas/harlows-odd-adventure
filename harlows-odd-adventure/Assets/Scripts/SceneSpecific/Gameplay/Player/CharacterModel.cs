@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
@@ -95,7 +96,7 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public int Health { get; set; }
 
-        [SerializeField]
+        [field: SerializeField]
         public int Mana { get; set; }
 
         public CharacterModel(Character character) {
@@ -112,12 +113,20 @@ namespace Violoncello.Harlow.Gameplay {
             Mana = 100;
         }
 
+        public void Heal(int value) {
+            Health = Mathf.Clamp(Health + value, 0, MaxHealth);
+        }
+
         public void Damage(int value) {
             Health = Mathf.Clamp(Health - value, 0, MaxHealth);
         }
+        
+        public void RestoreMana(int value) {
+            Mana = Mathf.Clamp(Mana + value, 0, 100);
+        }
 
-        public void Heal(int value) {
-            Health = Mathf.Clamp(Health + value, 0, MaxHealth);
+        public void TakeMana(int value) {
+            Mana = Mathf.Clamp(Mana - value, 0, 100);
         }
 
         public int GetTotalAttack() {

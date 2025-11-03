@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: trashcan-arcade-corner
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Trashcan
-  <MaxHealth>k__BackingField: 1000
+  <MaxHealth>k__BackingField: 800
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 20
   <MaxAttack>k__BackingField: 24
@@ -22,9 +22,9 @@ MonoBehaviour:
   <ReduceRewardsAtLevel>k__BackingField: 999
   <MinGoldReward>k__BackingField: 80
   <MaxGoldReward>k__BackingField: 100
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 80
+  <MinReducedGoldReward>k__BackingField: 80
+  <MaxReducedGoldReward>k__BackingField: 100
+  <MinExperienceReward>k__BackingField: 100
   <MaxExperienceReward>k__BackingField: 100
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinReducedExperienceReward>k__BackingField: 100
+  <MaxReducedExperienceReward>k__BackingField: 100

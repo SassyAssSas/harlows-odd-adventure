@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: trashcan-lobby
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Trashcan
-  <MaxHealth>k__BackingField: 2000
+  <MaxHealth>k__BackingField: 1200
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 40
   <MaxAttack>k__BackingField: 42
@@ -22,9 +22,9 @@ MonoBehaviour:
   <ReduceRewardsAtLevel>k__BackingField: 999
   <MinGoldReward>k__BackingField: 200
   <MaxGoldReward>k__BackingField: 250
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
+  <MinReducedGoldReward>k__BackingField: 200
+  <MaxReducedGoldReward>k__BackingField: 250
   <MinExperienceReward>k__BackingField: 500
   <MaxExperienceReward>k__BackingField: 500
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinReducedExperienceReward>k__BackingField: 500
+  <MaxReducedExperienceReward>k__BackingField: 500

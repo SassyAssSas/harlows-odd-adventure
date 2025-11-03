@@ -1,10 +1,11 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
+using static UnityEngine.GraphicsBuffer;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EnemyTurnState {
@@ -79,7 +80,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void UpdateStatusEffects() {
             var harlow = _model.PartyMembers.FirstOrDefault().Item;
-            var isHarlowDead = harlow == null || harlow.Model.Health == 0;
+            var isHarlowDead = harlow == null || harlow.CharacterModel.Health == 0;
 
             foreach (var meta in _model.Enemies) {
                 meta.Item.StatusEffects.SkipTurn();
@@ -94,7 +95,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private List<EnemyIdCharacterIdPair> SelectTargets() {
-            var aliveCharacters = _model.PartyMembers.Where(c => c.Item.Model.Health > 0)
+            var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health > 0)
                                                      .Select(c => c.FixedId)
                                                      .ToArray();
 
@@ -128,26 +129,28 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> DealGuaranteedDamageRoutine(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
-            foreach (var pair in targets) {
+            for (int i = targets.Count - 1; i >= 0; i--) {
+                var target = targets[i];
+
                 if (cancellationToken.IsCancellationRequested) {
                     yield break;
                 }
 
-                var characterModelWrapper = _model.PartyMembers.GetAtFixedId(pair.CharacterFixedId);
-                if (characterModelWrapper.Model.Health == 0) {
-                    characterModelWrapper.IsTargeted = false;
+                var characterWrapper = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
+                if (characterWrapper.CharacterModel.Health == 0) {
+                    characterWrapper.IsTargeted = false;
 
-                    characterModelWrapper = _model.PartyMembers.FirstOrDefault(c => c.Item.Model.Health != 0).Item;
+                    characterWrapper = _model.PartyMembers.FirstOrDefault(c => c.Item.CharacterModel.Health != 0).Item;
 
-                    characterModelWrapper.IsTargeted = true;
+                    characterWrapper.IsTargeted = true;
 
                     _view.Stats.UpdateTargets();
                 }
 
-                var enemyModel = _model.Enemies.GetAtFixedId(pair.EnemyFixedId);
-                var enemyView = _view.EnemyViews.GetAtFixedId(pair.EnemyFixedId);
+                var enemyModel = _model.Enemies.GetAtFixedId(target.EnemyFixedId);
+                var enemyView = _view.EnemyViews.GetAtFixedId(target.EnemyFixedId);
 
-                var text = _view.NarrationTextTyper.FormatText($"* {enemyModel.Name} attacks {characterModelWrapper.Model.Name}!");
+                var text = _view.NarrationTextTyper.FormatText($"* {enemyModel.Name} attacks {characterWrapper.CharacterModel.Name}!");
 
                 _view.NarrationTextTyper.SetTextImmediately(text);
 
@@ -159,22 +162,41 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
 
-                var defense = characterModelWrapper.IsDefending
-                    ? characterModelWrapper.Model.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.Model.Defense) * 1.5f)
-                    : characterModelWrapper.Model.GetTotalDefense();
+                var defense = characterWrapper.IsDefending
+                    ? characterWrapper.CharacterModel.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterWrapper.CharacterModel.Defense) * 1.5f)
+                    : characterWrapper.CharacterModel.GetTotalDefense();
 
                 damage = Mathf.Max(damage - defense, 1);
 
-                characterModelWrapper.Model.Health = Mathf.Max(characterModelWrapper.Model.Health - damage, 0);
+                characterWrapper.CharacterModel.Damage(damage);
+
+                if (characterWrapper.CharacterModel.Health == 0) {
+                    characterWrapper.IsTargeted = false;
+
+                    var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)
+                                                             .ToArray();
+
+                    if (aliveCharacters.Length == 0) {
+                        break;
+                    }
+
+                    var newTarget = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+                    newTarget.Item.IsTargeted = true;
+
+                    targets.Add(new(targets[i].EnemyFixedId, newTarget.FixedId));
+
+                    targets.RemoveAt(i);
+                }
 
                 _view.Stats.UpdateContent();
+                _view.Stats.UpdateTargets();
 
                 if (AnyPartyMemberAlive()) {
                     _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
 
-                    text += characterModelWrapper.Model.Health > 0
-                        ? $"\n* {characterModelWrapper.Model.Name} takes {damage} damage!"
-                        : $"\n* {characterModelWrapper.Model.Name} is down!";
+                    text += characterWrapper.CharacterModel.Health > 0
+                        ? $"\n* {characterWrapper.CharacterModel.Name} takes {damage} damage!"
+                        : $"\n* {characterWrapper.CharacterModel.Name} is down!";
 
                     _view.NarrationTextTyper.SetTextImmediately(text);
                 }
@@ -208,26 +230,36 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var onHit = new Action<Bullet, Vector2>((bullet, soulPosition) => {
                 lastHitSoulPosition = soulPosition;
 
-                foreach (var target in targets) {
-                    var character = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
-                    var enemy = _model.Enemies.GetAtFixedId(target.EnemyFixedId);
-                    var damage = character.IsDefending
+                for (int i = targets.Count - 1; i >= 0; i--) {
+                    var characterWrapper = _model.PartyMembers.GetAtFixedId(targets[i].CharacterFixedId);
+                    var enemy = _model.Enemies.GetAtFixedId(targets[i].EnemyFixedId);
+                    var damage = characterWrapper.IsDefending
                         ? Mathf.Max(1, Mathf.RoundToInt(enemy.ProjectileDamage * 0.4f))
                         : enemy.ProjectileDamage;
 
-                    if (character.Model.Health == 0) {
-                        var aliveCharacter = _model.PartyMembers.FirstOrDefault(c => c.Item.Model.Health != 0).Item;    
+                    characterWrapper.CharacterModel.Damage(damage);
 
-                        if (aliveCharacter != null) {
-                            aliveCharacter.Model.Damage(damage);
+                    if (characterWrapper.CharacterModel.Health == 0) {
+                        characterWrapper.IsTargeted = false;
+
+                        var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)
+                                                                 .ToArray();
+
+                        if (aliveCharacters.Length == 0) {
+                            break;
                         }
-                    }
-                    else {
-                        character.Model.Damage(damage);
-                    }
+
+                        var newTarget = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+                        newTarget.Item.IsTargeted = true;
+
+                        targets.Add(new(targets[i].EnemyFixedId, newTarget.FixedId));
+
+                        targets.RemoveAt(i);                        
+                    }                    
                 }
 
                 _view.Stats.UpdateContent();
+                _view.Stats.UpdateTargets();
 
                 if (!AnyPartyMemberAlive()) {
                     cts?.Cancel();

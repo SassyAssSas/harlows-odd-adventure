@@ -1,8 +1,10 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
@@ -31,13 +33,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private SpriteRenderer _spriteRendererBuffer;
         private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
-
         private BoxCollider2D _boxColliderBuffer;
         private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
 
         private InputService input;
 
         public bool IsInvincible { get; private set; }
+
+        private SessionModel _sessionModel;
+
+        [Inject]
+        private void Construct(SessionModel sessionModel) {
+            _sessionModel = sessionModel;
+        }
 
         protected override void Awake() {
             base.Awake();
@@ -89,12 +97,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var isDarkened = false;
 
+            var totalInvincibilityFramesAmount = _invincibilityFrames + _sessionModel.PartyMembers.Where(m => m.Boost != null)
+                                                                                                  .Select(m => m.Boost.ExtraInvincibilityFrames)
+                                                                                                  .Sum();
+
             if (_invincibilityFrameDurationSeconds == 0f) {
                 Debug.LogWarning("Invincibility frame duration was 0.");
                 yield break;
             }
 
-            for (int i = 0; i < _invincibilityFrames; i++) {
+            for (int i = 0; i < totalInvincibilityFramesAmount; i++) {
                 isDarkened = !isDarkened;
 
                 SpriteRenderer.color = isDarkened

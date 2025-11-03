@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: camera-dining-room
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Dining Room Camera
+  <Name>k__BackingField: Camera
   <MaxHealth>k__BackingField: 100
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 11

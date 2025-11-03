@@ -11,5 +11,8 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public int ExtraInvincibilityFrames { get; private set; }
+
+        [field: SerializeField]
+        public int ExtraManaEachTurn { get; private set; }
     }
 }

@@ -9,15 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 965e726f64209d14d8e80c2a9f4adb68, type: 3}
-  m_Name: bepis
-  m_EditorClassIdentifier: 
+  m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
+  m_Name: cloudy-glasses
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
   <Id>k__BackingField: 33
-  <Name>k__BackingField: Boost
-  <ShortName>k__BackingField: Boost
-  <ShortestName>k__BackingField: Boost
-  <BuyPrice>k__BackingField: 20
-  <SellPrice>k__BackingField: 10
+  <Name>k__BackingField: cool item idk
+  <ShortName>k__BackingField: cool name
+  <ShortestName>k__BackingField: name
+  <BuyPrice>k__BackingField: 80
+  <SellPrice>k__BackingField: 40
+  _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -25,14 +26,19 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <ShopDescription>k__BackingField: 
+  <ShopDescription>k__BackingField: "* Gives one\n    one extra\n    invincibi-\n   
+    lity frame."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: "* Bepis\u2122"
+    <Text>k__BackingField: '* Cool item!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 0}
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 3
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
+  <StartTensionPointsAddition>k__BackingField: 0
+  <IncreaseGrazeArea>k__BackingField: 0
+  <ExtraInvincibilityFrames>k__BackingField: 1
+  <ExtraManaEachTurn>k__BackingField: 0

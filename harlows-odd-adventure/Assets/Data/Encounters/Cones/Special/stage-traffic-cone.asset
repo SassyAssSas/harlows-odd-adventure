@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
-  m_Name: first-encounter
+  m_Name: stage-traffic-cone
   m_EditorClassIdentifier: 
   <MusicBuildup>k__BackingField: {fileID: 0}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
@@ -32,7 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
   - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
   <ItemDropTable>k__BackingField:
-    <DropChance>k__BackingField: 1
-    _items:
-    - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
+    <DropChance>k__BackingField: 0
+    _items: []
   <HarlowInsults>k__BackingField: []

@@ -118,16 +118,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void UpdatePartyMembers() {
             foreach (var element in _model.PartyMembers) {
-                element.Item.IsDefending = false;
+                var partyMember = element.Item;
 
-                for (int i = 0; i < element.Item.StatusEffects.Count; i++) {
-                    var effect = element.Item.StatusEffects[i];
+                partyMember.IsDefending = false;
+
+                for (int i = 0; i < partyMember.StatusEffects.Count; i++) {
+                    var effect = partyMember.StatusEffects[i];
 
                     effect.TurnsLeft--;
                 }
 
-                element.Item.StatusEffects.RemoveAll(e => e.TurnsLeft <= 0);
+                partyMember.StatusEffects.RemoveAll(e => e.TurnsLeft <= 0);
+
+                if (partyMember.CharacterModel.Health != 0 && partyMember.CharacterModel.Boost != null) {
+                    partyMember.CharacterModel.RestoreMana(partyMember.CharacterModel.Boost.ExtraManaEachTurn);
+                }
             }
+
+            _view.Stats.UpdateContent();
         }
 
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {

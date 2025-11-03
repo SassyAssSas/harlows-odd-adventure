@@ -28,6 +28,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1d4fe69f03edc964e89445fdcf71ff7a, type: 2}
   - {fileID: 11400000, guid: 27ead3d30d19c3242a0230455eaafb0a, type: 2}
   - {fileID: 11400000, guid: 4c60ad19d72648b42ae40ce1c69d106f, type: 2}
+  - {fileID: 11400000, guid: b11bc16edc7896b4bbd2190999a41245, type: 2}
   <Skills>k__BackingField: []
   <BrattyGreetingTextLine>k__BackingField:
     <Text>k__BackingField: "* Harlow!\n* Buy our\n  shit!"

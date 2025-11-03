@@ -104,11 +104,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     var characterModelWrapper = _encounterModel.PartyMembers.GetAtOrderId(i);
 
                     characterInfoView.gameObject.SetActive(true);
-                    characterInfoView.Initialize(characterModelWrapper.Model, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);
+                    characterInfoView.Initialize(characterModelWrapper.CharacterModel, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);
                     characterInfoView.IsTarget = characterModelWrapper.IsTargeted;
-                    characterInfoView.Color = characterModelWrapper.Model.Health == 0
+                    characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0
                         ? _deadColor
-                        : characterModelWrapper.Model.AssociatedColor;
+                        : characterModelWrapper.CharacterModel.AssociatedColor;
                 }
                 else {
                     characterInfoView.IsTarget = false;

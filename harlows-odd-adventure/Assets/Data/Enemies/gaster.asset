@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: gaster
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Gaster
-  <MaxHealth>k__BackingField: 3000
+  <MaxHealth>k__BackingField: 3500
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 126
   <MaxAttack>k__BackingField: 133

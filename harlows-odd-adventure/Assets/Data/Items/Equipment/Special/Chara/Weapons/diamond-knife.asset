@@ -32,7 +32,7 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Attack>k__BackingField: 20
+  <Attack>k__BackingField: 25
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1

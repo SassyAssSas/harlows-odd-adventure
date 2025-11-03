@@ -33,13 +33,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public class CharacterModelWrapper {
-            public CharacterModel Model { get; }
+            public CharacterModel CharacterModel { get; }
             public bool IsDefending { get; set; }
             public bool IsTargeted { get; set; }
             public List<StatusEffect> StatusEffects { get; }
 
             public CharacterModelWrapper(CharacterModel charactererModel) {
-                Model = charactererModel;
+                CharacterModel = charactererModel;
                 StatusEffects = new();
             }
         }

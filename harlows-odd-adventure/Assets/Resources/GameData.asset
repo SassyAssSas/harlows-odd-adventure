@@ -61,7 +61,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0fd02f5cfa8e39647a27d42d8406faa4, type: 2}
   - {fileID: 11400000, guid: e8e309db7c401b549b8d201b301ce97e, type: 2}
   - {fileID: 11400000, guid: b75fab244edebbb4f866fb8611d40e83, type: 2}
-  - {fileID: 11400000, guid: 3b000d69257c878429963a6574e331a5, type: 2}
+  - {fileID: 11400000, guid: 0dcebe9c14506584793fe07f3d82dc53, type: 2}
   - {fileID: 11400000, guid: b70e92fd478e85142ad085f68ed54eca, type: 2}
   - {fileID: 11400000, guid: c2710f9cea4ef494788c58e8859a18b6, type: 2}
   - {fileID: 11400000, guid: 3d35c176af5104840a8dee6e9b15c0d5, type: 2}
@@ -71,6 +71,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bfeda1a1ed5524b4e82faf479be4b230, type: 2}
   - {fileID: 11400000, guid: 8de7233bbfdd15e4390a94777007ae0d, type: 2}
   - {fileID: 11400000, guid: 8059f058ea0140c4a9c0dd903de4563a, type: 2}
+  - {fileID: 11400000, guid: b11bc16edc7896b4bbd2190999a41245, type: 2}
   _keyItems:
   - {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
   _rooms:

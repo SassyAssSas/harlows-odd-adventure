@@ -10,27 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
-  m_Name: spiked-choker
+  m_Name: pointy-hat
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
-  <Id>k__BackingField: 42
-  <Name>k__BackingField: Spiked Choker
-  <ShortName>k__BackingField: SpikedChoker
-  <ShortestName>k__BackingField: SpkChoker
-  <BuyPrice>k__BackingField: 100
-  <SellPrice>k__BackingField: 50
+  <Id>k__BackingField: 43
+  <Name>k__BackingField: Pointy Hat
+  <ShortName>k__BackingField: PointyHat
+  <ShortestName>k__BackingField: PntyHat
+  <BuyPrice>k__BackingField: 80
+  <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Spiked Choker - starts the\n  battle with 10% extra
-        TP.\n* It's a little too tight."
-      <CharactersPerSecond>k__BackingField: 25
+      <Text>k__BackingField: '"Pointy Hat" - '
+      <CharactersPerSecond>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Starts\n    the battle \n    with extra\n   
-    10% TP."
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+  <ShopDescription>k__BackingField: "* Gives extra\n    2% MANA\n    every turn."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: "* You look\n  like you\n  might be \n  into it!"
+    <Text>k__BackingField: '* Witchy!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -39,6 +37,7 @@ MonoBehaviour:
   <Slot>k__BackingField: 3
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
-  <StartTensionPointsAddition>k__BackingField: 10
+  <StartTensionPointsAddition>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 0
+  <ExtraManaEachTurn>k__BackingField: 2

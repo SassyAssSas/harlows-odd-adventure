@@ -21,10 +21,10 @@ MonoBehaviour:
   <Sprite>k__BackingField: {fileID: 21300000, guid: 4191081a22b4bcd44910138d77601457, type: 3}
   <ReduceRewardsAtLevel>k__BackingField: 999
   <MinGoldReward>k__BackingField: 20
-  <MaxGoldReward>k__BackingField: 20
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 18
-  <MaxExperienceReward>k__BackingField: 22
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MaxGoldReward>k__BackingField: 25
+  <MinReducedGoldReward>k__BackingField: 20
+  <MaxReducedGoldReward>k__BackingField: 25
+  <MinExperienceReward>k__BackingField: 20
+  <MaxExperienceReward>k__BackingField: 20
+  <MinReducedExperienceReward>k__BackingField: 20
+  <MaxReducedExperienceReward>k__BackingField: 20
