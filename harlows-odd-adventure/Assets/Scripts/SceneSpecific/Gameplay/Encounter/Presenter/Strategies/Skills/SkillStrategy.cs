@@ -45,7 +45,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             View.Textbox.EnemyButtonSelector.SetButtonsContent(Model.Enemies.Count, (id, button) => {
                 var enemyModel = Model.Enemies.GetAtOrderId(id);
 
-                ((EncounterEnemyButton)button).Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > CharacterModel.Level);
+                var name = enemyModel.Name.Length > 18
+                    ? enemyModel.ShortName
+                    : enemyModel.Name;
+
+                ((EncounterEnemyButton)button).Initialize(name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > CharacterModel.Level);
             });
 
             yield return Routine.WaitForSubroutine(View.Textbox.EnemyButtonSelector.SelectButtonRoutine(

@@ -16,7 +16,7 @@ MonoBehaviour:
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: "* Left Hallway Trashcan\n  appeared!"
+    <Text>k__BackingField: '* Left Hallway Trashcan appeared!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
@@ -33,5 +33,10 @@ MonoBehaviour:
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
-  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
+  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
+  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0
+    _items: []
+  <HarlowInsults>k__BackingField: []

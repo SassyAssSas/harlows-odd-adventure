@@ -56,18 +56,29 @@ namespace Violoncello.Harlow.Gameplay {
             public Encounter Encounter { get; private set; }
 
             [field: SerializeField]
+            [field: Tooltip("Minimum level required for this encounter to happen.")]
             public int MinLevel { get; private set; }
 
             [field: SerializeField]
+            [field: Tooltip("Minimum party members amount required for this encounter to happen.")]
             public int MinPartyMembersAmount { get; private set; }
 
             [field: SerializeField]
+            [field: Tooltip("The last level after which this encounter won't happen anymore.")]
+            public int MaxLevel { get; private set; }
+
+            [field: SerializeField]
+            [field: Tooltip("All - all conditions have to be fulfilled for the encounter to happen.\nAny - at least one condition has to be fulfilled for the encounter to happen.")]
             public ConditionsFulfillment Fulfillment { get; private set; }
 
             public bool FitsCondition(SessionModel sessionModel) {
+                var minPartyMembersFulfilled = sessionModel.PartyMembers.Count >= MinPartyMembersAmount;
+                var minLevelFulfilled = sessionModel.PartyMembers.Any(m => m.Level >= MinLevel);
+                var maxLevelFulfilled = sessionModel.PartyMembers.Any(m => m.Level <= MaxLevel);
+
                 return Fulfillment switch {
-                    ConditionsFulfillment.All => sessionModel.PartyMembers.Count >= MinPartyMembersAmount && sessionModel.PartyMembers.Any(m => m.Level >= MinLevel),
-                    ConditionsFulfillment.Any => sessionModel.PartyMembers.Count >= MinPartyMembersAmount || sessionModel.PartyMembers.Any(m => m.Level >= MinLevel),
+                    ConditionsFulfillment.All => minPartyMembersFulfilled && minLevelFulfilled && maxLevelFulfilled,
+                    ConditionsFulfillment.Any => minPartyMembersFulfilled || minLevelFulfilled || maxLevelFulfilled,
                     _ => throw new NotImplementedException($"Unhandled case: {Fulfillment}"),
                 };
             }

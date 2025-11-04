@@ -27,6 +27,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             get => Image.sprite;
             set => Image.sprite = value;
         }
+        
+        public Vector2Int EffectsIconsOffset { get; private set; }
+
+        public Vector2 GetEffectsIconsPosition() {
+            return new Vector2(
+                Mathf.RoundToInt(RectTransform.anchoredPosition.x + (142 - RectTransform.sizeDelta.x) / 2 - 10),
+                Mathf.RoundToInt(RectTransform.anchoredPosition.y + RectTransform.sizeDelta.y / 2 - 15)
+            ) + EffectsIconsOffset;
+        }
 
         public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
             var elapsedTime = 0f;
@@ -55,11 +64,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorStateInfo(0).length);
         }
 
-        public class Pool : MonoMemoryPool<Vector2, Sprite, EnemyView> {
-            protected override void Reinitialize(Vector2 position, Sprite sprite, EnemyView view) {
+        public class Pool : MonoMemoryPool<Vector2, Sprite, Vector2Int, EnemyView> {
+            protected override void Reinitialize(Vector2 position, Sprite sprite, Vector2Int effectsIconsOffset, EnemyView view) {
                 view.RectTransform.anchoredPosition = position;
                 view.Sprite = sprite;
                 view.Image.SetNativeSize();
+                view.EffectsIconsOffset = effectsIconsOffset;
             }
         }
     }

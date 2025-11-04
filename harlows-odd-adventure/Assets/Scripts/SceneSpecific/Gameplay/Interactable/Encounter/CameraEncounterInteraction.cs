@@ -13,17 +13,15 @@ namespace Violoncello.Harlow.Gameplay {
         protected override IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken) {
             if (result == EncounterResult.Victory) {
                 gameObject.SetActive(false);
+
+                yield return Routine.WaitForSeconds(0.75f);
+
+                Textbox.Show();
+
+                yield return Routine.WaitForSubroutine(Textbox.DisplayLineRoutine(_postBattleDialogueLine, cancellationToken));
+
+                Textbox.Hide();
             }
-
-            yield return Routine.WaitForSeconds(0.75f);
-
-            Textbox.Show();
-
-            yield return Routine.WaitForSubroutine(Textbox.DisplayLineRoutine(_postBattleDialogueLine, cancellationToken));
-
-            Textbox.Hide();
-
-            yield break;
         }
     }
 }

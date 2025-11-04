@@ -10,30 +10,33 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ea66aa4b8200844ea2f9fff319985cb, type: 3}
-  m_Name: arcade-corner
+  m_Name: bone-zone
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 1
-  _scene: {fileID: 102900000, guid: 78671b4d989d2e04fb6b6d0057fd201a, type: 3}
-  <SceneName>k__BackingField: arcade-corner
-  <Name>k__BackingField: Arcade Corner
+  <Id>k__BackingField: 2
+  _scene: {fileID: 102900000, guid: 3e932264c17eba440a03a3bb39f67fdd, type: 3}
+  <SceneName>k__BackingField: bone-zone
+  <Name>k__BackingField: Bone Zone
   <Bounds>k__BackingField:
-  - m_Center: {x: -3, y: -34, z: 0}
-    m_Extent: {x: 8, y: 9, z: 0}
+  - m_Center: {x: 16, y: -1, z: 0}
+    m_Extent: {x: 8, y: 6, z: 0}
   <Difficulty>k__BackingField: 3
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c0763bb7ad434d44aebd6f016f367ec, type: 2}
     <MinLevel>k__BackingField: 0
-    <MinPartyMembersAmount>k__BackingField: 0
+    <MinPartyMembersAmount>k__BackingField: 11
+    <MaxLevel>k__BackingField: 999
     <Fulfillment>k__BackingField: 0
   - <Encounter>k__BackingField: {fileID: 11400000, guid: abcece4579c8da7479bc3f8f4744cd60, type: 2}
     <MinLevel>k__BackingField: 10
     <MinPartyMembersAmount>k__BackingField: 0
+    <MaxLevel>k__BackingField: 999
     <Fulfillment>k__BackingField: 0
   - <Encounter>k__BackingField: {fileID: 11400000, guid: eaadf4c5d5aa002468239321f23e879b, type: 2}
     <MinLevel>k__BackingField: 11
-    <MinPartyMembersAmount>k__BackingField: 2
+    <MinPartyMembersAmount>k__BackingField: 0
+    <MaxLevel>k__BackingField: 999
     <Fulfillment>k__BackingField: 0
-  <EncounterBackground>k__BackingField: {fileID: 21300000, guid: 31a7312e8d3eb98478d7df92f3f68889, type: 3}
+  <EncounterBackground>k__BackingField: {fileID: 21300000, guid: d6d85a09564d84247948a0f4d4d44556, type: 3}
   <AverageWalkDistanceForEncounter>k__BackingField: 30
   <WalkDistanceForEncounterMargin>k__BackingField: 2
   <IncreaseAverageDistanceAtLevel>k__BackingField: 13

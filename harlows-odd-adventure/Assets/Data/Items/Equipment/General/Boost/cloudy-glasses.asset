@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: cloudy-glasses
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
   <Id>k__BackingField: 33
-  <Name>k__BackingField: cool item idk
-  <ShortName>k__BackingField: cool name
-  <ShortestName>k__BackingField: name
+  <Name>k__BackingField: Cloudy Glasses
+  <ShortName>k__BackingField: ClodGlass
+  <ShortestName>k__BackingField: ClodGlass
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
@@ -26,13 +26,13 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <ShopDescription>k__BackingField: "* Gives one\n    one extra\n    invincibi-\n   
-    lity frame."
+  <ShopDescription>k__BackingField: "* Gives 2\n    extra inv-\n    incibility\n   
+    frames."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: '* Cool item!'
+    <Text>k__BackingField: "* They\n  make you\n  look\n  smarter!"
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-    <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Slot>k__BackingField: 3
@@ -40,5 +40,5 @@ MonoBehaviour:
   <EquipWhilelist>k__BackingField: []
   <StartTensionPointsAddition>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0
-  <ExtraInvincibilityFrames>k__BackingField: 1
+  <ExtraInvincibilityFrames>k__BackingField: 2
   <ExtraManaEachTurn>k__BackingField: 0

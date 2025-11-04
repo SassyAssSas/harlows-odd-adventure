@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -7,6 +8,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public EnemyConfig Config => _config;
 
         public string Name => _config.Name;
+        public string ShortName => _config.ShortName;
         public int MaxHealth => _config.MaxHealth;
         public int Defense => _config.Defense;
         public int MinAttack => _config.MinAttack;
@@ -17,6 +19,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public int Health { get; set; }
         public int Level { get; set; }
         public StatusEffectList StatusEffects { get; private set; }
+
+        public bool IsImmuneToSkill(Skill skill) {
+            return Config.ImmuneToSkills.Contains(skill);
+        }
 
         public EnemyModel(EnemyConfig config, int level) {
             _config = config;

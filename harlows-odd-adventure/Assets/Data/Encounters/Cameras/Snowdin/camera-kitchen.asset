@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
-  m_Name: camera-dining-room
+  m_Name: camera-kitchen
   m_EditorClassIdentifier: 
   <MusicBuildup>k__BackingField: {fileID: 0}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 9758df212551e0c4aa895a4c0a797d72, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: '* Dining Room Camera appeared!'
+    <Text>k__BackingField: '* Kitchen Camera appeared!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
@@ -29,12 +29,13 @@ MonoBehaviour:
   <Background>k__BackingField: {fileID: 0}
   <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
-  - <Config>k__BackingField: {fileID: 11400000, guid: e29dd53795e328b4db8aee14b45e8515, type: 2}
-    <Level>k__BackingField: 1
+  - <Config>k__BackingField: {fileID: 11400000, guid: 827e3d81dc8e144448ecbd30382c02e9, type: 2}
+    <Level>k__BackingField: 8
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
+  - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
+  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
   - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0

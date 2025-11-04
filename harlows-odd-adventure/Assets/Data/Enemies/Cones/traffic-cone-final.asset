@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: traffic-cone-final
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone FINAL
-  <MaxHealth>k__BackingField: 1200
+  <ShortName>k__BackingField: 
+  <MaxHealth>k__BackingField: 600
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 74
-  <MaxAttack>k__BackingField: 82
+  <MinAttack>k__BackingField: 62
+  <MaxAttack>k__BackingField: 64
   <ProjectileDamage>k__BackingField: 7
   <Sprite>k__BackingField: {fileID: 21300000, guid: edb1c8f693e088642addea89ae8f6a84, type: 3}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 80
-  <MaxGoldReward>k__BackingField: 80
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 2800
-  <MaxExperienceReward>k__BackingField: 3000
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 94
+  <MaxGoldReward>k__BackingField: 104
+  <MinReducedGoldReward>k__BackingField: 94
+  <MaxReducedGoldReward>k__BackingField: 104
+  <MinExperienceReward>k__BackingField: 3450
+  <MaxExperienceReward>k__BackingField: 3600
+  <MinReducedExperienceReward>k__BackingField: 3450
+  <MaxReducedExperienceReward>k__BackingField: 3600

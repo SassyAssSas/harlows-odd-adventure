@@ -6086,7 +6086,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the camera\n  motherfucker?"
+      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\n* [Camera's LV
+        16]"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -6285,7 +6286,7 @@ Transform:
   m_GameObject: {fileID: 1859067959}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.35, y: -27.800001, z: 0}
+  m_LocalPosition: {x: 16.5, y: -27.800001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6352,7 +6353,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3, y: 1.9}
+  m_Size: {x: 2.6, y: 1.9}
   m_EdgeRadius: 0
 --- !u!212 &1859067963
 SpriteRenderer:

@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: traffic-cone-blue
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Integrity Cone
-  <MaxHealth>k__BackingField: 200
+  <ShortName>k__BackingField: Integrity Cone
+  <MaxHealth>k__BackingField: 600
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 107
-  <MaxAttack>k__BackingField: 111
-  <ProjectileDamage>k__BackingField: 6
+  <MinAttack>k__BackingField: 44
+  <MaxAttack>k__BackingField: 48
+  <ProjectileDamage>k__BackingField: 8
   <Sprite>k__BackingField: {fileID: -739852422, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
+  <ImmuneToSkills>k__BackingField: []
   <MinGoldReward>k__BackingField: 0
   <MaxGoldReward>k__BackingField: 0
   <MinReducedGoldReward>k__BackingField: 0

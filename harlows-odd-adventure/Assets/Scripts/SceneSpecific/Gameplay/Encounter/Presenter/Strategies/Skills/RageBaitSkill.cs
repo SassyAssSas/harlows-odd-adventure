@@ -43,10 +43,15 @@ namespace Violoncello.Harlow.Gameplay {
                 foreach (var enemy in Model.Enemies) {
                     var popup = View.SpawnEffectPopupOnEnemyOrderId(enemy.FixedId, enemy.OrderId);
 
-                    if (success) {
+                    if (enemy.Item.IsImmuneToSkill(Skill)) {
+                        awaiters.Add(Routine.Run(popup.StackImmuneRoutine(cancellationToken)));
+                    }
+                    else if (success) {
                         awaiters.Add(Routine.Run(popup.StackEffectRoutine(Skill.Icon, cancellationToken)));
 
-                        Model.Enemies.GetAtOrderId(enemy.OrderId).StatusEffects.Add(Skill.StatusEffect, turns);
+                        Model.Enemies.GetAtOrderId(enemy.OrderId)
+                                     .StatusEffects
+                                     .Add(Skill.StatusEffect, turns);
 
                         View.EffectIconViews.GetAtOrderId(enemy.OrderId)
                                             .Reinitialize(enemy.Item.StatusEffects);

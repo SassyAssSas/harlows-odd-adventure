@@ -87,8 +87,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _effectIconViewPool = effectIconView;
         }
 
-        public EnemyView SpawnEnemy(int fixedId, Vector2 position, Sprite sprite) {
-            var view = _enemyViewPool.Spawn(position, sprite);
+        public EnemyView SpawnEnemy(int fixedId, Vector2 position, EnemyConfig enemyModel) {
+            var view = _enemyViewPool.Spawn(position, enemyModel.Sprite, enemyModel.EffectIconsOffset);
 
             spawnedEnemyViews.Add(fixedId, view);
 
@@ -168,11 +168,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public void SpawnEffectIconGroupOnEnemyOrderId(int id, int enemyOrderId) {
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
 
-            var position = enemyView.RectTransform.anchoredPosition.But(
-                y: Mathf.RoundToInt(enemyView.RectTransform.anchoredPosition.y + enemyView.RectTransform.sizeDelta.y / 2 - 20)
-            );
-
-            var iconGroupView = _effectIconViewPool.Spawn(position);
+            var iconGroupView = _effectIconViewPool.Spawn(enemyView.GetEffectsIconsPosition());
 
             spawnedEffectIconViews.Add(id, iconGroupView);
         }

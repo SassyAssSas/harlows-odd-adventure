@@ -27,27 +27,35 @@ MonoBehaviour:
   <OverrideRoomBackground>k__BackingField: 1
   <Enemies>k__BackingField:
   - <Config>k__BackingField: {fileID: 11400000, guid: cb5bd6d6fe2da3541a2fd79d35f45748, type: 2}
-    <Level>k__BackingField: 1
+    <Level>k__BackingField: 20
     <Position>k__BackingField: {x: 0, y: 100}
   - <Config>k__BackingField: {fileID: 11400000, guid: e14e6568147330d498814063f3e0ad9a, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: 150, y: 50}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 145, y: 45}
   - <Config>k__BackingField: {fileID: 11400000, guid: 7d4665ee5d6dfcc4f8c231e195df2960, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: -150, y: 50}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -145, y: 45}
   - <Config>k__BackingField: {fileID: 11400000, guid: 85779bdf88e402540abb9c561a3fdac7, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: -230, y: 115}
-  - <Config>k__BackingField: {fileID: 11400000, guid: ae322cde7c58b2f41a04f85d830367a4, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: -160, y: 155}
-  - <Config>k__BackingField: {fileID: 11400000, guid: 2c29ef67d97646a4f9ff80f901327605, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: 160, y: 155}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -215, y: 135}
   - <Config>k__BackingField: {fileID: 11400000, guid: 31bde4175958d4041a86c5f95b814885, type: 2}
-    <Level>k__BackingField: 1
-    <Position>k__BackingField: {x: 230, y: 115}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 215, y: 135}
+  - <Config>k__BackingField: {fileID: 11400000, guid: ae322cde7c58b2f41a04f85d830367a4, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -100, y: 145}
+  - <Config>k__BackingField: {fileID: 11400000, guid: 2c29ef67d97646a4f9ff80f901327605, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 100, y: 145}
   <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 99bb2c0751d0f984aa123e2b27ff40fb, type: 2}
-  - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
+  - {fileID: 11400000, guid: 5627c0af6d4ea4248984032eb1f597ed, type: 2}
+  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
+  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  - {fileID: 11400000, guid: 0947932561a5d644f8114912e9a0b079, type: 2}
   - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
+  - {fileID: 11400000, guid: 3963faca3535b57479c0e05cddd63538, type: 2}
+  - {fileID: 11400000, guid: 47f55d9a92539f84aa3e673a99fc9561, type: 2}
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0
+    _items: []
+  <HarlowInsults>k__BackingField: []

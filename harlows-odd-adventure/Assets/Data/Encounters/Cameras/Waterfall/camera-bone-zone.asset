@@ -30,7 +30,7 @@ MonoBehaviour:
   <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
   - <Config>k__BackingField: {fileID: 11400000, guid: 13ce076a64720a046a5927c5e9e91d0d, type: 2}
-    <Level>k__BackingField: 1
+    <Level>k__BackingField: 12
     <Position>k__BackingField: {x: 0, y: 110}
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}

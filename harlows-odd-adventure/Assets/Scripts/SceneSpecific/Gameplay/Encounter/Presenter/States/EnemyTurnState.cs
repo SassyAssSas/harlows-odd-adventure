@@ -166,11 +166,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? characterWrapper.CharacterModel.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterWrapper.CharacterModel.Defense) * 1.5f)
                     : characterWrapper.CharacterModel.GetTotalDefense();
 
+                if (characterWrapper.CharacterModel.Level < enemyModel.Level) {
+                    defense /= 2;
+                }
+
                 damage = Mathf.Max(damage - defense, 1);
 
                 characterWrapper.CharacterModel.Damage(damage);
 
                 if (characterWrapper.CharacterModel.Health == 0) {
+                    _model.TensionPoints += 50;
+                    _view.TensionPointsBar.SetValue(_model.TensionPoints);
+
                     characterWrapper.IsTargeted = false;
 
                     var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)
@@ -240,6 +247,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     characterWrapper.CharacterModel.Damage(damage);
 
                     if (characterWrapper.CharacterModel.Health == 0) {
+                        _model.TensionPoints += 50;
+                        _view.TensionPointsBar.SetValue(_model.TensionPoints);
+
                         characterWrapper.IsTargeted = false;
 
                         var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)

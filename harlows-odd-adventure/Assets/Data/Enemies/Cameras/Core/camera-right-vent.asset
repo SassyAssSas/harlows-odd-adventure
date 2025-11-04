@@ -12,19 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: camera-right-vent
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Camera
-  <MaxHealth>k__BackingField: 2500
+  <Name>k__BackingField: Right Vent Camera
+  <ShortName>k__BackingField: R. Vent Camera
+  <MaxHealth>k__BackingField: 3000
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 53
-  <MaxAttack>k__BackingField: 58
+  <MinAttack>k__BackingField: 72
+  <MaxAttack>k__BackingField: 78
   <ProjectileDamage>k__BackingField: 6
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 100
-  <MaxGoldReward>k__BackingField: 100
-  <MinReducedGoldReward>k__BackingField: 0
-  <MaxReducedGoldReward>k__BackingField: 0
-  <MinExperienceReward>k__BackingField: 0
-  <MaxExperienceReward>k__BackingField: 0
-  <MinReducedExperienceReward>k__BackingField: 0
-  <MaxReducedExperienceReward>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 500
+  <MaxGoldReward>k__BackingField: 600
+  <MinReducedGoldReward>k__BackingField: 500
+  <MaxReducedGoldReward>k__BackingField: 600
+  <MinExperienceReward>k__BackingField: 8000
+  <MaxExperienceReward>k__BackingField: 8000
+  <MinReducedExperienceReward>k__BackingField: 8000
+  <MaxReducedExperienceReward>k__BackingField: 8000

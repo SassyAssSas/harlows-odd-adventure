@@ -1,12 +1,14 @@
 using System;
 using UnityEngine;
-using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "New Enemy", menuName = "Project/Enemy")]
     public class EnemyConfig : ScriptableObject {
         [field: SerializeField]
         public string Name { get; private set; }
+
+        [field: SerializeField]
+        public string ShortName { get; private set; }
 
         [field: SerializeField]
         public int MaxHealth { get; private set; }
@@ -27,7 +29,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public Sprite Sprite { get; private set; }
 
         [field: SerializeField]
+        public Vector2Int EffectIconsOffset { get; private set; }
+
+        [field: SerializeField]
         public int ReduceRewardsAtLevel { get; private set; }
+
+        [field: SerializeField]
+        public Skill[] ImmuneToSkills { get; private set; }
 
         [field: Header("Regular Gold Reward")]
         [field: SerializeField, Min(0)]
@@ -56,5 +64,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [field: SerializeField]
         public int MaxReducedExperienceReward { get; private set; }
+
+        private void OnValidate() {
+            ImmuneToSkills ??= Array.Empty<Skill>();
+        }
     }
 }

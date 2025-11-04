@@ -193,7 +193,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-               var skillTargetConfirmedSelection = new HeapContainer<bool>();
+                var skillTargetConfirmedSelection = new HeapContainer<bool>();
 
                 var skill = character.Skills[skillSelectedId.Value];
                 var skillStrategy = skill.CreateStrategy(_view, _model, _sessionModel, character, _audioPlayer, _audioConfig);
@@ -350,7 +350,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 var enemyButton = (EncounterEnemyButton)button;
 
-                enemyButton.Initialize(enemyModel.Name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > character.Level);
+                var name = enemyModel.Name.Length > 18
+                    ? enemyModel.ShortName
+                    : enemyModel.Name;
+
+                enemyButton.Initialize(name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > character.Level);
             });
 
             yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(
