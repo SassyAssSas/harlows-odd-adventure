@@ -30,9 +30,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public Enemy[] Enemies { get; private set; }
 
         [field: SerializeField]
-        public AttackStrategy[] Attacks { get; private set; }
-
-        [field: SerializeField]
         public ItemDropTable ItemDropTable { get; private set; }
 
         [field: Header("Special")]
@@ -49,8 +46,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             [field: SerializeField]
             public Vector2 Position { get; private set; }
-
             public Vector3 Position3D => (Vector3)Position;
+
+            [field: SerializeField]
+            public int Priority { get; private set; }
         }
     }
 }

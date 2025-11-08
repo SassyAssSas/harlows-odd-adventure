@@ -35,7 +35,9 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
-  <RestoreHealth>k__BackingField: 50
+  <RestoreHealth>k__BackingField: 25
   <RestoreHealthInPercents>k__BackingField: 1
-  <CanBeUsedOnDead>k__BackingField: 1
+  <RestoreHealthForFallen>k__BackingField: 80
+  <RestoreHealthForFallenInPercents>k__BackingField: 1
+  <CanBeUsedOnFallen>k__BackingField: 1
   <ClearsStatusEffects>k__BackingField: 0

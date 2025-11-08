@@ -81,7 +81,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var moveClockwise = Random.value > 0.5f;
 
             var circleCenterPosition = Quaternion.Euler(0f, 0f, side * Random.Range(45f, 135f)) * new Vector2(0f, _spawnRadius) + DodgeBox.RoundPosition3D;
-            var movementDirection = (Soul.transform.position - circleCenterPosition).normalized;
+            var movementDirection = Quaternion.Euler(0f, 0f, Random.Range(-5f, 5f)) * (Soul.transform.position - circleCenterPosition).normalized;
 
             for (int i = 0; i < _conesPerCircle; i++) {
                 var angleOffset = step * i;

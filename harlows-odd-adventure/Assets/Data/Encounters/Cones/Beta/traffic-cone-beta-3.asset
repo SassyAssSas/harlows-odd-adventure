@@ -16,7 +16,7 @@ MonoBehaviour:
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 2b81f5ecaee31fa468f3a2caa33032fb, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: "* Traffic Cones BETA\n  block your way!"
+    <Text>k__BackingField: '* Traffic Cones BETA appeared!'
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
@@ -27,16 +27,15 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
     <Level>k__BackingField: 5
     <Position>k__BackingField: {x: -160, y: 110}
+    <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
     <Level>k__BackingField: 5
     <Position>k__BackingField: {x: 0, y: 110}
+    <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
     <Level>k__BackingField: 5
     <Position>k__BackingField: {x: 160, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
-  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
-  - {fileID: 11400000, guid: 3963faca3535b57479c0e05cddd63538, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0.1
     _items:

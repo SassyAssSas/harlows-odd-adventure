@@ -127,7 +127,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var pair = _sessionModel.FoodItems[itemId];
             var characterBlockSelectionCondition = new Func<int, bool>((id) => {
-                return pair.Amount < 1 || (!pair.Item.CanBeUsedOnDead && _sessionModel.PartyMembers[id].Health == 0);
+                return pair.Amount < 1 || (!pair.Item.CanBeUsedOnFallen && _sessionModel.PartyMembers[id].Health == 0);
             }); 
 
             while (!cancellationToken.IsCancellationRequested) {
@@ -146,9 +146,14 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var characterModel = _sessionModel.PartyMembers[characterSelectedButtonId.Value];
 
-                var restoreHealth = pair.Item.RestoreHealthInPercents
-                   ? Mathf.RoundToInt(pair.Item.RestoreHealth / 100f * characterModel.MaxHealth)
-                   : pair.Item.RestoreHealth;
+                var isFallen = characterModel.Health == 0;
+                var restoreHealth = isFallen
+                    ? pair.Item.RestoreHealthForFallenInPercents
+                        ? Mathf.RoundToInt(pair.Item.RestoreHealthForFallen / 100f * characterModel.MaxHealth)
+                        : pair.Item.RestoreHealthForFallen
+                    : pair.Item.RestoreHealthInPercents
+                        ? Mathf.RoundToInt(pair.Item.RestoreHealth / 100f * characterModel.MaxHealth)
+                        : pair.Item.RestoreHealth;
 
                 characterModel.Health = Mathf.Min(characterModel.Health + restoreHealth, characterModel.MaxHealth);
                 characterModel.Mana = Mathf.Min(characterModel.Mana + pair.Item.RestoreMana, 100);

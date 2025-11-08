@@ -234,7 +234,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
 
                 if (items[currentId].Item.RestoreMana != 0) {
-                    var text = items[currentId].Item.RestoreHealthInPercents
+                    var text = items[currentId].Item.RestoreManaInPercents
                         ? $"{items[currentId].Item.RestoreMana}% MANA"
                         : $"{items[currentId].Item.RestoreMana} MANA";
 
@@ -282,7 +282,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
                 else {
                     var targetPartyMemberBlockSelectionCondition = new Func<int, bool>((id) => {
-                        return !(items[itemSelectedId.Value].Item.CanBeUsedOnDead || _sessionModel.PartyMembers[id].Health != 0);
+                        return !(items[itemSelectedId.Value].Item.CanBeUsedOnFallen || _sessionModel.PartyMembers[id].Health != 0);
                     });
 
                     var selectedTargetPartyMemberId = new HeapContainer<int>();

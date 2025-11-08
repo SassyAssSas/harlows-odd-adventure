@@ -77,9 +77,7 @@ namespace Violoncello.Harlow {
             var asyncOperation = SceneManager.LoadSceneAsync("persistent-gameplay", LoadSceneMode.Single);
             asyncOperation.allowSceneActivation = false;
 
-            Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDeafOverTimeRoutine(_gameLoadingSleepTime));
-
-            yield return Routine.WaitForSeconds(_gameLoadingSleepTime);
+            yield return Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDeafOverTimeRoutine(_gameLoadingSleepTime));
 
             asyncOperation.allowSceneActivation = true;
         }

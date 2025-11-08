@@ -127,7 +127,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             var bullets = new List<BulletMetadata>();
-            var holeIndex = UnityEngine.Random.Range(1, bulletsAmount - _holeMarginBulletsAmount - 2);
+            var holeIndex = UnityEngine.Random.Range(_holeMarginBulletsAmount, bulletsAmount - _holeMarginBulletsAmount);
 
             for (int i = 0; i < bulletsAmount; i++) {
                 if (i >= holeIndex && i < holeIndex + _holeSizeBulletAmount) {
@@ -140,6 +140,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var targetPosition = spawnPosition + movementDirection * DodgeBox.Size;
 
                 var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, DodgeBox.transform);
+                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+
                 var metadata = new BulletMetadata(bullet, spawnPosition, targetPosition);
 
                 bullets.Add(metadata);

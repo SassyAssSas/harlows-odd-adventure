@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: traffic-cone-beta
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone BETA
+  <ShortName>k__BackingField: Cone BETA
   <MaxHealth>k__BackingField: 60
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 11
   <MaxAttack>k__BackingField: 12
   <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 9
   <MinGoldReward>k__BackingField: 18
   <MaxGoldReward>k__BackingField: 28
@@ -28,3 +30,5 @@ MonoBehaviour:
   <MaxExperienceReward>k__BackingField: 24
   <MinReducedExperienceReward>k__BackingField: 4
   <MaxReducedExperienceReward>k__BackingField: 7
+  <Attacks>k__BackingField: []
+  <ImmuneToSkills>k__BackingField: []

@@ -10,19 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
-  m_Name: traffic-cone-green
+  m_Name: traffic-cone-cyan
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Kindness Cone
-  <ShortName>k__BackingField: Kindness Cone
-  <MaxHealth>k__BackingField: 600
+  <Name>k__BackingField: Patience Cone
+  <ShortName>k__BackingField: Patience Cone
+  <MaxHealth>k__BackingField: 500
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 44
   <MaxAttack>k__BackingField: 48
   <ProjectileDamage>k__BackingField: 8
-  <Sprite>k__BackingField: {fileID: 829727236, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
+  <Sprite>k__BackingField: {fileID: 1567894429, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <ImmuneToSkills>k__BackingField: []
   <MinGoldReward>k__BackingField: 0
   <MaxGoldReward>k__BackingField: 0
   <MinReducedGoldReward>k__BackingField: 0
@@ -31,3 +30,8 @@ MonoBehaviour:
   <MaxExperienceReward>k__BackingField: 0
   <MinReducedExperienceReward>k__BackingField: 0
   <MaxReducedExperienceReward>k__BackingField: 0
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
+  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
+  <ImmuneToSkills>k__BackingField: []

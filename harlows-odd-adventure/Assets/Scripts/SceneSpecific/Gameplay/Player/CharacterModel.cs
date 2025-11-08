@@ -113,6 +113,35 @@ namespace Violoncello.Harlow.Gameplay {
             Mana = 100;
         }
 
+        public bool TryGetWeapon(out Equipment weapon) {
+            weapon = Weapon;
+
+            return weapon != null;
+        }
+
+        public bool TryGetArmor(out Equipment armor) {
+            armor = Armor;
+
+            return armor != null;
+        }
+
+        public bool TryGetShield(out Equipment shield) {
+            shield = Shield;
+
+            return shield != null;
+        }
+
+        public bool TryGetBoost(out BoostItem boost) {
+            if (Boost != null && Boost is not BoostItem) { // ok
+                Boost = null;
+                Debug.LogWarning("Item in the boost slot isn't a boost.");
+            }
+
+            boost = Boost;
+
+            return boost != null;
+        }
+
         public void Heal(int value) {
             Health = Mathf.Clamp(Health + value, 0, MaxHealth);
         }

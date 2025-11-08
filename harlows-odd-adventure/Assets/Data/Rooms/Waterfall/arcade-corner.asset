@@ -24,7 +24,7 @@ MonoBehaviour:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c0763bb7ad434d44aebd6f016f367ec, type: 2}
     <MinLevel>k__BackingField: 0
     <MinPartyMembersAmount>k__BackingField: 11
-    <MaxLevel>k__BackingField: 999
+    <MaxLevel>k__BackingField: 12
     <Fulfillment>k__BackingField: 0
   - <Encounter>k__BackingField: {fileID: 11400000, guid: abcece4579c8da7479bc3f8f4744cd60, type: 2}
     <MinLevel>k__BackingField: 10

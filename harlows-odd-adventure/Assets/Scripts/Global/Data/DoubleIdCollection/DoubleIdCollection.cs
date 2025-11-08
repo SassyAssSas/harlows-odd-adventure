@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using static Codice.Client.BaseCommands.QueryParser;
 
 namespace Violoncello.Harlow {
-    public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdICollectionItem<T>> {
+    public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdCollectionItem<T>> {
         public int Count => _itemsList.Count;
 
         private Dictionary<int, T> _dictionary;
@@ -16,7 +16,7 @@ namespace Violoncello.Harlow {
             _fixedIdsList = new();
         }
 
-        public DoubleIdCollection(IEnumerable<DoubleIdICollectionItem<T>> enumerable) {
+        public DoubleIdCollection(IEnumerable<DoubleIdCollectionItem<T>> enumerable) {
             _dictionary = new();
             _itemsList = new();
             _fixedIdsList = new();
@@ -64,7 +64,7 @@ namespace Violoncello.Harlow {
             return _itemsList[orderId];
         }
 
-        public DoubleIdICollectionItem<T> GetAtOrderIdWithMeta(int orderId) {
+        public DoubleIdCollectionItem<T> GetAtOrderIdWithMeta(int orderId) {
             var item = _itemsList[orderId];
             var fixedId = _fixedIdsList[orderId];
 
@@ -87,7 +87,7 @@ namespace Violoncello.Harlow {
             _dictionary[fixedId] = value;
         }
         
-        public IEnumerator<DoubleIdICollectionItem<T>> GetEnumerator() {
+        public IEnumerator<DoubleIdCollectionItem<T>> GetEnumerator() {
             for (int orderId = 0; orderId < Count; orderId++) {
                 var item = _itemsList[orderId];
                 var fixedId = _fixedIdsList[orderId];

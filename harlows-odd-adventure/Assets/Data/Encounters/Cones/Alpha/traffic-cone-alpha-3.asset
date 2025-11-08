@@ -37,19 +37,17 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
     <Level>k__BackingField: 1
     <Position>k__BackingField: {x: -160, y: 110}
+    <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
     <Level>k__BackingField: 1
     <Position>k__BackingField: {x: 0, y: 110}
+    <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: cc09c8468bd5c4b4d8aaea0a5caaf245, type: 2}
     <Level>k__BackingField: 1
     <Position>k__BackingField: {x: 160, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
-  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
-  - {fileID: 11400000, guid: 3963faca3535b57479c0e05cddd63538, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
-    <DropChance>k__BackingField: 1
+    <DropChance>k__BackingField: 0.1
     _items:
     - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
     - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}

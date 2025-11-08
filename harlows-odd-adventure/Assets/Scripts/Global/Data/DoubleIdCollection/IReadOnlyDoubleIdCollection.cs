@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 
 namespace Violoncello.Harlow {
-    public interface IReadOnlyDoubleIdCollection<T> : IEnumerable<DoubleIdICollectionItem<T>> {
+    public interface IReadOnlyDoubleIdCollection<T> : IEnumerable<DoubleIdCollectionItem<T>> {
         public int Count { get; }
 
         public T GetAtOrderId(int orderId);

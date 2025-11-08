@@ -42,44 +42,55 @@ namespace Violoncello.Harlow.Gameplay {
             set => _shieldDisplay.text = value;
         }
 
+        [SerializeField]
+        private TextMeshProUGUI _boostDisplay;
+        public string Boost {
+            get => _boostDisplay.text;
+            set => _boostDisplay.text = value;
+        }
+
         public void Initialize(CharacterModel data) {
-            const string ItemMissingText = "(None)";
+            const string ItemMissingText = "(none)";
 
             Avatar = data.Config.MenuAvatar;
             Name = data.Config.Name;
 
-            if (data.Weapon != null) {
-                var weaponStatsText = data.Weapon.Attack > 0
-                    ? $"(+{data.Weapon.Attack})"
+            if (data.TryGetWeapon(out Equipment weapon)) {
+                var text = weapon.Attack > 0
+                    ? $"(+{weapon.Attack})"
                     : string.Empty;
 
-                Weapon = $"{data.Weapon.Name} {weaponStatsText}";
+                Weapon = $"{weapon.Name} {text}";
             }
             else {
                 Weapon = ItemMissingText;
             }
 
-            if (data.Armor != null) {
-                var armorStatsText = data.Armor.Defense > 0
-                    ? $"(+{data.Armor.Defense})"
+            if (data.TryGetArmor(out Equipment armor)) {
+                var text = armor.Defense > 0
+                    ? $"(+{armor.Defense})"
                     : string.Empty;
 
-                Armor = $"{data.Armor.Name} {armorStatsText}";
+                Armor = $"{armor.Name} {text}";
             }
             else {
                 Armor = ItemMissingText;
             }
 
-            if (data.Shield != null) {
-                var shieldStatsText = data.Shield.Defense > 0
-                ? $"(+{data.Shield.Defense})"
+            if (data.TryGetShield(out Equipment shield)) {
+                var text = shield.Defense > 0
+                ? $"(+{shield.Defense})"
                 : string.Empty;
 
-                Shield = $"{data.Shield.Name} {shieldStatsText}";
+                Shield = $"{shield.Name} {text}";
             }
             else {
                 Shield = ItemMissingText;
             }
+
+            Boost = data.TryGetBoost(out BoostItem boost)
+                ? Boost = boost.Name
+                : ItemMissingText;
         }
     }
 }

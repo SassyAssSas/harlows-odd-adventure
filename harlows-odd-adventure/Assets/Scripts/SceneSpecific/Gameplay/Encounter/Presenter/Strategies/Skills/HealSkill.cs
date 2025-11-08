@@ -11,7 +11,7 @@ namespace Violoncello.Harlow.Gameplay {
         public float HealPercentage { get; set; }
 
         [field: SerializeField]
-        public SoundConfig HealSound;
+        public SoundConfig HealSound { get; set; }
 
         protected override void OnValidate() {
             base.OnValidate();
@@ -31,11 +31,16 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                var characterModel = SessionModel.PartyMembers[selectedPartyMemberId];
+                foreach (var characterModel in SessionModel.PartyMembers) {
+                    if (characterModel.Health == 0) {
+                        continue;
+                    }
 
-                var healAmount = Mathf.RoundToInt(characterModel.MaxHealth * Skill.HealPercentage);
+                    var healAmount = Mathf.RoundToInt(characterModel.MaxHealth * Skill.HealPercentage);
 
-                characterModel.Health = Mathf.Clamp(characterModel.Health + healAmount, 0, characterModel.MaxHealth);
+                    characterModel.Health = Mathf.Clamp(characterModel.Health + healAmount, 0, characterModel.MaxHealth);
+                }    
+                
                 View.Stats.UpdateContent();
 
                 AudioPlayer.PlayOneShot(Skill.HealSound.Name);
@@ -44,15 +49,9 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {
-                var selectedId = new HeapContainer<int>();
+                confirmedSelection.Value = true;
 
-                yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(confirmedSelection, selectedId, cancellationToken));
-
-                if (!confirmedSelection) {
-                    yield break;
-                }
-
-                selectedPartyMemberId = selectedId.Value;
+                yield break;
             }
         }
     }

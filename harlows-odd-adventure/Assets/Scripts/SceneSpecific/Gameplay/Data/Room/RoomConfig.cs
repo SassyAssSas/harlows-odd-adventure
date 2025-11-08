@@ -54,7 +54,8 @@ namespace Violoncello.Harlow.Gameplay {
         public class ConditionalEncounter { 
             [field: SerializeField]
             public Encounter Encounter { get; private set; }
-
+            
+            [field: Header("Initial conditions")]
             [field: SerializeField]
             [field: Tooltip("Minimum level required for this encounter to happen.")]
             public int MinLevel { get; private set; }
@@ -64,12 +65,13 @@ namespace Violoncello.Harlow.Gameplay {
             public int MinPartyMembersAmount { get; private set; }
 
             [field: SerializeField]
+            [field: Tooltip("All - all initial conditions have to be fulfilled for the encounter to happen.\nAny - at least one initial condition has to be fulfilled for the encounter to happen.")]
+            public ConditionsFulfillment Fulfillment { get; private set; }
+
+            [field: Header("Blocks")]
+            [field: SerializeField]
             [field: Tooltip("The last level after which this encounter won't happen anymore.")]
             public int MaxLevel { get; private set; }
-
-            [field: SerializeField]
-            [field: Tooltip("All - all conditions have to be fulfilled for the encounter to happen.\nAny - at least one condition has to be fulfilled for the encounter to happen.")]
-            public ConditionsFulfillment Fulfillment { get; private set; }
 
             public bool FitsCondition(SessionModel sessionModel) {
                 var minPartyMembersFulfilled = sessionModel.PartyMembers.Count >= MinPartyMembersAmount;
@@ -78,7 +80,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 return Fulfillment switch {
                     ConditionsFulfillment.All => minPartyMembersFulfilled && minLevelFulfilled && maxLevelFulfilled,
-                    ConditionsFulfillment.Any => minPartyMembersFulfilled || minLevelFulfilled || maxLevelFulfilled,
+                    ConditionsFulfillment.Any => (minPartyMembersFulfilled || minLevelFulfilled) && maxLevelFulfilled,
                     _ => throw new NotImplementedException($"Unhandled case: {Fulfillment}"),
                 };
             }

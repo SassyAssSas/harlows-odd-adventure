@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Food Item", menuName = "Project/Items/Food")]
     public class FoodItem : Item {
+        [field: Header("Alive")]
         [field: SerializeField]
         public int RestoreMana { get; private set; }
 
@@ -15,9 +16,17 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public bool RestoreHealthInPercents { get; private set; }
 
+        [field: Header("Fallen")]
         [field: SerializeField]
-        public bool CanBeUsedOnDead { get; private set; }
+        public int RestoreHealthForFallen { get; private set; }
 
+        [field: SerializeField]
+        public bool RestoreHealthForFallenInPercents { get; private set; }
+
+        [field: SerializeField]
+        public bool CanBeUsedOnFallen { get; private set; }
+
+        [field: Header("Special")]
         [field: SerializeField]
         public bool ClearsStatusEffects { get; private set; }
 
@@ -28,6 +37,10 @@ namespace Violoncello.Harlow.Gameplay {
 
             if (RestoreManaInPercents) {
                 RestoreMana = Mathf.Clamp(RestoreMana, 0, 100);
+            }
+
+            if (RestoreHealthForFallenInPercents) {
+                RestoreHealthForFallen = Mathf.Clamp(RestoreHealthForFallen, 0, 100);
             }
         }
     }

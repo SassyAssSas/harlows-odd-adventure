@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Heal Prayer
   <ShortName>k__BackingField: Heal Prayer
-  <Description>k__BackingField: Asriel uses dark magic to heal a party member by
-    20% of their max health.
+  <Description>k__BackingField: Asriel uses dark magic to heal all your party members
+    by 50% of their max health.
   <TensionPointsCost>k__BackingField: 35
-  <ManaCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 50
   <UnlockLevel>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 0}
   <StatusEffectChance>k__BackingField: 0
-  <HealPercentage>k__BackingField: 0.2
-  HealSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}
+  <HealPercentage>k__BackingField: 0.5
+  <HealSound>k__BackingField: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

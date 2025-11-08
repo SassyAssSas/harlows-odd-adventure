@@ -25,6 +25,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Encounter _encounter;
 
+        private const int TensionPointsForKilledPlayerPartyMember = 50;
+
         [Inject]
         public EnemyTurnState(
             EncounterView view,
@@ -99,9 +101,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                                                      .Select(c => c.FixedId)
                                                      .ToArray();
 
-            var enabledEnemies = _model.Enemies.Where(e => !e.Item.StatusEffects.Any(s => s.Config.Effects.HasFlag(Effect.SkipTurn)))
-                                               .Select(e => e.FixedId)
-                                               .ToArray();
+            var enabledEnemies = GetActiveEnemies().Select(e => e.FixedId)
+                                                   .ToArray();
 
             var pairs = new List<EnemyIdCharacterIdPair>();
 
@@ -118,14 +119,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.Stats.UpdateTargets();
 
             return pairs;
-        }
-
-        private void DeselectTargets() {
-            foreach (var characterWrapperMeta in _model.PartyMembers) {
-                characterWrapperMeta.Item.IsTargeted = false;
-            }
-
-            _view.Stats.UpdateTargets();
         }
 
         private IEnumerator<Routine> DealGuaranteedDamageRoutine(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
@@ -175,7 +168,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 characterWrapper.CharacterModel.Damage(damage);
 
                 if (characterWrapper.CharacterModel.Health == 0) {
-                    _model.TensionPoints += 50;
+                    _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;
                     _view.TensionPointsBar.SetValue(_model.TensionPoints);
 
                     characterWrapper.IsTargeted = false;
@@ -220,13 +213,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> PeformProjectileAttack(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
-            if (_encounter.Attacks.Length == 0) {
-                Debug.LogWarning("This encounter has no attacks.");
-                yield break;
+            var mostPrioritizedGroup = GetActiveEnemies().Where(e => e.Item.Attacks.HasAttacks)
+                                                         .GroupBy(e => e.Item.Priority)
+                                                         .OrderByDescending(g => g.First().Item.Priority)
+                                                         .FirstOrDefault()
+                                                         ?.ToArray();
+
+            if (mostPrioritizedGroup == null) { // No active enemies that have attacks
+                yield break; 
             }
 
-            var attackStrategyId = UnityEngine.Random.Range(0, _encounter.Attacks.Length);
-            var attack = _encounter.Attacks[attackStrategyId];
+            var enemyModel = mostPrioritizedGroup[UnityEngine.Random.Range(0, mostPrioritizedGroup.Length)].Item;
+            var attack = enemyModel.Attacks.Pick();
 
             yield return Routine.WaitForSubroutine(_view.Textbox.TransformRoutine(attack.BoxPosition * 40f, attack.BoxSize * 40f, cancellationToken));
 
@@ -247,7 +245,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     characterWrapper.CharacterModel.Damage(damage);
 
                     if (characterWrapper.CharacterModel.Health == 0) {
-                        _model.TensionPoints += 50;
+                        _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;
                         _view.TensionPointsBar.SetValue(_model.TensionPoints);
 
                         characterWrapper.IsTargeted = false;
@@ -307,6 +305,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.DespawnAllEnemies();
 
             yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
+        }
+
+        private List<DoubleIdCollectionItem<EnemyModel>> GetActiveEnemies() {
+            return _model.Enemies.Where(e => !e.Item.StatusEffects.Any(s => s.Config.Effects.HasFlag(Effect.SkipTurn)))
+                                 .ToList();
+        }
+
+        private void DeselectTargets() {
+            foreach (var characterWrapperMeta in _model.PartyMembers) {
+                characterWrapperMeta.Item.IsTargeted = false;
+            }
+
+            _view.Stats.UpdateTargets();
         }
 
         private bool AnyPartyMemberAlive() {

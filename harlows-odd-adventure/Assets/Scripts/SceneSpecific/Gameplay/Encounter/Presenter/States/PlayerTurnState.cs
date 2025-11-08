@@ -89,13 +89,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield break;
             }
 
-            yield return Routine.WaitForSubroutine(_itemPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.ItemActions.ToArray()));
-
             yield return Routine.WaitForSubroutine(_defendPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.DefendActions.ToArray()));
 
             yield return Routine.NextFrame();
 
             yield return Routine.WaitForSubroutine(_skillPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.SkillActions.ToArray()));
+
+            yield return Routine.NextFrame();
+
+            yield return Routine.WaitForSubroutine(_itemPlayerActionStrategy.PerformRoutine(cancellationToken, playerActions.ItemActions.ToArray()));
 
             if (_model.Enemies.Count == 0) {
                 result.Value = EncounterTurnResult.Victory;
@@ -182,7 +184,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             };
 
             // Bonus gold for keeping tension points
-            var tensionBonus = Mathf.RoundToInt(gold * ((_model.TensionPoints - (_model.TensionPoints % 10)) * 0.01f));
+            var tensionBonus = Mathf.RoundToInt(gold * ((_model.TensionPoints - (_model.TensionPoints % 10)) * 0.001f));
 
             gold += enemyAmountBonus + tensionBonus;
 

@@ -26,7 +26,7 @@ MonoBehaviour:
       <CharactersPerSecond>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <ShopDescription>k__BackingField: "* Gives extra\n    2% MANA\n    every turn."
+  <ShopDescription>k__BackingField: "* Gives extra\n    4% MANA\n    every turn."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: '* Witchy!'
     <CharactersPerSecond>k__BackingField: 25
@@ -40,4 +40,4 @@ MonoBehaviour:
   <StartTensionPointsAddition>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 0
-  <ExtraManaEachTurn>k__BackingField: 2
+  <ExtraManaEachTurn>k__BackingField: 4
