@@ -19,6 +19,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
   - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
   - {fileID: 11400000, guid: 3e46864d7c6f97941b9c06660629c1a6, type: 2}
+  - {fileID: 11400000, guid: fa5e54c952a2e134b8bef6c1c7f2b2e5, type: 2}
   - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
   <EquipmentItems>k__BackingField:
   - {fileID: 11400000, guid: bd1ffa7aa42a5c040827fedad2c08056, type: 2}

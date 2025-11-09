@@ -9701,7 +9701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 264775493}
   - component: {fileID: 264775495}
-  - component: {fileID: 264775494}
+  - component: {fileID: 264775496}
   m_Layer: 5
   m_Name: ItemButtonSelector
   m_TagString: Untagged
@@ -9735,33 +9735,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &264775494
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 264775492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _buttons:
-  - {fileID: 140093700}
-  - {fileID: 291509738}
-  - {fileID: 99394191}
-  - {fileID: 743425298}
-  - {fileID: 102557512}
-  _navigation: 1
-  _cancelKey: 1
-  _cyclable: 0
-  _selectionMarkerOffset: {x: 15, y: 2}
-  _selectionMarker: {fileID: 736039584}
-  _pageDisplay: {fileID: 1163972774}
-  _selectSoundName: sfx-buy-item
-  _moveSoundName: sfx-menu-move
-  _blockSoundName: sfx-hurt
 --- !u!225 &264775495
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -9774,6 +9747,32 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &264775496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264775492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90af265b66e9e424caf36b424313fccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.ExtendListButtonSelector
+  _buttons:
+  - {fileID: 140093700}
+  - {fileID: 291509738}
+  - {fileID: 99394191}
+  - {fileID: 743425298}
+  - {fileID: 102557512}
+  _navigation: 1
+  _cancelKey: 1
+  _selectionMarker: {fileID: 736039584}
+  _selectionMarkerOffset: {x: 15, y: 2}
+  _pageDisplay: {fileID: 1163972774}
+  <SelectSound>k__BackingField: {fileID: 11400000, guid: cefba782cb322ee4ba5bd9979b5710d4, type: 2}
+  <MoveSound>k__BackingField: {fileID: 11400000, guid: d337b4a5778e69f4b9de9f0b058317c0, type: 2}
+  <BlockSound>k__BackingField: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
 --- !u!1 &265285718
 GameObject:
   m_ObjectHideFlags: 0
@@ -36136,7 +36135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec038eb3773150b48961d33678e18c06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemSelector: {fileID: 264775494}
+  _itemSelector: {fileID: 0}
   _cattyItemDescriptionText: {fileID: 606054491}
   _cattyComment:
     <Text>k__BackingField: "* What\n  junk\n  ya got?"
@@ -44009,7 +44008,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1301308235
 RectTransform:
   m_ObjectHideFlags: 0
@@ -63643,7 +63642,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68b11c4af75002e478e7065780f2a751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _itemSelector: {fileID: 264775494}
+  _itemSelector: {fileID: 264775496}
   _itemInfoView: {fileID: 162977412}
   _itemAmountDisplay: {fileID: 872617690}
   _cattyItemDescriptionText: {fileID: 606054491}

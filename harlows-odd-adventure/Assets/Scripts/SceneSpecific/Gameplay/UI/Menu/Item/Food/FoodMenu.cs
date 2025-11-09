@@ -176,7 +176,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, cancellationToken, true));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(foodItem.Description, cancellationToken, false));
 
             _textbox.Hide();
 

@@ -9,7 +9,7 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Shop {
     public class FoodMenu : MonoBehaviour {
         [SerializeField]
-        private ListButtonSelector _itemSelector;
+        private ExtendListButtonSelector _itemSelector;
 
         [SerializeField]
         private ItemInfoView _itemInfoView;
@@ -30,6 +30,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> BrowseRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
+            _itemSelector.ResetSelector();
+
             _itemSelector.gameObject.SetActive(true);
             _itemAmountDisplay.gameObject.SetActive(true);
             _shopConfig = shopConfig;
