@@ -14,23 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 3
   <Name>k__BackingField: Ricky Milk
-  <ShortName>k__BackingField: Ricky Milk
-  <ShortestName>k__BackingField: R.Milk
-  <BuyPrice>k__BackingField: 25
-  <SellPrice>k__BackingField: 12
+  <ShortName>k__BackingField: RickyMilk
+  <ShortestName>k__BackingField: RickMilk
+  <BuyPrice>k__BackingField: 20
+  <SellPrice>k__BackingField: 10
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Ricky Milk - removes effects.
-
-        * Let''s not
-        talk about this.'
+      <Text>k__BackingField: "* \"Ricky Milk\" - clears effects.\n* \"I turned myself
+        into a carton \n  of milk! Funniest shit ever!\""
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Removes\n    all status\n    effects."
+  <ShopDescription>k__BackingField: "* Clears all\n    negative\n    effects."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: "* Made\n  with\n  love!"
+    <Text>k__BackingField: "* Funniest\n  shit\n  ever!"
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -38,5 +37,7 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
-  <CanBeUsedOnDead>k__BackingField: 0
+  <RestoreHealthForFallen>k__BackingField: 0
+  <RestoreHealthForFallenInPercents>k__BackingField: 0
+  <CanBeUsedOnFallen>k__BackingField: 0
   <ClearsStatusEffects>k__BackingField: 1
