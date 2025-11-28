@@ -1,5 +1,5 @@
 namespace Violoncello.Harlow.Gameplay {
-    public enum EquipmentSlot {
+    public enum EquipmentType {
         Weapon = 0,
         Armor = 1,
         Shield = 2,

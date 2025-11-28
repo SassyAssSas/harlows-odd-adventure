@@ -107,8 +107,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 14
+        y: 14
+        width: 12
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -128,9 +128,9 @@ TextureImporter:
       name: ATK-UP
       rect:
         serializedVersion: 2
-        x: 14
-        y: 0
-        width: 14
+        x: 12
+        y: 14
+        width: 12
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -142,6 +142,50 @@ TextureImporter:
       bones: []
       spriteID: 6462516f9c1675a30800000000000000
       internalID: 4203936297218549318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DEF-DOWN
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34d7f61b8cef8545b717357f760f6c7
+      internalID: 1145726764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATK-DOWN
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e54a5e1ffcdd9ff4c9a942196946f414
+      internalID: -718606013
       vertices: []
       indices: 
       edges: []
@@ -160,7 +204,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      ATK-DOWN: -718606013
       ATK-UP: 4203936297218549318
+      DEF-DOWN: 1145726764
       DEF-UP: -8020870819712980914
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

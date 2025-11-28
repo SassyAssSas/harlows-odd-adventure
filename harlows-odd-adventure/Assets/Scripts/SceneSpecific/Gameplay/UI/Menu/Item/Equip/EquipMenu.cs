@@ -1,183 +1,285 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
+using System.Data;
 using System.Linq;
+using System.Threading;
+using TMPro;
 using UnityEngine;
-using Violoncello.Routines;
+using UnityEngine.UI;
+using Violoncello.Harlow.Gameplay.Shop;
 using Violoncello.Harlow.Global.UI;
+using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class EquipMenu : Menu {
         [SerializeField]
-        private ListButtonSelector _characterSelector;
+        private Image _characterIcon;
 
         [SerializeField]
-        private ListButtonSelector _pieceSelector;
+        private ListButtonSelector _equippedItemsButtonSelector;
 
         [SerializeField]
-        private EquipPieceSelectionMenuInfoDisplay _pieceSelectionMenuInfo;
+        private ExtendListButtonSelector _equipmentShortButtonSelector;
 
         [SerializeField]
-        private ListButtonSelector _itemSelector;
+        private ExtendListButtonSelector _equipmentFullButtonSelector;
 
-        private bool inPreviewMode;
+        [SerializeField]
+        private CharacterListButtonSelector _characterSelector;
 
-        private const int MaxNameWidth = 186;
+        [SerializeField]
+        private LabeledSeparator _itemsLabeledSeparator;
+
+        [SerializeField]
+        private EquipmentStatDeltaView _attackDisplay;
+
+        [SerializeField]
+        private EquipmentStatDeltaView _defenseDisplay;
 
         private SessionModel _sessionModel;
+
+        private ExtendListButtonSelector _itemSelector;
+
+        private int _currentPartyMemberId;
+        private int _currentEquipmentSlotId;
 
         [Inject]
         private void Construct(SessionModel sessionModel) {
             _sessionModel = sessionModel;
         }
 
-        public override void UpdateContent() {
-            _characterSelector.SetButtonsContent(
-                sourceLength: _sessionModel.PartyMembers.Count,
-                bindItem: (id, button) => ((CharacterEquipmentButton)button).Initialize(_sessionModel.PartyMembers[id])
-            );
-        }
-
         public override void EnablePreview() {
-            if (inPreviewMode) {
-                return;
-            }
-
-            inPreviewMode = true;
-
             UpdateContent();
-
-            _characterSelector.ShowPreview();
-            _characterSelector.gameObject.SetActive(true);
+            CanvasGroup.alpha = 0.25f;
         }
 
         public override void DisablePreview() {
-            if (!inPreviewMode) {
-                return;
+            Hide();
+        }
+
+        public override void UpdateContent() {
+            ExtendListButtonSelector itemSelector;
+
+            if (_sessionModel.PartyMembers.Count == 1) {
+                _characterSelector.gameObject.SetActive(false);
+                _equipmentShortButtonSelector.Hide();
+                _equipmentFullButtonSelector.Hide();
+
+                itemSelector = _equipmentFullButtonSelector;
+            }
+            else {
+                _characterSelector.gameObject.SetActive(true);
+                _equipmentShortButtonSelector.Hide();
+                _equipmentFullButtonSelector.Hide();
+
+                itemSelector = _equipmentShortButtonSelector;
             }
 
-            inPreviewMode = false;
+            _itemSelector = itemSelector;
 
-            _characterSelector.Show();
-            _characterSelector.gameObject.SetActive(false);
+            _characterSelector.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                var character = _sessionModel.PartyMembers[id];
+                ((ImageButton)button).Initialize(character.Icon, character.AssociatedColor);
+            });
+
+            UpdateStats(0);
+            _characterIcon.sprite = _sessionModel.PartyMembers[0].MenuAvatar;
+            SetEquippedItemsButtonsContent(0);
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
-            DisablePreview();
+            Show();
+            
+            UpdateContent();
 
-            _characterSelector.gameObject.SetActive(true);
+            if (_sessionModel.PartyMembers.Count == 1) {
+                _currentPartyMemberId = 0;
 
-            var characterSelectionConfirmed = new HeapContainer<bool>();
-            var characterSelectedContentId = new HeapContainer<int>();
-
-            while (!cancellationToken.IsCancellationRequested) {
-                UpdateContent();
-
-                yield return Routine.NextFrame();
-
-                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(characterSelectionConfirmed, characterSelectedContentId, cancellationToken));
-
-                if (!characterSelectionConfirmed) {
-                    break;
-                }
-                _characterSelector.gameObject.SetActive(false);
-
-                yield return Routine.WaitForSubroutine(EquipMenuRoutine(_sessionModel.PartyMembers[characterSelectedContentId.Value], cancellationToken));
-
-                _characterSelector.gameObject.SetActive(true);
+                yield return Routine.WaitForSubroutine(SelectEquipmentSlotRoutine(_sessionModel.PartyMembers[0], cancellationToken));
+            }
+            else {
+                yield return Routine.WaitForSubroutine(SelectCharacterRoutine(cancellationToken));
             }
 
-            _characterSelector.gameObject.SetActive(false);
+            Hide();
         }
 
-        private IEnumerator<Routine> EquipMenuRoutine(CharacterModel data, CancellationToken cancellationToken = default) {
-            _pieceSelector.gameObject.SetActive(true);
+        private IEnumerator<Routine> SelectCharacterRoutine(CancellationToken cancellationToken) {
+            var confirmedSelection = new HeapContainer<bool>();
+            var selectedId = new HeapContainer<int>();
 
-            var pieceSelectionConfirmed = new HeapContainer<bool>();
-            var pieceSelectedContentId = new HeapContainer<int>();
+            var onButtonSwitch = new Action<int, int>((previous, current) => {
+                if (_characterSelector.TryGetSelectionMarkerImage(out RawImage image)) {
+                    image.color = _sessionModel.PartyMembers[current].AssociatedColor;
+                }
 
-            InitializePieceSelectionMenu(data);
+                UpdateStats(current);
+                SetEquippedItemsButtonsContent(current);
+                _characterIcon.sprite = _sessionModel.PartyMembers[current].MenuAvatar;
+            });
 
-            var blockSelectionCondition = new Func<int, bool>((id) => !_sessionModel.EquipmentItems.Any((p) => EquipmentFilter(p.Item, (EquipmentSlot)id, data.Config)));
-
+            onButtonSwitch.Invoke(0, 0);
+            
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_pieceSelector.SelectButtonRoutine(pieceSelectionConfirmed, pieceSelectedContentId, cancellationToken, blockSelectionCondition: blockSelectionCondition));
+                yield return Routine.WaitForSubroutine(_characterSelector.SelectButtonRoutine(
+                    confirmedSelection: confirmedSelection,
+                    selectedContentId: selectedId,
+                    cancellationToken: cancellationToken,
+                    onButtonSwitch: onButtonSwitch,
+                    hideMarkerAfterConfirm: false,
+                    keepButtonSelectedOnConfirm: true
+                ));
 
-                if (!pieceSelectionConfirmed) {
+                if (!confirmedSelection.Value) {
                     break;
                 }
 
-                _pieceSelector.gameObject.SetActive(false);
-                _itemSelector.gameObject.SetActive(true);
+                _currentPartyMemberId = selectedId.Value;
 
-                var selectedSlot = (EquipmentSlot)pieceSelectedContentId.Value;
-                var filteredEquipment = _sessionModel.EquipmentItems.Where(p => EquipmentFilter(p.Item, selectedSlot, data.Config)).ToArray();
+                var characterModel = _sessionModel.PartyMembers[selectedId.Value];
 
-                _itemSelector.SetButtonsContent(filteredEquipment.Length, (id, button) => {
-                    var pair = filteredEquipment[id];
-                    var labelValueButton = (LabelValueButton)button;
+                yield return Routine.WaitForSubroutine(SelectEquipmentSlotRoutine(characterModel, cancellationToken));
 
-                    var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth
-                        ? pair.Item.Name
-                        : labelValueButton.GetTextDisplayPreferredSize(pair.Item.ShortName).x <= MaxNameWidth
-                            ? pair.Item.ShortName
-                            : pair.Item.ShortestName;
+                yield return Routine.NextFrame();
+            }
+        }
 
-                    var amount = pair.Amount > 1
-                        ? $"(x{pair.Amount})"
-                        : string.Empty;
+        private IEnumerator<Routine> SelectEquipmentSlotRoutine(CharacterModel characterModel, CancellationToken cancellationToken) {
+            _itemsLabeledSeparator.ShowLabel();
+            _itemSelector.ShowPreview();
 
-                    labelValueButton.SetTextAndValue(name, amount);
-                });
+            var confirmedEquipmentSlotSelection = new HeapContainer<bool>();
+            var selectedEquipmentSlotId = new HeapContainer<int>();
 
-                var itemSelectionConfirmed = new HeapContainer<bool>();
-                var itemSelectedContentId = new HeapContainer<int>();
+            var filteredItems = Array.Empty<ItemAmountPair<Equipment>>();
 
-                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(
-                    confirmedSelection: itemSelectionConfirmed, 
-                    selectedContentId: itemSelectedContentId
+            var onSlotButtonSwitch = new Action<int, int>((previous, current) => {
+                _itemsLabeledSeparator.SetState(current);
+
+                filteredItems = FilterEquipment(characterModel, current);
+
+                SetItemButtonsContent(filteredItems);
+            });
+
+            var onItemButtonSwitch = new Action<int, int>((previous, current) => {
+                var item = filteredItems[current];
+
+                if (characterModel.TryGetEquipmentByType(item.Item.Type, out Equipment equippedItem)) {
+                    _attackDisplay.Delta = item.Item.Attack - equippedItem.Attack;
+                    _defenseDisplay.Delta = item.Item.Defense - equippedItem.Defense;
+                }
+                else {
+                    _attackDisplay.Delta = item.Item.Attack;
+                    _defenseDisplay.Delta = item.Item.Defense;
+                }
+            });
+
+            var blockSelectionCondition = new Func<int, bool>((id) => filteredItems.Length == 0);
+
+            onSlotButtonSwitch.Invoke(0, 0);
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(_equippedItemsButtonSelector.SelectButtonRoutine(
+                    confirmedEquipmentSlotSelection,
+                    selectedEquipmentSlotId,
+                    cancellationToken,
+                    onSlotButtonSwitch, 
+                    blockSelectionCondition
                 ));
 
-                _pieceSelector.gameObject.SetActive(true);
-                _itemSelector.gameObject.SetActive(false);
+                if (!confirmedEquipmentSlotSelection.Value) {
+                    break;
+                }
 
-                if (!itemSelectionConfirmed) {
+                _currentEquipmentSlotId = selectedEquipmentSlotId.Value;
+
+                var confirmedItemSelection = new HeapContainer<bool>();
+                var selectedItemId = new HeapContainer<int>();
+
+                onItemButtonSwitch.Invoke(0, 0);
+
+                yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(confirmedItemSelection, selectedItemId, cancellationToken, onItemButtonSwitch));
+
+                _attackDisplay.Delta = 0;
+                _defenseDisplay.Delta = 0;
+
+                if (!confirmedItemSelection.Value) {
                     continue;
                 }
 
-                if (filteredEquipment[itemSelectedContentId.Value].Amount > 1) {
-                    filteredEquipment[itemSelectedContentId.Value].Amount--;
-                }
-                else {
-                    _sessionModel.EquipmentItems.Remove(filteredEquipment[itemSelectedContentId.Value].Item, 1);
-                }
-
-                if (data.Equipment[pieceSelectedContentId.Value] != null) {
-                    _sessionModel.EquipmentItems.Add(data.Equipment[pieceSelectedContentId.Value], 1);
+                var selectedItem = filteredItems[selectedItemId];
+                
+                if (characterModel.TryGetEquipmentByType(selectedItem.Item.Type, out Equipment equipedItem)) {
+                    _sessionModel.EquipmentItems.Add(equipedItem, 1);
                 }
 
-                data.ReplaceEquipmentInSlot(selectedSlot, filteredEquipment[itemSelectedContentId.Value].Item);
+                _sessionModel.EquipmentItems.Remove(selectedItem.Item, 1);
+                characterModel.SetEquipmentInFittingSlot(selectedItem.Item);
 
-                InitializePieceSelectionMenu(data);
+                SetEquippedItemsButtonsContent(_currentPartyMemberId);
+
+                filteredItems = FilterEquipment(characterModel, _currentEquipmentSlotId);
+                SetItemButtonsContent(filteredItems);
+
+                _attackDisplay.Value = characterModel.GetTotalAttack();
+                _defenseDisplay.Value = characterModel.GetTotalDefense();
 
                 yield return Routine.NextFrame();
             }
 
-            _pieceSelector.gameObject.SetActive(false);
+            _itemsLabeledSeparator.HideLabel();
+            _itemSelector.Hide();
         }
 
-        private bool EquipmentFilter(Equipment equipment, EquipmentSlot slot, Character character) {
-            if (equipment.UseWhitelist) {
-                return equipment.Slot == slot && equipment.EquipWhilelist.Contains(character);
-            }
-
-            return equipment.Slot == slot;
+        private void UpdateStats(int partyMemberIndex) {
+            var characterModel = _sessionModel.PartyMembers[partyMemberIndex];
+            
+            _attackDisplay.Value = characterModel.GetTotalAttack();
+            _defenseDisplay.Value = characterModel.GetTotalDefense();
         }
 
-        private void InitializePieceSelectionMenu(CharacterModel data) {
-            _pieceSelectionMenuInfo.Initialize(data);
-            _pieceSelector.SetButtonsContent(data.Equipment.Length, (id, button) => ((TextButton)button).Text = data.Equipment[id] != null ? data.Equipment[id].Name : "(none)");
+        private void SetEquippedItemsButtonsContent(int partyMemberIndex) {
+            var characterModel = _sessionModel.PartyMembers[partyMemberIndex];
+
+            _equippedItemsButtonSelector.SetButtonsContent(characterModel.EquipmentSlots.Length, (id, button) => {
+                var textButton = (TextButton)button;
+
+                if (characterModel.EquipmentSlots[id].TryGetEquipment(out Equipment equipment)) {
+                    textButton.Text = equipment.Name;
+                    textButton.Faded = false;
+                }
+                else {
+                    var name = characterModel.EquipmentSlots[id].Type switch {
+                        EquipmentType.Weapon => "WEAPON",
+                        EquipmentType.Armor => "ARMOR",
+                        EquipmentType.Shield => "SHIELD",
+                        EquipmentType.Boost => "BOOST",
+                        _ => throw new NotImplementedException($"Unhandled case {characterModel.EquipmentSlots[id].Type}"),
+                    };
+
+                    textButton.Text = $"[NO {name}]";
+                    textButton.Faded = true;
+                }
+            });
+        }
+
+        private ItemAmountPair<Equipment>[] FilterEquipment(CharacterModel characterModel, int slotId) {
+            return _sessionModel.EquipmentItems.Where(l => l.Item.Type == (EquipmentType)slotId && (!l.Item.UseWhitelist || l.Item.EquipWhilelist.Contains(characterModel.Config)))
+                                                                                                                                                 .ToArray();
+        }
+
+        private void SetItemButtonsContent(ItemAmountPair<Equipment>[] items) {
+            _itemSelector.SetButtonsContent(items.Length, (id, button) => {
+                var textButton = (LabelValueButton)button;
+                var pair = items[id];
+
+                var amountText = pair.Amount > 1
+                    ? $"(x{pair.Amount})"
+                    : string.Empty;
+
+                textButton.SetTextAndValue(pair.Item.Name, amountText);
+            });
         }
     }
 }

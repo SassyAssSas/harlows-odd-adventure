@@ -127,10 +127,10 @@ namespace Violoncello.Harlow.Gameplay {
                     Health = characterModel.Health,
                     Mana = characterModel.Mana,
                     Experience = characterModel.Experience,
-                    WeaponId = characterModel.Weapon != null ? characterModel.Weapon.Id : -1,
-                    ArmorId = characterModel.Armor != null ? characterModel.Armor.Id : -1,
-                    ShieldId = characterModel.Shield != null ? characterModel.Shield.Id : -1,
-                    BoostId = characterModel.Boost != null ? characterModel.Boost.Id : -1
+                    WeaponId = characterModel.WeaponSlot.TryGetEquipment(out Equipment weapon) ? weapon.Id : -1,
+                    ArmorId = characterModel.ArmorSlot.TryGetEquipment(out Equipment armor) ? armor.Id : -1,
+                    ShieldId = characterModel.ShieldSlot.TryGetEquipment(out Equipment shield) ? shield.Id : -1,
+                    BoostId = characterModel.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.Id : -1
                 }).ToArray(),
             };
         }
@@ -283,16 +283,48 @@ namespace Violoncello.Harlow.Gameplay {
                 var character = _gameData.Characters[save.PartyMembers[i].CharacterId];
                 var partyMember = save.PartyMembers[i];
 
-                _sessionModel.PartyMembers.Add(new(character) {
+                var characterModel = new CharacterModel(character) {
                     Health = partyMember.Health,
                     Mana = partyMember.Mana,
-                    Experience = partyMember.Experience,
-                    Weapon = partyMember.WeaponId != -1 ? _gameData.Equipment[partyMember.WeaponId] : null,
-                    Armor = partyMember.ArmorId != -1 ? _gameData.Equipment[partyMember.ArmorId] : null,
-                    Shield = partyMember.ShieldId != -1 ? _gameData.Equipment[partyMember.ShieldId] : null,
-                    Boost = partyMember.BoostId != -1 ? _gameData.Equipment[partyMember.BoostId] as BoostItem: null
-                });
+                    Experience = partyMember.Experience
+                };
+
+                if (TryGetEquipment(partyMember.WeaponId, out Equipment weapon)) {
+                    if (!characterModel.WeaponSlot.TrySetEquipment(weapon)) {
+                        Debug.LogWarning("Couldn't load weapon from save file.");
+                    }
+                }
+
+                if (TryGetEquipment(partyMember.ArmorId, out Equipment armor)) {
+                    if (!characterModel.ArmorSlot.TrySetEquipment(armor)) {
+                        Debug.LogWarning("Couldn't load armor from save file.");
+                    }
+                }
+
+                if (TryGetEquipment(partyMember.ShieldId, out Equipment shield)) {
+                    if (!characterModel.ShieldSlot.TrySetEquipment(shield)) {
+                        Debug.LogWarning("Couldn't load shield from save file.");
+                    }
+                }
+
+                if (TryGetEquipment(partyMember.BoostId, out Equipment boost)) {
+                    if (!characterModel.BoostSlot.TrySetEquipment(boost)) {
+                        Debug.LogWarning("Couldn't load boost from save file.");
+                    }
+                }
+
+                _sessionModel.PartyMembers.Add(characterModel);
             }
+        }
+
+        private bool TryGetEquipment(int gameDataId, out Equipment equipment) {
+            if (gameDataId < 0) {
+                equipment = null;
+                return false;
+            }
+
+            equipment = _gameData.Equipment[gameDataId];
+            return true;
         }
 
         private SaveFile GetNewSaveFile() {

@@ -7,6 +7,10 @@ namespace Violoncello.Harlow.Gameplay {
         None = 0,
         SkipTurn = 1,
         Damage = 2,
-        HarlowBait = 4
+        HarlowBait = 4,
+        DefenseUp = 8,
+        AttackUp = 16,
+        DefenseDown = 32,
+        AttackDown = 64
     }
 }

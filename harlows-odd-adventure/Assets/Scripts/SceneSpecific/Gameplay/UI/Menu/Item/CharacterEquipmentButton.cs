@@ -55,7 +55,7 @@ namespace Violoncello.Harlow.Gameplay {
             Avatar = data.Config.MenuAvatar;
             Name = data.Config.Name;
 
-            if (data.TryGetWeapon(out Equipment weapon)) {
+            if (data.WeaponSlot.TryGetEquipment(out Equipment weapon)) {
                 var text = weapon.Attack > 0
                     ? $"(+{weapon.Attack})"
                     : string.Empty;
@@ -66,7 +66,7 @@ namespace Violoncello.Harlow.Gameplay {
                 Weapon = ItemMissingText;
             }
 
-            if (data.TryGetArmor(out Equipment armor)) {
+            if (data.ArmorSlot.TryGetEquipment(out Equipment armor)) {
                 var text = armor.Defense > 0
                     ? $"(+{armor.Defense})"
                     : string.Empty;
@@ -77,10 +77,10 @@ namespace Violoncello.Harlow.Gameplay {
                 Armor = ItemMissingText;
             }
 
-            if (data.TryGetShield(out Equipment shield)) {
+            if (data.ShieldSlot.TryGetEquipment(out Equipment shield)) {
                 var text = shield.Defense > 0
-                ? $"(+{shield.Defense})"
-                : string.Empty;
+                    ? $"(+{shield.Defense})"
+                    : string.Empty;
 
                 Shield = $"{shield.Name} {text}";
             }
@@ -88,7 +88,7 @@ namespace Violoncello.Harlow.Gameplay {
                 Shield = ItemMissingText;
             }
 
-            Boost = data.TryGetBoost(out BoostItem boost)
+            Boost = data.BoostSlot.TryGetEquipment(out BoostItem boost)
                 ? Boost = boost.Name
                 : ItemMissingText;
         }

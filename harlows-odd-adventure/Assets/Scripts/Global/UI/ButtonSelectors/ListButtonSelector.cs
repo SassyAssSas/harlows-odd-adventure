@@ -25,13 +25,13 @@ namespace Violoncello.Harlow.Global.UI {
         private bool _cyclable;
 
         [SerializeField]
-        private Vector2 _selectionMarkerOffset;
+        protected Vector2 _selectionMarkerOffset;
 
         [SerializeField]
-        private RectTransform _selectionMarker;
+        protected RectTransform _selectionMarker;
 
         [SerializeField]
-        private PageDisplay _pageDisplay;
+        protected PageDisplay _pageDisplay;
 
         [SerializeField]
         private string _selectSoundName = "sfx-menu-select";
@@ -55,7 +55,7 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        protected CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
         
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
@@ -65,7 +65,7 @@ namespace Violoncello.Harlow.Global.UI {
 
         private bool setButtonContent;
 
-        private void Awake() {
+        protected virtual void Awake() {
             input = new();
 
             if (!setButtonContent) {

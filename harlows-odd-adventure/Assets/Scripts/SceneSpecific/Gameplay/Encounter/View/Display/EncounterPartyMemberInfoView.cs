@@ -92,6 +92,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        [field: SerializeField]
+        public PartyMemberStatusEffectsView StatusEffectsView { get; private set; }
+
         private CharacterInfoDisplaySize _size;
         public CharacterInfoDisplaySize Size {
             get => _size;

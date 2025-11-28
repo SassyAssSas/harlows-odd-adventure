@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Status Effect", menuName = "Project/Status Effect")]
-    public class StatusEffectConfig : GameData.IdentifiableScriptableObject {
+    public class StatusEffectConfig : ScriptableObject {
         [field: SerializeField]
         public Sprite Icon { get; private set; }
 

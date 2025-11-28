@@ -36,7 +36,7 @@ namespace Violoncello.Harlow.Global.UI {
         public SoundConfig BlockSound { get; private set; }
 
         private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        public CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private AudioPlayer _audioPlayer;
 

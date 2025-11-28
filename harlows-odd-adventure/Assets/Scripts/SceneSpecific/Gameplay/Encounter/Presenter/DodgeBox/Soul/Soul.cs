@@ -97,8 +97,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var isDarkened = false;
 
-            var totalInvincibilityFramesAmount = _invincibilityFrames + _sessionModel.PartyMembers.Where(m => m.Boost != null)
-                                                                                                  .Select(m => m.Boost.ExtraInvincibilityFrames)
+            var totalInvincibilityFramesAmount = _invincibilityFrames + _sessionModel.PartyMembers.Select(m => m.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.ExtraInvincibilityFrames : 0)
                                                                                                   .Sum();
 
             if (_invincibilityFrameDurationSeconds == 0f) {

@@ -56,6 +56,17 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         [SerializeField]
+        private Color _fadedColor = new Color32(128, 128, 128, 255);
+        public Color FadedColor {
+            get => _fadedColor;
+            set {
+                _fadedColor = value;
+
+                UpdateColor();
+            }
+        }
+
+        [SerializeField]
         private bool _changeColorOnSelection;
         public bool ChangeColorOnSelection {
             get => _changeColorOnSelection;
@@ -77,6 +88,16 @@ namespace Violoncello.Harlow.Global.UI {
             }
         }
 
+        private bool _faded;
+        public bool Faded {
+            get => _faded;
+            set {
+                _faded = value;
+
+                UpdateColor();
+            }
+        }
+
         public Vector2 GetTextDisplayPreferredSize(string value) {
             return TextMeshPro.GetPreferredValues(value);
         }
@@ -84,7 +105,9 @@ namespace Violoncello.Harlow.Global.UI {
         private void UpdateColor() {
             var color = Selected && ChangeColorOnSelection
                 ? SelectedColor
-                : DefaultColor;
+                : Faded 
+                    ? FadedColor
+                    : DefaultColor;
 
             TextMeshPro.color = color;
         }

@@ -1,6 +1,5 @@
 using System;
-using System.Linq;
-using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+using UnityEditor.Graphs;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
@@ -19,16 +18,16 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: Header("Equipment")]
         [field: SerializeField]
-        public Equipment Weapon { get; set; }
+        public EquipmentSlot WeaponSlot { get; private set; }
 
         [field: SerializeField]
-        public Equipment Armor { get; set; }
+        public EquipmentSlot ArmorSlot { get; private set; }
 
         [field: SerializeField]
-        public Equipment Shield { get; set; }
+        public EquipmentSlot ShieldSlot { get; private set; }
 
         [field: SerializeField]
-        public BoostItem Boost { get; set; }
+        public EquipmentSlot<BoostItem> BoostSlot { get; private set; }
 
         [field: SerializeField]
         public int Experience { get; set; }
@@ -37,7 +36,7 @@ namespace Violoncello.Harlow.Gameplay {
         public int Attack => Mathf.FloorToInt((Level * 2 - 2) * Config.AttackMultiplier);
         public int Defense => Mathf.FloorToInt((Level - 1) / 4) * Config.DefenseMultiplier;
 
-        public Equipment[] Equipment => new Equipment[4] { Weapon, Armor, Shield, Boost };
+        public EquipmentSlot[] EquipmentSlots => new EquipmentSlot[4] { WeaponSlot, ArmorSlot, ShieldSlot, BoostSlot };
 
         public int Level { 
             get {
@@ -104,6 +103,11 @@ namespace Violoncello.Harlow.Gameplay {
             Level = 1;
             Health = MaxHealth;
             Mana = 100;
+
+            WeaponSlot = new EquipmentSlot(EquipmentType.Weapon);
+            ArmorSlot = new EquipmentSlot(EquipmentType.Armor);
+            ShieldSlot = new EquipmentSlot(EquipmentType.Shield);
+            BoostSlot = new EquipmentSlot<BoostItem>(EquipmentType.Boost);
         }
 
         public CharacterModel(Character character, int level) {
@@ -111,35 +115,11 @@ namespace Violoncello.Harlow.Gameplay {
             Level = level;
             Health = MaxHealth;
             Mana = 100;
-        }
 
-        public bool TryGetWeapon(out Equipment weapon) {
-            weapon = Weapon;
-
-            return weapon != null;
-        }
-
-        public bool TryGetArmor(out Equipment armor) {
-            armor = Armor;
-
-            return armor != null;
-        }
-
-        public bool TryGetShield(out Equipment shield) {
-            shield = Shield;
-
-            return shield != null;
-        }
-
-        public bool TryGetBoost(out BoostItem boost) {
-            if (Boost != null && Boost is not BoostItem) { // ok
-                Boost = null;
-                Debug.LogWarning("Item in the boost slot isn't a boost.");
-            }
-
-            boost = Boost;
-
-            return boost != null;
+            WeaponSlot = new EquipmentSlot(EquipmentType.Weapon);
+            ArmorSlot = new EquipmentSlot(EquipmentType.Armor);
+            ShieldSlot = new EquipmentSlot(EquipmentType.Shield);
+            BoostSlot = new EquipmentSlot<BoostItem>(EquipmentType.Boost);
         }
 
         public void Heal(int value) {
@@ -169,9 +149,9 @@ namespace Violoncello.Harlow.Gameplay {
         public int GetTotalEquipmentAttack() {
             var value = 0;
 
-            foreach (var piece in Equipment) {
-                if (piece != null) {
-                    value += piece.Attack;
+            foreach (var slot in EquipmentSlots) {
+                if (slot.TryGetEquipment(out Equipment equipment)) {
+                    value += equipment.Attack;
                 }
             }
 
@@ -181,31 +161,51 @@ namespace Violoncello.Harlow.Gameplay {
         public int GetTotalEquipmentDefense() {
             var value = 0;
 
-            foreach (var piece in Equipment) {
-                if (piece != null) {
-                    value += piece.Defense;
+            foreach (var slot in EquipmentSlots) {
+                if (slot.TryGetEquipment(out Equipment equipment)) {
+                    value += equipment.Defense;
                 }
             }
 
             return value;
         }
 
-        public void ReplaceEquipmentInSlot(EquipmentSlot slot, Equipment replacement) {
-            switch (slot) {
-                case EquipmentSlot.Weapon:
-                    Weapon = replacement;
+        public bool TryGetEquipmentByType(EquipmentType slot, out Equipment equipment) {
+            return slot switch {
+                EquipmentType.Weapon => WeaponSlot.TryGetEquipment(out equipment),
+                EquipmentType.Armor => ArmorSlot.TryGetEquipment(out equipment),
+                EquipmentType.Shield => ShieldSlot.TryGetEquipment(out equipment),
+                EquipmentType.Boost => BoostSlot.TryGetEquipment(out equipment),
+                _ => throw new NotImplementedException($"Unhandled case: {slot}"),
+            };
+        }
+
+        public bool TrySetEquipmentByType(EquipmentType slot, Equipment replacement) {
+            return slot switch {
+                EquipmentType.Weapon => WeaponSlot.TrySetEquipment(replacement),
+                EquipmentType.Armor => ArmorSlot.TrySetEquipment(replacement),
+                EquipmentType.Shield => ShieldSlot.TrySetEquipment(replacement),
+                EquipmentType.Boost => BoostSlot.TrySetEquipment(replacement),
+                _ => throw new NotImplementedException($"Unhandled case: {slot}"),
+            };
+        }
+
+        public void SetEquipmentInFittingSlot(Equipment equipment) {
+            switch (equipment.Type) {
+                case EquipmentType.Weapon:
+                    WeaponSlot.TrySetEquipment(equipment);
                     break;
-                case EquipmentSlot.Armor:
-                    Armor = replacement;
+                case EquipmentType.Armor:
+                    ArmorSlot.TrySetEquipment(equipment);
                     break;
-                case EquipmentSlot.Shield:
-                    Shield = replacement;
+                case EquipmentType.Shield:
+                    ShieldSlot.TrySetEquipment(equipment);
                     break;
-                case EquipmentSlot.Boost:
-                    Boost = replacement as BoostItem;
+                case EquipmentType.Boost:
+                    BoostSlot.TrySetEquipment(equipment);
                     break;
                 default:
-                    throw new NotImplementedException($"Unhandled case: {slot}");
+                    throw new NotImplementedException($"Unhandled case: {equipment.Type}");
             }
         }
     }

@@ -10,7 +10,7 @@ namespace Violoncello.Harlow.Gameplay {
         public int Defense { get; private set; }
 
         [field: SerializeField]
-        public EquipmentSlot Slot { get; private set; }
+        public EquipmentType Type { get; private set; }
 
         [field: SerializeField]
         public bool UseWhitelist { get; private set; }

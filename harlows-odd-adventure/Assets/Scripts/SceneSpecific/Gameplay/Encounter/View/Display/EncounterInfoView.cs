@@ -77,6 +77,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _encounterModel = encounterModel;
         }
 
+        public void UpdateStatusEffects() {
+            
+        }
+
         public void UpdateTargets() {
             for (int i = 0; i < _characterInfoDisplays.Length; i++) {
                 var characterInfoView = _characterInfoDisplays[i];

@@ -8,7 +8,6 @@ using UnityEngine.UI;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
-using static Codice.CM.Common.CmCallContext;
 
 namespace Violoncello.Harlow.Gameplay.Shop {
     public class EquipmentMenu : MonoBehaviour {
@@ -57,7 +56,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             _itemSelector.Show();
 
             var filteredItems = _shopConfig.EquipmentItems.Where(e => !e.UseWhitelist || e.EquipWhilelist.Contains(_sessionModel.PartyMembers[0].Config))
-                                                          .OrderBy(e => e.Slot)
+                                                          .OrderBy(e => e.Type)
                                                           .ToArray();
 
             _itemSelector.SetButtonsContent(filteredItems.Length, (id, button) => {
@@ -86,7 +85,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
                 if (!filteredItemsCache.ContainsKey(current)) {
                     filteredItemsCache[current] = _shopConfig.EquipmentItems.Where(e => !e.UseWhitelist || e.EquipWhilelist.Contains(_sessionModel.PartyMembers[current].Config))
-                                                             .OrderBy(e => e.Slot)
+                                                             .OrderBy(e => e.Type)
                                                              .ToArray();
                 }
 

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 using Violoncello.Extensions;
 using Violoncello.Harlow.Global.UI;
 
@@ -17,7 +18,15 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private int _buttonsContainerPadding;
 
+        private RawImage _selectionMarkerImage;
+
         private int ButtonsAmount = 3;
+
+        protected override void Awake() {
+            base.Awake();
+            
+            _selectionMarker.TryGetComponent(out _selectionMarkerImage);
+        }
 
         public override void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {
             base.SetButtonsContent(sourceLength, bindItem, customSounds);
@@ -37,6 +46,11 @@ namespace Violoncello.Harlow.Gameplay {
             _buttonsContainer.sizeDelta = _navigation == Navigation.Horizontal
                 ? _buttonsContainer.sizeDelta.But(x: _spacing * (sourceLength - 1) + _buttons[0].RectTransform.sizeDelta.x * 2 + _buttonsContainerPadding * 2)
                 : _buttonsContainer.sizeDelta.But(y: _spacing * (sourceLength - 1) + _buttons[0].RectTransform.sizeDelta.y * 2 + _buttonsContainerPadding * 2);
+        }
+
+        public bool TryGetSelectionMarkerImage(out RawImage image) {
+            image = _selectionMarkerImage;
+            return image != null;
         }
 
         private void OnValidate() {

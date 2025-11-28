@@ -125,7 +125,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         private void InitializeWithEquipment(Equipment equipmentItem) {
             _description.gameObject.SetActive(false);
 
-            _title.text = GetEquipmentTitle(equipmentItem.Slot);
+            _title.text = GetEquipmentTitle(equipmentItem.Type);
 
             for (int i = 0; i < _charactersStatsDeltaViews.Length; i++) {
                 var view = _charactersStatsDeltaViews[i];
@@ -135,15 +135,15 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
                     var character = _sessionModel.PartyMembers[i];
 
-                    if (!equipmentItem.UseWhitelist || equipmentItem.EquipWhilelist.Contains(character.Config)) {
-                        var characterCurrentEquipmentPiece = character.Equipment.FirstOrDefault(p => p != null && p.Slot == equipmentItem.Slot);
+                    if (!equipmentItem.UseWhitelist || equipmentItem.EquipWhilelist.Contains(character.Config) ) {
+                        var containsItem = character.TryGetEquipmentByType(equipmentItem.Type, out Equipment equipment);
 
-                        var attackDelta = characterCurrentEquipmentPiece != null
-                            ? equipmentItem.Attack - characterCurrentEquipmentPiece.Attack
+                        var attackDelta = containsItem
+                            ? equipmentItem.Attack - equipment.Attack
                             : equipmentItem.Attack;
 
-                        var defenseDelta = characterCurrentEquipmentPiece != null
-                            ? equipmentItem.Defense - characterCurrentEquipmentPiece.Defense
+                        var defenseDelta = containsItem
+                            ? equipmentItem.Defense - equipment.Defense
                             : equipmentItem.Defense;
 
                         view.Initialize(character.Icon, character.AssociatedColor, attackDelta, defenseDelta);
@@ -165,16 +165,16 @@ namespace Violoncello.Harlow.Gameplay.Shop {
                 view.gameObject.SetActive(false);
             }
 
-            _title.text = GetEquipmentTitle(EquipmentSlot.Boost);
+            _title.text = GetEquipmentTitle(EquipmentType.Boost);
             _description.text = boostItem.ShopDescription;
         }
 
-        private string GetEquipmentTitle(EquipmentSlot slot) {
+        private string GetEquipmentTitle(EquipmentType slot) {
             return slot switch {
-                EquipmentSlot.Weapon => "Weapon",
-                EquipmentSlot.Armor => "Armor",
-                EquipmentSlot.Shield => "Shield",
-                EquipmentSlot.Boost => "Boost",
+                EquipmentType.Weapon => "Weapon",
+                EquipmentType.Armor => "Armor",
+                EquipmentType.Shield => "Shield",
+                EquipmentType.Boost => "Boost",
                 _ => throw new NotImplementedException(),
             };
         }

@@ -330,6 +330,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1745641974}
 --- !u!222 &10632792
@@ -608,6 +609,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!1 &127328612
 GameObject:
@@ -1062,6 +1064,7 @@ MonoBehaviour:
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &196320998
 MonoBehaviour:
@@ -1400,6 +1403,7 @@ MonoBehaviour:
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &225725883
 MonoBehaviour:
@@ -1793,6 +1797,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &364544376
 CanvasRenderer:
@@ -2781,6 +2786,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1265357481}
 --- !u!222 &605398606
@@ -3769,6 +3775,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!1 &788552971
 GameObject:
@@ -4106,6 +4113,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!1 &831243532
 GameObject:
@@ -4401,6 +4409,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 2054119298}
 --- !u!1 &900680736
@@ -4549,6 +4558,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &900680740
 CanvasRenderer:
@@ -5098,6 +5108,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1050849521
 CanvasRenderer:
@@ -5518,6 +5529,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1265357483
 CanvasRenderer:
@@ -6098,6 +6110,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1535788806
 CanvasRenderer:
@@ -6261,6 +6274,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!1 &1564625733
 GameObject:
@@ -6620,6 +6634,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1535788804}
 --- !u!222 &1614690419
@@ -6912,6 +6927,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1615830407
 CanvasRenderer:
@@ -7444,6 +7460,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1745641976
 CanvasRenderer:
@@ -7599,6 +7616,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1748418537
 CanvasRenderer:
@@ -7830,6 +7848,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 900680738}
 --- !u!222 &1769235964
@@ -7895,6 +7914,7 @@ MonoBehaviour:
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &1787205054
 MonoBehaviour:
@@ -8325,6 +8345,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1748418535}
 --- !u!222 &1854548851
@@ -8390,6 +8411,7 @@ MonoBehaviour:
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &1859215455
 MonoBehaviour:
@@ -8721,6 +8743,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1895445974
 CanvasRenderer:
@@ -8877,6 +8900,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1615830405}
 --- !u!222 &1898130601
@@ -9113,6 +9137,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1895445972}
 --- !u!222 &1928566162
@@ -9345,6 +9370,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
   _valueDisplay: {fileID: 1050849519}
 --- !u!222 &1957910888
@@ -9459,9 +9485,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Harlow enters the simulation to have \na hardcore night of genocides.\n\nThey
+  m_text: "Harlow enters the simulation to have \na hardcore night of genocides.\n\nHe
     will need your help to git gud\nand fuck up all the cameras to avoid getting
-    caught by their dad.\n\n\n[Press Z/ENTER to continue]"
+    caught by his dad.\n\n\n[Press Z/ENTER to continue]"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
@@ -9549,6 +9575,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &1969876947
 CanvasRenderer:
@@ -9990,6 +10017,7 @@ MonoBehaviour:
   _prependAsterisk: 0
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!222 &2054119300
 CanvasRenderer:
@@ -10266,7 +10294,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -10274,6 +10301,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!114 &2073018302
 MonoBehaviour:
   m_ObjectHideFlags: 0

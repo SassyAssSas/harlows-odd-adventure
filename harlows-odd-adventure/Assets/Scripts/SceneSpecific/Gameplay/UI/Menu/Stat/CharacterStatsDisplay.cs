@@ -162,20 +162,20 @@ namespace Violoncello.Harlow.Gameplay {
 
             const string ItemMissingText = "(none)";
 
-            Weapon = data.Weapon != null
-                ? data.Weapon.Name
+            Weapon = data.WeaponSlot.TryGetEquipment(out Equipment weapon)
+                ? weapon.Name
                 : ItemMissingText;
 
-            Armor = data.Armor != null
-                ? data.Armor.Name
+            Armor = data.ArmorSlot.TryGetEquipment(out Equipment armor)
+                ? armor.Name
                 : ItemMissingText;
 
-            Shield = data.Shield != null
-                ? data.Shield.Name
+            Shield = data.ShieldSlot.TryGetEquipment(out Equipment shield)
+                ? shield.Name
                 : ItemMissingText;
 
-            Boost = data.Boost != null
-                ? data.Boost.Name
+            Boost = data.BoostSlot.TryGetEquipment(out BoostItem boost)
+                ? boost.Name
                 : ItemMissingText;
         }
     }

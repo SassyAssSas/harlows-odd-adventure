@@ -66,7 +66,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             AddPartyMembers();
 
             _model.Encounter = encounter;
-            _model.TensionPoints = _sessionModel.PartyMembers.Select(m => m.Boost != null ? m.Boost.StartTensionPointsAddition : 0)
+            _model.TensionPoints = _sessionModel.PartyMembers.Select(m => m.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.StartTensionPointsAddition : 0)
                                                              .Sum();
 
             _view.Background.sprite = background;

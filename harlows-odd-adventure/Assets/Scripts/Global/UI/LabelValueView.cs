@@ -5,9 +5,11 @@ namespace Violoncello.Harlow.Global.UI {
     public abstract class LabelValueView<T> : MonoBehaviour {
         [SerializeField]
         private TextMeshProUGUI _labelDisplay;
+        protected TextMeshProUGUI LabelDisplay => _labelDisplay;
 
         [SerializeField]
         private TextMeshProUGUI _valueDisplay;
+        protected TextMeshProUGUI ValueDisplay => _valueDisplay;
 
         public string Label {
             get => _labelDisplay.text;
