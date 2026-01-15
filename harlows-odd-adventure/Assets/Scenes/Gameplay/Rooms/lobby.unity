@@ -6032,6 +6032,12 @@ MonoBehaviour:
   _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
   _characterLevel: 13
   _character: {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
+  _spriteRenderer: {fileID: 1196749544}
+  _upSprite: {fileID: 5218587953695839101, guid: 2157fa77cb04e044dbce92a4dea82cb1, type: 3}
+  _downSprite: {fileID: -4091013901898243518, guid: 2157fa77cb04e044dbce92a4dea82cb1, type: 3}
+  _leftSprite: {fileID: 1524976790874379009, guid: 2157fa77cb04e044dbce92a4dea82cb1, type: 3}
+  _rightSprite: {fileID: -4669181140384188163, guid: 2157fa77cb04e044dbce92a4dea82cb1, type: 3}
+  _defaultDirection: 1
   <Interacted>k__BackingField: 0
   _requiredItem: {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
   _forceConditionFulfilled: 0

@@ -5,6 +5,6 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     public interface IInteractable {
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default);    
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default);    
     }
 }

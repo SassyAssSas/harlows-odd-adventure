@@ -6066,6 +6066,12 @@ MonoBehaviour:
   _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
   _characterLevel: 5
   _character: {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
+  _spriteRenderer: {fileID: 980210733}
+  _upSprite: {fileID: -4251852422898493488, guid: a99f325f00f78234bbb477d58745272b, type: 3}
+  _downSprite: {fileID: 4662123735922085908, guid: a99f325f00f78234bbb477d58745272b, type: 3}
+  _leftSprite: {fileID: 1641163877653346435, guid: a99f325f00f78234bbb477d58745272b, type: 3}
+  _rightSprite: {fileID: -6754077898989445400, guid: a99f325f00f78234bbb477d58745272b, type: 3}
+  _defaultDirection: 0
   <Interacted>k__BackingField: 0
   _requiredItem: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
   _forceConditionFulfilled: 0

@@ -27,7 +27,7 @@ namespace Violoncello.Harlow.Gameplay {
             _partyManager = partyManager;
         }
 
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default) {
             _textbox.Show();
 
             var id = Random.Range(0, _greetingDialogues.Length);

@@ -143,7 +143,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 if (hit) {
                     if (hit.gameObject.TryGetComponent(out IInteractable interactable)) {
-                        yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(cancellationToken));
+                        yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(this, cancellationToken));
 
                         yield return Routine.NextFrame();
                     }

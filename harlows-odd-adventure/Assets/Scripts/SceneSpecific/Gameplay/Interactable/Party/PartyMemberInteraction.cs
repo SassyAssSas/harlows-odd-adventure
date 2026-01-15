@@ -7,6 +7,7 @@ using Zenject;
 using System;
 
 namespace Violoncello.Harlow.Gameplay {
+    [RequireComponent(typeof(SpriteRenderer))]
     public abstract class PartyMemberInteraction : PixelPerfectMonobehaviour, IInteractable {
         [SerializeField]
         private Dialogue _firstInteractionDialogue;
@@ -26,6 +27,25 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Character _character;
         public Character Character => _character;
+
+        [Header("Sprites")]
+        [SerializeField]
+        private SpriteRenderer _spriteRenderer;
+
+        [SerializeField]
+        private Sprite _upSprite;
+
+        [SerializeField]
+        private Sprite _downSprite;
+
+        [SerializeField]
+        private Sprite _leftSprite;
+
+        [SerializeField]
+        private Sprite _rightSprite;
+
+        [SerializeField]
+        private Direction _defaultDirection;
 
         [field: SerializeField]
         public bool Interacted { get; set; }
@@ -49,8 +69,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected abstract bool IsConditionFulfilled();
 
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default) {
             _textbox.Show();
+
+            LookAtPlayer(player);
 
             if (!Interacted) {
                 yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_firstInteractionDialogue, cancellationToken));
@@ -78,7 +100,30 @@ namespace Violoncello.Harlow.Gameplay {
                 }
             }
 
+            _spriteRenderer.sprite = _defaultDirection switch {
+                Direction.Up => _upSprite,
+                Direction.Down => _downSprite,
+                Direction.Left => _leftSprite,
+                Direction.Right => _rightSprite,
+                _ => throw new NotImplementedException($"Unhandled case: {_defaultDirection}"),
+            };
+
             _textbox.Hide();
+        }
+
+        private void LookAtPlayer(Player player) {
+            var relativePosition = player.RawPosition - RawPosition;
+
+            if (Mathf.Abs(relativePosition.x) > Mathf.Abs(relativePosition.y)) {
+                _spriteRenderer.sprite = relativePosition.x > 0
+                    ? _rightSprite
+                    : _leftSprite;
+            }
+            else {
+                _spriteRenderer.sprite = relativePosition.y > 0
+                    ? _upSprite
+                    : _downSprite;
+            }
         }
 
         private IEnumerator<Routine> AddPartyMemberRoutine(CancellationToken cancellationToken) {
@@ -113,6 +158,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected virtual void OnRecruited() {
             
+        }
+
+        private enum Direction {
+            Up, Down, Left, Right
         }
     }
 }

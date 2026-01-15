@@ -64,7 +64,7 @@ namespace Violoncello.Harlow.Gameplay {
             WasOpened = _wasOpened;
         }
 
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default) {
             _textbox.Show();
 
             if (!_wasOpened) {

@@ -6,6 +6,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Equipment _requiredItem;
 
+        [Header("Debug")]
         [SerializeField]
         private bool _forceConditionFulfilled;
 

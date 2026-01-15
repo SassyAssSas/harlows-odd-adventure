@@ -129,8 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 778301916}
   - component: {fileID: 778301915}
-  - component: {fileID: 778301914}
   - component: {fileID: 778301917}
+  - component: {fileID: 778301918}
   m_Layer: 0
   m_Name: Soul
   m_TagString: Untagged
@@ -138,26 +138,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &778301914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 778301913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2c16078512e3a14aaf900b8530a942e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _pixelLength: 0.025
-  _movementSpeed: 3
-  _preciseMovementSpeed: 1.5
-  _hitboxRadius: 0.175
-  _invincibilityFrames: 5
-  _invincibilityFrameDurationSeconds: 0.2
-  _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
-  _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
 --- !u!212 &778301915
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -277,6 +257,26 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.4, y: 0.4}
   m_EdgeRadius: 0
+--- !u!114 &778301918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778301913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10f70e2932a02034a89ef098d2f889ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.AttackBuilderDefaultSoul
+  _pixelLength: 0.025
+  _movementSpeed: 3
+  _preciseMovementSpeed: 1.5
+  _hitboxRadius: 0.175
+  _invincibilityFrames: 5
+  _invincibilityFrameDurationSeconds: 0.2
+  _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
+  _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
 --- !u!1 &982821912
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,7 +435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  _soul: {fileID: 778301914}
+  _soul: {fileID: 778301918}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.1
 --- !u!212 &1061151808
@@ -601,7 +601,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  _soul: {fileID: 778301914}
+  _soul: {fileID: 0}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.12
 --- !u!212 &1100774412
@@ -875,7 +875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _dodgebox: {fileID: 1061151807}
-  _soul: {fileID: 778301914}
+  _soul: {fileID: 778301918}
   _attackStrategy: {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

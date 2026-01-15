@@ -18790,7 +18790,7 @@ Transform:
   m_GameObject: {fileID: 406355061}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.9500008, z: 0}
+  m_LocalPosition: {x: 0, y: -1.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18867,7 +18867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
-  _soul: {fileID: 623016483}
+  _soul: {fileID: 623016485}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.12
 --- !u!60 &406355065
@@ -24978,7 +24978,7 @@ GameObject:
   m_Component:
   - component: {fileID: 623016481}
   - component: {fileID: 623016482}
-  - component: {fileID: 623016483}
+  - component: {fileID: 623016485}
   - component: {fileID: 623016484}
   m_Layer: 0
   m_Name: Soul
@@ -25061,26 +25061,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &623016483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623016480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2c16078512e3a14aaf900b8530a942e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _pixelLength: 0.025
-  _movementSpeed: 3
-  _preciseMovementSpeed: 1.5
-  _hitboxRadius: 0.175
-  _invincibilityFrames: 7
-  _invincibilityFrameDurationSeconds: 0.1666667
-  _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
-  _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
 --- !u!61 &623016484
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -25127,6 +25107,26 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.35, y: 0.35}
   m_EdgeRadius: 0
+--- !u!114 &623016485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623016480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34a428b53a46e14e8e1cf073f0261d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.DefaultSoul
+  _pixelLength: 0.025
+  _movementSpeed: 3
+  _preciseMovementSpeed: 1.5
+  _hitboxRadius: 0.175
+  _invincibilityFrames: 5
+  _invincibilityFrameDurationSeconds: 0.2
+  _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
+  _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
 --- !u!1 &623636449
 GameObject:
   m_ObjectHideFlags: 0
@@ -52957,9 +52957,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 352832958}
+  - {fileID: 912659172}
+  - {fileID: 7541705}
   _navigation: 1
   _cancelKey: 1
   _cyclable: 0
@@ -64903,11 +64903,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1445170860}
+  - {fileID: 142329749}
+  - {fileID: 1063415634}
+  - {fileID: 152358902}
+  - {fileID: 1458638586}
   _navigation: 0
   _cancelKey: 1
   _cyclable: 1

@@ -36,7 +36,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected abstract IEnumerator<Routine> OnEncounterFinished(EncounterResult result, CancellationToken cancellationToken);
 
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default) {
             _textbox.Show();
 
             yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(_confirmation, cancellationToken));

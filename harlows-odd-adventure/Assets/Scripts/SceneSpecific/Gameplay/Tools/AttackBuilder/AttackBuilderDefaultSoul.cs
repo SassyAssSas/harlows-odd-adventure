@@ -4,48 +4,41 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
-using Zenject;
+using Violoncello.Harlow.Gameplay.Encounters;
 
-namespace Violoncello.Harlow.Gameplay.Encounters {
+namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
-    public class Soul : PixelPerfectMonobehaviour {
+    public class AttackBuilderDefaultSoul : Soul {
         [SerializeField]
-        private float _movementSpeed;
+        protected float _movementSpeed;
 
         [SerializeField]
-        private float _preciseMovementSpeed;
+        protected float _preciseMovementSpeed;
 
         [SerializeField]
-        private float _hitboxRadius;
+        protected float _hitboxRadius;
 
         [SerializeField]
-        private int _invincibilityFrames;
+        protected int _invincibilityFrames;
 
         [SerializeField, Min(0)]
-        private float _invincibilityFrameDurationSeconds;
+        protected float _invincibilityFrameDurationSeconds;
 
         [SerializeField]
-        private Color _defaultColor = new Color32(213, 53, 217, 255);
+        protected Color _defaultColor = new Color32(213, 53, 217, 255);
 
         [SerializeField]
-        private Color _darkColor = new Color32(143, 28, 147, 255);
+        protected Color _darkColor = new Color32(143, 28, 147, 255);
 
         private SpriteRenderer _spriteRendererBuffer;
-        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
+        protected SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
         private BoxCollider2D _boxColliderBuffer;
-        private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
+        protected BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
 
-        private InputService input;
+        protected InputService input;
 
-        public bool IsInvincible { get; private set; }
-
-        private SessionModel _sessionModel;
-
-        [Inject]
-        private void Construct(SessionModel sessionModel) {
-            _sessionModel = sessionModel;
-        }
+        public override bool IsInvincible { get; protected set; }
 
         protected override void Awake() {
             base.Awake();
@@ -66,7 +59,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             input.Dispose();
         }
 
-        public bool TryGetTouchingBullet(out Bullet bullet) {
+        public override bool TryGetTouchingBullet(out Bullet bullet) {
             var hit = Physics2D.OverlapCircle(RoundPosition3D, _hitboxRadius, Layers.BulletLayerMask);
 
             if (hit) {
@@ -82,9 +75,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return false;
         }
 
-        public void Move() {
+        public override void Move() {
             var movementDirection = input.Player.Move.ReadValue<Vector2>();
-            
+
             var movementSpeed = input.Player.X.inProgress
                 ? _preciseMovementSpeed
                 : _movementSpeed;
@@ -92,20 +85,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask);
         }
 
-        public IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {
+        public override IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {
             IsInvincible = true;
 
             var isDarkened = false;
-
-            var totalInvincibilityFramesAmount = _invincibilityFrames + _sessionModel.PartyMembers.Select(m => m.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.ExtraInvincibilityFrames : 0)
-                                                                                                  .Sum();
-
+            
             if (_invincibilityFrameDurationSeconds == 0f) {
                 Debug.LogWarning("Invincibility frame duration was 0.");
                 yield break;
             }
 
-            for (int i = 0; i < totalInvincibilityFramesAmount; i++) {
+            for (int i = 0; i < _invincibilityFrames; i++) {
                 isDarkened = !isDarkened;
 
                 SpriteRenderer.color = isDarkened

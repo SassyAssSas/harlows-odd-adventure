@@ -39,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel = sessionModel;
         }
 
-        public IEnumerator<Routine> PerformInteractionRoutine(CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformInteractionRoutine(Player player, CancellationToken cancellationToken = default) {
             if (!Interacted) {
                 yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_firstInteractionDialogue, cancellationToken));
 
