@@ -32,7 +32,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         public bool ContainsItem() {
             return Equipment != null;
-        } 
+        }
+
+        public void Clear() {
+            Equipment = null;
+        }
     }
 
     [Serializable]

@@ -107,8 +107,7 @@ namespace Violoncello.Harlow.Global.Saves {
         }
 
         private static SettingsFile GetNewSettingsFile() {
-            var highestNativeResolution = Screen.resolutions.Last();
-            var highestWindowScale = highestNativeResolution.height / 480;
+            var highestWindowScale = Screen.currentResolution.height / 480;
 
             return new() {
                 AutoRun = false,

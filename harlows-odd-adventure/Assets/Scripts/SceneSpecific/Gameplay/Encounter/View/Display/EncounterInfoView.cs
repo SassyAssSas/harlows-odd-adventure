@@ -113,6 +113,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0
                         ? _deadColor
                         : characterModelWrapper.CharacterModel.AssociatedColor;
+                    characterInfoView.StatusEffectsView.SetEffects(characterModelWrapper.StatusEffects);
                 }
                 else {
                     characterInfoView.IsTarget = false;

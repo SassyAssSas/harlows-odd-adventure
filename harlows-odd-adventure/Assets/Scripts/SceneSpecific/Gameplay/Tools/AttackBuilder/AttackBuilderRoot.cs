@@ -14,7 +14,7 @@ namespace Violoncello.Harlow.Gameplay.Tools {
         private Soul _soul;
 
         [SerializeField]
-        private AttackStrategy _attackStrategy;
+        private Encounters.AttackStrategy _attackStrategy;
 
         private AudioPlayer _audioPlayer;
 

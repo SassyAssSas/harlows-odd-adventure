@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b07d40ac297d544aa0c17d53d1ae29, type: 3}
-  m_Name: rain
+  m_Name: beta-rain
   m_EditorClassIdentifier: 
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
-  <BoxPosition>k__BackingField: {x: 0, y: -1.95}
-  <AttackTimeSeconds>k__BackingField: 6
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _throwSfx: {fileID: 11400000, guid: e95a6476b260e114b83b88d0cfe332ba, type: 2}
   _bigConeFrequency: 3

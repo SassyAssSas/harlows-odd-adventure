@@ -6,7 +6,6 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
-using static Codice.CM.Common.CmCallContext;
 
 namespace Violoncello.Harlow.Gameplay {
     public class StatMenu : Menu {

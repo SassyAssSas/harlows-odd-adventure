@@ -21,16 +21,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         protected virtual void Reset() {
             BoxSize = new Vector2(4f, 3.5f);
-            BoxPosition = new Vector2(0f, -1.95f);
+            BoxPosition = new Vector2(0f, -1.85f);
         }
 
         protected virtual void OnValidate() {
-            if (BoxPosition.y - BoxSize.y / 2 < -3.7f) {
-                BoxPosition = BoxPosition.But(y: -3.7f + BoxSize.y / 2);
+            if (BoxPosition.y - BoxSize.y / 2 < -3.6f) {
+                BoxPosition = BoxPosition.But(y: -3.6f + BoxSize.y / 2);
             }
         }
 
-        public void Initialize(AudioPlayer audioPlayer, DodgeBox dodgeBox, Soul soul) {
+        public virtual void Initialize(AudioPlayer audioPlayer, DodgeBox dodgeBox, Soul soul) {
             Assert.IsNotNull(audioPlayer, "Audio player was null.");
             Assert.IsNotNull(dodgeBox, "Dodge Box was null.");
             Assert.IsNotNull(soul, "Soul was null.");

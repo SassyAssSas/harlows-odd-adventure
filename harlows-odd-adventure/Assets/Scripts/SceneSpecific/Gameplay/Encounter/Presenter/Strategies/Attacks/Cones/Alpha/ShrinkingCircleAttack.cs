@@ -64,6 +64,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     : Quaternion.Euler(0f, 0f, angle + 90f);
 
                 var bullet = Instantiate(_prefab, spawnPosition, spawnRotation, DodgeBox.transform);
+                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+
                 Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
 
                 spawnedBullets.Add(bullet);

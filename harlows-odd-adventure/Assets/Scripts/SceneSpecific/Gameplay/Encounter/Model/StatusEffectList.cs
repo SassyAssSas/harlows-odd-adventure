@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
     public class StatusEffectList : IEnumerable<StatusEffect> {
@@ -13,6 +12,18 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public int Count => _backingList.Count;
+
+        public void Add(StatusEffectConfig statusEffectConfig) {
+            var match = _backingList.FirstOrDefault(e => e.Config == statusEffectConfig);
+            var turns = UnityEngine.Random.Range(statusEffectConfig.MinLastsTurns, statusEffectConfig.MaxLastsTurns + 1);
+
+            if (match != null) {
+                match.TurnsLeft += turns;
+            }
+            else {
+                _backingList.Add(new(statusEffectConfig, turns));
+            }
+        }
 
         public void Add(StatusEffectConfig statusEffectConfig, int turns) {
             var match = _backingList.FirstOrDefault(e => e.Config == statusEffectConfig);

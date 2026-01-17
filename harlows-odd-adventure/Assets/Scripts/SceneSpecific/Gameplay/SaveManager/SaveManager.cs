@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.Saves;
@@ -175,8 +172,7 @@ namespace Violoncello.Harlow.Gameplay {
             settings.VoiceVolume = Mathf.Clamp(settings.VoiceVolume, 0, 100);
             settings.SfxVolume = Mathf.Clamp(settings.SfxVolume, 0, 100);
 
-            var highestNativeResolution = Screen.resolutions.Last();
-            var resolutionsAmount = highestNativeResolution.height / 480;
+            var resolutionsAmount = Screen.currentResolution.height / 480;
 
             settings.WindowScale = Mathf.Clamp(settings.WindowScale, 1, resolutionsAmount + 1);
 

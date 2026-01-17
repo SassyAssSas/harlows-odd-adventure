@@ -9,7 +9,7 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Shop {
     public class SellItemMenu : MonoBehaviour {
         [SerializeField]
-        private ListButtonSelector _itemSelector;
+        private ExtendListButtonSelector _itemSelector;
 
         [SerializeField]
         private TextTyper _cattyItemDescriptionText;

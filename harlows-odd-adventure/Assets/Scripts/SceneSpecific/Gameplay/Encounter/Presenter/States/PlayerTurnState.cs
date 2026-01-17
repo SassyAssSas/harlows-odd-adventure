@@ -124,13 +124,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 partyMember.IsDefending = false;
 
-                for (int i = 0; i < partyMember.StatusEffects.Count; i++) {
-                    var effect = partyMember.StatusEffects[i];
-
-                    effect.TurnsLeft--;
-                }
-
-                partyMember.StatusEffects.RemoveAll(e => e.TurnsLeft <= 0);
+                partyMember.StatusEffects.SkipTurn();
 
                 if (partyMember.CharacterModel.Health != 0 && partyMember.CharacterModel.BoostSlot.TryGetEquipment(out BoostItem boost)) {
                     partyMember.CharacterModel.RestoreMana(boost.ExtraManaEachTurn);

@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 namespace Violoncello.Harlow {
@@ -9,8 +8,7 @@ namespace Violoncello.Harlow {
         }
 
         public override void ToggleValue() {
-            var highestNativeResolution = Screen.resolutions.Last();
-            var resolutionsAmount = highestNativeResolution.height / 480;
+            var resolutionsAmount = Screen.currentResolution.height / 480;
 
             Value = Value + 1 <= resolutionsAmount ? Value + 1 : 1;
         }

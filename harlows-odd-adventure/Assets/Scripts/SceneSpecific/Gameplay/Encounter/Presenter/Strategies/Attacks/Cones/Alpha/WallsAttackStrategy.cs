@@ -15,10 +15,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private int _wallsAmount;
 
         [SerializeField]
-        private int _bulletsPerHorizontalWall;
-
-        [SerializeField]
-        private int _bulletsPerVerticalWall;
+        private int _bulletsPerWall;
 
         [SerializeField]
         private int _holeSizeBulletAmount;
@@ -33,12 +30,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _bulletsFadeInTimeSeconds;
 
         [SerializeField]
+        private float _bulletsFadeOutTimeSeconds;
+
+        [SerializeField]
         private float _wallMargin;
 
         [SerializeField]
         private int _holeMarginBulletsAmount;
 
         private Side previousSide;
+        private int previousHoleId = 2;
 
         protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _wallsAmount; i++) {
@@ -99,38 +100,44 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x - _wallMargin, DodgeBox.Size.y) / 2;
                     movementDirection = Vector2.down;
                     spawnRotation = Quaternion.Euler(0f, 0f, 180f);
-                    bulletsAmount = _bulletsPerHorizontalWall;
+                    bulletsAmount = _bulletsPerWall;
                     break;
                 case Side.Bottom:
                     startEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x + _wallMargin, -DodgeBox.Size.y) / 2;
                     endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x - _wallMargin, -DodgeBox.Size.y) / 2;
                     movementDirection = Vector2.up;
                     spawnRotation = Quaternion.Euler(0f, 0f, 0f);
-                    bulletsAmount = _bulletsPerHorizontalWall;
+                    bulletsAmount = _bulletsPerWall;
                     break;
                 case Side.Left:
                     startEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x, DodgeBox.Size.y - _wallMargin) / 2;
                     endEdgePosition = DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x, -DodgeBox.Size.y + _wallMargin) / 2;
                     movementDirection = Vector2.right;
                     spawnRotation = Quaternion.Euler(0f, 0f, -90f);
-                    bulletsAmount = _bulletsPerVerticalWall;
+                    bulletsAmount = _bulletsPerWall;
                     break;
                 case Side.Right:
                     startEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x, DodgeBox.Size.y - _wallMargin) / 2;
                     endEdgePosition = DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x, -DodgeBox.Size.y + _wallMargin) / 2;
                     movementDirection = Vector2.left;
                     spawnRotation = Quaternion.Euler(0f, 0f, 90f);
-                    bulletsAmount = _bulletsPerVerticalWall;
+                    bulletsAmount = _bulletsPerWall;
                     break;
                 default:
                     throw new System.NotImplementedException($"Unhandled case: {side}");
             }
 
             var bullets = new List<BulletMetadata>();
-            var holeIndex = UnityEngine.Random.Range(_holeMarginBulletsAmount, bulletsAmount - _holeMarginBulletsAmount);
+
+            var overlappingHoleId = GetOverlappingHoleId(previousHoleId, previousSide, side);
+            var holeId = UnityEngine.Random.Range(_holeMarginBulletsAmount, bulletsAmount - _holeMarginBulletsAmount - 1);
+
+            if (holeId == overlappingHoleId) {
+                holeId++;
+            }
 
             for (int i = 0; i < bulletsAmount; i++) {
-                if (i >= holeIndex && i < holeIndex + _holeSizeBulletAmount) {
+                if (i >= holeId && i < holeId + _holeSizeBulletAmount) {
                     continue;
                 }
 
@@ -146,6 +153,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 bullets.Add(metadata);
             }
+
+            previousHoleId = holeId;
 
             return bullets;
         }
@@ -173,7 +182,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = _bulletsFadeInTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeInTimeSeconds)
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletsFadeOutTimeSeconds)
                     : 1f;
 
                 for (int i = 0; i < bullets.Count; i++) {
@@ -205,6 +214,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        private int GetOverlappingHoleId(int holeId, Side a, Side b) {
+            if (Mathf.Abs((int)a - (int)b) == 2) { // opposite walls
+                return _bulletsPerWall - holeId;
+            }
+            else {
+                return holeId;
+            }
+        }
+
         private class BulletMetadata {
             public Bullet Bullet { get; }
             public Vector2 SpawnPosition { get; }
@@ -219,8 +237,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private enum Side {
             Top = 0,
-            Bottom = 1,
-            Left = 2,
+            Left = 1,
+            Bottom = 2,
             Right = 3
         }
     }

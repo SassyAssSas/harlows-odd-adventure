@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using static Codice.Client.BaseCommands.QueryParser;
 
 namespace Violoncello.Harlow {
     public class DoubleIdCollection<T> : IReadOnlyDoubleIdCollection<T>, IEnumerable<DoubleIdCollectionItem<T>> {

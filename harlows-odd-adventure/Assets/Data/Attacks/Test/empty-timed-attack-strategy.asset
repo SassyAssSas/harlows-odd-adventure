@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c945e0a1e40c3ea488e9c477ef15f90e, type: 3}
+  m_Name: empty-timed-attack-strategy
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.EmptyTimedAttackStrategy
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField:
+  - {fileID: 11400000, guid: 79ce35e2c4c31104c9e3970d51b1012e, type: 2}
+  - {fileID: 11400000, guid: 4823dfd25cdf3aa4bbacf342caa84686, type: 2}
+  <AttackTimeSeconds>k__BackingField: 3

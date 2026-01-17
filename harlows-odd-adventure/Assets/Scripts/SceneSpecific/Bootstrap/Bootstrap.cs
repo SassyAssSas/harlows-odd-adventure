@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Violoncello.Harlow.Global.Saves;
@@ -19,6 +18,7 @@ namespace Violoncello.Harlow {
         }
 
         private void Start() {
+            Debug.developerConsoleVisible = true;
             Routine.Run(StartRoutine);
         }
 
@@ -48,8 +48,7 @@ namespace Violoncello.Harlow {
             settings.VoiceVolume = Mathf.Clamp(settings.VoiceVolume, 0, 100);
             settings.SfxVolume = Mathf.Clamp(settings.SfxVolume, 0, 100);
 
-            var highestNativeResolution = Screen.resolutions.Last();
-            var resolutionsAmount = highestNativeResolution.height / 480;
+            var resolutionsAmount = Screen.currentResolution.height / 480;
 
             settings.WindowScale = Mathf.Clamp(settings.WindowScale, 1, resolutionsAmount + 1);
 

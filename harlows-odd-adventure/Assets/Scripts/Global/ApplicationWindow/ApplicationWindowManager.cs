@@ -53,10 +53,9 @@ namespace Violoncello.Harlow {
 
         private void OnSettingsFullscreenChanged(bool value) {
             if (value) {
-                var nativeResolution = Screen.resolutions.Last();
-                var width = Mathf.RoundToInt(nativeResolution.height / 3 * 4);
-
-                Screen.SetResolution(width, nativeResolution.height, UnityEngine.FullScreenMode.FullScreenWindow);
+                var width = Mathf.RoundToInt(Screen.currentResolution.height / 3 * 4);
+                
+                Screen.SetResolution(width, Screen.currentResolution.height, UnityEngine.FullScreenMode.FullScreenWindow);
             }
             else {
                 var resolution = new Vector2Int(640, 480) * _settingsModel.WindowScale.Value;

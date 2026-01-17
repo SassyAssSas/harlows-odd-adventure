@@ -22,16 +22,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        public void Initialize(StatusEffect[] statusEffects) {
+        public void SetEffects(StatusEffectList statusEffects) {
             Clear();
 
-            var length = Mathf.Min(statusEffects.Length, _icons.Length);
+            var length = Mathf.Min(statusEffects.Count, _icons.Length);
 
             for (int i = 0; i < length; i++) {
                 var icon = _icons[i];
                 var statusEffect = statusEffects[i];
                 
-                icon.color = icon.color.But(a: 0f);
+                icon.color = icon.color.But(a: 1f);
                 icon.sprite = statusEffect.Config.Icon;
             }
         }

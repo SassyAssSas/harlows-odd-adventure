@@ -290,7 +290,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_view.Textbox.TransformRoutine(new Vector2(0f, -78f), new Vector2(578f, 140f), cancellationToken));
+            yield return Routine.WaitForSubroutine(_view.Textbox.TransformRoutine(new Vector2(0f, -74f), new Vector2(578f, 140f), cancellationToken));
         }
 
         private IEnumerator<Routine> ShowGameOverScreenRoutine(Vector2 soulPosition, bool soulWorldPosition, CancellationToken cancellationToken) {
