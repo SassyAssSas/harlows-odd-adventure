@@ -10,9 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1944555540389865623}
   - component: {fileID: 2170594216401221269}
-  - component: {fileID: 4477314943186162272}
   m_Layer: 0
-  m_Name: circle
+  m_Name: explosion-circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91,18 +90,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4477314943186162272
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3645468802374106101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1c87bb0d48839144b7ce21ee4e0bda3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BulletBox
 --- !u!1 &8805965586640097261
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,6 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 624026837967726718}
   - component: {fileID: 405188530984330155}
+  - component: {fileID: 8805159541838214336}
   m_Layer: 0
   m_Name: bullet-box
   m_TagString: Untagged
@@ -194,3 +182,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8805159541838214336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8805965586640097261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1c87bb0d48839144b7ce21ee4e0bda3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BulletBox
+  _pixelLength: 0.05
+  _spriteRenderer: {fileID: 405188530984330155}
+  _frames:
+  - {fileID: 6706683775612851828, guid: 54639a3f0f8797148a92c8490697cbdb, type: 3}
+  - {fileID: -7124687173610688594, guid: 54639a3f0f8797148a92c8490697cbdb, type: 3}
+  _delaySeconds: 0.06666668
+  _explosionCircle: {fileID: 2170594216401221269}
+  _explosionTimeSeconds: 0.5
+  _explosionTargetDiameter: 3
+  _explosionSound: {fileID: 11400000, guid: 3efb3a508a453e34297f5e2a99b41719, type: 2}

@@ -29,7 +29,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForAll(
                 Routine.Run(ResizeRoutine(1.1f, 0f, 0.25f, cancellationToken)),
-                Routine.Run(FadeOutRoutine(0.25f))
+                Routine.Run(FadeOutRoutine(0.25f, cancellationToken))
             );
         }
 

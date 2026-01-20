@@ -205,7 +205,7 @@ Transform:
   m_GameObject: {fileID: 778301913}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.95, z: 0}
+  m_LocalPosition: {x: 0, y: -1.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -505,7 +505,7 @@ Transform:
   m_GameObject: {fileID: 1061151805}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.95, z: 0}
+  m_LocalPosition: {x: 0, y: -1.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -876,7 +876,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dodgebox: {fileID: 1061151807}
   _soul: {fileID: 778301918}
-  _attackStrategy: {fileID: 11400000, guid: ff957aad146a28c4fa587b013f4052ab, type: 2}
+  _attackStrategy: {fileID: 11400000, guid: 02d5dd78868e91c40b1a5143367413a1, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

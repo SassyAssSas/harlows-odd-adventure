@@ -39,6 +39,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts = null;
         }
 
+        public IEnumerator<Routine> FadeOutAndDestroyRoutine(float timeSeconds, CancellationToken cancellationToken = default, bool destroyOnCancellation = true) {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
+
+            if (destroyOnCancellation) {
+                Destroy(gameObject);
+            }
+
+            cts.Dispose();
+            cts = null;
+        }
+
         private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
 

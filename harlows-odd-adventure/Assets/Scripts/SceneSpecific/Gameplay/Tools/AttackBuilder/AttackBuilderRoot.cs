@@ -14,7 +14,7 @@ namespace Violoncello.Harlow.Gameplay.Tools {
         private Soul _soul;
 
         [SerializeField]
-        private Encounters.AttackStrategy _attackStrategy;
+        private AttackStrategy _attackStrategy;
 
         private AudioPlayer _audioPlayer;
 
@@ -50,6 +50,10 @@ namespace Violoncello.Harlow.Gameplay.Tools {
             _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
 
             Routine.Run(_dodgebox.PerformProjectileAttackRoutine(_attackStrategy, cancellationToken: cancellationToken));
+        }
+
+        private void OnDrawGizmos() {
+            _attackStrategy.DrawGizmos(_dodgebox, _soul);
         }
     }
 }

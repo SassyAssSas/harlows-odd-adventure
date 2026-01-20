@@ -10,7 +10,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         protected AttackModule[] Modules { get; private set; } = Array.Empty<AttackModule>();
 
         [field: SerializeField, Min(0f)]
-        protected float AttackTimeSeconds { get; private set; } = 6f;
+        protected float AttackTimeSeconds { get; private set; } = 8f;
 
         public override void Initialize(AudioPlayer audioPlayer, DodgeBox dodgeBox, Soul soul) {
             base.Initialize(audioPlayer, dodgeBox, soul);

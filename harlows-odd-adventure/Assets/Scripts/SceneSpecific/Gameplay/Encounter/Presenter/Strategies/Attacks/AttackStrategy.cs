@@ -50,6 +50,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(OnPerformAttack(cancellationToken));
         }
 
+        public virtual void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
+            
+        }
+
         protected abstract IEnumerator<Routine> OnPerformAttack(CancellationToken cancellationToken);
     }
 }

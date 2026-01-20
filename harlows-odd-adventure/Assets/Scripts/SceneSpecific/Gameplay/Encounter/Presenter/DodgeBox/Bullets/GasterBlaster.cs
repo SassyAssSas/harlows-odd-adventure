@@ -41,14 +41,21 @@ namespace Violoncello.Harlow.Gameplay {
         public IEnumerator<Routine> PerformRoutine(Vector2 startPosition, Vector2 targetPosition, float startRotation, float targetRotation, float delaySeconds, CancellationToken cancellationToken) {
             SpriteRenderer.color = SpriteRenderer.color.But(a: 1f);
 
+            _audioPlayer.PlayOneShot(_entranceSound.Name);
             yield return Routine.WaitForAll(
-                Routine.Run(_audioPlayer.PlayOneShotRoutine(_entranceSound.Name)),
                 Routine.Run(MoveRoutine(startPosition, targetPosition, startRotation, targetRotation, cancellationToken))
             );
 
-            yield return Routine.WaitForSeconds(delaySeconds);
+            yield return Routine.WaitForSeconds(delaySeconds, cancellationToken);
+
+            if (cancellationToken.IsCancellationRequested) {
+                Destroy(gameObject);
+                yield break;
+            }
 
             yield return Routine.WaitForSubroutine(ShootRoutine(0.75f, cancellationToken));
+
+            Destroy(gameObject);
         }
 
         private IEnumerator<Routine> MoveRoutine(Vector2 startPosition, Vector2 targetPosition, float startRotation, float targetRotation, CancellationToken cancellationToken) {
@@ -80,7 +87,7 @@ namespace Violoncello.Harlow.Gameplay {
             var targetPosition = RawPosition3D + transform.up * 20;
 
             _beam.gameObject.SetActive(true);
-            Routine.Run(_beam.PerformRoutine(cancellationToken));
+            var beamAwaiter = Routine.Run(_beam.PerformRoutine(cancellationToken));
 
             var elapsedTime = 0f;
 
@@ -95,6 +102,8 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.NextFrame();
             }
+
+            yield return Routine.WaitForAll(beamAwaiter);
 
             _beam.gameObject.SetActive(false);
             Animator.Play("empty");
