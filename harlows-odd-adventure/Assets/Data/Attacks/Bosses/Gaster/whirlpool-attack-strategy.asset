@@ -15,7 +15,7 @@ MonoBehaviour:
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
   <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 12
+  <AttackTimeSeconds>k__BackingField: 10.75
   _gasterBlaster: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _spawnRadius: 6
@@ -24,7 +24,7 @@ MonoBehaviour:
   _bulletMovementSpeed: 3.5
   _bulletFadeInTimeSeconds: 1
   _bulletSpawnDelaySeconds: 0.5
-  _gasterBlasterSpawnDelaySeconds: 0.4
+  _gasterBlasterSpawnDelaySeconds: 0.2
   _gasterShootDelaySeconds: 0.8
   _gasterBlasterSpawns:
   - values:
