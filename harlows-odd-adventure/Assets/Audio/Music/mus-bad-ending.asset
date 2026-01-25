@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: mus-bad-ending
-  _auidoClip: {fileID: 8300000, guid: 215e274b6ae83b04c842ec9b73be58fd, type: 3}
+  _auidoClip: {fileID: 8300000, guid: 75ff172f890d6ab48bbc3c2d61873808, type: 3}
   _volume: 0.5
   <SoundType>k__BackingField: 0

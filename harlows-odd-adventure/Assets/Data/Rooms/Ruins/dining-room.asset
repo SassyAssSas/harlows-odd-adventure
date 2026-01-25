@@ -16,11 +16,14 @@ MonoBehaviour:
   _scene: {fileID: 102900000, guid: 221132b69037e7f44a90995ad1196a3d, type: 3}
   <SceneName>k__BackingField: dining-room
   <Name>k__BackingField: Dining Room
+  <Music>k__BackingField: {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
   <Bounds>k__BackingField:
   - m_Center: {x: 0, y: -8, z: 0}
     m_Extent: {x: 8, y: 14, z: 0}
   - m_Center: {x: 2, y: -15.5, z: 0}
     m_Extent: {x: 10, y: 9.5, z: 0}
+  <EnableCameraStaticOverlay>k__BackingField: 1
+  <EnableMinimapOverlay>k__BackingField: 1
   <Difficulty>k__BackingField: 1
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}

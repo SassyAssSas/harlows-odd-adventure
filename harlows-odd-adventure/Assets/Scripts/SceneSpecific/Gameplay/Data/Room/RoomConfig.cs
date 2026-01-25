@@ -24,8 +24,19 @@ namespace Violoncello.Harlow.Gameplay {
         public string Name { get; private set; }
 
         [field: SerializeField]
+        public SoundConfig Music { get; private set; }
+
+        [field: Header("Camera")]
+        [field: SerializeField]
         public Bounds[] Bounds { get; private set; }
 
+        [field: SerializeField]
+        public bool EnableCameraStaticOverlay { get; private set; }
+
+        [field: SerializeField]
+        public bool EnableMinimapOverlay { get; private set; }
+
+        [field: Header("Encounters")]
         [field: SerializeField]
         public Difficulty Difficulty { get; private set; }
 
@@ -43,6 +54,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public int IncreaseAverageDistanceAtLevel { get; private set; }
+
+        private void Reset() {
+            EnableCameraStaticOverlay = true;
+            EnableMinimapOverlay = true;
+        }
 
         public List<Encounter> GetFilteredEncounters(SessionModel sessionModel) {
             return Encounters.Where(c => c.FitsCondition(sessionModel))

@@ -29,7 +29,13 @@ namespace Violoncello.Harlow.Gameplay {
         private Cover _cover;
 
         [Inject]
-        private void Construct(RoomManager roomManager, Player player, PartyManager partyManager, CameraBehaviour camera, Cover cover) {
+        private void Construct(
+            RoomManager roomManager,
+            Player player,
+            PartyManager partyManager,
+            CameraBehaviour camera,
+            Cover cover
+        ) {
             _roomManager = roomManager;
             _player = player;
             _partyManager = partyManager;

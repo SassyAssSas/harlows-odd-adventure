@@ -12,9 +12,6 @@ namespace Violoncello.Harlow.Gameplay {
         private PartyManager _party;
 
         [SerializeField]
-        private NavigationMenu _navigationMenu;
-
-        [SerializeField]
         private Cover _cover;
 
         [SerializeField]
@@ -22,9 +19,6 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private EncounterStarter _encounterStarter;
-
-        [SerializeField]
-        private SoundConfig _backgroundMusic;
 
         private CancellationTokenSource cts;
 
@@ -36,6 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
         private SaveManager _saveManager;
         private MapView _mapView;
         private CameraBehaviour _mainCamera;
+        private NavigationMenu _navigationMenu;
 
         [Inject]
         private void Construct(
@@ -46,7 +41,8 @@ namespace Violoncello.Harlow.Gameplay {
             ProjectModel projectModel,
             PartyManager partyManager,
             MapView mapView,
-            CameraBehaviour mainCamera
+            CameraBehaviour mainCamera,
+            NavigationMenu navigationMenu
         ) {
             _player = player;
             _audioPlayer = audioPlayer;
@@ -56,6 +52,7 @@ namespace Violoncello.Harlow.Gameplay {
             _partyManager = partyManager;
             _mapView = mapView;
             _mainCamera = mainCamera;
+            _navigationMenu = navigationMenu;
         }
 
         private void Awake() {
@@ -156,21 +153,15 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> PlayIntroRoutine(CancellationToken cancellationToken) {
+            _audioPlayer.SetBackgroundMusicVolume(0f);
+
             yield return Routine.WaitForSeconds(0.2f, cancellationToken);
 
             _cover.Hide(1.5f);
 
-            _audioPlayer.Stop(_backgroundMusic.Name);
-            _audioPlayer.SetBackgroundMusic(_backgroundMusic.Name);
-            _audioPlayer.SetBackgroundMusicVolume(0f);
-
-            yield return Routine.WaitForSeconds(0.5f, cancellationToken);
-
-            _audioPlayer.PlayBackgroundMusic();
-
-            yield return Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
-
             if (_projectModel.CurrentSaveFileID == -1) {
+                yield return Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
+
                 yield return Routine.WaitForSeconds(0.25f, cancellationToken);
 
                 _textbox.Show();
@@ -178,6 +169,9 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_introDialogue, cancellationToken));
 
                 _textbox.Hide();
+            }
+            else {
+                Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
             }
         }
     }

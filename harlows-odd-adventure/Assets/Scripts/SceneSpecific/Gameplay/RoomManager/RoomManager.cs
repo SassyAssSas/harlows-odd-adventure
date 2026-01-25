@@ -7,6 +7,9 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class RoomManager : MonoBehaviour {
+        [SerializeField]
+        private GameObject _cameraStatic;
+        
         private Room activeRoom;
 
         private string awaitingRoomName;
@@ -15,13 +18,21 @@ namespace Violoncello.Harlow.Gameplay {
         private MapView _mapView;
         private RoomNameView _roomNameView;
         private DifficultyView _difficultyView;
+        private AudioPlayer _audioPlayer;
 
         [Inject]
-        private void Construct(SessionModel sessionModel, MapView mapView, RoomNameView roomNameView, DifficultyView difficultyView) {
+        private void Construct(
+            SessionModel sessionModel,
+            MapView mapView,
+            RoomNameView roomNameView,
+            DifficultyView difficultyView,
+            AudioPlayer audioPlayer
+        ) {
             _sessionModel = sessionModel;
             _mapView = mapView;
             _roomNameView = roomNameView;
             _difficultyView = difficultyView;
+            _audioPlayer = audioPlayer;
         }
 
         private void Awake() {
@@ -43,7 +54,22 @@ namespace Violoncello.Harlow.Gameplay {
 
             _difficultyView.Difficulty = room.Difficulty;
             _sessionModel.CurrentRoom = room;
-            _mapView.SetActiveRoom(room);
+
+            _cameraStatic.SetActive(room.EnableCameraStaticOverlay);
+
+            if (room.EnableMinimapOverlay) {
+                _mapView.gameObject.SetActive(true);
+                _mapView.SetActiveRoom(room);
+            }
+            else {
+                _mapView.gameObject.SetActive(false);
+            }
+
+            if (activeRoom != null && activeRoom.Music != room.Music || activeRoom == null) {
+                _audioPlayer.StopBackgroundMusic();
+                _audioPlayer.SetBackgroundMusic(room.Music.Name);
+                _audioPlayer.PlayBackgroundMusic();
+            }
 
             if (showRoomName) {
                 Routine.Run(_roomNameView.ShowRoomRoutine(room.Name));

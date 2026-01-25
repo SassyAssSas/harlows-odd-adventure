@@ -17,6 +17,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}
   - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}
   - {fileID: 11400000, guid: 25f2a43cd2f4f6a45b1d4150945541ee, type: 2}
+  - {fileID: 11400000, guid: 6129017ddd65f164eb235f797c9a9d37, type: 2}
   _foodItems:
   - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
   - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
@@ -85,3 +86,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3eade0e872679804d991eac255fa123d, type: 2}
   - {fileID: 11400000, guid: 67289af86e133cf48a93c48308c81b0d, type: 2}
   - {fileID: 11400000, guid: 44df217df4a87c44cae0441a64a59ce5, type: 2}
+  - {fileID: 11400000, guid: 1e2cdd8d4495dc345b0274a3fda736bf, type: 2}

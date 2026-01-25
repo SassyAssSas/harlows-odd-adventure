@@ -16,9 +16,12 @@ MonoBehaviour:
   _scene: {fileID: 102900000, guid: f72d92f7239547f45bf9097d5a49eed3, type: 3}
   <SceneName>k__BackingField: kitchen
   <Name>k__BackingField: Kitchen
+  <Music>k__BackingField: {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
   <Bounds>k__BackingField:
   - m_Center: {x: 20, y: -16, z: 0}
     m_Extent: {x: 8, y: 9, z: 0}
+  <EnableCameraStaticOverlay>k__BackingField: 1
+  <EnableMinimapOverlay>k__BackingField: 1
   <Difficulty>k__BackingField: 2
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: ff7cd89c7681deb45890318a65fbfaec, type: 2}

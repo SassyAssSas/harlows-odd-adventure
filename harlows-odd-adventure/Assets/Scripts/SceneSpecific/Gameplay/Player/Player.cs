@@ -36,6 +36,8 @@ namespace Violoncello.Harlow.Gameplay {
         private Observable<Vector2> _movementDirection = new();
         public override IReadOnlyObservable<Vector2> MovementDirection => _movementDirection;
 
+        public bool CanMove { get; set; } = true;
+
         private BoxCollider2D _boxColliderBuffer;
         private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
 
@@ -161,24 +163,26 @@ namespace Violoncello.Harlow.Gameplay {
             var movementDirection = Vector2.zero;
             var animationDirection = Vector2.zero;
 
-            if (input.Player.MoveDown.inProgress) {
-                movementDirection.y = -1;
-                animationDirection = Vector2.down;
-            }
+            if (CanMove) {
+                if (input.Player.MoveDown.inProgress) {
+                    movementDirection.y = -1;
+                    animationDirection = Vector2.down;
+                }
 
-            if (input.Player.MoveRight.inProgress) {
-                movementDirection.x = 1;
-                animationDirection = Vector2.right;
-            }
+                if (input.Player.MoveRight.inProgress) {
+                    movementDirection.x = 1;
+                    animationDirection = Vector2.right;
+                }
 
-            if (input.Player.MoveUp.inProgress) {
-                movementDirection.y = 1;
-                animationDirection = Vector2.up;
-            }
+                if (input.Player.MoveUp.inProgress) {
+                    movementDirection.y = 1;
+                    animationDirection = Vector2.up;
+                }
 
-            if (input.Player.MoveLeft.inProgress) {
-                movementDirection.x = -1;
-                animationDirection = Vector2.left;
+                if (input.Player.MoveLeft.inProgress) {
+                    movementDirection.x = -1;
+                    animationDirection = Vector2.left;
+                }
             }
 
             // Updating animation
@@ -212,6 +216,10 @@ namespace Violoncello.Harlow.Gameplay {
             currentFrameHitRoomExit = null;
             currentFrameHitCameraBoundsSwitchTrigger = null;
             currentFrameHitTrigger = null;
+        }
+
+        public void SetCharacterConfig(Character character) { // I'm almost done here. I'll rewrite actor to open this for setting if I ever touch this code again.
+            _characterConfig.Value = character;
         }
 
         private float Normalize(float number) {

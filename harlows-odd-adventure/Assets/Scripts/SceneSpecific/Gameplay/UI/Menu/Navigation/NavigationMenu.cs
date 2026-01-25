@@ -8,9 +8,6 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(ListButtonSelector))]
     public class NavigationMenu : Menu {
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
         [Header("Menus")]
         [SerializeField]
         private MiniatureStatsDisplay _miniStatsDisplay;
@@ -20,9 +17,17 @@ namespace Violoncello.Harlow.Gameplay {
 
         private ListButtonSelector _buttonSelector;
 
-        private InputService input;
+        private AudioPlayer _audioPlayer;
 
+        private InputService input;
         private CancellationTokenSource cts;
+
+        public bool CanBeOpened { get; set; } = true;
+
+        [Inject]
+        public void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
 
         private void Awake() {
             input = new();
@@ -46,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken = default) {
-            if (!input.Player.C.WasPressedThisFrame()) {
+            if (!input.Player.C.WasPressedThisFrame() || !CanBeOpened) {
                 yield break;
             }
 

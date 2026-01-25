@@ -15,7 +15,7 @@ MonoBehaviour:
   <Id>k__BackingField: 0
   <Name>k__BackingField: Harlow
   <Class>k__BackingField: TANK
-  <AnimatorController>k__BackingField: {fileID: 9100000, guid: d201c00231bb4b14aa5f9eacf2a8035f, type: 2}
+  <AnimatorController>k__BackingField: {fileID: 9100000, guid: 3f06220eb36eb8642b39599b13f9976d, type: 2}
   <MenuAvatar>k__BackingField: {fileID: 793440196, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
   <Icon>k__BackingField: {fileID: 21300000, guid: 2f8874ea655d0a14ca225e6baa227a8a, type: 3}
   <Soul>k__BackingField: 1

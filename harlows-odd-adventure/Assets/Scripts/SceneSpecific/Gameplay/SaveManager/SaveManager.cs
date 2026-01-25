@@ -140,9 +140,17 @@ namespace Violoncello.Harlow.Gameplay {
             var settings = new HeapContainer<SettingsFile>();
 
             yield return Routine.WaitForSubroutine(SaveService.LoadSettingsFileRoutine(settings));
-            var save = saveFileId != -1
-                ? SaveService.LoadSaveFile(saveFileId)
-                : GetNewSaveFile();
+
+            SaveFile save;
+            if (saveFileId == -1) {
+                save = GetNewSaveFile();
+            }
+            else {
+                var loadedSave = SaveService.LoadSaveFile(saveFileId);
+                save = WasSaveFileManuallyEdited(loadedSave)
+                    ? GetLostWorldSaveFile()
+                    : loadedSave;
+            }
 
             LastLoadedSaveFile = saveFileId;
 
@@ -214,6 +222,7 @@ namespace Violoncello.Harlow.Gameplay {
         private void InitializePlayer(SaveFile save) {
             _player.Warp(new Vector2(save.PlayerPositionX, save.PlayerPositionY));
             _player.FaceDirection(Vector2.down);
+            _player.SetCharacterConfig(_gameData.Characters[save.PartyMembers[0].CharacterId]);
         }
 
         private void InitializeSessionModel(SaveFile save) {
@@ -333,6 +342,28 @@ namespace Violoncello.Harlow.Gameplay {
                 PartyMembers = new SaveFile.PartyMember[] {
                     new() {
                         CharacterId = 0,
+                        WeaponId = -1,
+                        ArmorId = -1,
+                        ShieldId = -1,
+                        BoostId = -1,
+                        Health = 20,
+                        Mana = 100,
+                        Experience = 0
+                    }
+                }
+            };
+        }
+
+        private SaveFile GetLostWorldSaveFile() {
+            return new SaveFile() {
+                Gold = 0,
+                PlayerPositionX = 0f,
+                PlayerPositionY = 0f,
+                PlaytimeMinutes = 0,
+                RoomId = 10,
+                PartyMembers = new SaveFile.PartyMember[] {
+                    new() {
+                        CharacterId = 4,
                         WeaponId = -1,
                         ArmorId = -1,
                         ShieldId = -1,
