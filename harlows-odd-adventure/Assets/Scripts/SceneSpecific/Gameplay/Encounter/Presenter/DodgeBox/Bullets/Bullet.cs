@@ -12,6 +12,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             set => SpriteRenderer.color = SpriteRenderer.color.But(a: value);
         } 
 
+        public bool IsFadingOut { get; private set; }
+
         private SpriteRenderer _srBuffer;
         public SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _srBuffer);
 
@@ -21,6 +23,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts?.Cancel();
             cts?.Dispose();
             cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            IsFadingOut = false;
 
             yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cancellationToken));
 
@@ -33,6 +37,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts?.Dispose();
             cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
+            IsFadingOut = true;
+
             yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
 
             cts.Dispose();
@@ -43,6 +49,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts?.Cancel();
             cts?.Dispose();
             cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            IsFadingOut = true;
 
             yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
 

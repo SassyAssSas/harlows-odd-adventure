@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0396e26352a762438e291c55e401443, type: 3}
+  m_Name: gamma-meteors
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.MeteorsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 32
+  _meteorBulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _debrisBulletPrefab: {fileID: 2871859081885875978, guid: 114099dd1b67f574ca12ac8549c7d869, type: 3}
+  _meteorSpawnDelaySeconds: 1
+  _meteorStartFallSpeed: 5
+  _meteorMaxFallSpeed: 9
+  _meteorFadeInTimeSeconds: 0.4

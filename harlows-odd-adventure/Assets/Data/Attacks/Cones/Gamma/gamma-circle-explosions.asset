@@ -27,5 +27,5 @@ MonoBehaviour:
   - m_Center: {x: 5, y: 0.75, z: 0}
     m_Extent: {x: 1.25, y: 3, z: 0}
   _minBombSpawnDelay: 0.25
-  _maxBombSpawnDelay: 0.6
+  _maxBombSpawnDelay: 0.45
   _bulletLifeTimeSeconds: 4

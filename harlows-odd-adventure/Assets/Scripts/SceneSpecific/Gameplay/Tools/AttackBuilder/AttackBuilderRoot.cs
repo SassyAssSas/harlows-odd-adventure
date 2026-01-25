@@ -55,5 +55,23 @@ namespace Violoncello.Harlow.Gameplay.Tools {
         private void OnDrawGizmos() {
             _attackStrategy.DrawGizmos(_dodgebox, _soul);
         }
+
+        public void UpdateDodgeBoxAndSoul() {
+            if (_dodgebox == null) {
+                Debug.LogWarning("DodgeBox was not assigned in the inspector.");
+            }
+
+            if (_soul == null) {
+                Debug.LogWarning("Soul was not assigned in the inspector.");
+            }
+
+            if (_attackStrategy == null) {
+                Debug.LogWarning("AttackStrategy was not assigned in the inspector.");
+            }
+
+            _dodgebox.transform.position = _attackStrategy.BoxPosition;
+            _dodgebox.Resize(_attackStrategy.BoxSize);
+            _soul.transform.position = _attackStrategy.BoxPosition;
+        }
     }
 }

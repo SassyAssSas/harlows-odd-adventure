@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
-  m_Name: mus-battle-camera
+  m_Name: mus-battle-camera-loop
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
-  _name: mus-battle-camera
+  _name: mus-battle-camera-loop
   _auidoClip: {fileID: 8300000, guid: b86a8595789489d4992238efe278a963, type: 3}
   _volume: 0.5
   <SoundType>k__BackingField: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: camera-arcade-corner
   m_EditorClassIdentifier: 
-  <MusicBuildup>k__BackingField: {fileID: 0}
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: d1ef924e46c68df4c942bebc837888c9, type: 2}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 9758df212551e0c4aa895a4c0a797d72, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
@@ -32,11 +32,7 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: bc9bc8e4c4f745d42a412de791f6a28d, type: 2}
     <Level>k__BackingField: 12
     <Position>k__BackingField: {x: 0, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
-  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
-  - {fileID: 11400000, guid: 3963faca3535b57479c0e05cddd63538, type: 2}
-  - {fileID: 11400000, guid: 697165c226848d14a8e82932d00de924, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []
