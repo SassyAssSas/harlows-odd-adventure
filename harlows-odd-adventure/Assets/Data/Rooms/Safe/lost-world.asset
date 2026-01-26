@@ -18,8 +18,8 @@ MonoBehaviour:
   <Name>k__BackingField: . . .
   <Music>k__BackingField: {fileID: 11400000, guid: 6384cf8c20dd77b4bb1c61b4b82a616b, type: 2}
   <Bounds>k__BackingField:
-  - m_Center: {x: -10, y: -27, z: 0}
-    m_Extent: {x: 58, y: 35, z: 0}
+  - m_Center: {x: -10, y: -20, z: 0}
+    m_Extent: {x: 58, y: 38, z: 0}
   <EnableCameraStaticOverlay>k__BackingField: 0
   <EnableMinimapOverlay>k__BackingField: 0
   <Difficulty>k__BackingField: 0

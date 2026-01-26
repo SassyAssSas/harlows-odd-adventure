@@ -6,5 +6,7 @@ namespace Violoncello.Harlow.Global.UI {
     public class Dialogue : ScriptableObject {
         [field: SerializeField]
         public DialogueLine[] Lines { get; private set; }
+
+        public bool AnyLineHasVoiceDub => Lines?.Any(l => l.TextLine.HasVoiceDub) ?? false;
     }
 }

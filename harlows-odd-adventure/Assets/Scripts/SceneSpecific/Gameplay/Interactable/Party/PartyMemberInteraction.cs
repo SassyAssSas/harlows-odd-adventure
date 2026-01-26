@@ -141,7 +141,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             var line = new DialogueLine(new TextLine(text, charactersPerSecond));
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false, false));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, false));
 
             var harlowLevel = SessionModel.PartyMembers[0].Level;
             var level = Mathf.Min(_characterLevel, harlowLevel);

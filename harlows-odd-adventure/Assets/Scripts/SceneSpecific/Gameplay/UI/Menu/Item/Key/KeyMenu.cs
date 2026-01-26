@@ -115,8 +115,8 @@ namespace Violoncello.Harlow.Gameplay {
                 }
 
                 yield return actionSelectedButtonId.Value switch {
-                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken, true)),
-                    1 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.Description, cancellationToken, false)),
+                    0 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.UseDialogueLine, cancellationToken)),
+                    1 => Routine.WaitForSubroutine(DisplayDialogueLineRoutine(_sessionModel.KeyItems[itemSelectedButtonId.Value].Item.Description, cancellationToken)),
                     _ => throw new NotImplementedException($"Unhandled button id: {actionSelectedButtonId.Value}")
                 };
             }
@@ -125,13 +125,13 @@ namespace Violoncello.Harlow.Gameplay {
             _actionButtonSelector.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, CancellationToken cancellationToken, bool adjustBackgroundMusicVolume) {
+        private IEnumerator<Routine> DisplayDialogueLineRoutine(DialogueLine line, CancellationToken cancellationToken) {
             ParentMenu.Hide();
             Hide();
 
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken, adjustBackgroundMusicVolume));
+            yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken));
 
             _textbox.Hide();
 

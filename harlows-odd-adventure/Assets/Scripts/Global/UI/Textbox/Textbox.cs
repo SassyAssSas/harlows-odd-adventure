@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
@@ -8,10 +7,6 @@ using Zenject;
 
 namespace Violoncello.Harlow.Global.UI {
     public class Textbox : MonoBehaviour {
-        [Inject]
-        private AudioPlayer _audioPlayer;
-        public AudioPlayer AudioPlayer => _audioPlayer;
-
         [SerializeField]
         private TextboxText _textboxText;
         public TextboxText Text => _textboxText;
@@ -27,7 +22,19 @@ namespace Violoncello.Harlow.Global.UI {
         private InputService input;
         protected InputService Input => input;
 
+        private AudioPlayer _audioPlayer;
+        public AudioPlayer AudioPlayer => _audioPlayer;
+
+        private SettingsModel _settingsModel;
+        protected SettingsModel SettingsModel => _settingsModel;
+
         protected const float ThirtyFPSDeltaTime = 1f / 30f;
+
+        [Inject]
+        private void Construct(AudioPlayer audioPlayer, SettingsModel settingsModel) {
+            _audioPlayer = audioPlayer;
+            _settingsModel = settingsModel;
+        }
 
         protected virtual void Awake() {
             input = new();
@@ -47,7 +54,45 @@ namespace Violoncello.Harlow.Global.UI {
             gameObject.SetActive(false);
         }
 
-        public IEnumerator<Routine> PlayDialogue(Dialogue dialogue, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true) {
+        public IEnumerator<Routine> PlayDialogue(Dialogue dialogue, CancellationToken cancellationToken = default) {
+            yield return Routine.WaitForSubroutine(PlayDialogueInternalRoutine(dialogue, cancellationToken, dialogue.AnyLineHasVoiceDub && _settingsModel.TTSVoiceDubbing.Value));
+        }
+
+        public IEnumerator<Routine> PlayDialogue(Dialogue dialogue, bool adjustBackgroundMusicVolume, CancellationToken cancellationToken = default) {
+            yield return Routine.WaitForSubroutine(PlayDialogueInternalRoutine(dialogue, cancellationToken, adjustBackgroundMusicVolume));
+        }
+
+        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, bool adjustBackgroundMusicVolume, CancellationToken cancellationToken = default, bool skippable = true, bool hideTextAfterwards = true, bool awaitInput = true) {
+            yield return Routine.WaitForSubroutine(DisplayLineInternalRoutine(line, cancellationToken, adjustBackgroundMusicVolume, skippable, hideTextAfterwards, awaitInput));
+        }
+
+        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, CancellationToken cancellationToken = default, bool skippable = true, bool hideTextAfterwards = true, bool awaitInput = true) {
+            yield return Routine.WaitForSubroutine(DisplayLineInternalRoutine(line, cancellationToken, line.TextLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value, skippable, hideTextAfterwards, awaitInput));
+        }
+
+        public IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken = default, Func<int, CustomSound> customSounds = null) {
+            _textboxText.SetNarrationText(question.Text);
+
+            var gridCustomSounds = new Func<Vector2Int, CustomSound>((gridPosition) => customSounds?.Invoke(gridPosition.x));
+
+            var selectedIdVector = new HeapContainer<Vector2Int>();
+
+            var page = new TextboxPage();
+            page[0, question.ButtonsRowId] = question.OptionA;
+            page[1, question.ButtonsRowId] = question.OptionB;
+
+            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(new HeapContainer<bool>(), selectedIdVector, PageMode.Horizontal, cancellationToken, false, gridCustomSounds, page));
+
+            selectedId.Value = selectedIdVector.Value.x;
+
+            _textboxText.Clear();
+        }
+
+        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
+            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, null, pages));
+        }
+
+        private IEnumerator<Routine> PlayDialogueInternalRoutine(Dialogue dialogue, CancellationToken cancellationToken, bool adjustBackgroundMusicVolume) {
             _textboxText.Clear();
 
             if (adjustBackgroundMusicVolume) {
@@ -73,7 +118,7 @@ namespace Violoncello.Harlow.Global.UI {
             _textboxText.Clear();
         }
 
-        public IEnumerator<Routine> DisplayLineRoutine(DialogueLine line, CancellationToken cancellationToken = default, bool adjustBackgroundMusicVolume = true, bool skippable = true, bool hideTextAfterwards = true, bool awaitInput = true) {
+        private IEnumerator<Routine> DisplayLineInternalRoutine(DialogueLine line, CancellationToken cancellationToken, bool adjustBackgroundMusicVolume, bool skippable, bool hideTextAfterwards, bool awaitInput) {
             _textboxText.Clear();
 
             if (adjustBackgroundMusicVolume) {
@@ -103,55 +148,5 @@ namespace Violoncello.Harlow.Global.UI {
                 _textboxText.Clear();
             }
         }
-        
-        public IEnumerator<Routine> DisplayQuestionRoutine(DialogueQuestion question, HeapContainer<int> selectedId, CancellationToken cancellationToken = default, Func<int, CustomSound> customSounds = null) {
-            _textboxText.SetNarrationText(question.Text);
-
-            var gridCustomSounds = new Func<Vector2Int, CustomSound>((gridPosition) => customSounds?.Invoke(gridPosition.x));
-
-            var selectedIdVector = new HeapContainer<Vector2Int>();
-
-            var page = new TextboxPage();
-            page[0, question.ButtonsRowId] = question.OptionA;
-            page[1, question.ButtonsRowId] = question.OptionB;
-
-            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(new HeapContainer<bool>(), selectedIdVector, PageMode.Horizontal, cancellationToken, false, gridCustomSounds, page));
-
-            selectedId.Value = selectedIdVector.Value.x;
-
-            _textboxText.Clear();
-        }
-
-        public IEnumerator<Routine> SelectButtonRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<Vector2Int> selectedId, PageMode pageMode, CancellationToken cancellationToken = default, bool canBeCancelled = true, params TextboxPage[] pages) {
-            yield return Routine.WaitForSubroutine(_textboxButtons.SelectButtonRoutine(confirmedSelection, selectedId, pageMode, cancellationToken, canBeCancelled, null, pages));
-        }
-        /*
-        protected IEnumerator<Routine> TypeLineWithSound(DialogueLine line, CancellationToken cancellationToken, bool skippable) {
-            if (line.HasSound) {
-                if (line.SoundMode == SoundMode.Repeat) {
-                    var onProgress = new Action<string>((delta) => {
-                        if (delta.Any(c => c != ' ')) {
-                            _audioPlayer.PlayOneShot(line.Sound.Name);
-                        }
-                    });
-
-                    yield return line.Avatar != null
-                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, onProgress, skippable, cancellationToken))
-                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, onProgress, skippable, cancellationToken));
-                }
-                else if (line.SoundMode == SoundMode.Single) {
-                    _audioPlayer.PlayOneShot(line.Sound.Name);
-
-                    yield return line.Avatar != null
-                        ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken))
-                        : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken));
-                }
-            }
-            else {
-                yield return line.Avatar != null
-                     ? Routine.WaitForSubroutine(_textboxText.TypeCharacterTextRoutine(line.Avatar, line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken))
-                     : Routine.WaitForSubroutine(_textboxText.TypeNarrationTextRoutine(line.Text, line.CharactersPerSecond, skippable: skippable, cancellationToken: cancellationToken));
-            }
-        }*/
     }
 }

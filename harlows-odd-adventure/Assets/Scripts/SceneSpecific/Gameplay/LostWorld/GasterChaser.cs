@@ -36,13 +36,11 @@ namespace Violoncello.Harlow.Gameplay {
 
         private Player _player;
         private AudioPlayer _audioPlayer;
-        private NavigationMenu _navigationMenu;
-
+        
         [Inject]
-        private void Construct(Player player, AudioPlayer audioPlayer, NavigationMenu navigationMenu) {
+        private void Construct(Player player, AudioPlayer audioPlayer) {
             _player = player;
-            _audioPlayer = audioPlayer;
-            _navigationMenu = navigationMenu;
+            _audioPlayer = audioPlayer;   
         }
 
         public IEnumerator<Routine> CatchPlayerRoutine(CancellationToken cancellationToken) {
@@ -67,8 +65,6 @@ namespace Violoncello.Harlow.Gameplay {
 
             _player.CanMove = false;
             _player.gameObject.SetActive(false);
-
-            _navigationMenu.CanBeOpened = false;
 
             _fallenHarlow.gameObject.SetActive(true);
             _fallenHarlow.RawPosition = _player.RoundPosition + _fallenHarlowOffset;

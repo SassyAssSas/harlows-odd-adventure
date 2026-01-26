@@ -37,6 +37,7 @@ namespace Violoncello.Harlow.Gameplay {
         public override IReadOnlyObservable<Vector2> MovementDirection => _movementDirection;
 
         public bool CanMove { get; set; } = true;
+        public bool CanInteract { get; set; } = true;
 
         private BoxCollider2D _boxColliderBuffer;
         private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
@@ -137,7 +138,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
-            if (input.Player.Z.WasPressedThisFrame()) {
+            if (input.Player.Z.WasPressedThisFrame() && CanInteract) {
                 var boxSize = new Vector2(0.5f, 0.5f);
                 var origin = RoundPosition + new Vector2(0f, 0.25f) + _facingDirection.Value * 0.25f;
 

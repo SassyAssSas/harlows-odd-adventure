@@ -33,7 +33,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? Skill.Insults[insultId]
                     : Model.Encounter.HarlowInsults[insultId - Skill.Insults.Length];
 
-                yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(insult, cancellationToken, adjustBackgroundMusicVolume: false));
+                yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(insult, false, cancellationToken));
 
                 var awaiters = new List<RoutineAwaiter>();
 

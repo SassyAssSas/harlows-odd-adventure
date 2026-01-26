@@ -81,7 +81,7 @@ namespace Violoncello.Harlow.Gameplay {
         private IEnumerator<Routine> ShowDialogueRoutine(Dialogue dialogue, CancellationToken cancellationToken = default) {
             _textbox.Show();
 
-            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(dialogue, cancellationToken, false));
+            yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(dialogue, false, cancellationToken));
 
             _textbox.Hide();
         }

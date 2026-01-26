@@ -48,6 +48,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         private Textbox _textbox;
         private SessionModel _sessionModel;
+
         protected SessionModel SessionModel => _sessionModel;
 
         public event Action<BoxInteraction> OnOpened;
