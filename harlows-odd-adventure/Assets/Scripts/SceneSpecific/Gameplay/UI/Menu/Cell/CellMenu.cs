@@ -45,14 +45,23 @@ namespace Violoncello.Harlow.Gameplay {
         private Textbox _textbox;
         private SaveManager _saveManager;
         private SettingsModel _settingsModel;
+        private RoomManager _roomManager;
 
         [Inject]
-        private void Construct(ProjectModel projectModel, SettingsModel settingsModel, AudioPlayer audioPlayer, Textbox textbox, SaveManager saveManager) {
+        private void Construct(
+            ProjectModel projectModel,
+            SettingsModel settingsModel,
+            AudioPlayer audioPlayer,
+            Textbox textbox,
+            SaveManager saveManager,
+            RoomManager roomManager
+        ) {
             _projectModel = projectModel;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
             _saveManager = saveManager;
             _settingsModel = settingsModel;
+            _roomManager = roomManager;
         }
 
         private void Awake() {
@@ -149,7 +158,14 @@ namespace Violoncello.Harlow.Gameplay {
                 var actionConfirmedSelection = new HeapContainer<bool>();
                 var actionSelectedId = new HeapContainer<int>();
 
-                var actionBlockSelectionCondition = new Func<int, bool>((id) => id == 1 && saveFiles[slotSelectedId.Value] == null); // Trying to load empty file
+                var actionBlockSelectionCondition = new Func<int, bool>((id) => {
+                    if (id == 0) { // Save
+                        return !_roomManager.ActiveRoom.EnableSaving;
+                    }
+                    else { // Load
+                        return saveFiles[slotSelectedId.Value] == null; // Trying to load empty file
+                    }
+                }); 
 
                 yield return Routine.WaitForSubroutine(_saveActionButtonSelector.SelectButtonRoutine(actionConfirmedSelection, actionSelectedId, cancellationToken, blockSelectionCondition: actionBlockSelectionCondition));
 

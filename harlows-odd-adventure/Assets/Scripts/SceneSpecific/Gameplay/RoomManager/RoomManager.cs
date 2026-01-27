@@ -11,6 +11,7 @@ namespace Violoncello.Harlow.Gameplay {
         private GameObject _cameraStatic;
         
         private Room activeRoom;
+        public Room ActiveRoom => activeRoom;
 
         private string awaitingRoomName;
 

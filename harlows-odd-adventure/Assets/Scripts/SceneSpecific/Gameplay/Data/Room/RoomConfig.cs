@@ -31,10 +31,14 @@ namespace Violoncello.Harlow.Gameplay {
         public Bounds[] Bounds { get; private set; }
 
         [field: SerializeField]
-        public bool EnableCameraStaticOverlay { get; private set; }
+        public bool EnableCameraStaticOverlay { get; private set; } = true;
 
         [field: SerializeField]
-        public bool EnableMinimapOverlay { get; private set; }
+        public bool EnableMinimapOverlay { get; private set; } = true;
+
+        [field: Header("Special")]
+        [field: SerializeField]
+        public bool EnableSaving { get; private set; } = true;
 
         [field: Header("Encounters")]
         [field: SerializeField]
