@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using TMPro;
@@ -37,6 +38,10 @@ namespace Violoncello.Harlow.Gameplay {
         public void Initialize(AudioPlayer audioPlayer) {
             _audioPlayer = audioPlayer;
         }
+
+        public IEnumerator<Routine> PerformRoutine(Config config, CancellationToken cancellationToken) {
+            return PerformRoutine(config.SpawnPosition, config.ShootPosition, config.SpawnRotation, config.ShootRotation, config.ShootDelaySeconds, cancellationToken);
+        } 
 
         public IEnumerator<Routine> PerformRoutine(Vector2 startPosition, Vector2 targetPosition, float startRotation, float targetRotation, float delaySeconds, CancellationToken cancellationToken) {
             SpriteRenderer.color = SpriteRenderer.color.But(a: 1f);
@@ -107,6 +112,43 @@ namespace Violoncello.Harlow.Gameplay {
 
             _beam.gameObject.SetActive(false);
             Animator.Play("empty");
+        }
+
+        [Serializable]
+        public class Config {
+            [Header("Spawn")]
+            [field: SerializeField]
+            public Vector2 SpawnPosition { get; set; }
+
+            [field: SerializeField]
+            public float SpawnRotation { get; set; }
+
+            [Header("Shoot")]
+            [field: SerializeField]
+            public Vector2 ShootPosition { get; set; }
+
+            [field: SerializeField]
+            public float ShootRotation { get; set; }
+
+            [field: SerializeField, Min(0f)]
+            public float ShootDelaySeconds { get; set; }
+
+            public void DrawGizmos(Vector2 offset = default) {
+                var markerSize = new Vector3(0.25f, 0.25f);
+                var spawnPosition = offset + SpawnPosition;
+                var shootPosition = offset + ShootPosition;
+                var shootDirection = (Vector2)(Quaternion.Euler(0f, 0f, ShootRotation) * Vector2.down);
+
+                Gizmos.color = Color.yellow;
+
+                Gizmos.DrawCube(spawnPosition, markerSize);
+                Gizmos.DrawLine(spawnPosition, shootPosition);
+
+                Gizmos.color = Color.red;
+
+                Gizmos.DrawCube(shootPosition, markerSize);
+                Gizmos.DrawLine(shootPosition, shootPosition + shootDirection);
+            }
         }
     }
 }
