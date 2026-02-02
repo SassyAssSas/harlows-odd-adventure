@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using TMPro;
 using UnityEngine;
 using Violoncello.Extensions;
-using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Gameplay {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class GasterBlaster : PixelPerfectMonobehaviour {
         [SerializeField]
         private GasterBlasterBeam _beam;

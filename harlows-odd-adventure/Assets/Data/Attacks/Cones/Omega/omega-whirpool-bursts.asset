@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f03328fdd83898438d4e522c5bf65fa, type: 3}
+  m_Name: omega-whirpool-bursts
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.WhirpoolBurstsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 10
+  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _burstPositions:
+  - {x: -5, y: 0}
+  - {x: 5, y: 0}
+  _bulletsPerBurst: 8
+  _firstBurstDelaySeconds: 0.5
+  _burstDelaySeconds: 0.8
+  _burstSound: {fileID: 0}
+  _bulletFadeInTimeSeconds: 0.25
+  _bulletFadeOutTimeSeconds: 0.5
+  _bulletLifeTimeSeconds: 5
+  _minInitialDistance: 0.4
+  _maxInitialDistance: 0.75
+  _maxAngleOffset: 20
+  _bulletInitialMovementSpeed: 1.9
+  _bulletMaxMovementSpeed: 2.5
+  _bulletMovementAcceleration: 1
+  _bulletInitialRotationSpeed: 15
+  _bulletMaxRotationSpeed: 25
+  _bulletRotationAcceleration: 20

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6811232542609819764}
   - component: {fileID: -4624075679705342104}
   m_Layer: 9
-  m_Name: cone-bullet
+  m_Name: default-cone-bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -136,7 +136,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.125, y: 0.25}
+  m_Size: {x: 0.1, y: 0.25}
   m_EdgeRadius: 0
 --- !u!114 &-4624075679705342104
 MonoBehaviour:
