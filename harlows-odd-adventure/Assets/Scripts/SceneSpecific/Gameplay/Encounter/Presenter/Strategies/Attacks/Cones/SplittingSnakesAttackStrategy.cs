@@ -10,6 +10,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Bullet _bulletPrefab;
 
+        [SerializeField]
+        private LineRenderer _linePrefab;
+
         [Header("Snake Spawn Areas")]
         [SerializeField, Min(0f)]
         private float _snakesSpawnAreasHorisontalDistance;
@@ -88,6 +91,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private float _snakeNextBulletFadeInDelaySeconds;
+
+        [SerializeField]
+        private float _guidelinesFadeInTimeSeconds;
+
+        [SerializeField]
+        private float _guidelinesFadeOutTimeSeconds;
+
+        [SerializeField]
+        private Color _guidelinesColor;
+
+        [SerializeField]
+        private float _guidelinesWidth;
+
 
         [Header("Fairness")]
         [SerializeField]
@@ -213,6 +229,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForAll(awaiters);
 
+            Routine.Run(SnakeShowGuideLinesRoutine(snake, cancellationToken));
+
             yield return Routine.WaitForSeconds(_bulletMovementDelaySeconds, cancellationToken);
 
             var speed = _bulletInitialMovementSpeed;
@@ -265,6 +283,43 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 
                 yield return Routine.WaitForSeconds(_snakeNextBulletFadeInDelaySeconds, cancellationToken);
             }
+        }
+
+        private IEnumerator<Routine> SnakeShowGuideLinesRoutine(Snake snake, CancellationToken cancellationToken) {
+            var guidelines = new List<LineRenderer>();
+
+            foreach (var bullet in snake.Bullets) {
+                var line = Instantiate(_linePrefab);
+
+                line.startWidth = _guidelinesWidth;
+                line.positionCount = 2;
+                line.SetPositions(new Vector3[] {
+                    bullet.RawPosition3D + bullet.transform.up * 0.5f,
+                    bullet.RawPosition3D + bullet.transform.up * 3f // TODO: Math
+                });
+
+                guidelines.Add(line);
+            }
+
+            yield return Routine.DoOverTime(_guidelinesFadeInTimeSeconds, cancellationToken, (t) => {
+                foreach (var line in guidelines) {
+                    line.startColor = _guidelinesColor.But(a: t);
+                    line.endColor = _guidelinesColor.But(a: 0f);
+                }
+            });
+
+            yield return Routine.DoOverTime(_guidelinesFadeOutTimeSeconds, cancellationToken, (t) => {
+                foreach (var line in guidelines) {
+                    line.startColor = _guidelinesColor.But(a: 1f - t);
+                    line.endColor = _guidelinesColor.But(a: 0f);
+                }
+            });
+
+            foreach (var line in guidelines) {
+                Destroy(line.gameObject);
+            }
+
+            guidelines.Clear();
         }
 
         private float GetSinePosition(float t, float sineDensity, float sineHeight) {

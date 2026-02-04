@@ -17,10 +17,11 @@ MonoBehaviour:
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 12
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _snakesSpawnAreasHorisontalDistance: 4
-  _snakesSpawnAreaSize: {x: 1.5, y: 4.5}
-  _firstSnakeSpawnDelaySeconds: 0.5
-  _snakeSpawnDelaySeconds: 1.6
+  _linePrefab: {fileID: 9202342005546664744, guid: 64efeedc19cc6294fba90afdaf380447, type: 3}
+  _snakesSpawnAreasHorisontalDistance: 3.8
+  _snakesSpawnAreaSize: {x: 1, y: 4.5}
+  _firstSnakeSpawnDelaySeconds: 0.15
+  _snakeSpawnDelaySeconds: 1.7
   _minBulletsPerSnake: 7
   _maxBulletsPerSnake: 9
   _bulletsHorizontalDistance: 0.8
@@ -41,6 +42,10 @@ MonoBehaviour:
   _bulletMaxY: 9
   _snakeBulletFadeInTimeSeconds: 0.5
   _snakeNextBulletFadeInDelaySeconds: 0.15
+  _guidelinesFadeInTimeSeconds: 0.1
+  _guidelinesFadeOutTimeSeconds: 0.2
+  _guidelinesColor: {r: 0.7058824, g: 0, b: 0, a: 1}
+  _guidelinesWidth: 0.05
   _rowsAmount: 3
   _spawnCost: 0.5
   _drawSnakeGizmos: 0
