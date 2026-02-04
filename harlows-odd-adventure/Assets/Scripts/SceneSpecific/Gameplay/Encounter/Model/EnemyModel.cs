@@ -92,6 +92,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 for (int i = 0; i < attackChancePairs.Length - 1; i++) {
                     var pair = attackChancePairs[i];
 
+                    if (pair.Chance == 0) {
+                        continue;
+                    }
+
                     sum += pair.Chance;
 
                     if (value <= sum) {
