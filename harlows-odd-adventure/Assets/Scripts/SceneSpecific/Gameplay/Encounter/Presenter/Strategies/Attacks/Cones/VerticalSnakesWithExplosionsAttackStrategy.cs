@@ -48,6 +48,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Vector2 _snakesSpawnAreaSize;
 
+        [SerializeField, Min(0f)]
+        private float _snakesDespawnLineVerticalDistance;
+
         [Header("Snake Spawn Delays")]
         [SerializeField, Min(0.001f)]
         private float _firstSnakeSpawnDelaySeconds;
@@ -262,13 +265,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private IEnumerator<Routine> HandleSnakesMovement(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
-                foreach (var snake in snakes) {
+                for (int i = snakes.Count - 1; i >= 0; i--) {
+                    var snake = snakes[i];
+
                     snake.HeadPosition += Time.deltaTime * snake.MovementSpeed * Vector2.down;
 
-                    for (int i = 0; i < snake.Bullets.Count; i++) {
-                        var bullet = snake.Bullets[i];
+                    for (int j = snake.Bullets.Count - 1; j >= 0; j--) {
+                        var bullet = snake.Bullets[j];
 
-                        var y = snake.HeadPosition.y + _bulletsDistance * i;
+                        var y = snake.HeadPosition.y + _bulletsDistance * j;
                         var x = snake.HeadPosition.x + GetSinePosition(y + snake.Offset, snake.SineDensity, snake.SineHeight);
 
                         var position = new Vector2(x, y);
@@ -276,8 +281,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                         bullet.RawPosition = position;
                         bullet.transform.up = lookDirection;
+
+                        if (bullet.RawPosition.y < DodgeBox.RawPosition.y - _snakesDespawnLineVerticalDistance) {
+                            snake.Bullets.RemoveAt(j);
+                            Destroy(bullet.gameObject);
+
+                            snake.HeadPosition += new Vector2(0f, _bulletsDistance);
+                        }
                     }
-                }    
+
+                    if (snake.Bullets.Count == 0) {
+                        snakes.RemoveAt(i);
+                    }
+                }
 
                 yield return Routine.NextFrame();
             }
@@ -336,6 +352,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             if (_drawSnakeSpawnAreaGizmos) {
                 Gizmos.color = Color.green;
                 Gizmos.DrawWireCube(dodgeBox.transform.position + new Vector3(0f, _snakesSpawnAreaVerticalDistance), _snakesSpawnAreaSize);
+
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(
+                    dodgeBox.transform.position + new Vector3(-_snakesSpawnAreaSize.x / 2f, -_snakesDespawnLineVerticalDistance),
+                    dodgeBox.transform.position + new Vector3(_snakesSpawnAreaSize.x / 2f, -_snakesDespawnLineVerticalDistance)
+                );
             }
 
             if (_drawColumnBlockedMarkersGizmos) {

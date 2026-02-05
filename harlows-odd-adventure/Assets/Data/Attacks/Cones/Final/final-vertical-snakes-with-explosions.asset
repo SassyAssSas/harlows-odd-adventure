@@ -28,6 +28,7 @@ MonoBehaviour:
   _boxBulletMovementSpeed: 5
   _snakesSpawnAreaVerticalDistance: 4.75
   _snakesSpawnAreaSize: {x: 4, y: 1}
+  _snakesDespawnLineVerticalDistance: 5
   _firstSnakeSpawnDelaySeconds: 0.1
   _snakeSpawnDelaySeconds: 2
   _minBulletsPerSnake: 6
