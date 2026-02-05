@@ -28,7 +28,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cancellationToken));
 
-            cts.Dispose();
+            cts?.Dispose();
             cts = null;
         }
 
@@ -41,7 +41,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
 
-            cts.Dispose();
+            cts?.Dispose();
             cts = null;
         }
 
@@ -58,7 +58,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 Destroy(gameObject);
             }
 
-            cts.Dispose();
+            cts?.Dispose();
             cts = null;
         }
 

@@ -6,6 +6,13 @@ namespace Violoncello.Extensions {
     public static class CameraExtensions {
         private static Dictionary<Camera, FrameCache<Bounds>> cachedBounds = new();
 
+        public static Bounds GetBounds(this Camera camera, Vector2 additionalSize) {
+            var bounds = GetBounds(camera);
+            bounds.size += (Vector3)additionalSize;
+
+            return bounds;
+        }
+
         public static Bounds GetBounds(this Camera camera) {
             var hadCache = cachedBounds.TryGetValue(camera, out FrameCache<Bounds> cache);
 

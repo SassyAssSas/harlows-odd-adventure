@@ -37,7 +37,6 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private float _bulletLifeTimeSeconds;
 
-
         protected override void OnValidate() {
             base.OnValidate();
 

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b677096682db5649a393e66e8ffdfec, type: 3}
+  m_Name: final-vertical-snakes-with-explosions
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.VerticalSnakesWithExplosionsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 12
+  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _boxPrefab: {fileID: 8805159541838214336, guid: 215787dbe5f695243979f4db37948635, type: 3}
+  _boxSpawnAreaHorizontalDistance: 5
+  _boxSpawnAreaVerticalDistance: 0.5
+  _boxSpawnAreaSize: {x: 2.5, y: 4.5}
+  _minBoxSpawnDelay: 0.4
+  _maxBoxSpawnDelay: 0.6
+  _boxMovementSpeed: 6
+  _bulletsPerBox: 12
+  _boxBulletMovementSpeed: 5
+  _snakesSpawnAreaVerticalDistance: 4.75
+  _snakesSpawnAreaSize: {x: 4, y: 1}
+  _firstSnakeSpawnDelaySeconds: 0.1
+  _snakeSpawnDelaySeconds: 2
+  _minBulletsPerSnake: 6
+  _maxBulletsPerSnake: 7
+  _bulletsDistance: 0.8
+  _minSineDensity: 0.3
+  _maxSineDensity: 0.45
+  _minSineHeight: 0.25
+  _maxSineHeight: 0.5
+  _snakeMinMovementSpeed: 3.5
+  _snakeMaxMovementSpeed: 3.5
+  _snakeBulletFadeInTimeSeconds: 0.5
+  _snakeNextBulletFadeInDelaySeconds: 0.15
+  _fairnessColumns:
+    <LinesAmount>k__BackingField: 4
+    <SelectedLineBlockTimeSeconds>k__BackingField: 2
+    <NearbyRowsBlockTimeSeconds>k__BackingField: 1
+  _drawSnakeSpawnAreaGizmos: 1
+  _drawSnakeColumnsGizmos: 1
+  _drawColumnBlockedMarkersGizmos: 1
+  _drawBoxSpawnAreaGizmos: 1
