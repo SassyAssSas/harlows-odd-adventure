@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: trashcan-dining-room
   m_EditorClassIdentifier: 
-  <MusicBuildup>k__BackingField: {fileID: 0}
-  <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: 3d2863f54abb08541955e84283c1cecb, type: 2}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: fe1d765335f4ebf44999a8ae6f1b0080, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
     <Text>k__BackingField: "* Dining Room Trashcan appeared!\n  "
@@ -25,7 +25,7 @@ MonoBehaviour:
     <CharactersPerSecond>k__BackingField: 25
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <Background>k__BackingField: {fileID: 0}
+  <Background>k__BackingField: {fileID: 21300000, guid: e99b034d379f31b40815abad7027c6f7, type: 3}
   <OverrideRoomBackground>k__BackingField: 0
   <Enemies>k__BackingField:
   - <Config>k__BackingField: {fileID: 11400000, guid: d556c65379a0f9b48b023d25d4bc4675, type: 2}

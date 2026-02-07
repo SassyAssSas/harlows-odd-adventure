@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98be5af86853b4a4e8d3f4781ecaac74, type: 3}
+  m_Name: final-edge-bombs
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.EdgeBombsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 800
+  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _coneBombPrefab: {fileID: 3501920994673562843, guid: 122a9ae9044a8e84f9a3b69f7ff676fd, type: 3}
+  _spawnLineDistance: 3.5
+  _spawnLineLength: 3.25
+  _firstBombSpawnDelaySeconds: 0.15
+  _bombSpawnDelaySeconds: 1.1
+  _bombInitialMovementSpeed: 4
+  _bombMaxMovementSpeed: 8
+  _bombMovementAcceleration: 8
+  _bulletsPerExplosion: 8
+  _explosionAngle: 180
+  _explosionBulletMovementSpeed: 4
+  _bombFadeInTimeSeconds: 0.5

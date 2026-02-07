@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: traffic-cone-omega-2
   m_EditorClassIdentifier: 
-  <MusicBuildup>k__BackingField: {fileID: 0}
-  <MusicLoop>k__BackingField: {fileID: 11400000, guid: d08fd2eae578f8647a667c948ddbafd0, type: 2}
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: d08fd2eae578f8647a667c948ddbafd0, type: 2}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: f9fe4b3d945b3e74584ac1ca388746bc, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
     <Text>k__BackingField: '* Traffic Cones OMEGA appeared!'
@@ -27,13 +27,11 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: 4c61b33110943854d9e68372ee6bad53, type: 2}
     <Level>k__BackingField: 13
     <Position>k__BackingField: {x: -80, y: 110}
+    <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: 4c61b33110943854d9e68372ee6bad53, type: 2}
     <Level>k__BackingField: 13
     <Position>k__BackingField: {x: 80, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 99bb2c0751d0f984aa123e2b27ff40fb, type: 2}
-  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
-  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0.1
     _items:

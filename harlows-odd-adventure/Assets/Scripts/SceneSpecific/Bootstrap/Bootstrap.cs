@@ -8,6 +8,9 @@ using Zenject;
 namespace Violoncello.Harlow {
     public class Bootstrap : MonoBehaviour {
         [SerializeField]
+        private string _applicationWindowTitle;
+
+        [SerializeField]
         private string _nextSceneName;
 
         private SettingsModel _settingsModel;

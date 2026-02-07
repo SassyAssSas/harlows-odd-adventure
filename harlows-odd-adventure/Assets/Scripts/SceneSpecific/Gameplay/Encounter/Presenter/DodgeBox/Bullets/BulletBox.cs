@@ -5,7 +5,7 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow.Gameplay {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(SpriteRenderer))]
     public class BulletBox : PixelPerfectMonobehaviour {
         [SerializeField]
@@ -14,7 +14,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Sprite[] _frames;
 
-        [SerializeField, Min(0)]
+        [SerializeField, Min(0.001f)]
         private float _delaySeconds;
 
         [SerializeField]
@@ -88,7 +88,7 @@ namespace Violoncello.Harlow.Gameplay {
             yield break;
         }
 
-        public IEnumerator<Routine> FlickerInternalRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> FlickerInternalRoutine(CancellationToken cancellationToken) {
             var i = 0;
 
             while (!cancellationToken.IsCancellationRequested) {

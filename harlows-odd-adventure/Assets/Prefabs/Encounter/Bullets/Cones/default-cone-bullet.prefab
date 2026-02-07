@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: fd693e88f74732c479439dee31a45c85, type: 3}
+  m_Sprite: {fileID: -6617356138221129216, guid: fd693e88f74732c479439dee31a45c85, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -151,3 +151,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
+  _frames:
+  - {fileID: -6617356138221129216, guid: fd693e88f74732c479439dee31a45c85, type: 3}
+  - {fileID: 510502446, guid: fd693e88f74732c479439dee31a45c85, type: 3}

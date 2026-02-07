@@ -74,7 +74,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.TensionPointsBar.SetValue(_model.TensionPoints, false);
 
             _view.Textbox.Show();
-            _view.Textbox.SetSize(new(578, 140));
+            _view.Textbox.SetSizeToDefault();
+            _view.Textbox.SetPositionToDefault();
 
             _view.Cover.Hide(0.5f);
 

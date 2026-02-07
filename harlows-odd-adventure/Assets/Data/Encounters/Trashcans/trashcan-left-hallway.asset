@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
   m_Name: trashcan-left-hallway
   m_EditorClassIdentifier: 
-  <MusicBuildup>k__BackingField: {fileID: 0}
-  <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0b54002bd5506644d8a9a907bf47630a, type: 2}
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: 3d2863f54abb08541955e84283c1cecb, type: 2}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: fe1d765335f4ebf44999a8ae6f1b0080, type: 2}
   <IntroDialogue>k__BackingField: {fileID: 0}
   <IntroTextLine>k__BackingField:
     <Text>k__BackingField: '* Left Hallway Trashcan appeared!'
@@ -31,11 +31,7 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: e7361ce9516e4f0449a1622d8856efc2, type: 2}
     <Level>k__BackingField: 17
     <Position>k__BackingField: {x: 0, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
-  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
-  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

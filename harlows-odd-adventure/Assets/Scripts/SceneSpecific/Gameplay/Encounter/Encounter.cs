@@ -32,7 +32,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public ItemDropTable ItemDropTable { get; private set; }
 
-        [field: Header("Special")]
+        [field: Header("Special")] // TODO: why is it here
         [field: SerializeField]
         public DialogueLine[] HarlowInsults { get; private set; }
 

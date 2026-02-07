@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -27,13 +28,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [Header("Velocity")]
         [SerializeField]
-        private Vector2 _minVelocity;
+        private Vector2 _minSpawnVelocity;
 
         [SerializeField]
-        private Vector2 _maxVelocity;
+        private Vector2 _maxSpawnVelocity;
 
         [SerializeField]
         private float _velocityBias;
+
+        [SerializeField, Min(0f)]
+        private float _maxFallSpeed;
 
         [SerializeField]
         private float _gravity;
@@ -60,10 +64,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var velocities = new Vector2[_bulletsPerRow, _bulletsPerColumn];
 
             for (int i = 0; i < _bulletsPerRow; i++) {
-                var x = Mathf.Lerp(_minVelocity.x, _maxVelocity.x, tStep * i);
+                var x = Mathf.Lerp(_minSpawnVelocity.x, _maxSpawnVelocity.x, tStep * i);
 
                 for (int j = 0; j < _bulletsPerColumn; j++) {
-                    var y = Mathf.Lerp(_minVelocity.y, _maxVelocity.y, tStep * j);
+                    var y = Mathf.Lerp(_minSpawnVelocity.y, _maxSpawnVelocity.y, tStep * j);
 
                     velocities[i, j] = new Vector2(x, y);
                 }
@@ -109,6 +113,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     pair.Bullet.RawPosition += pair.Velocity * Time.deltaTime;
                     pair.Bullet.transform.up = pair.Velocity;
                     pair.Velocity += new Vector2(0f, _gravity) * Time.deltaTime;
+
+                    if (pair.Velocity.y < -_maxFallSpeed) {
+                        pair.Velocity = pair.Velocity.But(y: -_maxFallSpeed);
+                    }
 
                     if (pair.Bullet.RawPosition.y < -7f) {
                         Destroy(pair.Bullet.gameObject);

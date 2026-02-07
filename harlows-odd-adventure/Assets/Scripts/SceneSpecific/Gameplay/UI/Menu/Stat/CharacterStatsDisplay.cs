@@ -4,7 +4,6 @@ using Violoncello.Harlow.Global.UI;
 using TMPro;
 
 namespace Violoncello.Harlow.Gameplay {
-    [SerializeField]
     public class CharacterStatsDisplay : MonoBehaviour {
         [SerializeField]
         private Image _avatarDisplay;
