@@ -7,9 +7,13 @@ using Violoncello.Harlow.Global.UI;
 using Violoncello.Harlow.Global.Saves;
 using Violoncello.Routines;
 using Zenject;
+using Violoncello.Extensions;
 
 namespace Violoncello.Harlow {
     public class MainMenu : Menu {
+        [SerializeField]
+        private RectTransform _rectTransform;
+
         [SerializeField]
         private GameObject _intro;
 
@@ -75,6 +79,12 @@ namespace Violoncello.Harlow {
             var buttonsContent = hasSaveFiles
                 ? HasSavesNavigationButtonsContent
                 : NoSavesNavigationButtonsContent;
+
+            var verticalPosition = hasSaveFiles
+                ? 0
+                : -32;
+
+            _rectTransform.anchoredPosition = _rectTransform.anchoredPosition.But(y: verticalPosition);
 
             _navigationButtonsSelector.SetButtonsContent(buttonsContent.Length, (id, button) => ((TextButton)button).Text = buttonsContent[id].Text);
 
