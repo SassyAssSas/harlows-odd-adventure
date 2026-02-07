@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4162279132927518048}
   - component: {fileID: 9202342005546664744}
   m_Layer: 0
-  m_Name: Guideline
+  m_Name: WarningLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

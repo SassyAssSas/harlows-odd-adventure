@@ -15,17 +15,26 @@ MonoBehaviour:
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
   <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 800
+  <AttackTimeSeconds>k__BackingField: 8.5
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _coneBombPrefab: {fileID: 3501920994673562843, guid: 122a9ae9044a8e84f9a3b69f7ff676fd, type: 3}
-  _spawnLineDistance: 3.5
+  _warningAreaPrefab: {fileID: 7389821871144919802, guid: 32f8ea505c5e83f438f199d401cfeac5, type: 3}
+  _bombsAmount: 7
+  _spawnLineDistance: 4
   _spawnLineLength: 3.25
   _firstBombSpawnDelaySeconds: 0.15
-  _bombSpawnDelaySeconds: 1.1
-  _bombInitialMovementSpeed: 4
-  _bombMaxMovementSpeed: 8
+  _bombSpawnAfterWarningDelaySeconds: 0.3
+  _bombSpawnDelaySeconds: 0.4
+  _bombInitialMovementSpeed: 6
+  _bombMaxMovementSpeed: 12
   _bombMovementAcceleration: 8
-  _bulletsPerExplosion: 8
+  _bulletsPerExplosion: 6
   _explosionAngle: 180
-  _explosionBulletMovementSpeed: 4
-  _bombFadeInTimeSeconds: 0.5
+  _explosionBulletMovementSpeed: 5
+  _warningLongSideLength: 1.2
+  _warningShortSideLength: 3.9
+  _warningTimeSeconds: 0.3
+  _bombFadeInTimeSeconds: 0.25
+  _explosionSound: {fileID: 11400000, guid: 3efb3a508a453e34297f5e2a99b41719, type: 2}
+  _drawSpawnLinesGizmos: 1
+  _drawWarningGizmos: 1

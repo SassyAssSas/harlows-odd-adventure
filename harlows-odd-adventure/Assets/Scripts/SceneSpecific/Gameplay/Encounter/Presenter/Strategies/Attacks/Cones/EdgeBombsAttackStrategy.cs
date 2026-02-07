@@ -12,6 +12,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private ConeBomb _coneBombPrefab;
 
+        [SerializeField]
+        private WarningArea _warningAreaPrefab;
+
+        [SerializeField, Min(0)]
+        private int _bombsAmount;
+
         [Header("Bombs Spawn Areas")]
         [SerializeField, Min(0f)]
         private float _spawnLineDistance;
@@ -22,6 +28,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [Header("Bombs Spawn Delays")]
         [SerializeField, Min(0.001f)]
         private float _firstBombSpawnDelaySeconds;
+
+        [SerializeField, Min(0.001f)]
+        private float _bombSpawnAfterWarningDelaySeconds;
 
         [SerializeField, Min(0.001f)]
         private float _bombSpawnDelaySeconds;
@@ -46,9 +55,30 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _explosionBulletMovementSpeed;
 
+        [Header("Warnings")]
+        [SerializeField, Min(0f)]
+        private float _warningLongSideLength;
+
+        [SerializeField, Min(0f)]
+        private float _warningShortSideLength;
+
+        [SerializeField, Min(0.001f)]
+        private float _warningTimeSeconds;
+
         [Header("Visuals")]
         [SerializeField]
         private float _bombFadeInTimeSeconds;
+
+        [Header("Sounds")]
+        [SerializeField]
+        private SoundConfig _explosionSound;
+
+        [Header("Debug")]
+        [SerializeField]
+        private bool _drawSpawnLinesGizmos;
+
+        [SerializeField]
+        private bool _drawWarningGizmos;
 
         private WeightsFairnessSystem weightsFairnessSystem;
 
@@ -60,44 +90,63 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSeconds(_firstBombSpawnDelaySeconds, cancellationToken);
 
             var extents = _spawnLineLength / 2f;
-            var spawns = new (Vector2 start, Vector2 end, float rotation, System.Func<Bullet, bool> explosionCondition)[] {
+            var spawns = new (Vector2 start, Vector2 end, float rotation, System.Func<Bullet, bool> explosionCondition, bool isHorizontal)[] {
                 (    // Right
                     DodgeBox.RawPosition + new Vector2(_spawnLineDistance, extents),
                     DodgeBox.RawPosition + new Vector2(_spawnLineDistance, -extents),
                     90f,
-                    (bullet) => bullet.RawPosition.x < DodgeBox.RawPosition.x - BoxSize.x / 2f 
+                    (bullet) => bullet.RawPosition.x < DodgeBox.RawPosition.x - BoxSize.x / 2f,
+                    true
                 ), ( // Left 
                     DodgeBox.RawPosition + new Vector2(-_spawnLineDistance, extents),
                     DodgeBox.RawPosition + new Vector2(-_spawnLineDistance, -extents),
                     270f,
-                   (bullet) => bullet.RawPosition.x > DodgeBox.RawPosition.x + BoxSize.x / 2f
+                   (bullet) => bullet.RawPosition.x > DodgeBox.RawPosition.x + BoxSize.x / 2f,
+                   true
                 ), ( // Top
                     DodgeBox.RawPosition + new Vector2(extents, _spawnLineDistance), 
                     DodgeBox.RawPosition + new Vector2(-extents, _spawnLineDistance), 
                     180f,
-                    (bullet) => bullet.RawPosition.y < DodgeBox.RawPosition.y - BoxSize.y / 2f
+                    (bullet) => bullet.RawPosition.y < DodgeBox.RawPosition.y - BoxSize.y / 2f,
+                    false
                 ), ( // Bottom
                     DodgeBox.RawPosition + new Vector2(extents, -_spawnLineDistance), 
                     DodgeBox.RawPosition + new Vector2(-extents, -_spawnLineDistance), 
                     0f,
-                    (bullet) => bullet.RawPosition.y > DodgeBox.RawPosition.y + BoxSize.y / 2f
+                    (bullet) => bullet.RawPosition.y > DodgeBox.RawPosition.y + BoxSize.y / 2f,
+                    false
                 )
             };
 
-            weightsFairnessSystem = new(spawns.Length, 0.5f);
+            weightsFairnessSystem = new(spawns.Length, 0.65f);
 
-            while (!cancellationToken.IsCancellationRequested) {
+            for (int i = 0; i < _bombsAmount && !cancellationToken.IsCancellationRequested; i++) {
                 var id = weightsFairnessSystem.GetRandomIdAndRecalculateWeights();
-                var position = Vector2.Lerp(spawns[id].start, spawns[id].end, Random.value);
 
-                var bullet = Instantiate(_coneBombPrefab, position, Quaternion.Euler(0f, 0f, spawns[id].rotation));
+                var bulletSpawnPosition = Vector2.Lerp(spawns[id].start, spawns[id].end, Random.value);
+
+                var warningPosition = spawns[id].isHorizontal
+                    ? new Vector2(DodgeBox.RawPosition.x, bulletSpawnPosition.y)
+                    : new Vector2(bulletSpawnPosition.x, DodgeBox.RawPosition.y);
+
+                var warningSize = spawns[id].isHorizontal
+                    ? new Vector2(_warningShortSideLength, _warningLongSideLength)
+                    : new Vector2(_warningLongSideLength, _warningShortSideLength);
+
+                yield return Routine.WaitForSubroutine(ShowWarningRoutine(warningPosition, warningSize, cancellationToken));
+                yield return Routine.WaitForSeconds(_bombSpawnAfterWarningDelaySeconds, cancellationToken);
+                if (cancellationToken.IsCancellationRequested) {
+                    break;
+                }
+
+                var bullet = Instantiate(_coneBombPrefab, bulletSpawnPosition, Quaternion.Euler(0f, 0f, spawns[id].rotation));
                 bullet.transform.localScale = new Vector3(3f, 3f, 1f);
 
                 Routine.Run(bullet.FadeInRoutine(_bombFadeInTimeSeconds, cancellationToken));
 
-                var bomb = new BombMetadata(bullet, spawns[id].rotation, spawns[id].explosionCondition);
+                var metadata = new BombMetadata(bullet, spawns[id].rotation, spawns[id].explosionCondition);
 
-                Routine.Run(HandleBombRoutine(bomb, cancellationToken));
+                Routine.Run(HandleBombRoutine(metadata, cancellationToken));
 
                 yield return Routine.WaitForSeconds(_bombSpawnDelaySeconds, cancellationToken);
             }
@@ -140,6 +189,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             metadata.Bomb.StopFlicker();
             Destroy(metadata.Bomb.gameObject);
 
+            if (!cancellationToken.IsCancellationRequested) {
+                AudioPlayer.PlayOneShot(_explosionSound.Name);
+            }
+
             while (!cancellationToken.IsCancellationRequested) {
                 foreach (var bullet in bullets) {
                     bullet.RawPosition3D += Time.deltaTime * _explosionBulletMovementSpeed * bullet.transform.up;
@@ -153,22 +206,36 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        private IEnumerator<Routine> ShowWarningRoutine(Vector2 position, Vector2 size, CancellationToken cancellationToken) {
+            var warning = Instantiate(_warningAreaPrefab, position, new());
+            warning.Initialize(AudioPlayer);
+
+            warning.Size = size;
+
+            yield return Routine.WaitForSubroutine(warning.FlickerForSecondsAndDestroyRoutine(_warningTimeSeconds, cancellationToken));
+        }
+
         public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
-            var extents = _spawnLineLength / 2f;
+            if (_drawSpawnLinesGizmos) {
+                Gizmos.color = Color.green;
+                var extents = _spawnLineLength / 2f;
 
-            Gizmos.color = Color.green;
+                // Right
+                Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(_spawnLineDistance, extents), dodgeBox.transform.position + new Vector3(_spawnLineDistance, -extents));
+                // Left
+                Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(-_spawnLineDistance, extents), dodgeBox.transform.position + new Vector3(-_spawnLineDistance, -extents));
+                // Top
+                Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(extents, _spawnLineDistance), dodgeBox.transform.position + new Vector3(-extents, _spawnLineDistance));
+                // Bottom
+                Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(extents, -_spawnLineDistance), dodgeBox.transform.position + new Vector3(-extents, -_spawnLineDistance));
+            }
 
-            // Right
-            Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(_spawnLineDistance, extents), dodgeBox.transform.position + new Vector3(_spawnLineDistance, -extents));
+            if (_drawWarningGizmos) {
+                Gizmos.color = Color.orange;
 
-            // Left
-            Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(-_spawnLineDistance, extents), dodgeBox.transform.position + new Vector3(-_spawnLineDistance, -extents));
-
-            // Top
-            Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(extents, _spawnLineDistance), dodgeBox.transform.position + new Vector3(-extents, _spawnLineDistance));
-
-            // Bottom
-            Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(extents, -_spawnLineDistance), dodgeBox.transform.position + new Vector3(-extents, -_spawnLineDistance));
+                Gizmos.DrawWireCube(dodgeBox.transform.position, new Vector3(_warningShortSideLength, _warningLongSideLength));
+                Gizmos.DrawWireCube(dodgeBox.transform.position, new Vector3(_warningLongSideLength, _warningShortSideLength));
+            }
         }
 
         private class BombMetadata {

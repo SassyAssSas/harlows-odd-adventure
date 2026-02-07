@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 22e7c3e825e9a4746821e389c2426050
+guid: f5822cccb0fc8cc4196efec3eb754fb2
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -53,7 +53,7 @@ TextureImporter:
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 40
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -100,16 +100,16 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: warning-area-0
+      name: border
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 20
         width: 20
         height: 20
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 2, y: 2, z: 2, w: 2}
+      border: {x: 4, y: 4, z: 4, w: 4}
       customData: 
       outline: []
       physicsShape: []
@@ -122,23 +122,23 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: warning-area-1
+      name: exclamation-mark
       rect:
         serializedVersion: 2
-        x: 20
+        x: 0
         y: 0
         width: 20
         height: 20
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 2, y: 2, z: 2, w: 2}
+      border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc098837a230bb243b4d77d2788e223c
-      internalID: -1475307795
+      spriteID: fa2474dca53b6e34a9402ff131289d6a
+      internalID: -1075207328
       vertices: []
       indices: 
       edges: []
@@ -147,7 +147,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 196f51c134673de45a276d00427b25df
+    spriteID: 006082f97a653a74b8d3d765b3028688
     internalID: 0
     vertices: []
     indices: 
@@ -155,10 +155,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":20.0,"y":20.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      warning-area-0: -5595919868750358887
-      warning-area-1: -1475307795
+      border: -5595919868750358887
+      border-1: 2036516712
+      exclamation-mark: -1075207328
+      exclamation-mark-1: 276466531
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

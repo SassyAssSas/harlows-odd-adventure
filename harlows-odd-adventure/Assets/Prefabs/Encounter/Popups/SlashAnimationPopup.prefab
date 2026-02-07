@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5880235434137152365}
   - component: {fileID: 3581186071445282466}
   m_Layer: 0
-  m_Name: SlashView
+  m_Name: SlashAnimationPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

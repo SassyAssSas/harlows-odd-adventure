@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 230505201113278150}
   - component: {fileID: 2306516468481430112}
   m_Layer: 0
-  m_Name: ReticleView
+  m_Name: Reticle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

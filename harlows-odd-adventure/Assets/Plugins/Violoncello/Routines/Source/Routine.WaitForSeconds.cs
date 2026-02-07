@@ -10,8 +10,6 @@ namespace Violoncello.Routines {
 
         private static IEnumerator<Routine> WaitForSecondsRoutine(float value, CancellationToken cancellationToken = default) {
             if (value <= 0) {
-                Debug.LogWarning($"WaitForSecondsRoutine value was {value}. Waiting for fixed update.");
-
                 yield return WaitForFixedUpdate();
                 yield break;
             }

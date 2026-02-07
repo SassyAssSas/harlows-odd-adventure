@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2324810694248397625}
   - component: {fileID: 4063732668330800184}
   m_Layer: 0
-  m_Name: SkillView
+  m_Name: SkillAnimationPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

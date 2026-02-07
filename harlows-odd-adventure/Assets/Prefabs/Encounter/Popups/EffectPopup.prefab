@@ -384,7 +384,7 @@ GameObject:
   - component: {fileID: 226632540432892493}
   - component: {fileID: 8750763520630076262}
   m_Layer: 0
-  m_Name: EffectPopupView
+  m_Name: EffectPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

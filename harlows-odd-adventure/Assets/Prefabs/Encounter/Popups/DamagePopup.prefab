@@ -492,7 +492,7 @@ GameObject:
   - component: {fileID: 4218305442153702087}
   - component: {fileID: 6139743492738314328}
   m_Layer: 0
-  m_Name: DamageView
+  m_Name: DamagePopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
