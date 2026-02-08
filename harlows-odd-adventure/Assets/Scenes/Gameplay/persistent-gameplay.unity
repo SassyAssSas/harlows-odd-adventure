@@ -9498,7 +9498,7 @@ MonoBehaviour:
   _navigation: 1
   _cancelKey: 1
   _cyclable: 0
-  _selectionMarkerOffset: {x: -26, y: 2}
+  _selectionMarkerOffset: {x: -28, y: 2}
   _selectionMarker: {fileID: 1397018943607726658}
   _pageDisplay: {fileID: 0}
   _selectSoundName: sfx-menu-select
