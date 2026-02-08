@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca7384597eeaf7f4fa8559b126162c40, type: 3}
+  m_Name: beta-following-shrinking-halfcircles
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.FollowingShrinkingHalfCirclesAttackStrategy
+  <BoxSize>k__BackingField: {x: 4, y: 4}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 8
+  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _circlesAmount: 13
+  _firstSpawnDelay: 0.15
+  _spawnDelay: 0.6
+  _spawnRadius: 4
+  _shrinkTimeSeconds: 1.2
+  _bulletsPerBatch: 18
+  _bulletsAngleDistance: 15
+  _bulletFadeInTimeSeconds: 0.5

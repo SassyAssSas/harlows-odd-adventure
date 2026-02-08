@@ -33,6 +33,6 @@ MonoBehaviour:
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
   - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
-  - {fileID: 11400000, guid: 2ddc74e7286ffa340bee308e7d25df2e, type: 2}
+  - {fileID: 11400000, guid: 6106ae7a150696b428d149a360252b38, type: 2}
   - {fileID: 11400000, guid: 697165c226848d14a8e82932d00de924, type: 2}
   <ImmuneToSkills>k__BackingField: []
