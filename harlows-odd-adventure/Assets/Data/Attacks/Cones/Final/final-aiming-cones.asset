@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ff505cf78b1761418d4f2a296d282e6, type: 3}
-  m_Name: gamma-aiming-cones
+  m_Name: final-aiming-cones
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.AimingConesStrategy
-  <BoxSize>k__BackingField: {x: 4.25, y: 3.5}
-  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <BoxSize>k__BackingField: {x: 3.75, y: 3.75}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
   <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 10
+  <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _radius: 3
-  _spawnpointsAmount: 5
-  _spawnBulletDelaySeconds: 0.25
-  _bulletMovementSpeed: 2
+  _radius: 3.5
+  _spawnpointsAmount: 6
+  _firstBulletSpawnDelaySeconds: 0.15
+  _spawnBulletDelaySeconds: 0.3
+  _bulletMovementSpeed: 2.5
   _bulletFadeInTimeSeconds: 0.5
-  _firstBulletSpawnDelaySeconds: 0.25

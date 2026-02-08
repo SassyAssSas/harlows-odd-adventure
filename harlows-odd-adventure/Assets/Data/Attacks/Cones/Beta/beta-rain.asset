@@ -12,16 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45b07d40ac297d544aa0c17d53d1ae29, type: 3}
   m_Name: beta-rain
   m_EditorClassIdentifier: 
-  <BoxSize>k__BackingField: {x: 4, y: 3.5}
-  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <BoxSize>k__BackingField: {x: 4, y: 4.25}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _throwSfx: {fileID: 11400000, guid: e95a6476b260e114b83b88d0cfe332ba, type: 2}
-  _bigConeFrequency: 3
-  _conesPerSecond: 6
-  _maxHorizontalVelocity: 1
-  _spawnMaxHorizontalOffset: 1.5
-  _acceleration: 4
-  _bulletFadeInTimeSeconds: 0.35
-  _maxFallSpeed: 5
+  _spawnAreaVerticalDistance: 3
+  _spawnAreaSize: {x: 4, y: 0.5}
+  _despawnLineVerticalDistance: 5.5
+  _firstBulletSpawnDelaySeconds: 0.15
+  _bulletSpawnDelaySeconds: 0.125
+  _bigBulletFrequency: 2
+  _maxHorizontalVelocity: 0.5
+  _bulletInitialFallSpeed: 2
+  _bulletMaxFallSpeed: 5
+  _bulletFallSpeedAcceleration: 4
+  _bulletFadeInTimeSeconds: 0.5
+  _fairnessLines:
+    <LinesAmount>k__BackingField: 6
+    <SelectedLineBlockTimeSeconds>k__BackingField: 0.3
+    <NearbyRowsBlockTimeSeconds>k__BackingField: 0.225
+  _drawSpawnAreaGizmos: 1
+  _drawColumnsGizmos: 1

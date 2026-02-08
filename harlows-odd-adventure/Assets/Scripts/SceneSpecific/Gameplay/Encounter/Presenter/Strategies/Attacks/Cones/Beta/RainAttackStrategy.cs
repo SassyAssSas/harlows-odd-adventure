@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -9,102 +10,149 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Bullet _bulletPrefab;
 
-        [SerializeField]
-        private SoundConfig _throwSfx;
-
-        [SerializeField, Min(1)]
-        private int _bigConeFrequency;
-
-        [SerializeField, Min(1)]
-        private int _conesPerSecond;
+        [Header("Spawn Area")]
+        [SerializeField, Min(0f)]
+        private float _spawnAreaVerticalDistance;
 
         [SerializeField]
+        private Vector2 _spawnAreaSize;
+
+        [SerializeField, Min(0f)]
+        private float _despawnLineVerticalDistance;
+
+        [Header("Spawn Properties")]
+        [SerializeField, Min(0.001f)]
+        private float _firstBulletSpawnDelaySeconds;
+
+        [SerializeField, Min(0.001f)]
+        private float _bulletSpawnDelaySeconds;
+
+        [SerializeField, Min(1)]
+        private int _bigBulletFrequency;
+
+        [Header("Bullets Properties")]
+        [SerializeField, Min(0f)]
         private float _maxHorizontalVelocity;
 
-        [SerializeField]
-        private float _spawnMaxHorizontalOffset;
+        [SerializeField, Min(0f)]
+        private float _bulletInitialFallSpeed;
 
-        [SerializeField, Min(1)]
-        private float _acceleration;
+        [SerializeField, Min(0f)]
+        private float _bulletMaxFallSpeed;
 
-        [SerializeField]
+        [SerializeField, Min(0f)]
+        private float _bulletFallSpeedAcceleration;
+
+        [Header("Visuals")]
+        [SerializeField, Min(0.001f)]
         private float _bulletFadeInTimeSeconds;
 
+        [Header("Fairness")]
         [SerializeField]
-        private float _maxFallSpeed;
+        private TimedFairnessLines _fairnessLines;
 
-        private List<BulletMetadata> bulletsMetadata = new();
-        private float previousHorizontalOffset;
+        [Header("Debug")]
+        [SerializeField]
+        private bool _drawSpawnAreaGizmos = true;
 
+        [SerializeField]
+        private bool _drawColumnsGizmos = true;
+
+        private List<BulletMetadata> bullets;
+        
         protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
+            bullets = new();
+            _fairnessLines.Initialize();
+
             yield return Routine.WaitForAll(
-                Routine.Run(MoveConesRoutine(cancellationToken)),
-                Routine.Run(SpawnConesRoutine(cancellationToken))
+                HandleConesMovementRoutine(cancellationToken),
+                SpawnConesRoutine(cancellationToken)
             );
 
-            foreach (var metadata in bulletsMetadata) {
-                Destroy(metadata.Bullet.gameObject);
+            foreach (var metadata in bullets) {
+                metadata.Destroy();
             }
 
-            bulletsMetadata.Clear();
+            bullets.Clear();
         }
 
         private IEnumerator<Routine> SpawnConesRoutine(CancellationToken cancellationToken = default) {
-            var delay = 1f / _conesPerSecond;
-            var iteration = 0;
+            yield return Routine.WaitForSeconds(_firstBulletSpawnDelaySeconds, cancellationToken);
+
+            var startPosition = DodgeBox.RawPosition + new Vector2(-_spawnAreaSize.x / 2f, _spawnAreaVerticalDistance - _spawnAreaSize.y / 2);
+            var step = _spawnAreaSize.x / _fairnessLines.LinesAmount;
+
+            var minY = DodgeBox.RawPosition.y + _spawnAreaVerticalDistance - _spawnAreaSize.y / 2f;
+            var maxY = minY + _spawnAreaSize.y;
+
+            var count = Random.Range(0, _bigBulletFrequency);
 
             while (!cancellationToken.IsCancellationRequested) {
-                var horizontalOffset = Random.Range(-_spawnMaxHorizontalOffset, _spawnMaxHorizontalOffset);
-                    
-                if (Mathf.Abs(horizontalOffset - previousHorizontalOffset) < 0.5f) {
-                    horizontalOffset *= -1f;
+                var id = _fairnessLines.SelectRandomIndexAndBlockLines();
+                var minX = startPosition.x + step * id;
+                var maxX = minX + step;
+
+                var position = new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
+
+                var bullet = Instantiate(_bulletPrefab, position, Quaternion.Euler(0f, 0f, 180f));
+                if (count % _bigBulletFrequency == 0) {
+                    bullet.transform.localScale = new Vector3(2f, 2f, 1f);
                 }
-
-                previousHorizontalOffset = horizontalOffset;
-
-                var spawnPosition = DodgeBox.RawPosition + new Vector2(horizontalOffset, 2f);
-
-                var bullet = Instantiate(_bulletPrefab, spawnPosition, Quaternion.Euler(0f, 0f, -180f));
-
-                if (iteration % _bigConeFrequency == 0) {
-                    bullet.transform.localScale = new Vector2(2, 2);
-                }
-
-                var velocity = new Vector2(Random.Range(-_maxHorizontalVelocity, _maxHorizontalVelocity), 0f);
-                var metadata = new BulletMetadata(bullet, velocity);
-
-                bulletsMetadata.Add(metadata);
 
                 Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
 
-                AudioPlayer.PlayOneShot(_throwSfx.Name);
+                var velocity = new Vector2(Random.Range(-_maxHorizontalVelocity, _maxHorizontalVelocity), -_bulletInitialFallSpeed);
 
-                iteration++;
+                bullets.Add(new BulletMetadata(bullet, velocity));
 
-                yield return Routine.WaitForSeconds(delay, cancellationToken);
+                count++;
+
+                yield return Routine.WaitForSeconds(_bulletSpawnDelaySeconds, cancellationToken);
             }
         }
 
-        private IEnumerator<Routine> MoveConesRoutine(CancellationToken cancellationToken = default) {
-            var targetVelocity = _maxFallSpeed * Vector2.down;
-
+        private IEnumerator<Routine> HandleConesMovementRoutine(CancellationToken cancellationToken = default) {
             while (!cancellationToken.IsCancellationRequested) {
-                for (int i = 0; i < bulletsMetadata.Count; i++) {
-                    var metadata = bulletsMetadata[i];
-                    var bullet = metadata.Bullet;
-                    
-                    bullet.RawPosition += metadata.Velocity * Time.deltaTime;
+                for (int i = bullets.Count - 1; i >= 0; i--) {
+                    var metadata = bullets[i];
 
-                    if (bullet.RawPosition.y < -7.5f) {
-                        bulletsMetadata.Remove(metadata);
-                        Destroy(metadata.Bullet.gameObject); 
-                        continue;
+                    metadata.Velocity += new Vector2(0f, Time.deltaTime * -_bulletFallSpeedAcceleration);
+                    if (metadata.Velocity.y < -_bulletMaxFallSpeed) {
+                        metadata.Velocity = metadata.Velocity.But(y: -_bulletMaxFallSpeed);
                     }
 
-                    metadata.Velocity = Vector2.MoveTowards(metadata.Velocity, targetVelocity, Time.deltaTime * _acceleration);
-                }
+                    metadata.Bullet.RawPosition += Time.deltaTime * metadata.Velocity;
 
+                    if (metadata.Bullet.RawPosition.y < DodgeBox.RawPosition.y - _despawnLineVerticalDistance) {
+                        bullets.RemoveAt(i);
+                        metadata.Destroy();
+                    }
+                }
+                
                 yield return Routine.NextFrame();
+            }
+        }
+
+        public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
+            if (_drawSpawnAreaGizmos) {
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireCube(dodgeBox.transform.position + new Vector3(0f, _spawnAreaVerticalDistance), _spawnAreaSize);
+
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(dodgeBox.transform.position + new Vector3(-_spawnAreaSize.x / 2f, -_despawnLineVerticalDistance), dodgeBox.transform.position + new Vector3(_spawnAreaSize.x / 2f, -_despawnLineVerticalDistance));
+            }
+
+            if (_drawColumnsGizmos) {
+                Gizmos.color = new Color(1f, 1f, 0f, 0.4f);
+                var startPosition = dodgeBox.transform.position + new Vector3(-_spawnAreaSize.x / 2f, _spawnAreaVerticalDistance - _spawnAreaSize.y / 2);
+                var step = _spawnAreaSize.x / _fairnessLines.LinesAmount;
+
+                for (int i = 0; i < _fairnessLines.LinesAmount + 1; i++) {
+                    var from = startPosition + new Vector3(step * i, 0f);
+                    var to = (startPosition + new Vector3(step * i, 0f)).But(y: dodgeBox.transform.position.y - BoxSize.y / 2f);
+
+                    Gizmos.DrawLine(from, to);
+                }
             }
         }
 
@@ -115,6 +163,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             public BulletMetadata(Bullet bullet, Vector2 velocity) {
                 Bullet = bullet;
                 Velocity = velocity;
+            }
+
+            public void Destroy() {
+                Object.Destroy(Bullet.gameObject);
             }
         }
     }
