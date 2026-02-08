@@ -32,7 +32,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             var unblockedIds = Enumerable.Range(0, blockTimes.Length)
-                                         .Where(i => blockTimes[i] <= Time.time)
+                                         .Where(i => blockTimes[i] <= Time.timeAsDouble)
                                          .ToList();
 
             if (unblockedIds.Count != 0) {

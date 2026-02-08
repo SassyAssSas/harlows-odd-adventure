@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39f83787a6528c2489e93939101a54c4, type: 3}
+  m_Name: beta-shrinking-encasing-circles
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 8.5
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _spawnAreaSize: {x: 2.5, y: 2.5}
+  _firstCircleSpawnDelaySeconds: 0.15
+  _circleSpawnDelaySeconds: 1.2
+  _bulletsPerCircle: 16
+  _startRadius: 4
+  _targetRadius: 0.85
+  _circleRotationAngles: 60
+  _circleShrinkTimeSeconds: 0.8
+  _circleMaxDefaultShrinkTimeDistance: 1
+  _circleAdditionalShrinkTimeSecondsPerUnitDistance: 0.15
+  _circleGrowTimeSeconds: 0.75
+  _fairnessGrid:
+    <Size>k__BackingField: {x: 4, y: 4}
+    <Shape>k__BackingField: 0
+    <SelectedCellBlockTimeSeconds>k__BackingField: 3
+    <NearbyCellsBlockTimeSeconds>k__BackingField: 2
+  _bulletsFadeInTimeSeconds: 0.5
+  _bulletsFadeOutTimeSeconds: 0.5
+  _drawSpawnAreaGizmos: 1
+  _drawFairnessGridGizmos: 1
+  _drawBlockedCellsGizmos: 1

@@ -11,8 +11,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Bullet _prefab;
 
         [SerializeField, Min(0)]
-        private float _bulletFadeInTimeSeconds;
+        private int _circlesAmount;
 
+        [Header("Spawn Delays")]
+        [SerializeField, Min(0)]
+        private float _spawnDelayTimeSeconds;
+
+        [Header("Circle Properties")]
         [SerializeField, Min(0)]
         private int _fullCircleConesAmount;
 
@@ -28,11 +33,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private float _shrinkTimeSeconds;
 
+        [Header("Visuals")]
         [SerializeField, Min(0)]
-        private float _spawnDelayTimeSeconds;
-
-        [SerializeField, Min(0)]
-        private int _circlesAmount;
+        private float _bulletFadeInTimeSeconds;
 
         protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _circlesAmount; i++) {

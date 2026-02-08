@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
@@ -10,12 +11,18 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Bullet _prefab;
 
+        [Header("Spawn Area")]
         [SerializeField]
-        private float _startAttackDelay;
+        private Vector2 _spawnAreaSize;
+
+        [Header("Spawn Delays")]
+        [SerializeField]
+        private float _firstCircleSpawnDelaySeconds;
 
         [SerializeField]
         private float _circleSpawnDelaySeconds;
 
+        [Header("Circle Properties")]
         [SerializeField]
         private int _bulletsPerCircle;
 
@@ -32,136 +39,239 @@ namespace Violoncello.Harlow.Gameplay {
         private float _circleShrinkTimeSeconds;
 
         [SerializeField]
-        private float _circleShrinkedPhaseTimeSeconds;
+        private float _circleMaxDefaultShrinkTimeDistance;
+
+        [SerializeField]
+        private float _circleAdditionalShrinkTimeSecondsPerUnitDistance;
 
         [SerializeField]
         private float _circleGrowTimeSeconds;
 
+        [Header("Fairness")]
+        [SerializeField]
+        private TimedFairnessGrid _fairnessGrid;
+
+        [Header("Visuals")]
+        [SerializeField]
+        private float _bulletsFadeInTimeSeconds;
+
+        [SerializeField]
+        private float _bulletsFadeOutTimeSeconds;
+
+        [Header("Debug")]
+        [SerializeField]
+        private bool _drawSpawnAreaGizmos = true;
+
+        [SerializeField]
+        private bool _drawFairnessGridGizmos = true;
+
+        [SerializeField]
+        private bool _drawBlockedCellsGizmos = true;
+
+        protected override void OnValidate() {
+            base.OnValidate();
+
+            _fairnessGrid.OnValidate();
+        }
+
         protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
-            yield return Routine.WaitForSeconds(_startAttackDelay);
+            _fairnessGrid.Initialize();
+
+            yield return Routine.WaitForSubroutine(SpawnCirclesRoutine(cancellationToken));
+        }
+
+        private IEnumerator<Routine> SpawnCirclesRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSeconds(_firstCircleSpawnDelaySeconds);
+
+            var shrinkTimeSeconds = _circleShrinkTimeSeconds;
+            var center = DodgeBox.RawPosition3D;
+            var sign = RandomEx.Sign; 
+            var angleStep = 360f / _bulletsPerCircle;
+
+            var step = new Vector2(_spawnAreaSize.x / _fairnessGrid.Size.x, _spawnAreaSize.y / _fairnessGrid.Size.y);
+            var zeroCellPosition = DodgeBox.RawPosition - _spawnAreaSize / 2f + step / 2f;
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(SpawnCircleRoutine(cancellationToken));
+                var bullets = new List<Bullet>();
+                var bigBullet = true;
+
+                for (int i = 0; i < _bulletsPerCircle; i++) {
+                    var angle = angleStep * i;
+                    var position = center + Quaternion.Euler(0f, 0f, angle) * new Vector2(0f, _startRadius);
+
+                    var bullet = Instantiate(_prefab, position, Quaternion.Euler(0f, 0f, angle + sign * 90f));
+                    if (bigBullet) {
+                        bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+                    }
+                    bullets.Add(bullet);
+
+                    bigBullet = !bigBullet;
+                }
+
+                var circle = new Circle(bullets, center, sign, shrinkTimeSeconds);
+
+                Routine.Run(HandleCircleRoutine(circle, cancellationToken));
 
                 yield return Routine.WaitForSeconds(_circleSpawnDelaySeconds);
+
+                if (!_fairnessGrid.TrySelectRandomIndexAndBlockCells(out Vector2Int cellPosition)) {
+                    Debug.LogWarning("No avaliable cells.");
+                    yield return Routine.WaitForFixedUpdate();
+                }
+
+                var newCenter = RandomEx.GetPositionWithinBounds(zeroCellPosition + step * cellPosition, step);
+                var distance = Vector2.Distance(center, newCenter);
+
+                shrinkTimeSeconds = distance > _circleMaxDefaultShrinkTimeDistance
+                    ? _circleShrinkTimeSeconds + (distance - _circleMaxDefaultShrinkTimeDistance) * _circleAdditionalShrinkTimeSecondsPerUnitDistance
+                    : _circleShrinkTimeSeconds;
+
+                center = newCenter;
+                sign = -sign;
             }
         }
 
-        private IEnumerator<Routine> SpawnCircleRoutine(CancellationToken cancellationToken) {
-            var bullets = new List<Bullet>();
+        private IEnumerator<Routine> HandleCircleRoutine(Circle circle, CancellationToken cancellationToken) {
+            Routine.Run(CircleFadeInRoutine(circle, cancellationToken));
 
-            var center = CreateNextCircleCenterPosition();
+            yield return Routine.WaitForSubroutine(ShrinkCircleRoutine(circle, cancellationToken));
 
-            var angleStep = 360f / _bulletsPerCircle;
-            var rotationDirection = Random.Range(0, 2) == 0
-                ? 1f
-                : -1f;
+            yield return Routine.WaitForAll(
+                CircleFadeOutRoutine(circle, cancellationToken),
+                GrowCircleRoutine(circle, cancellationToken)
+            );
 
-            for (int i = 0; i < _bulletsPerCircle; i++) {
-                var angle = angleStep * i;
-                var position = Quaternion.Euler(0f, 0f, angle) * (Vector2.up * _startRadius) + center;
-                var rotation = Quaternion.Euler(0f, 0f, rotationDirection * 90f + angle);
-
-                var bullet = Instantiate(_prefab, position, rotation);
-                bullet.Alpha = 0f;
-
-                bullets.Add(bullet);
-            }
-
-            var circle = new Circle(bullets, center);
-
-            yield return Routine.WaitForSubroutine(ShrinkCircleRoutine(circle, rotationDirection, cancellationToken));
-
-            yield return Routine.WaitForSubroutine(GrowCircleRoutine(circle, rotationDirection, cancellationToken));
-
-            foreach (var bullet in bullets) {
-                Destroy(bullet.gameObject);
-            }
-
-            bullets.Clear();
+            circle.Destroy();
         }
 
-        private IEnumerator<Routine> ShrinkCircleRoutine(Circle circle, float rotationDirection, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> ShrinkCircleRoutine(Circle circle, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
             var angleStep = 360f / _bulletsPerCircle;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _circleShrinkTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _circleShrinkTimeSeconds)
+                elapsedTime = circle.ShrinkTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / circle.ShrinkTimeSeconds)
                     : 1f;
 
                 var radius = Mathf.Lerp(_startRadius, _targetRadius, Easing.OutSine(elapsedTime));
-                var angleOffset = Mathf.Lerp(0f, _circleRotationAngles * rotationDirection, elapsedTime) + circle.Angle;
+                var angleOffset = Mathf.Lerp(0f, _circleRotationAngles * circle.RotationDirection, elapsedTime) + circle.Angle;
 
                 for (int i = 0; i < circle.Bullets.Count; i++) {
                     var bullet = circle.Bullets[i];
 
                     var angle = angleStep * i + angleOffset;
                     var position = Quaternion.Euler(0f, 0f, angle) * (Vector2.up * radius) + circle.Center;
-                    var rotation = Quaternion.Euler(0f, 0f, rotationDirection * 90f + angle);
-
+                    var delta = position - bullet.RawPosition3D; 
+                    
                     bullet.RawPosition = position;
-                    bullet.transform.rotation = rotation;
-                    bullet.Alpha = Mathf.Clamp01(elapsedTime * 4);
+                    bullet.transform.up = delta;
                 }
 
                 yield return Routine.NextFrame();
             }
 
-            circle.Angle += _circleRotationAngles * rotationDirection;
+            circle.Angle += _circleRotationAngles * circle.RotationDirection;
         }
 
-        private IEnumerator<Routine> GrowCircleRoutine(Circle circle, float rotationDirection, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> GrowCircleRoutine(Circle circle, CancellationToken cancellationToken) {
             var elapsedTime = 0f;
             var angleStep = 360f / _bulletsPerCircle;
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _circleShrinkTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _circleShrinkTimeSeconds)
+                elapsedTime = _circleGrowTimeSeconds > 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _circleGrowTimeSeconds)
                     : 1f;
 
                 var radius = Mathf.Lerp(_targetRadius, _startRadius, Easing.InSine(elapsedTime));
-                var angleOffset = Mathf.Lerp(0f, _circleRotationAngles * rotationDirection, elapsedTime) + circle.Angle;
+                var angleOffset = Mathf.Lerp(0f, _circleRotationAngles * circle.RotationDirection, elapsedTime) + circle.Angle;
 
                 for (int i = 0; i < circle.Bullets.Count; i++) {
                     var bullet = circle.Bullets[i];
 
                     var angle = angleStep * i + angleOffset;
                     var position = Quaternion.Euler(0f, 0f, angle) * (Vector2.up * radius) + circle.Center;
-                    var rotation = Quaternion.Euler(0f, 0f, angle + rotationDirection * 90f);
+                    var delta = position - bullet.RawPosition3D;
 
-                    bullet.Alpha = 1f - Mathf.Clamp01((elapsedTime - 0.75f) * 4);
                     bullet.RawPosition = position;
-                    bullet.transform.rotation = rotation;
+                    bullet.transform.up = delta;
                 }
 
                 yield return Routine.NextFrame();
             }
 
-            circle.Angle += _circleRotationAngles * rotationDirection;
+            circle.Angle += _circleRotationAngles * circle.RotationDirection;
         }
 
-        private Vector3 CreateNextCircleCenterPosition() {
-            var dodgeBoxCenterDirection = (DodgeBox.RoundPosition - Soul.RoundPosition).normalized;
+        private IEnumerator<Routine> CircleFadeInRoutine(Circle circle, CancellationToken cancellationToken) {
+            yield return Routine.WaitForAll(circle.Bullets.Select(b => Routine.Run(b.FadeInRoutine(_bulletsFadeInTimeSeconds, cancellationToken))));
+        }
 
-            if (dodgeBoxCenterDirection == Vector2.zero) {
-                return DodgeBox.RoundPosition + new Vector2(Random.Range(-2f, 2f), Random.Range(-1.5f, 1.5f));
+        private IEnumerator<Routine> CircleFadeOutRoutine(Circle circle, CancellationToken cancellationToken) {
+            yield return Routine.WaitForAll(circle.Bullets.Select(b => Routine.Run(b.FadeOutRoutine(_bulletsFadeOutTimeSeconds, cancellationToken))));
+        }
+
+        public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
+            if (_drawBlockedCellsGizmos && _fairnessGrid.BlockTimes != null) {
+                Gizmos.color = new Color(1f, 0f, 0f, 0.2f);
+                var step = new Vector2(_spawnAreaSize.x / _fairnessGrid.Size.x, _spawnAreaSize.y / _fairnessGrid.Size.y);
+                var startPosition = (Vector2)dodgeBox.transform.position - _spawnAreaSize / 2f + step / 2f;
+
+                for (int x = 0; x < _fairnessGrid.Size.x; x++) {
+                    for (int y = 0; y < _fairnessGrid.Size.y; y++) {
+                        if (_fairnessGrid.BlockTimes[x][y] > Time.timeAsDouble) {
+                            Gizmos.DrawCube(startPosition + new Vector2(step.x * x, step.y * y), step);
+                        }
+                    }
+                }
             }
 
-            var rotationBias = Quaternion.Euler(0f, 0f, Random.Range(-30f, 30f));
-            var distance = Random.Range(0.75f, 1.5f);
+            if (_drawFairnessGridGizmos) {
+                Gizmos.color = new Color(1f, 1f, 0f, 0.4f);
+                var startPosition = (Vector2)dodgeBox.transform.position - _spawnAreaSize / 2f;
+                var step = new Vector2(_spawnAreaSize.x / _fairnessGrid.Size.x, _spawnAreaSize.y / _fairnessGrid.Size.y);
 
-            return Soul.RoundPosition3D + rotationBias * dodgeBoxCenterDirection * distance;
+                for (int i = 0; i < _fairnessGrid.Size.x; i++) {
+                    var from = startPosition + new Vector2(step.x * i, 0f);
+                    var to = from + new Vector2(0f, _spawnAreaSize.y);
+
+                    Gizmos.DrawLine(from, to);
+                }
+
+                for (int i = 0; i < _fairnessGrid.Size.y; i++) {
+                    var from = startPosition + new Vector2(0f, step.y * i);
+                    var to = from + new Vector2(_spawnAreaSize.x, 0f);
+
+                    Gizmos.DrawLine(from, to);
+                }
+            }
+
+            if (_drawSpawnAreaGizmos) {
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireCube(dodgeBox.transform.position, _spawnAreaSize);
+            }
         }
 
         private class Circle {
             public List<Bullet> Bullets { get; }
-            public Vector3 Center { get; set; }
+            public Vector3 Center { get; }
+            public float RotationDirection { get; }
+            public float ShrinkTimeSeconds { get; }
+            
             public float Angle { get; set; }
-
-            public Circle(List<Bullet> bullets, Vector3 center) {
+            
+            public Circle(List<Bullet> bullets, Vector3 center, float rotationDirection, float shrinkTimeSeconds) {
                 Bullets = bullets;
                 Center = center;
+                RotationDirection = rotationDirection;
+                ShrinkTimeSeconds = shrinkTimeSeconds;
+            }
+
+            public void Destroy() {
+                foreach (var bullet in Bullets) {
+                    Object.Destroy(bullet.gameObject);
+                }
+
+                Bullets.Clear();
             }
         }
     }
