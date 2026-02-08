@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -6,19 +5,48 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [RequireComponent(typeof(SpriteRenderer))]
+    [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class Bullet : PixelPerfectMonobehaviour {
+        [SerializeField]
+        private BoxCollider2D _collider;
+        protected BoxCollider2D Collider => _collider;
+
+        [SerializeField]
+        private SpriteRenderer _spriteRenderer;
+        protected SpriteRenderer SpriteRenderer => _spriteRenderer;
+
+        [Header("Default Hitbox")]
+        [SerializeField]
+        private Vector2 _defaultHitboxOffset;
+
+        [SerializeField]
+        private Vector2 _defaultHitboxSize;
+
+        [Header("Full Width Hitbox")]
+        [SerializeField]
+        private Vector2 _fullWidthOffset;
+
+        [SerializeField]
+        private Vector2 _fullWidthSize;
+
         public float Alpha {
-            get => SpriteRenderer.color.a;
-            set => SpriteRenderer.color = SpriteRenderer.color.But(a: value);
+            get => _spriteRenderer.color.a;
+            set => _spriteRenderer.color = _spriteRenderer.color.But(a: value);
         } 
 
         public bool IsFadingOut { get; private set; }
 
-        private SpriteRenderer _srBuffer;
-        public SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _srBuffer);
-
         private CancellationTokenSource cts;
+
+        public void SetDefaultHitboxSize() {
+            _collider.size = _defaultHitboxSize;
+            _collider.offset = _defaultHitboxOffset;
+        }
+
+        public void SetFullWidthHitboxSize() {
+            _collider.size = _fullWidthSize;
+            _collider.offset = _fullWidthOffset;
+        }
 
         public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             cts?.Cancel();

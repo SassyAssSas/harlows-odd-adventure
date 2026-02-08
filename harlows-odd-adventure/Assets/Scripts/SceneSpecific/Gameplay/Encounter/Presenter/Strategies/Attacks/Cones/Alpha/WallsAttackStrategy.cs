@@ -149,6 +149,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, DodgeBox.transform);
                 bullet.transform.localScale = new Vector3(2f, 2f, 1f);
 
+                if (i + 1 != holeId && i - 1 != holeId) {
+                    bullet.SetFullWidthHitboxSize();
+                }
+
                 var metadata = new BulletMetadata(bullet, spawnPosition, targetPosition);
 
                 bullets.Add(metadata);
@@ -170,7 +174,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 for (int i = 0; i < bullets.Count; i++) {
                     var metadata = bullets[i];
 
-                    metadata.Bullet.SpriteRenderer.color = metadata.Bullet.SpriteRenderer.color.But(a: elapsedTime);
+                    metadata.Bullet.Alpha = elapsedTime;
                 }
 
                 yield return Routine.NextFrame();
@@ -188,7 +192,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 for (int i = 0; i < bullets.Count; i++) {
                     var metadata = bullets[i];
 
-                    metadata.Bullet.SpriteRenderer.color = metadata.Bullet.SpriteRenderer.color.But(a: 1f - elapsedTime);
+                    metadata.Bullet.Alpha = 1f - elapsedTime;
                 }
 
                 yield return Routine.NextFrame();
