@@ -1,14 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements.Experimental;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Credits {
     public class CreditsRoot : MonoBehaviour {
+        [Header("References")]
         [SerializeField]
         private RectTransform _leftCover;
 
@@ -28,22 +29,54 @@ namespace Violoncello.Harlow {
         private CloudsManager _cloudsManager;
 
         [SerializeField]
-        private CanvasGroup _title;
+        private CanvasGroup _mainTitle;
 
+        [SerializeField]
+        private CanvasGroup _theEnd;
+
+        [SerializeField]
+        private Credits _credits;
+
+        [Header("Covers")]
         [SerializeField]
         private float _coverMoveTimeSeconds;
 
         [SerializeField]
-        private CreditsPage[] _credits;
+        private int _coverAboveScreenVerticalPosition = 960;
+
+        [SerializeField]
+        private int _coverScreenVerticalPosition = 0;
+
+        [SerializeField]
+        private int _coverBelowScreenVerticalPosition = -960;
+
+        [Header("Main Title")]
+        [SerializeField]
+        private float _mainTitleShowDelaySeconds = 0.5f;
+
+        [SerializeField]
+        private float _mainTitleFadeInTimeSeconds = 0.5f;
+
+        [SerializeField]
+        private float _mainTitleFadeOutTimeSeconds = 0.5f;
+
+        [Header("The End")]
+        [SerializeField]
+        private float _theEndShowDelaySeconds = 0.5f;
+
+        [SerializeField]
+        private float _theEndShowTimeSeconds = 0.5f;
+
+        [SerializeField]
+        private float _theEndFadeInTimeSeconds = 0.5f;
+
+        [SerializeField]
+        private float _theEndFadeOutTimeSeconds = 0.5f;
 
         private CancellationTokenSource cts;
 
         private AudioPlayer _audioPlayer;
         
-        private const int CoverAboveScreenHeight = 960;
-        private const int CoverScreenHeight = 0;
-        private const int CoverBelowScreenHeight = -960;
-
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
             _audioPlayer = audioPlayer;
@@ -73,41 +106,34 @@ namespace Violoncello.Harlow {
             _audioPlayer.StopBackgroundMusic();
             _audioPlayer.PlayOneShot(_backgroundMusic.Name);
 
-            yield return Routine.WaitForSeconds(0.5f);
+            yield return Routine.Sequence()
+                                // Show Main Title
+                                .WaitForSeconds(_mainTitleShowDelaySeconds)
+                                .Run(FadeInRoutine(_mainTitle, _mainTitleFadeInTimeSeconds, cancellationToken))
+                                .WaitForSeconds(0.5f)
 
-            Routine.Run(FadeInRoutine(_title, 0.5f, cancellationToken));
+                                // Open and animate the right side of the screen
+                                .Run(_ornament.MoveRoutine(6f, cancellationToken))
+                                .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
+                                .WaitForSeconds(4.7f)
 
-            yield return Routine.WaitForSeconds(0.5f);
+                                // Switch to the left side of the screen
+                                .WaitForSubroutine(FadeOutRoutine(_mainTitle, _mainTitleFadeOutTimeSeconds, cancellationToken))
+                                .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverAboveScreenVerticalPosition, _coverScreenVerticalPosition, cancellationToken))
+                                .WaitForSubroutine(MoveCoverRoutine(_leftCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
+                                .WaitForSeconds(0.1f)
 
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            Routine.Run(_ornament.MoveRoutine(cts.Token));
+                                // Show Credits
+                                .WaitForSubroutine(_credits.ShowRoutine(cancellationToken))
+                                .WaitForSeconds(1f)
 
-            yield return Routine.WaitForSubroutine(MoveCoverRoutine(_rightCover, CoverScreenHeight, CoverBelowScreenHeight, cancellationToken));
-
-            yield return Routine.WaitForSeconds(4.7f);
-
-            yield return Routine.WaitForSubroutine(FadeOutRoutine(_title, 0.5f, cancellationToken));
-
-            yield return Routine.WaitForSubroutine(MoveCoverRoutine(_rightCover, CoverAboveScreenHeight, CoverScreenHeight, cancellationToken));
-
-            cts.Cancel();
-            cts.Dispose();
-
-            yield return Routine.WaitForSubroutine(MoveCoverRoutine(_leftCover, CoverScreenHeight, CoverBelowScreenHeight, cancellationToken));
-
-            yield return Routine.WaitForSeconds(0.1f);
-
-            foreach (var page in _credits) {
-                yield return Routine.WaitForSubroutine(page.ShowRoutine(cancellationToken));
-
-                if (cancellationToken.IsCancellationRequested) {
-                    break;
-                }
-
-                yield return Routine.WaitForSeconds(0.5f);
-            }
-
-
+                                // Show The End text
+                                .WaitForSubroutine(MoveCoverRoutine(_leftCover, _coverAboveScreenVerticalPosition, _coverScreenVerticalPosition, cancellationToken))
+                                .WaitForSeconds(_theEndShowDelaySeconds)
+                                .WaitForSubroutine(FadeInRoutine(_theEnd, _theEndFadeInTimeSeconds, (t) => Easing.OutCubic(t), cancellationToken))
+                                .WaitForSeconds(_theEndShowTimeSeconds)
+                                .WaitForSubroutine(FadeOutRoutine(_theEnd, _theEndFadeOutTimeSeconds, (t) => Easing.InCubic(t), cancellationToken))
+                                .Build();
         }
 
         private IEnumerator<Routine> MoveCoverRoutine(RectTransform cover, int startHeight, int targetHeight, CancellationToken cancellationToken) {
@@ -116,45 +142,25 @@ namespace Violoncello.Harlow {
 
             cover.anchoredPosition = startPosition;
 
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
-
-                elapsedTime = _coverMoveTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _coverMoveTimeSeconds)
-                    : 1f;
-
-                cover.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, elapsedTime);
-            }
+            yield return Routine.DoOverTime(_coverMoveTimeSeconds, cancellationToken, (t) => {
+                cover.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, t);
+            });
         }
 
         private IEnumerator<Routine> FadeInRoutine(CanvasGroup canvasGroup, float timeSeconds, CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
-
-                elapsedTime = _coverMoveTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
-                    : 1f;
-
-                canvasGroup.alpha = elapsedTime;
-            }
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => canvasGroup.alpha = t);
         }
 
         private IEnumerator<Routine> FadeOutRoutine(CanvasGroup canvasGroup, float timeSeconds, CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => canvasGroup.alpha = 1f - t);
+        }
 
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
+        private IEnumerator<Routine> FadeInRoutine(CanvasGroup canvasGroup, float timeSeconds, Func<float, float> easing, CancellationToken cancellationToken) {
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => canvasGroup.alpha = easing.Invoke(t));
+        }
 
-                elapsedTime = _coverMoveTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
-                    : 1f;
-
-                canvasGroup.alpha = 1f - elapsedTime;
-            }
+        private IEnumerator<Routine> FadeOutRoutine(CanvasGroup canvasGroup, float timeSeconds, Func<float, float> easing, CancellationToken cancellationToken) {
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => canvasGroup.alpha = easing.Invoke(1f - t));
         }
     }
 }

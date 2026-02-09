@@ -1,54 +1,65 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
-    [RequireComponent(typeof(CanvasGroup))]
-    public abstract class CreditsPage : MonoBehaviour {
+namespace Violoncello.Harlow.Credits {
+    public class CreditsPage : MonoBehaviour {
+        [Header("References")]
         [SerializeField]
-        private float _fadeTimeSeconds = 1f;
+        private CanvasGroup _title;
 
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        [SerializeField]
+        private CanvasGroup[] _subPages = Array.Empty<CanvasGroup>();
+
+        [Header("Timings")]
+        [SerializeField, Min(0f)]
+        private float _fadeInTimeSeconds = 0.25f;
+
+        [SerializeField, Min(0f)]
+        private float _showPageTimeSeconds = 4f;
+
+        [SerializeField, Min(0f)]
+        private float _fadeOutTimeSeconds = 0.25f;
 
         public IEnumerator<Routine> ShowRoutine(CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(FadeInRoutine(cancellationToken));
-
-            yield return Routine.WaitForSubroutine(OnShowRoutine(cancellationToken));
-
-            yield return Routine.WaitForSubroutine(FadeOutRoutine(cancellationToken));
-        }
-
-        private IEnumerator<Routine> FadeInRoutine(CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _fadeTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeTimeSeconds)
-                    : 1f;
-
-                CanvasGroup.alpha = elapsedTime;
-
-                yield return Routine.NextFrame();
+            if (_subPages.Length == 0) {
+                Debug.LogWarning("Page has no subpages. It will be skipped. (Why is it even here?)");
+                yield break;
             }
-        }
 
-        private IEnumerator<Routine> FadeOutRoutine(CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
+            yield return Routine.WaitForSubroutine(FadeInRoutine(cancellationToken, _title, _subPages[0]));
 
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _fadeTimeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeTimeSeconds)
-                    : 1f;
+            yield return Routine.WaitForSeconds(_showPageTimeSeconds);
 
-                CanvasGroup.alpha = 1f - elapsedTime;
+            if (_subPages.Length > 1) {
+                for (int i = 1; i < _subPages.Length; i++) {
+                    yield return Routine.WaitForSubroutine(FadeOutRoutine(cancellationToken, _subPages[i - 1]));
 
-                yield return Routine.NextFrame();
+                    yield return Routine.WaitForSubroutine(FadeInRoutine(cancellationToken, _subPages[i]));
+
+                    yield return Routine.WaitForSeconds(_showPageTimeSeconds);
+                }
             }
+
+            yield return Routine.WaitForSubroutine(FadeOutRoutine(cancellationToken, _title, _subPages[^1]));
         }
 
-        protected abstract IEnumerator<Routine> OnShowRoutine(CancellationToken cancellationToken);
+        private IEnumerator<Routine> FadeInRoutine(CancellationToken cancellationToken, params CanvasGroup[] canvasGroups) {
+            yield return Routine.DoOverTime(_fadeInTimeSeconds, cancellationToken, (t) => {
+                foreach (var canvasGroup in canvasGroups) {
+                    canvasGroup.alpha = t;
+                }
+            });
+        }
+
+        private IEnumerator<Routine> FadeOutRoutine(CancellationToken cancellationToken, params CanvasGroup[] canvasGroups) {
+            yield return Routine.DoOverTime(_fadeOutTimeSeconds, cancellationToken, (t) => {
+                foreach (var canvasGroup in canvasGroups) {
+                    canvasGroup.alpha = 1f - t;
+                }
+            });
+        }
     }
 }

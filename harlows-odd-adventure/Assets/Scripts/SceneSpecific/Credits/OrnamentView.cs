@@ -4,31 +4,55 @@ using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Credits {
     [RequireComponent(typeof(RectTransform))]
     public class OrnamentView : MonoBehaviour {
         [SerializeField]
+        private RectTransform _rectTransform;
+
+        [SerializeField]
         private float _movementCycleTimeSeconds;
 
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+        [SerializeField]
+        private float _startCycleVerticalPosition = 0;
 
-        public IEnumerator<Routine> MoveRoutine(CancellationToken cancellationToken) {
-            var startPosition = RectTransform.anchoredPosition.But(y: 0);
-            var targetPosition = RectTransform.anchoredPosition.But(y: -960);
+        [SerializeField]
+        private float _endCycleVerticalPosition = -960;
+
+        public bool IsMoving { get; private set; }
+
+        private CancellationTokenSource cts;
+
+        public IEnumerator<Routine> MoveRoutine(float timeSeconds, CancellationToken cancellationToken) {
+            if (IsMoving) {
+                Debug.LogWarning("Ornament is already moving.");
+                yield break;
+            }
+
+            IsMoving = true;
+
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            Routine.Run(MoveRoutine(cts.Token));
+
+            yield return Routine.WaitForSeconds(timeSeconds);
+
+            cts.Cancel();
+            cts.Dispose();
+
+            IsMoving = false;
+        }
+
+        private IEnumerator<Routine> MoveRoutine(CancellationToken cancellationToken) {
+            var startPosition = _rectTransform.anchoredPosition.But(y: _startCycleVerticalPosition);
+            var targetPosition = _rectTransform.anchoredPosition.But(y: _endCycleVerticalPosition);
 
             while (!cancellationToken.IsCancellationRequested) {
-                var elapsedTime = 0f;
-
-                while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                    elapsedTime = _movementCycleTimeSeconds > 0
-                        ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _movementCycleTimeSeconds)
-                        : 1f;
-
-                    RectTransform.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, elapsedTime);
-
-                    yield return Routine.NextFrame();
-                }
+                yield return Routine.DoOverTime(_movementCycleTimeSeconds, cancellationToken, (t) => {
+                    _rectTransform.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, t);
+                });
             }
         }
     }

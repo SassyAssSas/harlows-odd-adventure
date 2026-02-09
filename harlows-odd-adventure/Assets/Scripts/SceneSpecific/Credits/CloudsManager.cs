@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Credits {
     public class CloudsManager : MonoBehaviour {
         [SerializeField, Min(1)]
         private float _movementSpeed;

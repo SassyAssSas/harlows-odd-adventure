@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.Credits {
     public class ImageViewPoolInstaller : MonoInstaller {
         [SerializeField]
         private RectTransform _parent;
