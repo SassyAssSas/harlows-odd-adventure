@@ -3,60 +3,81 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 using Violoncello.Routines;
-using Zenject;
 
 namespace Violoncello.Harlow.Credits {
     public class CloudsManager : MonoBehaviour {
-        [SerializeField, Min(1)]
+        [SerializeField]
+        private Image _cloudPrefab;
+
+        [Header("Spawning")]
+        [SerializeField]
+        private Vector2 _spawnPosition = new Vector2(-164, 300);
+
+        [Header("Spawn Delays")]
+        [SerializeField, Min(0.001f)]
+        private float _minCloudSpawnDelaySeconds;
+
+        [SerializeField, Min(0.001f)]
+        private float _maxCloudSpawnDelaySeconds;
+
+        [Header("Clouds Properties")]
+        [SerializeField, Min(0f)]
         private float _movementSpeed;
 
         [SerializeField]
+        private float _cloudMinVerticalPosition = -300f;
+
+        [Header("Sprites")]
+        [SerializeField]
         private Sprite[] _cloudsSprites;
 
-        private ImageViewPool _imageViewPool;
+        private List<Image> clouds = new();
+        private CancellationTokenSource cts;
 
-        private List<Image> spawnedImages = new();
+        public void Begin(CancellationToken cancellationToken = default) {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-        [Inject]
-        private void Construct(ImageViewPool imageViewPool) {
-            _imageViewPool = imageViewPool;
+            Routine.Run(SpawnCloudsRoutine(cancellationToken));
+            Routine.Run(MoveCloudsRoutine(cancellationToken));
         }
 
-        public IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken) {
-            yield return Routine.WaitForAll(
-                Routine.Run(SpawnCloudsRoutine(cancellationToken)),
-                Routine.Run(MoveCloudsRoutine(cancellationToken))
-            );
+        public void Stop() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
         }
 
         private IEnumerator<Routine> MoveCloudsRoutine(CancellationToken cancellationToken) {
-            var imagesToDespawn = new Queue<Image>();
-            
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
+                for (int i = clouds.Count - 1; i >= 0; i--) {
+                    var cloud = clouds[i];
 
-                foreach (var image in spawnedImages) {
-                    image.rectTransform.anchoredPosition += Time.deltaTime * _movementSpeed * Vector2.down;
+                    cloud.rectTransform.anchoredPosition += new Vector2(0f, -_movementSpeed * Time.deltaTime);
 
-                    if (image.rectTransform.anchoredPosition.y < -300) {
-                        imagesToDespawn.Enqueue(image);
+                    if (cloud.rectTransform.anchoredPosition.y < _cloudMinVerticalPosition) {
+                        clouds.RemoveAt(i);
+                        Destroy(cloud.gameObject);
                     }
                 }
 
-                while (imagesToDespawn.TryDequeue(out Image image)) {
-                    spawnedImages.Remove(image);
-                    _imageViewPool.Despawn(image);
-                }
+                yield return Routine.NextFrame();
             }
         }
 
         private IEnumerator<Routine> SpawnCloudsRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSeconds(Random.Range(5f, 8f), cancellationToken);
+                var cloud = Instantiate(_cloudPrefab, transform);
 
-                var sprite = _cloudsSprites[Random.Range(0, _cloudsSprites.Length)];
+                cloud.rectTransform.anchoredPosition = _spawnPosition;
 
-                spawnedImages.Add(_imageViewPool.Spawn(new(-164, 300), sprite));
+                cloud.sprite = _cloudsSprites[Random.Range(0, _cloudsSprites.Length)];
+                cloud.SetNativeSize();
+
+                clouds.Add(cloud);
+
+                yield return Routine.WaitForSeconds(Random.Range(_minCloudSpawnDelaySeconds, _maxCloudSpawnDelaySeconds), cancellationToken);
             }
         }
     }

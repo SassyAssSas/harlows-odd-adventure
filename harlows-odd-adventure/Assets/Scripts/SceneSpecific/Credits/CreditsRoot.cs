@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements.Experimental;
 using Violoncello.Extensions;
 using Violoncello.Routines;
@@ -15,6 +17,9 @@ namespace Violoncello.Harlow.Credits {
 
         [SerializeField]
         private RectTransform _rightCover;
+
+        [SerializeField]
+        private CanvasGroup _fullCover;
 
         [SerializeField]
         private RectTransform _floor;
@@ -62,16 +67,26 @@ namespace Violoncello.Harlow.Credits {
 
         [Header("The End")]
         [SerializeField]
-        private float _theEndShowDelaySeconds = 0.5f;
+        private float _theEndTextShowDelaySeconds = 0.25f;
 
         [SerializeField]
-        private float _theEndShowTimeSeconds = 0.5f;
+        private float _theEndTextShowTimeSeconds = 5.5f;
 
         [SerializeField]
-        private float _theEndFadeInTimeSeconds = 0.5f;
+        private float _theEndTextFadeInTimeSeconds = 1f;
 
         [SerializeField]
-        private float _theEndFadeOutTimeSeconds = 0.5f;
+        private float _theEndTextFadeOutTimeSeconds = 2f;
+
+        [SerializeField]
+        private float _fullCoverFadeInTimeSeconds = 0.5f;
+
+        [Header("Scene Loading")]
+        [SerializeField]
+        private float _loadSceneDelaySeconds = 1f;
+
+        [SerializeField]
+        private string _sceneAfterCreditsName;
 
         private CancellationTokenSource cts;
 
@@ -98,7 +113,8 @@ namespace Violoncello.Harlow.Credits {
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
             yield return Routine.NextFrame();
 
-            Routine.Run(_cloudsManager.PerformRoutine(cancellationToken));
+            _cloudsManager.Begin(cancellationToken);
+
             Routine.Run(UpdateRoutine(cancellationToken));
         }
 
@@ -108,32 +124,37 @@ namespace Violoncello.Harlow.Credits {
 
             yield return Routine.Sequence()
                                 // Show Main Title
-                                .WaitForSeconds(_mainTitleShowDelaySeconds)
+                                .WaitForSeconds(_mainTitleShowDelaySeconds, cancellationToken)
                                 .Run(FadeInRoutine(_mainTitle, _mainTitleFadeInTimeSeconds, cancellationToken))
-                                .WaitForSeconds(0.5f)
+                                .WaitForSeconds(0.5f, cancellationToken)
 
                                 // Open and animate the right side of the screen
                                 .Run(_ornament.MoveRoutine(6f, cancellationToken))
                                 .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
-                                .WaitForSeconds(4.7f)
+                                .WaitForSeconds(4.7f, cancellationToken)
 
                                 // Switch to the left side of the screen
                                 .WaitForSubroutine(FadeOutRoutine(_mainTitle, _mainTitleFadeOutTimeSeconds, cancellationToken))
                                 .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverAboveScreenVerticalPosition, _coverScreenVerticalPosition, cancellationToken))
                                 .WaitForSubroutine(MoveCoverRoutine(_leftCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
-                                .WaitForSeconds(0.1f)
+                                .WaitForSeconds(0.1f, cancellationToken)
 
                                 // Show Credits
                                 .WaitForSubroutine(_credits.ShowRoutine(cancellationToken))
-                                .WaitForSeconds(1f)
+                                .WaitForSeconds(1f, cancellationToken)
 
                                 // Show The End text
-                                .WaitForSubroutine(MoveCoverRoutine(_leftCover, _coverAboveScreenVerticalPosition, _coverScreenVerticalPosition, cancellationToken))
-                                .WaitForSeconds(_theEndShowDelaySeconds)
-                                .WaitForSubroutine(FadeInRoutine(_theEnd, _theEndFadeInTimeSeconds, (t) => Easing.OutCubic(t), cancellationToken))
-                                .WaitForSeconds(_theEndShowTimeSeconds)
-                                .WaitForSubroutine(FadeOutRoutine(_theEnd, _theEndFadeOutTimeSeconds, (t) => Easing.InCubic(t), cancellationToken))
+                                .WaitForSubroutine(FadeInRoutine(_fullCover, _fullCoverFadeInTimeSeconds, (t) => Easing.OutCubic(t), cancellationToken))
+                                .WaitForSeconds(_theEndTextShowDelaySeconds, cancellationToken)
+                                .WaitForSubroutine(FadeInRoutine(_theEnd, _theEndTextFadeInTimeSeconds, (t) => Easing.OutCubic(t), cancellationToken))
+                                .WaitForSeconds(_theEndTextShowTimeSeconds, cancellationToken)
+                                .WaitForSubroutine(FadeOutRoutine(_theEnd, _theEndTextFadeOutTimeSeconds, (t) => Easing.InCubic(t), cancellationToken))
+                                .WaitForSeconds(_loadSceneDelaySeconds, cancellationToken)
                                 .Build();
+
+            _cloudsManager.Stop();
+
+            SceneManager.LoadSceneAsync(_sceneAfterCreditsName);
         }
 
         private IEnumerator<Routine> MoveCoverRoutine(RectTransform cover, int startHeight, int targetHeight, CancellationToken cancellationToken) {

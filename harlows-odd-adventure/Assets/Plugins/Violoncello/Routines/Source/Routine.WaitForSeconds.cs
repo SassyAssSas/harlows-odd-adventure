@@ -42,8 +42,8 @@ namespace Violoncello.Routines {
                 return this;
             }
 
-            public SequenceBuilder WaitForSeconds(float timeSeconds) {
-                routines.Add(new RoutineWrapper(WaitForSecondsRoutine(timeSeconds), Mode.Wait));
+            public SequenceBuilder WaitForSeconds(float timeSeconds, CancellationToken cancellationToken = default) {
+                routines.Add(new RoutineWrapper(WaitForSecondsRoutine(timeSeconds, cancellationToken), Mode.Wait));
 
                 return this;
             }
