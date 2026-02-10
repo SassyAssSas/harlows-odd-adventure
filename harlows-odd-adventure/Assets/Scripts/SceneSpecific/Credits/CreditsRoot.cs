@@ -131,7 +131,7 @@ namespace Violoncello.Harlow.Credits {
                                 // Open and animate the right side of the screen
                                 .Run(_ornament.MoveRoutine(6f, cancellationToken))
                                 .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
-                                .WaitForSeconds(4.7f, cancellationToken)
+                                .WaitForSeconds(5.55f - _coverMoveTimeSeconds * 3, cancellationToken)
 
                                 // Switch to the left side of the screen
                                 .WaitForSubroutine(FadeOutRoutine(_mainTitle, _mainTitleFadeOutTimeSeconds, cancellationToken))

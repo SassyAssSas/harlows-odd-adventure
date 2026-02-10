@@ -38,12 +38,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
 
-            var camera = Camera.main;
-            camera.enabled = false;
-
             yield return Routine.WaitForSubroutine(_shopMenu.OpenRoutine(_shopConfig, cancellationToken));
-
-            camera.enabled = true;
 
             _partyManager.WarpToPlayer();
 

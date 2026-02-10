@@ -49,9 +49,9 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> ShowRoutine(CancellationToken cancellationToken) {
-            var previousCamera = Camera.current;
+            var previousMainCamera = Camera.main;
+            previousMainCamera.enabled = false;
             _camera.enabled = true;
-            Camera.SetupCurrent(_camera);
 
             _textTyper.Clear();
 
@@ -73,9 +73,11 @@ namespace Violoncello.Harlow.Gameplay {
                 Routine.Run(_audioPlayer.EaseSoundVolumeOverTimeRoutine(_gameoverMusic.Name, 0f, 2f))
             );
 
-            Camera.SetupCurrent(previousCamera);
             _audioPlayer.Stop(_gameoverMusic.Name);
+
+
             _camera.enabled = false;
+            previousMainCamera.enabled = true;
         }
     }
 }

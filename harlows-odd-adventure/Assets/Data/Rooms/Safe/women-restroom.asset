@@ -16,12 +16,13 @@ MonoBehaviour:
   _scene: {fileID: 102900000, guid: 7744e3834ed74494fb3952a414c88a3d, type: 3}
   <SceneName>k__BackingField: women-restroom
   <Name>k__BackingField: Women Restroom
-  <Music>k__BackingField: {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
+  <Music>k__BackingField: {fileID: 11400000, guid: e2d8e93da497b9b4a8b6dcdf84637fb6, type: 2}
   <Bounds>k__BackingField:
   - m_Center: {x: 27, y: -38, z: 0}
     m_Extent: {x: 8, y: 6, z: 0}
   <EnableCameraStaticOverlay>k__BackingField: 1
   <EnableMinimapOverlay>k__BackingField: 1
+  <EnableSaving>k__BackingField: 1
   <Difficulty>k__BackingField: 0
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}

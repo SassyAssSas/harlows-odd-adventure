@@ -11,7 +11,10 @@ namespace Violoncello.Harlow.Credits {
 
         [Header("Spawning")]
         [SerializeField]
-        private Vector2 _spawnPosition = new Vector2(-164, 300);
+        private Vector2 _firstSpawnPosition = new Vector2(0, 0);
+
+        [SerializeField]
+        private Vector2 _spawnPosition = new Vector2(0, 300);
 
         [Header("Spawn Delays")]
         [SerializeField, Min(0.001f)]
@@ -67,18 +70,36 @@ namespace Violoncello.Harlow.Credits {
         }
 
         private IEnumerator<Routine> SpawnCloudsRoutine(CancellationToken cancellationToken) {
+            var spriteId = Random.Range(0, _cloudsSprites.Length);
+
+            clouds.Add(SpawnCloud(_firstSpawnPosition, 0));
+
+            spriteId = GetNextCloudSpriteId(spriteId);
+
             while (!cancellationToken.IsCancellationRequested) {
-                var cloud = Instantiate(_cloudPrefab, transform);
+                clouds.Add(SpawnCloud(_spawnPosition, spriteId));
 
-                cloud.rectTransform.anchoredPosition = _spawnPosition;
-
-                cloud.sprite = _cloudsSprites[Random.Range(0, _cloudsSprites.Length)];
-                cloud.SetNativeSize();
-
-                clouds.Add(cloud);
+                spriteId = GetNextCloudSpriteId(spriteId);
 
                 yield return Routine.WaitForSeconds(Random.Range(_minCloudSpawnDelaySeconds, _maxCloudSpawnDelaySeconds), cancellationToken);
             }
+        }
+
+        private Image SpawnCloud(Vector2 position, int spriteId) {
+            var cloud = Instantiate(_cloudPrefab, transform);
+
+            cloud.rectTransform.anchoredPosition = position;
+
+            cloud.sprite = _cloudsSprites[spriteId];
+            cloud.SetNativeSize();
+
+            return cloud;
+        }
+
+        private int GetNextCloudSpriteId(int currentId) {
+            return currentId + 1 >= _cloudsSprites.Length
+                    ? 0
+                    : currentId + 1;
         }
     }
 }

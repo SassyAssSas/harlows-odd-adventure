@@ -44,10 +44,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> RunEncounterRoutine(Encounter encounter, Sprite background, bool canFlee, HeapContainer<EncounterResult> result, CancellationToken cancellationToken = default) {
-            var previousCamera = Camera.current;
+            var previousMainCamera = Camera.main;
+            previousMainCamera.enabled = false;
             _camera.enabled = true;
-            Camera.SetupCurrent(_camera);
-
+            
             _audioPlayer.StopBackgroundMusic();
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
@@ -94,8 +94,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.DespawnAllEnemies();
             _model.Reset();
 
-            Camera.SetupCurrent(previousCamera);
             _camera.enabled = false;
+            previousMainCamera.enabled = true;
         }
 
         private void SpawnStatusEffectIcons() {

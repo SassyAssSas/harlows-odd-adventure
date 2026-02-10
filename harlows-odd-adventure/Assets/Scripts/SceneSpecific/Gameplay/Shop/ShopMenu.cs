@@ -29,12 +29,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         [SerializeField]
         private Image _bratty;
 
-        private ShopConfig _shopConfig;
-
         private AudioPlayer _audioPlayer;
-
-        [SerializeField]
-        private bool _dance;
 
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
@@ -42,35 +37,29 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> OpenRoutine(ShopConfig shopConfig, CancellationToken cancellationToken = default) {
-            _background.sprite = shopConfig.Background;
-
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            if (_dance) {
-                Routine.Run(DanceRoutine(cts.Token));
-            }
-            
-            _cover.Hide(0.5f);
+            var previousMainCamera = Camera.main;
+            previousMainCamera.enabled = false;
+            _camera.enabled = true;
 
             var previousBackgroundMusicName = _audioPlayer.CurrentBackgroundMusicName;
             _audioPlayer.PauseBackgroundMusic();
             _audioPlayer.SetBackgroundMusic(_backgroundMusic.Name);
             _audioPlayer.PlayBackgroundMusic();
 
-            _camera.enabled = true;
+            _background.sprite = shopConfig.Background;
+
+            _cover.Hide(0.5f);
 
             yield return Routine.WaitForSubroutine(_actionButtonMenu.BrowseRoutine(shopConfig, cancellationToken));
 
             yield return Routine.WaitForSubroutine(_cover.ShowRoutine(0.5f));
 
-            _camera.enabled = false;
-
-            cts.Cancel();
-            cts.Dispose();
-
             _audioPlayer.StopBackgroundMusic();
             _audioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
             _audioPlayer.SoftResumeBackgroundMusic();
+
+            _camera.enabled = false;
+            previousMainCamera.enabled = true;
         }
 
         private IEnumerator<Routine> DanceRoutine(CancellationToken cancellationToken) {
