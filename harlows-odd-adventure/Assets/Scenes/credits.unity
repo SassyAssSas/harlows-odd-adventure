@@ -3344,16 +3344,13 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Perpetrator
 
-    Victor3333
+    Plagueknight
 
     fivelike11
 
-    Asterion
+    Victor3333
 
-    Plagueknight
-
-
-'
+    BeMy01'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
@@ -4637,9 +4634,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0.04847397
+    y: 0
     width: 1
-    height: 0.90215445
+    height: 1
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -8182,9 +8179,9 @@ MonoBehaviour:
 
     fireballs
 
-    BeMy01
+    Asterion
 
-    Basil
+    NathaxGaming
 
 
 
