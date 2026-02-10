@@ -16,7 +16,7 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 12
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _linePrefab: {fileID: 9202342005546664744, guid: 64efeedc19cc6294fba90afdaf380447, type: 3}
   _snakesSpawnAreasHorisontalDistance: 3.8
   _snakesSpawnAreaSize: {x: 1, y: 4.5}

@@ -16,7 +16,7 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 8.5
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _coneBombPrefab: {fileID: 3501920994673562843, guid: 122a9ae9044a8e84f9a3b69f7ff676fd, type: 3}
   _warningAreaPrefab: {fileID: 7389821871144919802, guid: 32f8ea505c5e83f438f199d401cfeac5, type: 3}
   _bombsAmount: 7

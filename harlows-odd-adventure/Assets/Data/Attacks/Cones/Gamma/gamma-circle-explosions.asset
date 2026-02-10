@@ -17,7 +17,7 @@ MonoBehaviour:
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 10
   _boxPrefab: {fileID: 8805159541838214336, guid: 215787dbe5f695243979f4db37948635, type: 3}
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _bulletsPerCircle: 12
   _bulletMovementSpeed: 5
   _boxMovementSpeed: 6

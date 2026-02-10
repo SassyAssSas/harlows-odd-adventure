@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e029fad56ca874ca9c55aeb4d63698, type: 3}
   m_Name: spears-attack-module
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.SpearsAttackModule
-  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _bulletsPerSpear: 3
   _bulletsSpacing: 1
   _initialMovementSpeed: 3

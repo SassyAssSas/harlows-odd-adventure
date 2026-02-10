@@ -16,8 +16,8 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 800
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _gasterBlasterPrefab: {fileID: 0}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
   _bulletsPerStarAmount: 6
   _starMinRadius: 0.5
   _starMaxRadius: 2

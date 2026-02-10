@@ -5,30 +5,12 @@ using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
+    [RequireComponent(typeof(SpriteRenderer))]
     public class Bullet : PixelPerfectMonobehaviour {
-        [SerializeField]
-        private BoxCollider2D _collider;
-        protected BoxCollider2D Collider => _collider;
-
         [SerializeField]
         private SpriteRenderer _spriteRenderer;
         protected SpriteRenderer SpriteRenderer => _spriteRenderer;
-
-        [Header("Default Hitbox")]
-        [SerializeField]
-        private Vector2 _defaultHitboxOffset;
-
-        [SerializeField]
-        private Vector2 _defaultHitboxSize;
-
-        [Header("Full Width Hitbox")]
-        [SerializeField]
-        private Vector2 _fullWidthOffset;
-
-        [SerializeField]
-        private Vector2 _fullWidthSize;
-
+        
         public float Alpha {
             get => _spriteRenderer.color.a;
             set => _spriteRenderer.color = _spriteRenderer.color.But(a: value);
@@ -37,16 +19,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public bool IsFadingOut { get; private set; }
 
         private CancellationTokenSource cts;
-
-        public void SetDefaultHitboxSize() {
-            _collider.size = _defaultHitboxSize;
-            _collider.offset = _defaultHitboxOffset;
-        }
-
-        public void SetFullWidthHitboxSize() {
-            _collider.size = _fullWidthSize;
-            _collider.offset = _fullWidthOffset;
-        }
 
         public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             cts?.Cancel();

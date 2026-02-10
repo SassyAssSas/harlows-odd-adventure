@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "spears-attack-module", menuName = "Project/Attacks/Modules/Spears Module")]
+    [CreateAssetMenu(fileName = "spears-attack-module", menuName = "Project/Encounters/Attack Module/Spears Module")]
     public class SpearsAttackModule : AttackModule {
         [SerializeField]
         private Bullet _prefab;

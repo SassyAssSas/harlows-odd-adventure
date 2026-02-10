@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "New Enemy", menuName = "Project/Enemy")]
+    [CreateAssetMenu(fileName = "New Enemy", menuName = "Project/Encounters/Enemy")]
     public class EnemyConfig : ScriptableObject {
         [field: SerializeField]
         public string Name { get; private set; }

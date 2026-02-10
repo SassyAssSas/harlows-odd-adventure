@@ -17,7 +17,7 @@ MonoBehaviour:
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 10.75
   _gasterBlaster: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _spawnRadius: 6
   _spawnersAmount: 5
   _rotationSpeed: 65

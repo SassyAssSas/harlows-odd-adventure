@@ -5,7 +5,7 @@ using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
-    [CreateAssetMenu(fileName = "encasing-circle-attack-module", menuName = "Project/Attacks/Modules/Encasing Circle Module")]
+    [CreateAssetMenu(fileName = "encasing-circle-attack-module", menuName = "Project/Encounters/Attack Module/Encasing Circle Module")]
     public class EncasingCircleAttackModule : AttackModule {
         [SerializeField]
         private Bullet _prefab;

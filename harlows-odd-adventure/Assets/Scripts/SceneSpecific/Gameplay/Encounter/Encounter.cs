@@ -3,7 +3,7 @@ using UnityEngine;
 using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(menuName = "Project/Encounter", fileName = "New Encounter")]
+    [CreateAssetMenu(fileName = "New Encounter", menuName = "Project/Encounters/Encounter")]
     public class Encounter : ScriptableObject {
         [field: SerializeField]
         public SoundConfig MusicBuildup { get; private set; }

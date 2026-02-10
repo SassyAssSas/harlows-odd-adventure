@@ -25,4 +25,4 @@ MonoBehaviour:
   _bulletLifetime: 1.5
   _maxMovementSpeed: 4.5
   _maxSpeedAccelerationTimeSeconds: 0.25
-  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}

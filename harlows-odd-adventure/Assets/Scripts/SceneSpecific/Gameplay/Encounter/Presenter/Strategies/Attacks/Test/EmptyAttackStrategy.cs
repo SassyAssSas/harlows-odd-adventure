@@ -4,7 +4,7 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "empty-attack-strategy", menuName = "Project/Attacks/Empty")]
+    [CreateAssetMenu(fileName = "empty-attack-strategy", menuName = "Project/Encounters/Attack/TEST/Empty")]
     public class EmptyAttackStrategy : AttackStrategy {
         protected override IEnumerator<Routine> OnPerformAttack(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForSeconds(1f, cancellationToken);

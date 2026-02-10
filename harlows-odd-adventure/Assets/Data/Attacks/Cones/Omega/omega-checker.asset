@@ -16,7 +16,7 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.2249999}
   <Modules>k__BackingField: []
   <AttackTimeSeconds>k__BackingField: 8
-  _bulletPrefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _bulletsPerLine: 5
   _waveSpawnY: 3
   _waveDisappearY: -3
