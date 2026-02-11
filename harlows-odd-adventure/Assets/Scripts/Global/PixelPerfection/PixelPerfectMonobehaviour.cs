@@ -148,5 +148,9 @@ namespace Violoncello.Harlow {
                 RawPosition = RawPosition + verticalMovement;
             }
         }
+
+        public void SetLocalScale(float scale) {
+            transform.localScale = new Vector3(scale, scale, 1f);
+        }
     }
 }

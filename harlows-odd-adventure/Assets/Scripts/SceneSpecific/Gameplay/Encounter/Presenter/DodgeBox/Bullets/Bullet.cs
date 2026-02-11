@@ -19,7 +19,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public bool IsFadingOut { get; private set; }
 
         private CancellationTokenSource cts;
-
+        
         public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             cts?.Cancel();
             cts?.Dispose();
@@ -71,7 +71,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
                     : 1f;
 
-                Alpha = elapsedTime;
+                Alpha = Easing.InSine(elapsedTime);
 
                 yield return Routine.NextFrame();
             }
@@ -85,7 +85,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
                     : 1f;
 
-                Alpha = 1f - elapsedTime;
+                Alpha = Easing.OutSine(1f - elapsedTime);
 
                 yield return Routine.NextFrame();
             }

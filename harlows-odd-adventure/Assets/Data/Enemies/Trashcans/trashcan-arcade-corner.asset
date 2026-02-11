@@ -30,5 +30,7 @@ MonoBehaviour:
   <MaxExperienceReward>k__BackingField: 110
   <MinReducedExperienceReward>k__BackingField: 100
   <MaxReducedExperienceReward>k__BackingField: 110
-  <Attacks>k__BackingField: []
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 76db45e53bd0a214aba2bdb9959dd078, type: 2}
+  - {fileID: 11400000, guid: 49ea904aa29f2624b9fce7c334236b7d, type: 2}
   <ImmuneToSkills>k__BackingField: []
