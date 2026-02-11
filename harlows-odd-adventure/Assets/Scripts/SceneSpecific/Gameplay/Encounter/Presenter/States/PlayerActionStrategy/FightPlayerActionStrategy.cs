@@ -101,7 +101,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 accuracy.Value = 1f;
             }
 
-            View.SpawnSlashOnEnemyOrderId(id, enemyOrderId, characterModel.AssociatedColor);
+            var slashColor = _sessionModel.PartyMembers.Count > 1
+                ? characterModel.AssociatedColor
+                : new Color(1f, 0.411764705f, 0.411764705f); // Default undertale slash color
+            
+            View.SpawnSlashOnEnemyOrderId(id, enemyOrderId, slashColor);
 
             _audioPlayer.PlayOneShot(_audioConfig.SlashSfx.Name);
 
@@ -136,15 +140,27 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             if (accuracy == 0) {
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(characterModel.AssociatedColor, targetFilling);
+                var color = _sessionModel.PartyMembers.Count > 1
+                    ? characterModel.AssociatedColor
+                    : new Color(0.75f, 0.75f, 0.75f);
+
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(color, targetFilling);
             }
             else if (damage == 0) {
+                var color = _sessionModel.PartyMembers.Count > 1
+                    ? characterModel.AssociatedColor
+                    : new Color(0.75f, 0.75f, 0.75f);
+
                 _audioPlayer.PlayOneShot(_audioConfig.HitBlockedSfx.Name);
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(characterModel.AssociatedColor, targetFilling);
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(color, targetFilling);
             }
             else {
+                var color = _sessionModel.PartyMembers.Count > 1
+                    ? characterModel.AssociatedColor
+                    : new Color(1f, 0f, 0f);
+
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, characterModel.AssociatedColor, targetFilling);
+                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, color, targetFilling);
             }
 
             Model.TensionPoints += Mathf.RoundToInt(accuracy * MaxTensionPointsForHit);

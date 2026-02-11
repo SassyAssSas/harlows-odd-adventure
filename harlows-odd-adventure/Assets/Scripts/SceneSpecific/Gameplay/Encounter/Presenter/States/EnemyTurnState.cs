@@ -111,11 +111,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? 0
                     : aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
 
-                _model.PartyMembers.GetAtFixedId(characterFixedId).IsTargeted = true;
+                if (_sessionModel.PartyMembers.Count > 1) {
+                    _model.PartyMembers.GetAtFixedId(characterFixedId).IsTargeted = true;
+                }
 
                 pairs.Add(new(enemyFixedId, characterFixedId));
             }
-
+            
             _view.Stats.UpdateTargets();
 
             return pairs;
