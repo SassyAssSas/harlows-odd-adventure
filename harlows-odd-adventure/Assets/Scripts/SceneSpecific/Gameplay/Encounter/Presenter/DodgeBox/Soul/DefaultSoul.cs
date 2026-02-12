@@ -30,6 +30,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         protected Color _darkColor = new Color32(143, 28, 147, 255);
 
+        [Header("Debug")]
+        [SerializeField]
+        private bool _drawBulletSensitiveHitboxGizmos = true;
+
         private SpriteRenderer _spriteRendererBuffer;
         protected SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
@@ -118,6 +122,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SpriteRenderer.color = _defaultColor;
 
             IsInvincible = false;
+        }
+
+        public void OnDrawGizmos() {
+            if (_drawBulletSensitiveHitboxGizmos) {
+                Gizmos.color = Color.yellow;
+                GizmosEx.DrawWireCircle(transform.position, _hitboxRadius);
+            }
         }
     }
 }
