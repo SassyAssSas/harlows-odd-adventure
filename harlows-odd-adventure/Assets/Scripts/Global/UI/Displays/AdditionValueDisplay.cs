@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class AdditionValueDisplay : MonoBehaviour {
-        private TextMeshProUGUI _tmpBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
 
         private int _mainValue;
         public int MainValue {
@@ -41,7 +40,7 @@ namespace Violoncello.Harlow.Global.UI {
                 ? $"(+{AddictiveValue})"
                 : string.Empty;
 
-            TextMeshPro.text = $"{MainValue} {additiveText}";
+            _textMeshPro.text = $"{MainValue} {additiveText}";
         }
     }
 }

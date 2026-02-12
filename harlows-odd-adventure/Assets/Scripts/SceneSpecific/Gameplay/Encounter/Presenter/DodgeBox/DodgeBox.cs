@@ -9,6 +9,12 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(SpriteRenderer))]
     public class DodgeBox : PixelPerfectMonobehaviour {
+        [SerializeField, GetComponent]
+        private PolygonCollider2D _polygonCollider;
+
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+
         [SerializeField]
         private Soul _soul;
 
@@ -19,15 +25,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private float _borderWidth = 0.12f;
-
-        private PolygonCollider2D _polygonCollider;
-        private PolygonCollider2D PolygonCollider => this.GetComponentBuffer(ref _polygonCollider);
-
-        private SpriteRenderer _spriteRendererBuffer;
-        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
+        
         public Vector2 Size {
-            get => SpriteRenderer.size;
-            private set => SpriteRenderer.size = value;
+            get => _spriteRenderer.size;
+            private set => _spriteRenderer.size = value;
         }
 
         [Inject]
@@ -41,7 +42,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var outerExtents = size / 2;
             var innerExtents = outerExtents - new Vector2(_borderWidth, _borderWidth);
 
-            PolygonCollider.pathCount = 4;
+            _polygonCollider.pathCount = 4;
 
             var topPoints = new Vector2[4];
 
@@ -50,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             topPoints[2] = new Vector2(innerExtents.x, innerExtents.y);
             topPoints[3] = new Vector2(-innerExtents.x, innerExtents.y);
 
-            PolygonCollider.SetPath(0, topPoints);
+            _polygonCollider.SetPath(0, topPoints);
 
             var leftPoints = new Vector2[4];
 
@@ -59,7 +60,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             leftPoints[2] = new Vector2(-innerExtents.x, -innerExtents.y); 
             leftPoints[3] = new Vector2(-innerExtents.x, innerExtents.y);
 
-            PolygonCollider.SetPath(1, leftPoints);
+            _polygonCollider.SetPath(1, leftPoints);
 
             var bottomPoints = new Vector2[4];
 
@@ -68,7 +69,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bottomPoints[2] = new Vector2(innerExtents.x, -innerExtents.y); 
             bottomPoints[3] = new Vector2(-innerExtents.x, -innerExtents.y);
 
-            PolygonCollider.SetPath(2, bottomPoints);
+            _polygonCollider.SetPath(2, bottomPoints);
 
             var rightPoints = new Vector2[4];
 
@@ -76,8 +77,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             rightPoints[1] = new Vector2(outerExtents.x, outerExtents.y);
             rightPoints[2] = new Vector2(innerExtents.x, innerExtents.y);
             rightPoints[3] = new Vector2(innerExtents.x, -innerExtents.y);
-            
-            PolygonCollider.SetPath(3, rightPoints);
+
+            _polygonCollider.SetPath(3, rightPoints);
         }
 
         public IEnumerator<Routine> RotateRoutine(float targetEulerZ, float timeSeconds, RotationDirection direction = RotationDirection.Clockwise, CancellationToken cancellationToken = default) {

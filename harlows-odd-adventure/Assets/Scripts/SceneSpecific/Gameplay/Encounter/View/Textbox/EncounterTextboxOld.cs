@@ -2,12 +2,14 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
-using Violoncello.Extensions;
 using Violoncello.Harlow.Global.UI;
 using TMPro;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterTextboxOld : Textbox {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
         [SerializeField]
         private Vector2Int _defaultSize = new(578, 140);
         public Vector2Int DefaultSize => _defaultSize;
@@ -26,16 +28,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private TextMeshProUGUI _bottomDescription;
         public TextMeshProUGUI BottomDescription => _bottomDescription;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
-
+        
         public void SetSizeToDefault() {
             SetSize(_defaultSize);
         }
 
         public void SetSize(Vector2 size) {
-            RectTransform.sizeDelta = size;
+            _rectTransform.sizeDelta = size;
         }
 
         public void SetPositionToDefault() {
@@ -43,11 +42,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void SetPosition(Vector2 position) {
-            RectTransform.anchoredPosition = position;
+            _rectTransform.anchoredPosition = position;
         }
 
         public IEnumerator<Routine> ChangeSizeRoutine(Vector2 targetSize, CancellationToken cancellationToken) {
-            var startSize = RectTransform.sizeDelta;
+            var startSize = _rectTransform.sizeDelta;
 
             var elapsedTime = 0f;
 
@@ -56,7 +55,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _changeSizeTimeSeconds)
                     : 1f;
 
-                RectTransform.sizeDelta = Vector2.Lerp(startSize, targetSize, elapsedTime);
+                _rectTransform.sizeDelta = Vector2.Lerp(startSize, targetSize, elapsedTime);
 
                 yield return Routine.NextFrame();
             }
@@ -67,8 +66,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> TransformRoutine(Vector2 anchoredPosition, Vector2 size, CancellationToken cancellationToken) {
-            var startPosition = RectTransform.anchoredPosition;
-            var startSize = RectTransform.sizeDelta;
+            var startPosition = _rectTransform.anchoredPosition;
+            var startSize = _rectTransform.sizeDelta;
 
             var elapsedTime = 0f;
 
@@ -77,8 +76,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _changeSizeTimeSeconds)
                     : 1f;
 
-                RectTransform.anchoredPosition = Vector2.Lerp(startPosition, anchoredPosition, elapsedTime);
-                RectTransform.sizeDelta = Vector2.Lerp(startSize, size, elapsedTime);
+                _rectTransform.anchoredPosition = Vector2.Lerp(startPosition, anchoredPosition, elapsedTime);
+                _rectTransform.sizeDelta = Vector2.Lerp(startSize, size, elapsedTime);
 
                 yield return Routine.NextFrame();
             }

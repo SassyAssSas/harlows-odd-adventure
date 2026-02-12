@@ -3,18 +3,17 @@ using System.Linq;
 using System.Threading;
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI), typeof(RectTransform))]
     public class TextTyper : MonoBehaviour {
-        private TextMeshProUGUI _tmpBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
 
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
 
         private InputService input;
 
@@ -51,7 +50,7 @@ namespace Violoncello.Harlow.Global.UI {
             cts?.Dispose();
             cts = null;
 
-            TextMeshPro.text = string.Empty;
+            _textMeshPro.text = string.Empty;
         }
 
         public string FormatText(string raw) {
@@ -66,7 +65,7 @@ namespace Violoncello.Harlow.Global.UI {
             for (int i = 1; i < words.Length; i++) {
                 buffer = text + " " + words[i];
 
-                text = TextMeshPro.GetPreferredValues(buffer).x <= RectTransform.rect.width
+                text = _textMeshPro.GetPreferredValues(buffer).x <= _rectTransform.rect.width
                     ? buffer
                     : $"{text}\n" +
                       $"  {words[i]}";
@@ -80,11 +79,11 @@ namespace Violoncello.Harlow.Global.UI {
                 text = FormatText(text);
             }
 
-            TextMeshPro.text = text;
+            _textMeshPro.text = text;
         }
 
         public IEnumerator<Routine> TypeTextRoutine(TextLine textLine, bool skippable, CancellationToken cancellationToken = default) {
-            TextMeshPro.text = string.Empty;
+            _textMeshPro.text = string.Empty;
 
             ResetCancellationTokenSource(cancellationToken);
 
@@ -115,7 +114,7 @@ namespace Violoncello.Harlow.Global.UI {
                 var roundRightBound = (int)rightBound;
 
                 if (roundRightBound != previousRightBound) {
-                    TextMeshPro.text = textLine.Text[0..roundRightBound];
+                    _textMeshPro.text = textLine.Text[0..roundRightBound];
                     var delta = textLine.Text[previousRightBound..roundRightBound];
 
                     if (playTextSfx && delta.Any(c => c != ' ')) {

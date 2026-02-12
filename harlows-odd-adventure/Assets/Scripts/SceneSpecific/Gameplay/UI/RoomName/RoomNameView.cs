@@ -8,6 +8,9 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(CanvasGroup))]
     public class RoomNameView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+
         [SerializeField]
         private float _fadeInTimeSeconds;
 
@@ -16,9 +19,6 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private float _fadeOutTimeSeconds;
-
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private TextMeshProUGUI[] _textMeshProBuffers;
         private TextMeshProUGUI[] TextMeshPros => this.GetComponentsInChildrenBuffer(ref _textMeshProBuffers);
@@ -53,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeInTimeSeconds)
                     : 1f;
 
-                CanvasGroup.alpha = elapsedTime;
+                _canvasGroup.alpha = elapsedTime;
 
                 yield return Routine.NextFrame();
             }   
@@ -67,7 +67,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeOutTimeSeconds)
                     : 1f;
 
-                CanvasGroup.alpha = 1f - elapsedTime;
+                _canvasGroup.alpha = 1f - elapsedTime;
 
                 yield return Routine.NextFrame();
             }

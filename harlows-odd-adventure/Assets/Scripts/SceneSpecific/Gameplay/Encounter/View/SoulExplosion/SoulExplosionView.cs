@@ -1,28 +1,27 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(RectTransform), typeof(ParticleSystem), typeof(Image))]
     public class SoulExplosionView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
+        [SerializeField, GetComponent]
+        private Image _image;
+
+        [SerializeField, GetComponent]
+        private ParticleSystem _particleSystem;
+
         [SerializeField]
         private SoundConfig _soulBreakSfx;
 
         [SerializeField]
         private SoundConfig _soulShatterSfx;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
-
-        private Image _imageBuffer;
-        private Image Image => this.GetComponentBuffer(ref _imageBuffer);
-
-        private ParticleSystem _particleSystemBuffer;
-        private ParticleSystem ParticleSystem => this.GetComponentBuffer(ref _particleSystemBuffer);
-
+        
         private AudioPlayer _audioPlayer;
 
         [Inject]
@@ -32,26 +31,26 @@ namespace Violoncello.Harlow.Gameplay {
 
         public IEnumerator<Routine> ShowRoutine(Vector2 soulPosition, bool useWorldPosition) {
             if (useWorldPosition) {
-                RectTransform.position = soulPosition;
+                _rectTransform.position = soulPosition;
             }
             else {
-                RectTransform.anchoredPosition = soulPosition;
+                _rectTransform.anchoredPosition = soulPosition;
             }
 
-          
-            Image.enabled = true;
+
+            _image.enabled = true;
 
             _audioPlayer.PlayOneShot(_soulBreakSfx.Name);
 
             yield return Routine.WaitForSeconds(1f);
 
-            Image.enabled = false;
+            _image.enabled = false;
 
             _audioPlayer.PlayOneShot(_soulShatterSfx.Name);
 
-            ParticleSystem.Play();
+            _particleSystem.Play();
 
-            yield return Routine.WaitForSeconds(ParticleSystem.main.startLifetime.constant);
+            yield return Routine.WaitForSeconds(_particleSystem.main.startLifetime.constant);
         }
     }
 }

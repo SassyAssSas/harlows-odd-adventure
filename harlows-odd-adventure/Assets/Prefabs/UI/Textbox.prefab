@@ -133,6 +133,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 4602083305313410152}
+  _rectTransform: {fileID: 1208881372230052355}
 --- !u!114 &4602083305313410152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +193,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 10.5
   m_lineSpacingMax: 0
@@ -282,11 +285,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 5375755163956323447}
+  _textMeshPro: {fileID: 4776800416553604543}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &4776800416553604543
 MonoBehaviour:
@@ -348,6 +354,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -589,11 +596,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1959664951645627150}
+  _textMeshPro: {fileID: 8560493587226231978}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &8560493587226231978
 MonoBehaviour:
@@ -655,6 +665,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -971,11 +982,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 6835940367080449410}
+  _textMeshPro: {fileID: 1937814458401966981}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &1937814458401966981
 MonoBehaviour:
@@ -1037,6 +1051,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -1203,6 +1218,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 6476885985418023709}
+  _rectTransform: {fileID: 8040206689668239660}
 --- !u!114 &6476885985418023709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1261,6 +1278,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 10.5
   m_lineSpacingMax: 0
@@ -1352,6 +1370,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 4398439183046634157}
+  _rectTransform: {fileID: 4308158920836665129}
 --- !u!114 &4398439183046634157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1410,6 +1430,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 10.5
   m_lineSpacingMax: 0
@@ -1501,11 +1522,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2912373320864187633}
+  _textMeshPro: {fileID: 8145695710852542194}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &8145695710852542194
 MonoBehaviour:
@@ -1567,6 +1591,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -1790,6 +1815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2318c482e0cdb964c8d306b0b35010db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 6283171937064816569}
   _selectionMarker: {fileID: 9069507926758684716}
 --- !u!1 &7952598705471993148
 GameObject:
@@ -1945,11 +1971,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1393123810867878359}
+  _textMeshPro: {fileID: 391782912905658552}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &391782912905658552
 MonoBehaviour:
@@ -2011,6 +2040,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -2158,11 +2188,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 311014310982232940}
+  _textMeshPro: {fileID: 9065016335663262958}
   _font: 0
   _text: 
   _prependAsterisk: 1
   _defaultColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 1, g: 1, b: 0, a: 1}
+  _fadedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _changeColorOnSelection: 0
 --- !u!114 &9065016335663262958
 MonoBehaviour:
@@ -2224,6 +2257,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: -2
   m_lineSpacingMax: 0
@@ -2384,6 +2418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960a24d4846f7e247b74e9dac76987a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 7415935439852841431}
   _selectionMarker: {fileID: 5915877792955884045}
 --- !u!1 &8792845507597472715
 GameObject:

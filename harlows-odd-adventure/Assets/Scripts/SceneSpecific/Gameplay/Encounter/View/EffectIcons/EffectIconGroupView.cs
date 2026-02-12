@@ -2,17 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Violoncello.Extensions;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(RectTransform))]
     public class EffectIconGroupView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
         [SerializeField]
         private EffectIconView[] _iconViews = new EffectIconView[5];
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private readonly List<StatusEffectConfig> _effects = new();
 
@@ -79,7 +78,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         public class Pool : MonoMemoryPool<Vector2, EffectIconGroupView> {
             protected override void Reinitialize(Vector2 position, EffectIconGroupView view) {
-                view.RectTransform.anchoredPosition = position;
+                view._rectTransform.anchoredPosition = position;
             }
 
             protected override void OnDespawned(EffectIconGroupView view) {

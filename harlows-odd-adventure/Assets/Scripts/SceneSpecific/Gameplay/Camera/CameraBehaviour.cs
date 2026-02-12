@@ -1,16 +1,14 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.UIElements;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Camera))]
     public class CameraBehaviour : PixelPerfectMonobehaviour {
-        private Camera _cameraBuffer;
-        private Camera Camera => this.GetComponentBuffer(ref _cameraBuffer);
+        [SerializeField, GetComponent]
+        private Camera _camera;
 
         private float halfHeight;
         private float halfWidth;
@@ -31,8 +29,8 @@ namespace Violoncello.Harlow.Gameplay {
         protected override void Awake() {
             base.Awake();
 
-            halfHeight = Camera.orthographicSize;
-            halfWidth = halfHeight * Camera.aspect;
+            halfHeight = _camera.orthographicSize;
+            halfWidth = halfHeight * _camera.aspect;
 
             height = halfHeight * 2f;
             width = halfWidth * 2f;

@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.ConeBomb
   _pixelLength: 0.025
-  _spriteRenderer: {fileID: 0}
+  _spriteRenderer: {fileID: 3056769851137639953}
   _delaySeconds: 0.06666667
   _frames:
   - {fileID: -6617356138221129216, guid: fd693e88f74732c479439dee31a45c85, type: 3}

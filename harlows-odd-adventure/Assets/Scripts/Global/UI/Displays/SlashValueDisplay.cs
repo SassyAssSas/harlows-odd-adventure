@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class SlashValueDisplay : MonoBehaviour {
-        private TextMeshProUGUI _tmpBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
 
         private int _value;
         public int Value {
@@ -14,7 +13,7 @@ namespace Violoncello.Harlow.Global.UI {
             set {
                 _value = value;
 
-                TextMeshPro.text = $"{_value}/{_maxValue}";
+                _textMeshPro.text = $"{_value}/{_maxValue}";
             }
         }
 
@@ -24,7 +23,7 @@ namespace Violoncello.Harlow.Global.UI {
             set {
                 _maxValue = value;
 
-                TextMeshPro.text = $"{_value}/{_maxValue}";
+                _textMeshPro.text = $"{_value}/{_maxValue}";
             }
         }
     }

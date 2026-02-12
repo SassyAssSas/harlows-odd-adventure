@@ -1,15 +1,14 @@
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class TextButton : MenuButton {
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
+
         [SerializeField]
         private Font _font;
-
-        private TextMeshProUGUI _tmpBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
 
         [SerializeField]
         private string _text;
@@ -99,7 +98,7 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         public Vector2 GetTextDisplayPreferredSize(string value) {
-            return TextMeshPro.GetPreferredValues(value);
+            return _textMeshPro.GetPreferredValues(value);
         }
 
         private void UpdateColor() {
@@ -109,7 +108,7 @@ namespace Violoncello.Harlow.Global.UI {
                     ? FadedColor
                     : DefaultColor;
 
-            TextMeshPro.color = color;
+            _textMeshPro.color = color;
         }
         
         private void UpdateDisplayText() {
@@ -119,7 +118,7 @@ namespace Violoncello.Harlow.Global.UI {
                     : "* "
                 : string.Empty;
 
-            TextMeshPro.text = $"{prefix}{Text}";
+            _textMeshPro.text = $"{prefix}{Text}";
         }
 
         private string GetSpacePrefix() {

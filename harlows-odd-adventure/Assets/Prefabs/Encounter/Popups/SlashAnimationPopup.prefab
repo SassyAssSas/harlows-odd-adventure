@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 2286691712208508305}
   - component: {fileID: 7122077250248157001}
   - component: {fileID: 1385618600123372333}
-  - component: {fileID: 5880235434137152365}
   - component: {fileID: 3581186071445282466}
+  - component: {fileID: 5880235434137152365}
   m_Layer: 0
   m_Name: SlashAnimationPopup
   m_TagString: Untagged
@@ -77,6 +77,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3581186071445282466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2272507013755904276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efb31c31b325a5c4db13e318fdcfa117, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _animator: {fileID: 5880235434137152365}
+  _image: {fileID: 1385618600123372333}
+  _rectTransform: {fileID: 2286691712208508305}
 --- !u!95 &5880235434137152365
 Animator:
   serializedVersion: 7
@@ -99,15 +114,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3581186071445282466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2272507013755904276}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efb31c31b325a5c4db13e318fdcfa117, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

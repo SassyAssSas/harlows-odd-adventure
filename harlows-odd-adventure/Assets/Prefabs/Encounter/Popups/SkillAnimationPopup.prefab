@@ -112,6 +112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d65a6b51a8b553343b28137b894fb7a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 4359545036153315124}
+  _rectTransform: {fileID: 6771336280374777912}
 --- !u!225 &4063732668330800184
 CanvasGroup:
   m_ObjectHideFlags: 0

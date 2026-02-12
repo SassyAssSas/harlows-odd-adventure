@@ -2,13 +2,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class EffectPopupGroupView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+
         [SerializeField]
         private EffectPopupView[] _effectsViews;
 
@@ -17,13 +22,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private Sprite _immuneIcon;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
-
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
+        
         private int nextFreeViewId = 0;
 
         public IEnumerator<Routine> StackEffectRoutine(Sprite sprite, CancellationToken cancellationToken) {
@@ -61,8 +60,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public class Pool : MonoMemoryPool<Vector2, EffectPopupGroupView> {
             protected override void Reinitialize(Vector2 position, EffectPopupGroupView view) {
-                view.RectTransform.anchoredPosition = position;
-                view.CanvasGroup.alpha = 1f;
+                view._rectTransform.anchoredPosition = position;
+                view._canvasGroup.alpha = 1f;
                 view.nextFreeViewId = 0;
 
                 foreach (var item in view._effectsViews) {

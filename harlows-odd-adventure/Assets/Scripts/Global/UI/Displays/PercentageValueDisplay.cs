@@ -1,15 +1,14 @@
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class PercentageValueDisplay : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
+
         [SerializeField]
         private bool _displayMaxOnFull;
-
-        private TextMeshProUGUI _tmpBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _tmpBuffer);
 
         private int _value;
         public int Value {
@@ -19,7 +18,7 @@ namespace Violoncello.Harlow.Global.UI {
 
                 _value = value;
 
-                TextMeshPro.text = value == 100 && _displayMaxOnFull
+                _textMeshPro.text = value == 100 && _displayMaxOnFull
                     ? "MAX"
                     : $"{value}%";
             }

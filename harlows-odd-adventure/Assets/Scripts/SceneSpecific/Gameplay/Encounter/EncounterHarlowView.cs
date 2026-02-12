@@ -1,11 +1,13 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Image))]
     public class EncounterHarlowView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private Image _image;
+
         [SerializeField]
         private Sprite _leftSprite;
 
@@ -18,13 +20,10 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Sprite _downSprite;
 
-        private Image _imageBuffer;
-        private Image Image => this.GetComponentBuffer(ref _imageBuffer);
-
         public void SetFacingDirection(Vector2 facingDirection) {
             var sprite = GetSpriteFromFacingDirection(facingDirection);
 
-            Image.sprite = sprite;
+            _image.sprite = sprite;
         }
 
         private Sprite GetSpriteFromFacingDirection(Vector2 facingDirection) {

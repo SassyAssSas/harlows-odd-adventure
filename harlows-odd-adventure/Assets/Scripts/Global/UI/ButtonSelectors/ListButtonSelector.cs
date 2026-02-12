@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(CanvasGroup))]
     public class ListButtonSelector : MonoBehaviour, IButtonSelector {
-        [Inject]
-        private AudioPlayer _audioPlayer;
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+        protected CanvasGroup CanvasGroup => _canvasGroup;
 
         [SerializeField]
         protected MenuButton[] _buttons;
@@ -53,10 +53,9 @@ namespace Violoncello.Harlow.Global.UI {
             get => _blockSoundName;
             set => _blockSoundName = value;
         }
-
-        private CanvasGroup _canvasGroupBuffer;
-        protected CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
         
+        private AudioPlayer _audioPlayer;
+
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
         private Func<int, CustomSound> _customSounds;
@@ -64,6 +63,11 @@ namespace Violoncello.Harlow.Global.UI {
         private InputService input;
 
         private bool setButtonContent;
+
+        [Inject]
+        public void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
 
         protected virtual void Awake() {
             input = new();

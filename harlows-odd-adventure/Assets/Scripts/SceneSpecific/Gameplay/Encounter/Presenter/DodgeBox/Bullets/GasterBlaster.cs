@@ -7,6 +7,14 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class GasterBlaster : PixelPerfectMonobehaviour {
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+        public SpriteRenderer SpriteRenderer => _spriteRenderer;
+
+        [SerializeField, GetComponent]
+        private Animator _animator;
+        public Animator Animator => _animator;
+
         [SerializeField]
         private GasterBlasterBeam _beam;
 
@@ -18,13 +26,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private SoundConfig _secondaryShootSound;
-
-        private SpriteRenderer _srBuffer;
-        public SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _srBuffer);
-
-        private Animator _animator;
-        public Animator Animator => this.GetComponentBuffer(ref _animator);
-
+        
         private AudioPlayer _audioPlayer;
 
         protected override void Awake() {

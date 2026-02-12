@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -9,15 +8,15 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(SpriteRenderer))]
     public class Graze : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+
         [SerializeField, Min(1)]
         private int ThirtyFpsFramesDelay;
         private float Delay => ThirtyFpsFramesDelay / 30f;
 
         [SerializeField]
         private SoundConfig TensionPointsGainedSound;
-
-        private SpriteRenderer _spriteRendererBuffer;
-        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
         private float _lastFlickerTime;
 
@@ -68,10 +67,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var twoDelaysPassed = Time.time - _lastFlickerTime >= Delay * 2;
 
             if (twoDelaysPassed) {
-                SpriteRenderer.color = Color.red;
+                _spriteRenderer.color = Color.red;
             }
             else {
-                SpriteRenderer.color = _wasPreviousColorWhite
+                _spriteRenderer.color = _wasPreviousColorWhite
                     ? Color.red
                     : Color.white;
 
@@ -83,7 +82,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = Mathf.Clamp01(elapsedTime + Time.deltaTime / Delay);
 
-                SpriteRenderer.color = SpriteRenderer.color.But(a: 1f - elapsedTime);
+                _spriteRenderer.color = _spriteRenderer.color.But(a: 1f - elapsedTime);
 
                 yield return Routine.NextFrame();
             }

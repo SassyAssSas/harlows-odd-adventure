@@ -2,12 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Global.UI {
     public class ExtendListButtonSelector : MonoBehaviour, IButtonSelector {
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+        public CanvasGroup CanvasGroup => _canvasGroup;
+
         [SerializeField]
         protected MenuButton[] _buttons;
 
@@ -34,10 +37,7 @@ namespace Violoncello.Harlow.Global.UI {
 
         [field: SerializeField]
         public SoundConfig BlockSound { get; private set; }
-
-        private CanvasGroup _canvasGroupBuffer;
-        public CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
+        
         private AudioPlayer _audioPlayer;
 
         private int _contentSourceLength;

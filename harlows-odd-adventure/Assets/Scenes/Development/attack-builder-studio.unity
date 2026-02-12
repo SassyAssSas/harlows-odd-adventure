@@ -271,6 +271,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.AttackBuilderDefaultSoul
   _pixelLength: 0.025
+  _spriteRenderer: {fileID: 778301915}
+  _boxCollider: {fileID: 778301917}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
@@ -437,6 +439,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
+  _polygonCollider: {fileID: 1061151806}
+  _spriteRenderer: {fileID: 1061151808}
   _soul: {fileID: 778301918}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.1

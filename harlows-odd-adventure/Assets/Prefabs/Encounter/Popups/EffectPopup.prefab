@@ -60,6 +60,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2960792156406771543}
+  _image: {fileID: 6800557207267224563}
+  _animator: {fileID: 3388567271909852804}
 --- !u!114 &6800557207267224563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,6 +187,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5681524262312458698}
+  _image: {fileID: 6506748148909036957}
+  _animator: {fileID: 224956467161363449}
 --- !u!114 &6506748148909036957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,6 +314,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f18ba8e1ce032594d84313729bc1d62c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 8795018072067074275}
+  _image: {fileID: 1487176035885356350}
+  _animator: {fileID: 104620494876086181}
 --- !u!114 &1487176035885356350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -424,6 +433,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6be1b9942385ebb449abae56281b0638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 3248340578026052211}
+  _canvasGroup: {fileID: 8750763520630076262}
   _effectsViews:
   - {fileID: 3958493634801397535}
   - {fileID: 947457999858598193}

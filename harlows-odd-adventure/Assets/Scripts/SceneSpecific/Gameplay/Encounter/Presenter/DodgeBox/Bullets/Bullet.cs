@@ -7,7 +7,7 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(SpriteRenderer))]
     public class Bullet : PixelPerfectMonobehaviour {
-        [SerializeField]
+        [SerializeField, GetComponent]
         private SpriteRenderer _spriteRenderer;
         protected SpriteRenderer SpriteRenderer => _spriteRenderer;
         

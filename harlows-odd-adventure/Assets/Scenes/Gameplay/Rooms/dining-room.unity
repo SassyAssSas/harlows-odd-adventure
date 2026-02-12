@@ -5263,6 +5263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _spriteRenderer: {fileID: 1093938842}
   _item: {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
   _amount: 1
   _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -6904,6 +6905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _spriteRenderer: {fileID: 1689573580}
   _item: {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
   _amount: 5
   _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

@@ -231,6 +231,10 @@ PrefabInstance:
       propertyPath: m_Color.g
       value: 0.9607843
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 157898}
     - target: {fileID: 5192378565303245683, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -536,6 +540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 5990951}
   _displayMaxOnFull: 0
 --- !u!222 &5990953
 CanvasRenderer:
@@ -691,6 +696,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d217c10bb637424695e922696bd3ea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 7541703}
+  _textMeshPro: {fileID: 7541704}
   _font: 0
   _text: '* N/A'
   _prependAsterisk: 1
@@ -1000,6 +1007,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 26450508}
 --- !u!222 &26450510
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1402,6 +1410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _boxCollider: {fileID: 30424421}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
   _characterConfig:
@@ -1513,6 +1522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bf15ac805c97f419da01f14b40a6fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 30424419}
   actor: {fileID: 30424418}
   _runningAnimationSpeed: 1.6
 --- !u!1 &35225866
@@ -1654,6 +1664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90af265b66e9e424caf36b424313fccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.ExtendListButtonSelector
+  _canvasGroup: {fileID: 37299113}
   _buttons:
   - {fileID: 807186463}
   - {fileID: 236362814}
@@ -1858,6 +1869,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 257bb4acd2f325840acd0b73a8737b60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 41677383}
   _gridSize: {x: 2, y: 2}
   _buttons:
   - {fileID: 2124077329}
@@ -2009,6 +2021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 72777872}
   _filling: {fileID: 2138727284}
   _fillingPercentage: 0
 --- !u!1 &76250799
@@ -2064,6 +2077,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 76250802}
   _buttons:
   - {fileID: 1420349714}
   - {fileID: 259266348}
@@ -2614,6 +2628,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 92625401}
+  _rectTransform: {fileID: 92625400}
 --- !u!1 &94301860
 GameObject:
   m_ObjectHideFlags: 0
@@ -3009,6 +3025,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a890b445a1fd14b89634ffbaa13bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 99394189}
+  _textMeshPro: {fileID: 99394190}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -3077,6 +3095,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 99545500}
+  _textMeshPro: {fileID: 99545502}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -3404,6 +3424,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a890b445a1fd14b89634ffbaa13bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 102557510}
+  _textMeshPro: {fileID: 102557511}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -3514,6 +3536,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 103894028}
+  _image: {fileID: 103894030}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &103894030
@@ -3713,6 +3737,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f516263605a6f0b4b8d92b3f0c326bc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 109964228}
+  _canvasGroup: {fileID: 109964231}
 --- !u!1 &112638018
 GameObject:
   m_ObjectHideFlags: 0
@@ -3936,6 +3962,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 115239251}
+  _textMeshPro: {fileID: 115239252}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -4135,6 +4163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6b2a85b56e2e2f428521961c2ab00b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 121708732}
   _miniStatsDisplay: {fileID: 960621620}
   submenus:
   - {fileID: 197959002}
@@ -4152,6 +4181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 121708732}
   _buttons:
   - {fileID: 1691765418}
   - {fileID: 1103889832}
@@ -4319,6 +4349,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 122767689}
+  _textMeshPro: {fileID: 122767690}
   _font: 1
   _text: SETTINGS
   _prependAsterisk: 0
@@ -4825,6 +4857,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a890b445a1fd14b89634ffbaa13bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 140093696}
+  _textMeshPro: {fileID: 140093697}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -4884,6 +4918,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 925a8c6df6cac364a9ee186aa3971d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 142329748}
+  _image: {fileID: 142329750}
   _selectedSprite: {fileID: -6460607209241108654, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
   _deselectedSprite: {fileID: -480254276019886394, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
 --- !u!114 &142329750
@@ -5066,6 +5102,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 144384447}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5497,6 +5537,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 148473288}
+  _textMeshPro: {fileID: 148473289}
   _font: 1
   _text: EQUIPMENT
   _prependAsterisk: 0
@@ -5699,6 +5741,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 925a8c6df6cac364a9ee186aa3971d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 152358901}
+  _image: {fileID: 152358903}
   _selectedSprite: {fileID: 5830344958925785552, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
   _deselectedSprite: {fileID: -3219683103784253410, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
 --- !u!114 &152358903
@@ -5938,6 +5982,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 159082419}
+  _image: {fileID: 159082420}
   _selectedColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!1 &161670111
@@ -6141,6 +6187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11cd1424fadf01e4db3fe181b5c92f62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 162977409}
   _movementFullCycleTimeSeconds: 0.5
   _visiblePosition: {x: 208, y: 106}
   _hiddenPosition: {x: 428, y: 106}
@@ -6368,6 +6415,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 165732215}
+  _textMeshPro: {fileID: 165732216}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -6535,6 +6584,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 166436674}
+  _textMeshPro: {fileID: 166436675}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -7014,6 +7065,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32ae37f0ab95b7f40a03bd42bef996b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 181238792}
   _buttons:
   - {fileID: 2126995980}
   - {fileID: 1703251393}
@@ -7185,6 +7237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 183613703}
 --- !u!222 &183613705
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7496,6 +7549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e767aa98b4fd7cf4995fe9028decaad6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 197959003}
   submenus:
   - {fileID: 1811195688}
   - {fileID: 956398457}
@@ -7563,6 +7617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4868b54925041442b3adfc291c50719, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 200535522}
   _avatar: {fileID: 1804911927}
   _nameDisplay: {fileID: 5914641}
   _healthValueDisplay: {fileID: 328181821}
@@ -8343,6 +8398,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 223415877}
+  _textMeshPro: {fileID: 223415879}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -8713,6 +8770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b7ff77330d3c004093be8cd2e5e85da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 229476855}
   _asterisk: {fileID: 1231467481}
   _emptyMarker: {fileID: 203317951}
   _selectionBorders: {fileID: 1373310534}
@@ -8949,6 +9007,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 236362813}
+  _textMeshPro: {fileID: 236362815}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -9207,6 +9267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 238362174}
+  _textMeshPro: {fileID: 238362175}
   _font: 1
   _text: INFO
   _prependAsterisk: 0
@@ -9490,6 +9552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 258630670}
   _buttons:
   - {fileID: 574721131}
   - {fileID: 148473290}
@@ -9666,6 +9729,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 259266345}
+  _textMeshPro: {fileID: 259266346}
   _font: 1
   _text: EQUIP
   _prependAsterisk: 0
@@ -9878,6 +9943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90af265b66e9e424caf36b424313fccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.ExtendListButtonSelector
+  _canvasGroup: {fileID: 264775495}
   _buttons:
   - {fileID: 140093700}
   - {fileID: 291509738}
@@ -14845,6 +14911,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42dfabf889c439b40a56b581106a6498, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 265285719}
+  _image: {fileID: 265285722}
+  _particleSystem: {fileID: 265285721}
   _soulBreakSfx: {fileID: 11400000, guid: 64419d5ed70d2ae40ba22c28bcea5732, type: 2}
   _soulShatterSfx: {fileID: 11400000, guid: 9bf4b8edb9fc2f24680f74e90fbbaae1, type: 2}
 --- !u!1 &267987913
@@ -14942,6 +15011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d84ba55f0bba55439bbf8011d764812, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 269338720}
   _itemButtonSelector: {fileID: 578326947}
   _actionButtonSelector: {fileID: 341686242}
 --- !u!225 &269338720
@@ -15200,6 +15270,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 287355992}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15354,6 +15428,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a890b445a1fd14b89634ffbaa13bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 291509736}
+  _textMeshPro: {fileID: 291509737}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -15459,6 +15535,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 292124573}
+  _image: {fileID: 292124574}
   _selectedColor: {r: 0, g: 0.88235295, b: 0.03529412, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!1 &292928724
@@ -16198,6 +16276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 322129161}
 --- !u!1 &322820798
 GameObject:
   m_ObjectHideFlags: 0
@@ -16395,6 +16474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 328181820}
 --- !u!222 &328181822
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16457,7 +16537,6 @@ MonoBehaviour:
   _backgroundMusic: {fileID: 11400000, guid: d283f42bd2f5c4245937730ce9df3e65, type: 2}
   _catty: {fileID: 1007626209}
   _bratty: {fileID: 1979594102}
-  _dance: 0
 --- !u!225 &333095897
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -16561,6 +16640,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 341686243}
   _buttons:
   - {fileID: 1052112794}
   - {fileID: 238362177}
@@ -16940,6 +17020,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 347202580}
+  _textMeshPro: {fileID: 347202581}
   _font: 1
   _text: SAVES
   _prependAsterisk: 0
@@ -17246,6 +17328,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d217c10bb637424695e922696bd3ea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 352832954}
+  _textMeshPro: {fileID: 352832955}
   _font: 0
   _text: '* N/A'
   _prependAsterisk: 1
@@ -17692,6 +17776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bf15ac805c97f419da01f14b40a6fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 375143830}
   actor: {fileID: 375143831}
   _runningAnimationSpeed: 1.6
 --- !u!1 &375630142
@@ -17819,6 +17904,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 379339974}
   _filling: {fileID: 112638019}
   _fillingPercentage: 0
 --- !u!1 &382681319
@@ -18666,6 +18752,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 397778855}
+  _textMeshPro: {fileID: 397778856}
   _font: 0
   _text: KEY
   _prependAsterisk: 0
@@ -18916,6 +19004,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
+  _polygonCollider: {fileID: 406355065}
+  _spriteRenderer: {fileID: 406355063}
   _soul: {fileID: 623016485}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.12
@@ -19209,6 +19299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 413351327}
   _filling: {fileID: 965872958}
   _fillingPercentage: 0
 --- !u!1 &425065164
@@ -19398,6 +19489,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 429444569}
+  _textMeshPro: {fileID: 429444571}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -19555,6 +19648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4868b54925041442b3adfc291c50719, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 431001974}
   _avatar: {fileID: 12528065}
   _nameDisplay: {fileID: 1928918674}
   _healthValueDisplay: {fileID: 183613704}
@@ -19690,6 +19784,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.ListButtonSelector
+  _canvasGroup: {fileID: 434347796}
   _buttons:
   - {fileID: 1024433137}
   - {fileID: 1256611792}
@@ -19867,6 +19962,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 443363941}
+  _textMeshPro: {fileID: 443363943}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -20080,6 +20177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b7ff77330d3c004093be8cd2e5e85da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 450708449}
   _asterisk: {fileID: 1091994777}
   _emptyMarker: {fileID: 565810264}
   _selectionBorders: {fileID: 239960068}
@@ -20232,6 +20330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 452195256}
 --- !u!222 &452195258
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20649,6 +20748,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 465379413}
+  _textMeshPro: {fileID: 465379415}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -20898,6 +20999,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 468314330}
   _displayMaxOnFull: 0
 --- !u!222 &468314332
 CanvasRenderer:
@@ -21143,6 +21245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 485384021}
+  _textMeshPro: {fileID: 485384023}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -21875,6 +21979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee5e47af4b1e765479002491db4325c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _image: {fileID: 496942498}
   _leftSprite: {fileID: -423288209, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
   _rightSprite: {fileID: 1387093932, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
   _upSprite: {fileID: 1557482004, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
@@ -22289,6 +22394,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bea77cc8a3ddaf540813e9b6ddff2072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 508620949}
   _positionForFullSize: {x: 186, y: 1.5}
   _positionForHalfSize: {x: 186, y: 1.5}
   _positionForThirdSize: {x: 158, y: 1.5}
@@ -22489,6 +22595,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 513355762}
   _filling: {fileID: 224214372}
   _fillingPercentage: 0
 --- !u!1 &518961457
@@ -23198,6 +23305,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 560447085}
+  _textMeshPro: {fileID: 560447087}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -23585,6 +23694,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 572935034}
 --- !u!222 &572935036
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -23691,6 +23801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a984c1a6a1e9b4469e255335f4f92b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 573689002}
 --- !u!1 &574721128
 GameObject:
   m_ObjectHideFlags: 0
@@ -23833,6 +23944,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 574721129}
+  _textMeshPro: {fileID: 574721130}
   _font: 1
   _text: FOOD
   _prependAsterisk: 0
@@ -23899,6 +24012,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 578326948}
   _buttons:
   - {fileID: 166436677}
   - {fileID: 1759191196}
@@ -24016,6 +24130,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 583870436}
+  _textMeshPro: {fileID: 583870438}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -24547,6 +24663,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 592457716}
 --- !u!1 &601187557
 GameObject:
   m_ObjectHideFlags: 0
@@ -24664,6 +24781,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _camera: {fileID: 601187562}
 --- !u!20 &601187562
 Camera:
   m_ObjectHideFlags: 0
@@ -24877,6 +24995,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 606054489}
+  _rectTransform: {fileID: 606054488}
 --- !u!1001 &608218551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24989,6 +25109,10 @@ PrefabInstance:
       propertyPath: m_Color.g
       value: 0.9607843
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 608218552}
     - target: {fileID: 5192378565303245683, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -25346,6 +25470,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.DefaultSoul
   _pixelLength: 0.025
+  _spriteRenderer: {fileID: 623016482}
+  _boxCollider: {fileID: 623016484}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
@@ -25353,6 +25479,7 @@ MonoBehaviour:
   _invincibilityFrameDurationSeconds: 0.2
   _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
+  _drawBulletSensitiveHitboxGizmos: 1
 --- !u!1 &623636449
 GameObject:
   m_ObjectHideFlags: 0
@@ -25822,6 +25949,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 628463808}
+  _textMeshPro: {fileID: 628463809}
   _font: 1
   _text: CELL
   _prependAsterisk: 0
@@ -26219,6 +26348,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 650059313}
+  _textMeshPro: {fileID: 650059315}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -26900,6 +27031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 658309390}
 --- !u!1 &665432209
 GameObject:
   m_ObjectHideFlags: 0
@@ -27042,6 +27174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 665432211}
   _displayMaxOnFull: 0
 --- !u!222 &665432213
 CanvasRenderer:
@@ -27196,6 +27329,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 667096420}
   _buttons:
   - {fileID: 2078509076}
   - {fileID: 1212353393}
@@ -27435,6 +27569,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 675303800}
+  _textMeshPro: {fileID: 675303801}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -27749,6 +27885,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a984c1a6a1e9b4469e255335f4f92b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 694301870}
 --- !u!225 &694301870
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -28372,6 +28509,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807525f4997fa8e4f96b1d3b9d7f03b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 723728636}
+  _canvasGroup: {fileID: 723728638}
   _sizes:
   - {x: 28, y: 28}
   - {x: 26, y: 26}
@@ -28895,6 +29034,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 736182610}
+  _textMeshPro: {fileID: 736182611}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -29184,6 +29325,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73a890b445a1fd14b89634ffbaa13bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 743425296}
+  _textMeshPro: {fileID: 743425297}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -29844,6 +29987,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 807186462}
+  _textMeshPro: {fileID: 807186464}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -30488,6 +30633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e84368d66718d7a428f4a65691835d37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 827987171}
 --- !u!1 &835011558
 GameObject:
   m_ObjectHideFlags: 0
@@ -30630,6 +30776,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 835011560}
+  _rectTransform: {fileID: 835011559}
 --- !u!222 &835011562
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -30861,6 +31009,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a984c1a6a1e9b4469e255335f4f92b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 841196167}
 --- !u!225 &841196167
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -31024,6 +31173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 855715678}
+  _textMeshPro: {fileID: 855715679}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -31330,6 +31481,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b7ff77330d3c004093be8cd2e5e85da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 863633087}
   _asterisk: {fileID: 1542102373}
   _emptyMarker: {fileID: 425065164}
   _selectionBorders: {fileID: 1735709361}
@@ -31611,6 +31763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0ba54554454ec54ca71f125bac17a24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 872617687}
 --- !u!1 &874069893
 GameObject:
   m_ObjectHideFlags: 0
@@ -32681,6 +32834,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 899790384}
+  _textMeshPro: {fileID: 899790386}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -32914,6 +33069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 909131968}
   _filling: {fileID: 1001456007}
   _fillingPercentage: 0
 --- !u!1 &912659169
@@ -33062,6 +33218,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d217c10bb637424695e922696bd3ea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 912659170}
+  _textMeshPro: {fileID: 912659171}
   _font: 0
   _text: '* N/A'
   _prependAsterisk: 1
@@ -33331,6 +33489,10 @@ PrefabInstance:
       propertyPath: m_Color.g
       value: 0.9607843
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 915084039}
     - target: {fileID: 5192378565303245683, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -33637,6 +33799,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 931452635}
+  _textMeshPro: {fileID: 931452637}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -33870,6 +34034,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 932599811}
   _filling: {fileID: 2070629878}
   _fillingPercentage: 0
 --- !u!1 &947171305
@@ -33961,6 +34126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 947348336}
   _filling: {fileID: 1909777718}
   _fillingPercentage: 0
 --- !u!114 &951249786
@@ -34074,6 +34240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32ae37f0ab95b7f40a03bd42bef996b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 953654388}
   _buttons:
   - {fileID: 1908227776}
   - {fileID: 103894029}
@@ -34297,6 +34464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3104fc357beeda342acc7e27f372bcaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.EquipMenu
+  _canvasGroup: {fileID: 956398458}
   _characterIcon: {fileID: 2135204729}
   _equippedItemsButtonSelector: {fileID: 434347795}
   _equipmentShortButtonSelector: {fileID: 37299114}
@@ -34647,6 +34815,7 @@ MonoBehaviour:
   _textboxText: {fileID: 1854668633}
   _textboxButtons: {fileID: 0}
   _gridButtons: {fileID: 41677382}
+  _rectTransform: {fileID: 965485429}
   _defaultSize: {x: 578, y: 140}
   _defaultPosition: {x: 0, y: -74}
   _changeSizeTimeSeconds: 0.5
@@ -34916,6 +35085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _camera: {fileID: 970125726}
 --- !u!20 &970125726
 Camera:
   m_ObjectHideFlags: 0
@@ -35030,6 +35200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 977024538}
+  _textMeshPro: {fileID: 977024540}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -35189,6 +35361,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 978501470}
+  _textMeshPro: {fileID: 978501472}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -36246,6 +36420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.TextButton
+  <RectTransform>k__BackingField: {fileID: 1024433135}
+  _textMeshPro: {fileID: 1024433136}
   _font: 1
   _text: '* N/A'
   _prependAsterisk: 1
@@ -36972,6 +37148,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1052112791}
+  _textMeshPro: {fileID: 1052112792}
   _font: 1
   _text: USE
   _prependAsterisk: 0
@@ -37123,6 +37301,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1059239287}
+  _textMeshPro: {fileID: 1059239288}
   _font: 0
   _text: 
   _prependAsterisk: 1
@@ -37244,6 +37424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960a24d4846f7e247b74e9dac76987a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1059478296}
   _selectionMarker: {fileID: 656641507}
 --- !u!224 &1059478296
 RectTransform:
@@ -37318,6 +37499,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 925a8c6df6cac364a9ee186aa3971d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1063415633}
+  _image: {fileID: 1063415635}
   _selectedSprite: {fileID: 1008705478319212569, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
   _deselectedSprite: {fileID: 2958514102543403041, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
 --- !u!114 &1063415635
@@ -37713,6 +37896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1084745928}
   _buttons:
   - {fileID: 159082422}
   - {fileID: 1418858470}
@@ -37888,6 +38072,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1085355186}
   _displayMaxOnFull: 0
 --- !u!1 &1085632223
 GameObject:
@@ -38039,6 +38224,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1085632225}
+  _rectTransform: {fileID: 1085632224}
 --- !u!1 &1088854915
 GameObject:
   m_ObjectHideFlags: 0
@@ -38398,6 +38585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1091994778}
+  _textMeshPro: {fileID: 1091994780}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -38942,6 +39131,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1103889829}
+  _textMeshPro: {fileID: 1103889830}
   _font: 1
   _text: STAT
   _prependAsterisk: 0
@@ -39192,6 +39383,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0ab6dd884d09b848bb26590dfe9a142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _spriteRenderer: {fileID: 1125457700}
   ThirtyFpsFramesDelay: 4
   TensionPointsGainedSound: {fileID: 11400000, guid: 3b56ae1cb3bc3f2479f97984b5531754, type: 2}
 --- !u!60 &1125457703
@@ -39904,6 +40096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1135138754}
   _displayMaxOnFull: 0
 --- !u!222 &1135138756
 CanvasRenderer:
@@ -39966,6 +40159,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c3a5f944d80bb344abea2232ec582cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1136444749}
+  _image: {fileID: 300293778}
   _difficultyIcons:
   - <Difficulty>k__BackingField: 0
     <Icon>k__BackingField: {fileID: 0}
@@ -40511,6 +40706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1171063131}
   _displayMaxOnFull: 0
 --- !u!222 &1171063133
 CanvasRenderer:
@@ -40573,6 +40769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1178673867}
   _buttons:
   - {fileID: 431001975}
   - {fileID: 1502637836}
@@ -40962,6 +41159,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _camera: {fileID: 1191524818}
 --- !u!114 &1191524822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41063,6 +41261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1200209279}
   _filling: {fileID: 1444269233}
   _fillingPercentage: 0
 --- !u!1 &1201843069
@@ -41151,6 +41350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a984c1a6a1e9b4469e255335f4f92b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1201843074}
 --- !u!225 &1201843074
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -41551,6 +41751,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1212353392}
+  _image: {fileID: 1212353394}
   _selectedColor: {r: 0, g: 0.88235295, b: 0.03529412, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &1212353394
@@ -41939,6 +42141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90af265b66e9e424caf36b424313fccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.ExtendListButtonSelector
+  _canvasGroup: {fileID: 1225807542}
   _buttons:
   - {fileID: 1646895735}
   - {fileID: 1531761913}
@@ -42139,6 +42342,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1231467482}
+  _textMeshPro: {fileID: 1231467484}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -43015,6 +43220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1248270774}
+  _textMeshPro: {fileID: 1248270776}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -43114,6 +43321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 670086d5b8007984daa8e833e074ab74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1248456741}
   _statsDisplay: {fileID: 498371023}
   _characterSelector2: {fileID: 667096419}
   _characterSelector2Marker: {fileID: 366236317}
@@ -43619,6 +43827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.TextButton
+  <RectTransform>k__BackingField: {fileID: 1256611790}
+  _textMeshPro: {fileID: 1256611791}
   _font: 1
   _text: '* N/A'
   _prependAsterisk: 1
@@ -43685,6 +43895,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807525f4997fa8e4f96b1d3b9d7f03b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 1268390904}
+  _canvasGroup: {fileID: 1268390906}
   _sizes:
   - {x: 28, y: 28}
   - {x: 26, y: 26}
@@ -43937,6 +44149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1277594242}
+  _textMeshPro: {fileID: 1277594243}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -44240,6 +44454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1292420959}
   _displayMaxOnFull: 0
 --- !u!1 &1292739565
 GameObject:
@@ -44442,6 +44657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1294463058}
   _buttons:
   - {fileID: 347202582}
   - {fileID: 122767691}
@@ -44747,6 +44963,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1312581556}
+  _textMeshPro: {fileID: 1312581557}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -44913,6 +45131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2c38748f0ccd454999fd9de50ae1693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1312943773}
 --- !u!1 &1315487546
 GameObject:
   m_ObjectHideFlags: 0
@@ -45255,6 +45474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81b0a951791b014684ff8f0050089d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1328742517}
   _tpDisplay: {fileID: 2067011050}
   _manaDisplay: {fileID: 468314331}
   _nameDisplay: {fileID: 1231406180}
@@ -45380,6 +45600,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1333449205}
   _filling: {fileID: 856548995}
   _fillingPercentage: 0
 --- !u!1 &1334365430
@@ -45562,6 +45783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1336133600}
   _buttons:
   - {fileID: 1730676049}
   - {fileID: 443363945}
@@ -45629,6 +45851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1337454614}
   _filling: {fileID: 382681320}
   _fillingPercentage: 0
 --- !u!1 &1342164688
@@ -45773,6 +45996,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 164a2def2bc0328439cbe5dcbc3f068d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1342164690}
 --- !u!222 &1342164692
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -47116,6 +47340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1383787789}
+  _rectTransform: {fileID: 1383787788}
 --- !u!1 &1384487140
 GameObject:
   m_ObjectHideFlags: 0
@@ -47710,6 +47936,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1404724517}
+  _textMeshPro: {fileID: 1404724518}
   _font: 1
   _text: STAT
   _prependAsterisk: 0
@@ -48200,6 +48428,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1417624991}
+  _textMeshPro: {fileID: 1417624993}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -48396,6 +48626,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1418858467}
+  _image: {fileID: 1418858468}
   _selectedColor: {r: 1, g: 0, b: 0, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!1 &1420349710
@@ -48548,6 +48780,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1420349711}
+  _textMeshPro: {fileID: 1420349712}
   _font: 1
   _text: ITEM
   _prependAsterisk: 0
@@ -48684,6 +48918,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b7ff77330d3c004093be8cd2e5e85da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1428339452}
   _asterisk: {fileID: 1827394284}
   _emptyMarker: {fileID: 497290858}
   _selectionBorders: {fileID: 78921515}
@@ -48932,6 +49167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 807525f4997fa8e4f96b1d3b9d7f03b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 1435953690}
+  _canvasGroup: {fileID: 1435953693}
   _sizes:
   - {x: 28, y: 28}
   - {x: 26, y: 26}
@@ -49133,6 +49370,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 925a8c6df6cac364a9ee186aa3971d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1445170859}
+  _image: {fileID: 1445170861}
   _selectedSprite: {fileID: 3713549098536957005, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
   _deselectedSprite: {fileID: -8191739510646017925, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
 --- !u!114 &1445170861
@@ -49266,6 +49505,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 925a8c6df6cac364a9ee186aa3971d89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1458638585}
+  _image: {fileID: 1458638587}
   _selectedSprite: {fileID: 4009284081192125275, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
   _deselectedSprite: {fileID: 650656284835190746, guid: 5837d66183a9c2243a3841bb5e14ebd4, type: 3}
 --- !u!114 &1458638587
@@ -49588,6 +49829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bea77cc8a3ddaf540813e9b6ddff2072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 1477044235}
   _positionForFullSize: {x: 0, y: 0}
   _positionForHalfSize: {x: 376, y: 1.5}
   _positionForThirdSize: {x: 299, y: 1.5}
@@ -49853,6 +50095,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1491022471}
+  _image: {fileID: 1491022473}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &1491022473
@@ -50172,6 +50416,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.TextButton
+  <RectTransform>k__BackingField: {fileID: 1493269328}
+  _textMeshPro: {fileID: 1493269329}
   _font: 1
   _text: '* N/A'
   _prependAsterisk: 1
@@ -50466,6 +50712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1501269674}
   _displayMaxOnFull: 0
 --- !u!222 &1501269676
 CanvasRenderer:
@@ -50525,6 +50772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4868b54925041442b3adfc291c50719, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1502637835}
   _avatar: {fileID: 683182236}
   _nameDisplay: {fileID: 1366908055}
   _healthValueDisplay: {fileID: 26450509}
@@ -50997,6 +51245,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4614569673056870375, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
+      propertyPath: _rectTransform
+      value: 
+      objectReference: {fileID: 1512748892}
     - target: {fileID: 5192378565303245683, guid: 4a7f8aeaca820334bb1d4c1a36fce2b6, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -51093,6 +51345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81b0a951791b014684ff8f0050089d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1518193117}
   _tpDisplay: {fileID: 1793153940}
   _manaDisplay: {fileID: 2059731840}
   _nameDisplay: {fileID: 820280814}
@@ -51219,6 +51472,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1521273434}
+  _textMeshPro: {fileID: 1521273436}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -51582,6 +51837,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1531761912}
+  _textMeshPro: {fileID: 1531761914}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -51887,6 +52144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1538139504}
+  _textMeshPro: {fileID: 1538139506}
   _font: 1
   _text: Auto-Run
   _prependAsterisk: 1
@@ -52390,6 +52649,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1542102374}
+  _textMeshPro: {fileID: 1542102376}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -52564,6 +52825,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1543333655}
   _buttons:
   - {fileID: 115239255}
   - {fileID: 1277594244}
@@ -53027,6 +53289,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1572351040}
+  _textMeshPro: {fileID: 1572351041}
   _font: 1
   _text: SKILLS
   _prependAsterisk: 0
@@ -53236,6 +53500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1576913286}
   _buttons:
   - {fileID: 352832958}
   - {fileID: 912659172}
@@ -53585,6 +53850,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1585293604}
+  _image: {fileID: 1585293606}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &1585293606
@@ -53713,6 +53980,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3f08955270f73c4aa867ead24a6ca1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1587160567}
   _positionSizePairs:
   - <Position>k__BackingField: {x: 186, y: 1}
     <Size>k__BackingField: {x: 200, y: 38}
@@ -54146,6 +54414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09c51bcf440495548b51e3269e3ce93d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1596331336}
   _fadeInTimeSeconds: 0.25
   _stayTimeSeconds: 1.5
   _fadeOutTimeSeconds: 0.75
@@ -54212,6 +54481,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae7e6b31cafa4dd4ca3e93f298519140, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1599612795}
+  _canvasGroup: {fileID: 1599612797}
   _changeAlphaFullCycleTimeSeconds: 1
   _maxAlpha: 0.35
   _minAlpha: 0.05
@@ -54319,6 +54590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1600347829}
   _buttons:
   - {fileID: 450708450}
   - {fileID: 1428339453}
@@ -55242,6 +55514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1644127228}
   _displayMaxOnFull: 0
 --- !u!1 &1645572375
 GameObject:
@@ -55369,6 +55642,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1646895734}
+  _textMeshPro: {fileID: 1646895736}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -55541,6 +55816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1647691748}
   _buttons:
   - {fileID: 1879787789}
   - {fileID: 2059193489}
@@ -56188,6 +56464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1691765415}
+  _textMeshPro: {fileID: 1691765416}
   _font: 1
   _text: ITEM
   _prependAsterisk: 0
@@ -56245,6 +56523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1692903269}
   _filling: {fileID: 1016380528}
   _fillingPercentage: 0
 --- !u!1 &1699428482
@@ -56434,6 +56713,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1703251392}
+  _image: {fileID: 1703251394}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &1703251394
@@ -56524,6 +56805,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1704696787}
   _filling: {fileID: 175867153}
   _fillingPercentage: 0
 --- !u!1 &1719084874
@@ -56886,6 +57168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1730676045}
+  _textMeshPro: {fileID: 1730676047}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -57248,6 +57532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1745506238}
   _displayMaxOnFull: 0
 --- !u!222 &1745506240
 CanvasRenderer:
@@ -57832,6 +58117,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1759191195}
+  _textMeshPro: {fileID: 1759191197}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -58325,6 +58612,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
+  _camera: {fileID: 1777866072}
 --- !u!4 &1777866076
 Transform:
   m_ObjectHideFlags: 0
@@ -58577,6 +58865,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1788279484}
+  _rectTransform: {fileID: 1788279483}
 --- !u!1 &1789471551
 GameObject:
   m_ObjectHideFlags: 0
@@ -58869,6 +59159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1793153939}
   _displayMaxOnFull: 0
 --- !u!222 &1793153941
 CanvasRenderer:
@@ -58968,6 +59259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2318c482e0cdb964c8d306b0b35010db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1798730436}
   _selectionMarker: {fileID: 1645572376}
 --- !u!1 &1804911925
 GameObject:
@@ -59194,6 +59486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e84368d66718d7a428f4a65691835d37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1806146140}
 --- !u!1 &1811195686
 GameObject:
   m_ObjectHideFlags: 0
@@ -59243,6 +59536,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49c9fb1c7ebdd6b4499e1970f9ad8b44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1811195689}
   _miniatureStatsDisplay: {fileID: 960621620}
   _itemButtonSelector: {fileID: 578326947}
   _actionSelector: {fileID: 341686242}
@@ -59475,6 +59769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bf15ac805c97f419da01f14b40a6fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animator: {fileID: 1813313515}
   actor: {fileID: 1813313518}
   _runningAnimationSpeed: 1.6
 --- !u!1 &1813581392
@@ -59573,6 +59868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1815736171}
   _filling: {fileID: 1722841024}
   _fillingPercentage: 0
 --- !u!1 &1825050742
@@ -59719,6 +60015,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1825050743}
+  _textMeshPro: {fileID: 1825050744}
   _font: 0
   _text: 
   _prependAsterisk: 1
@@ -59784,6 +60082,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1827394285}
+  _textMeshPro: {fileID: 1827394287}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -59941,6 +60241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1832032402}
   _filling: {fileID: 1972513709}
   _fillingPercentage: 0
 --- !u!1 &1840501776
@@ -60282,6 +60583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960a24d4846f7e247b74e9dac76987a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1854046063}
   _selectionMarker: {fileID: 887816883}
 --- !u!1 &1854668631
 GameObject:
@@ -60600,6 +60902,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 1858271532}
+  _rectTransform: {fileID: 1858271531}
 --- !u!222 &1858271534
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -60659,6 +60963,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81b0a951791b014684ff8f0050089d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1874470587}
   _tpDisplay: {fileID: 1292420961}
   _manaDisplay: {fileID: 1085355188}
   _nameDisplay: {fileID: 344028272}
@@ -60941,6 +61246,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1879787787}
+  _textMeshPro: {fileID: 1879787788}
   _font: 1
   _text: SAVE
   _prependAsterisk: 0
@@ -61008,6 +61315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2318c482e0cdb964c8d306b0b35010db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 1881562062}
   _selectionMarker: {fileID: 2022001936}
 --- !u!1 &1884173488
 GameObject:
@@ -61060,6 +61368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81b0a951791b014684ff8f0050089d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1884173489}
   _tpDisplay: {fileID: 665432212}
   _manaDisplay: {fileID: 2095647177}
   _nameDisplay: {fileID: 680696614}
@@ -61650,6 +61959,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1908227775}
+  _image: {fileID: 1908227777}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &1908227777
@@ -62445,6 +62756,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e988b057823aabc4681356913d6ead07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 1932769219}
   _cover: {fileID: 694301869}
   _navigationButtonSelector: {fileID: 1294463059}
   _saveSlotButtonSelector: {fileID: 1600347830}
@@ -62627,6 +62939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bea77cc8a3ddaf540813e9b6ddff2072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransorm: {fileID: 1943320467}
   _positionForFullSize: {x: 0, y: 0}
   _positionForHalfSize: {x: 0, y: 0}
   _positionForThirdSize: {x: 440, y: 1.5}
@@ -63252,6 +63565,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 1967897883}
+  _textMeshPro: {fileID: 1967897885}
   _font: 1
   _text: N/A
   _prependAsterisk: 1
@@ -63800,6 +64115,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Violoncello.Harlow.Global.UI::Violoncello.Harlow.Global.UI.TextButton
+  <RectTransform>k__BackingField: {fileID: 1981819860}
+  _textMeshPro: {fileID: 1981819861}
   _font: 1
   _text: '* N/A'
   _prependAsterisk: 1
@@ -64776,6 +65093,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960a24d4846f7e247b74e9dac76987a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2022050297}
   _selectionMarker: {fileID: 1102754009}
 --- !u!1 &2023293645
 GameObject:
@@ -65091,6 +65409,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02222ab59d4f58543826a6902f4268eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 2036570045}
+  _rectTransform: {fileID: 2036570044}
 --- !u!222 &2036570047
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -65153,6 +65473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b707975a5daa40f45ba65c29a9ba7850, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _canvasGroup: {fileID: 2036830456}
   _buttons:
   - {fileID: 1445170860}
   - {fileID: 142329749}
@@ -65438,6 +65759,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2053034511}
+  _textMeshPro: {fileID: 2053034512}
   _font: 1
   _text: DROP
   _prependAsterisk: 0
@@ -65985,6 +66308,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2059193487}
+  _textMeshPro: {fileID: 2059193488}
   _font: 1
   _text: LOAD
   _prependAsterisk: 0
@@ -66142,6 +66467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 2059731839}
   _displayMaxOnFull: 0
 --- !u!222 &2059731841
 CanvasRenderer:
@@ -66293,6 +66619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 2067011049}
   _displayMaxOnFull: 0
 --- !u!222 &2067011051
 CanvasRenderer:
@@ -66554,6 +66881,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2078509075}
+  _image: {fileID: 2078509077}
   _selectedColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &2078509077
@@ -66720,6 +67049,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20356a5374b46484ba75ba52aa564cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2093904676}
+  _textMeshPro: {fileID: 2093904678}
   _font: 1
   _text: 
   _prependAsterisk: 1
@@ -67016,6 +67347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 2095647176}
   _displayMaxOnFull: 0
 --- !u!222 &2095647178
 CanvasRenderer:
@@ -67169,6 +67501,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2098753836}
+  _textMeshPro: {fileID: 2098753837}
   _font: 0
   _text: 
   _prependAsterisk: 1
@@ -67407,6 +67741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4527e3a49917b9d46a09fd12d88bae3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _textMeshPro: {fileID: 2113438054}
   _displayMaxOnFull: 0
 --- !u!1 &2122995486
 GameObject:
@@ -67495,6 +67830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 2123547606}
   _filling: {fileID: 983341074}
   _fillingPercentage: 0
 --- !u!1 &2124077326
@@ -67641,6 +67977,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c591d313c2479444fa972213836a7793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2124077327}
+  _textMeshPro: {fileID: 2124077328}
   _font: 0
   _text: 
   _prependAsterisk: 1
@@ -67706,6 +68044,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a4beb9a0cfccdd43a9402bd18942a80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <RectTransform>k__BackingField: {fileID: 2126995979}
+  _image: {fileID: 2126995981}
   _selectedColor: {r: 1, g: 1, b: 1, a: 1}
   _deselectedColor: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
 --- !u!114 &2126995981

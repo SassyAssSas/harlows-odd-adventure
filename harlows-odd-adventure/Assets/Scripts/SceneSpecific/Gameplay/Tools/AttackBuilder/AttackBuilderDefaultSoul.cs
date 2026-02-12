@@ -1,13 +1,20 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class AttackBuilderDefaultSoul : Soul {
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+        protected SpriteRenderer SpriteRenderer => _spriteRenderer;
+
+        [SerializeField, GetComponent]
+        private BoxCollider2D _boxCollider;
+        protected BoxCollider2D BoxCollider => _boxCollider;
+
         [SerializeField]
         protected float _movementSpeed;
 
@@ -32,13 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
         [Header("Debug")]
         [SerializeField]
         private bool _drawBulletSensitiveHitboxGizmos = true;
-
-        private SpriteRenderer _spriteRendererBuffer;
-        protected SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
-
-        private BoxCollider2D _boxColliderBuffer;
-        protected BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
-
+        
         protected InputService input;
 
         public override bool IsInvincible { get; protected set; }

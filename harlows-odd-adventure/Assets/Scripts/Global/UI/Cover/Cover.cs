@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(CanvasGroup))]
     public class Cover : MonoBehaviour {
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
 
         private CancellationTokenSource cts;
 
@@ -54,14 +53,14 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         private IEnumerator<Routine> EaseAlpha(CancellationToken cancellationToken, float startAlpha, float targetAlpha, float timeSeconds) {
-            var elapsedTime = Mathf.InverseLerp(startAlpha, targetAlpha, CanvasGroup.alpha);
+            var elapsedTime = Mathf.InverseLerp(startAlpha, targetAlpha, _canvasGroup.alpha);
 
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = timeSeconds > 0
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
                     : 1f;
 
-                CanvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime);
+                _canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsedTime);
 
                 yield return Routine.NextFrame();
             }

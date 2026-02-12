@@ -1,5 +1,7 @@
 using UnityEngine;
 
-public sealed class InspectorReadOnlyAttribute : PropertyAttribute {
-    
+namespace Violoncello.Harlow {
+    public sealed class InspectorReadOnlyAttribute : PropertyAttribute {
+
+    }
 }

@@ -4,13 +4,15 @@ using System.Linq;
 using System.Threading;
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Shop {
     [RequireComponent(typeof(RectTransform))]
     public class ItemInfoView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
         [SerializeField]
         private float _movementFullCycleTimeSeconds;
 
@@ -28,9 +30,6 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         [SerializeField]
         private ItemInfoCharacterStatsDeltaView[] _charactersStatsDeltaViews;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         private CancellationTokenSource cts;
 
@@ -83,7 +82,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
                 var t = Easing.InOutCubic(movementElapsedTime);
 
-                RectTransform.anchoredPosition = Vector2.Lerp(points.start, points.target, t);
+                _rectTransform.anchoredPosition = Vector2.Lerp(points.start, points.target, t);
                 
                 yield return Routine.NextFrame();
             }

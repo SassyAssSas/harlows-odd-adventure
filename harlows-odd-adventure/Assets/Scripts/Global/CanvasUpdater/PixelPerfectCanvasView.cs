@@ -1,12 +1,11 @@
 using UnityEngine;
-using Violoncello.Extensions;
 using Zenject;
 
 namespace Violoncello.Harlow {
     [RequireComponent(typeof(Canvas))]
     public class PixelPerfectCanvasView : MonoBehaviour {
-        private Canvas _canvasBuffer;
-        private Canvas Canvas => this.GetComponentBuffer(ref _canvasBuffer);
+        [SerializeField, GetComponent]
+        private Canvas _canvas;
 
         private SettingsModel _settingsModel;
 
@@ -29,10 +28,10 @@ namespace Violoncello.Harlow {
 
         private void OnFullscreenModeChanged(bool inFullscreen) {
             if (inFullscreen) {
-                Canvas.scaleFactor = Screen.currentResolution.height / 480f;
+                _canvas.scaleFactor = Screen.currentResolution.height / 480f;
             }
             else {
-                Canvas.scaleFactor = _settingsModel.WindowScale.Value;
+                _canvas.scaleFactor = _settingsModel.WindowScale.Value;
             }
         }
 
@@ -41,7 +40,7 @@ namespace Violoncello.Harlow {
                 return;
             }
 
-            Canvas.scaleFactor = value;
+            _canvas.scaleFactor = value;
         }
     }
 }

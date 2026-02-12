@@ -9,9 +9,10 @@ using Zenject;
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(CanvasGroup))]
     public class GridButtonSelector : MonoBehaviour, IButtonSelector {
-        [Inject]
-        private AudioPlayer _audioPlayer;
-
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+        protected CanvasGroup CanvasGroup => _canvasGroup;
+        
         [SerializeField]
         private Vector2Int _gridSize;
 
@@ -54,21 +55,24 @@ namespace Violoncello.Harlow.Global.UI {
             set => _blockSound = value;
         }
 
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
         private int Area => _gridSize.x * _gridSize.y;
 
         private InputService input;
 
         private PageDisplay pageDisplay;
-
         private MenuButton[][] gridButtons;
+
+        private AudioPlayer _audioPlayer;
 
         private int _contentSourceLength;
         private Action<int, MenuButton> _bindItem;
         private Func<int, CustomSound> _customSounds;
         private Navigation _navigation;
+
+        [Inject]
+        public void Construct(AudioPlayer audioPlayer) {
+            _audioPlayer = audioPlayer;
+        }
 
         private void Awake() {
             input = new();

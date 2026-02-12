@@ -52,6 +52,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960a24d4846f7e247b74e9dac76987a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 895181867218885689}
   _selectionMarker: {fileID: 2086620520999643472}
 --- !u!1 &4514553020343791241
 GameObject:

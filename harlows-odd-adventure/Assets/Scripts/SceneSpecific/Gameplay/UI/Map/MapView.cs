@@ -4,13 +4,18 @@ using System.Linq;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class MapView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+
         [SerializeField, Min(0.01f)]
         private float _changeAlphaFullCycleTimeSeconds;
 
@@ -34,13 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private RoomSpritePair[] _fillings;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
-
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
+        
         private Player _player;
         private CameraBehaviour _camera;
 
@@ -74,18 +73,18 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> ChangeOpacityInternalRoutine(float target, CancellationToken cancellationToken = default) {
-            var direction = CanvasGroup.alpha < target ? 1f : -1f;
+            var direction = _canvasGroup.alpha < target ? 1f : -1f;
 
-            while (CanvasGroup.alpha != target && !cancellationToken.IsCancellationRequested) {
+            while (_canvasGroup.alpha != target && !cancellationToken.IsCancellationRequested) {
                 var value = _changeAlphaFullCycleTimeSeconds > 0
-                    ? CanvasGroup.alpha + direction * Time.deltaTime / _changeAlphaFullCycleTimeSeconds
+                    ? _canvasGroup.alpha + direction * Time.deltaTime / _changeAlphaFullCycleTimeSeconds
                     : target;
 
                 if ((direction == 1f && value > target) || (direction == -1f && value < target)) {
                     value = target;
                 }
 
-                CanvasGroup.alpha = value;
+                _canvasGroup.alpha = value;
 
                 yield return Routine.NextFrame();
             }

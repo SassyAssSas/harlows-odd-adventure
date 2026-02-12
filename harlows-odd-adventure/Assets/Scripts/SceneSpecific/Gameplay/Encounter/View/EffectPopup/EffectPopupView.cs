@@ -2,40 +2,41 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(RectTransform), typeof(Image), typeof(Animator))]
     public class EffectPopupView : MonoBehaviour {
-        private RectTransform _rectTransformBuffer;
-        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+        public RectTransform RectTransform => _rectTransform;
 
+        [SerializeField, GetComponent]
         private Image _image;
-        private Image Image => this.GetComponentBuffer(ref _image);
+        
+        [SerializeField, GetComponent]
+        private Animator _animator;
+
         public Sprite Sprite { 
-            get => Image.sprite; 
+            get => _image.sprite; 
             set {
-                Image.sprite = value;
-                Image.SetNativeSize();
+                _image.sprite = value;
+                _image.SetNativeSize();
             } 
         }
 
-        private Animator _animator;
-        private Animator Animator => this.GetComponentBuffer(ref _animator);
-
         public IEnumerator<Routine> AppearRoutine(CancellationToken cancellationToken) {
-            Animator.Play("stretch-in");
+            _animator.Play("stretch-in");
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSeconds(_animator.GetCurrentAnimatorClipInfo(0).Length);
         }
 
         public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken) {
-            Animator.Play("disappear");
+            _animator.Play("disappear");
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSeconds(_animator.GetCurrentAnimatorClipInfo(0).Length);
         }
     }
 }

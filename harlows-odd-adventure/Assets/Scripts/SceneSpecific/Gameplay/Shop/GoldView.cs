@@ -1,14 +1,13 @@
 using TMPro;
 using UnityEngine;
-using Violoncello.Extensions;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(TextMeshProUGUI), typeof(RectTransform))]
     public class GoldView : MonoBehaviour {
-        private TextMeshProUGUI _textMeshProBuffer;
-        private TextMeshProUGUI TextMeshPro => this.GetComponentBuffer(ref _textMeshProBuffer);
-
+        [SerializeField, GetComponent]
+        private TextMeshProUGUI _textMeshPro;
+        
         private SessionModel _sessionModel;
 
         [Inject]
@@ -17,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnEnable() {
-            TextMeshPro.text = $"{_sessionModel.Gold.Value}G";
+            _textMeshPro.text = $"{_sessionModel.Gold.Value}G";
 
             _sessionModel.Gold.ValueChanged += OnValueChanged;
         }
@@ -31,7 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnValueChanged(IReadOnlyObservable<int> sender, int value) {
-            TextMeshPro.text = $"{value}G";
+            _textMeshPro.text = $"{value}G";
         }
     }
 }

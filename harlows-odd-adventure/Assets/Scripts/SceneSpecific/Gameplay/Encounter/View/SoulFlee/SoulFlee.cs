@@ -1,26 +1,25 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Animator), typeof(CanvasGroup))]
     public class SoulFlee : MonoBehaviour {
-        private Animator _animatorBuffer;
-        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
+        [SerializeField, GetComponent]
+        private Animator _animator;
 
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
 
         public IEnumerator<Routine> AnimateRoutine() {
-            CanvasGroup.alpha = 1f;
+            _canvasGroup.alpha = 1f;
 
-            Animator.Play("flee");
+            _animator.Play("flee");
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSeconds(Animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSeconds(_animator.GetCurrentAnimatorClipInfo(0).Length);
 
-            CanvasGroup.alpha = 0f;
+            _canvasGroup.alpha = 0f;
         }
     }
 }

@@ -2,24 +2,25 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class PartyMemberTargetView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransorm;
+        public RectTransform RectTransform => _rectTransorm;
+
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+        public CanvasGroup CanvasGroup => _canvasGroup;
+
         [SerializeField]
         private Vector2[] _sizes;
 
         [SerializeField]
         private float _delayTimeSeconds;
-
-        private RectTransform _rectTransormBuffer;
-        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransormBuffer);
-
-        private CanvasGroup _canvasGroupBuffer;
-        public CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
-
+        
         private CancellationTokenSource cts;
 
         private bool isShowing;

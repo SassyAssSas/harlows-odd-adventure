@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -10,6 +9,9 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(SpriteRenderer))]
     public class BoxInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+
         [SerializeField]
         private Item _item;
 
@@ -37,14 +39,11 @@ namespace Violoncello.Harlow.Gameplay {
             get => _wasOpened;
             set {
                 _wasOpened = value;
-                SpriteRenderer.sprite = value
+                _spriteRenderer.sprite = value
                     ? _openSprite
                     : _closedSprite;
             }
         }
-
-        private SpriteRenderer _spriteRendererBuffer;
-        private SpriteRenderer SpriteRenderer => this.GetComponentBuffer(ref _spriteRendererBuffer);
 
         private Textbox _textbox;
         private SessionModel _sessionModel;

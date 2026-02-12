@@ -1,5 +1,7 @@
 using UnityEngine;
 
-public class GetComponentAttribute : PropertyAttribute {
-    
+namespace Violoncello.Harlow {
+    public class GetComponentAttribute : PropertyAttribute {
+
+    }
 }

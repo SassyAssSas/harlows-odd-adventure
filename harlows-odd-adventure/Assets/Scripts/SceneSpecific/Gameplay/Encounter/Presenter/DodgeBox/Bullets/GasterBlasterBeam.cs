@@ -7,8 +7,9 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     public class GasterBlasterBeam : Bullet {
+        [SerializeField, GetComponent]
         private BoxCollider2D _boxCollider;
-        public BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxCollider);
+        public BoxCollider2D BoxCollider => _boxCollider;
 
         public IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken) {
             Alpha = 1f;

@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(BoxCollider2D))]
     public class Player : Actor {
+        [SerializeField, GetComponent]
+        private BoxCollider2D _boxCollider;
+
         [SerializeField, Min(0)]
         private int _walkingSpeedPixelsPerSecond;
         public float WalkingSpeedUnitsPerSecond => _walkingSpeedPixelsPerSecond * PixelLength;
@@ -38,10 +40,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         public bool CanMove { get; set; } = true;
         public bool CanInteract { get; set; } = true;
-
-        private BoxCollider2D _boxColliderBuffer;
-        private BoxCollider2D BoxCollider => this.GetComponentBuffer(ref _boxColliderBuffer);
-
+        
         private RoomExit currentFrameHitRoomExit;
         private CameraBoundsSwitchTrigger currentFrameHitCameraBoundsSwitchTrigger;
         private Trigger currentFrameHitTrigger;
@@ -201,7 +200,7 @@ namespace Violoncello.Harlow.Gameplay {
                 ? RunningSpeedUnitsPerSecond
                 : WalkingSpeedUnitsPerSecond;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
+            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, _boxCollider, Layers.WallLayerMask | Layers.InteractableWallLayerMask);
 
             _deltaRawPosition.Value = RawPosition - previousRawPosition;
             _movementDirection.Value = new(Normalize(DeltaRawPosition.Value.x), Normalize(DeltaRawPosition.Value.y));

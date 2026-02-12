@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(Image))]
     public class ImageButton : MenuButton {
+        [SerializeField, GetComponent]
+        private Image _image;
+
         [SerializeField]
         private Color _selectedColor = Color.white;
         public Color SelectedColor {
@@ -27,11 +29,9 @@ namespace Violoncello.Harlow.Global.UI {
             }
         }
 
-        private Image _imageBuffer;
-        private Image Image => this.GetComponentBuffer(ref _imageBuffer);
         public Sprite Sprite {
-            get => Image.sprite;
-            set => Image.sprite = value;
+            get => _image.sprite;
+            set => _image.sprite = value;
         }
 
         private bool _selected;
@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         private void UpdateColor() {
-            Image.color = _selected
+            _image.color = _selected
                     ? _selectedColor
                     : _deselectedColor;
         }

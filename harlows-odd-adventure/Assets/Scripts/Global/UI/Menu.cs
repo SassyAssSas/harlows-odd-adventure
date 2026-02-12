@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(CanvasGroup))]
     public abstract class Menu : MonoBehaviour {
-        private CanvasGroup _canvasGroupBuffer;
-        protected CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+        protected CanvasGroup CanvasGroup => _canvasGroup;
 
         public Menu ParentMenu { get; protected set; }
 

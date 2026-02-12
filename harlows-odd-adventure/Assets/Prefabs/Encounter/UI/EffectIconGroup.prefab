@@ -590,6 +590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82d2d67e4fb66f84ab5dca58bdd677ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 5527242288147523692}
   _iconViews:
   - {fileID: 1438163390209707773}
   - {fileID: 3331450596639821381}

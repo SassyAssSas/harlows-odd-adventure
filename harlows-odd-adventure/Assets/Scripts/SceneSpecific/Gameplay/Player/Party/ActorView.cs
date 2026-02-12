@@ -1,18 +1,17 @@
 using System;
 using UnityEngine;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(Animator))]
     public class ActorView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private Animator _animator;
+
         [SerializeField]
         private Actor actor;
 
         [SerializeField, Min(1f)]
         private float _runningAnimationSpeed;
-
-        private Animator _animatorBuffer;
-        private Animator Animator => this.GetComponentBuffer(ref _animatorBuffer);
 
         private void Start() {
             OnCharacterConfigValueChanged(actor.CharacterConfig, actor.CharacterConfig.Value);
@@ -37,7 +36,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnIsRunningValueChanged(IReadOnlyObservable<bool> sender, bool value) {
-            Animator.speed = value
+            _animator.speed = value
                 ? _runningAnimationSpeed
                 : 1f;
         }
@@ -51,7 +50,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnCharacterConfigValueChanged(IReadOnlyObservable<Character> sender, Character value) {
-            Animator.runtimeAnimatorController = value.AnimatorController;
+            _animator.runtimeAnimatorController = value.AnimatorController;
 
             UpdateAnimation();
         }
@@ -62,10 +61,10 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             if (actor.IsMoving.Value) {
-                Animator.Play($"walk-{GetDirectionName(actor.FacingDirection.Value)}");
+                _animator.Play($"walk-{GetDirectionName(actor.FacingDirection.Value)}");
             }
             else {
-                Animator.Play($"idle-{GetDirectionName(actor.FacingDirection.Value)}");
+                _animator.Play($"idle-{GetDirectionName(actor.FacingDirection.Value)}");
             }
         }
 

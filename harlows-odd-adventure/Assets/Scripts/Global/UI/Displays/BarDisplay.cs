@@ -4,11 +4,11 @@ using Violoncello.Extensions;
 namespace Violoncello.Harlow.Global.UI {
     [RequireComponent(typeof(RectTransform))]
     public class BarDisplay : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+
         [SerializeField]
         private RectTransform _filling;
-
-        private RectTransform _rectTransformBuffer;
-        private RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
 
         [SerializeField]
         private float _fillingPercentage;
@@ -25,7 +25,7 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         public void UpdateFilling() {
-            var width = RectTransform.rect.width * _fillingPercentage;
+            var width = _rectTransform.rect.width * _fillingPercentage;
 
             _filling.sizeDelta = _filling.sizeDelta.But(x: width);
         }

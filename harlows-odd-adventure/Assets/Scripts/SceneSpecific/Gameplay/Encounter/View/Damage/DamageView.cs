@@ -10,6 +10,13 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(RectTransform), typeof(CanvasGroup))]
     public class DamageView : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransform;
+        public RectTransform RectTransform => _rectTransform;
+
+        [SerializeField, GetComponent]
+        private CanvasGroup _canvasGroup;
+
         [SerializeField]
         private BarDisplay _healthBarView;
 
@@ -32,13 +39,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private float _disappearTimeSeconds = 0.5f;
-
-        private RectTransform _rectTransformBuffer;
-        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransformBuffer);
-
-
-        private CanvasGroup _canvasGroupBuffer;
-        private CanvasGroup CanvasGroup => this.GetComponentBuffer(ref _canvasGroupBuffer);
 
         private CancellationTokenSource cts;
 
@@ -137,7 +137,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
                     : 1f;
 
-                CanvasGroup.alpha = 1f - elapsedTime;
+                _canvasGroup.alpha = 1f - elapsedTime;
 
                 yield return Routine.NextFrame();
             }
@@ -146,7 +146,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public class Pool : MonoMemoryPool<Vector2, float, DamageView> {
             protected override void Reinitialize(Vector2 position, float startFilling, DamageView view) {
                 view.RectTransform.anchoredPosition = position;
-                view.CanvasGroup.alpha = 1f;
+                view._canvasGroup.alpha = 1f;
                 view._healthBarView.FillingPercentage = startFilling;
 
                 view.nextFreeId = 0;

@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Extensions;
 using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(RectTransform))]
     public class EncounterPartyMemberInfoDisplay : MonoBehaviour {
+        [SerializeField, GetComponent]
+        private RectTransform _rectTransorm;
+        public RectTransform RectTransform => _rectTransorm;
+
         [Header("Positions")]
         [SerializeField]
         private Vector2 _positionForFullSize;
@@ -108,9 +111,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _manaBar.UpdateFilling();
             }
         }
-
-        private RectTransform _rectTransormBuffer;
-        public RectTransform RectTransform => this.GetComponentBuffer(ref _rectTransormBuffer);
 
         public void Initialize(CharacterModel data, CharacterInfoDisplaySize size) {
             Icon = data.Icon;

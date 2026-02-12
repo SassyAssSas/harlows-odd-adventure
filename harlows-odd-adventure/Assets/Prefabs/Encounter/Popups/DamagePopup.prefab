@@ -103,6 +103,7 @@ MonoBehaviour:
   m_VerticalAlignment: 2048
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -239,6 +240,7 @@ MonoBehaviour:
   m_VerticalAlignment: 2048
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -375,6 +377,7 @@ MonoBehaviour:
   m_VerticalAlignment: 2048
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -533,6 +536,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e86bd4bf4b4d06744b321876a4824001, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 311424452571657263}
+  _canvasGroup: {fileID: 6139743492738314328}
   _healthBarView: {fileID: 5941867976042998295}
   _valueViews:
   - {fileID: 3437599725262476427}
@@ -678,6 +683,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ce125f80467cb44a92fab7a92b10a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 365571270814452694}
   _filling: {fileID: 8140260964230798419}
   _fillingPercentage: 1
 --- !u!1 &7937039465563742684
