@@ -54415,6 +54415,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _canvasGroup: {fileID: 1596331336}
+  _text: {fileID: 1641852199}
+  _shadow: {fileID: 741959655}
   _fadeInTimeSeconds: 0.25
   _stayTimeSeconds: 1.5
   _fadeOutTimeSeconds: 0.75

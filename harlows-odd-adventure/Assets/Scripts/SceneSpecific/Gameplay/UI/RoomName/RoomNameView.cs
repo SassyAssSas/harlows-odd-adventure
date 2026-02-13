@@ -12,6 +12,12 @@ namespace Violoncello.Harlow.Gameplay {
         private CanvasGroup _canvasGroup;
 
         [SerializeField]
+        private TextMeshProUGUI _text;
+
+        [SerializeField]
+        private TextMeshProUGUI _shadow;
+
+        [SerializeField]
         private float _fadeInTimeSeconds;
 
         [SerializeField]
@@ -20,23 +26,19 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private float _fadeOutTimeSeconds;
 
-        private TextMeshProUGUI[] _textMeshProBuffers;
-        private TextMeshProUGUI[] TextMeshPros => this.GetComponentsInChildrenBuffer(ref _textMeshProBuffers);
-
         private CancellationTokenSource cts;
 
         public IEnumerator<Routine> ShowRoomRoutine(string name, CancellationToken cancellationToken = default) {
             cts?.Cancel();
             cts?.Dispose();
             cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
+            
             yield return Routine.WaitForSubroutine(ShowRoomInternalRoutine(name, cts.Token));
         }
 
         private IEnumerator<Routine> ShowRoomInternalRoutine(string name, CancellationToken cancellationToken) {
-            foreach (var item in TextMeshPros) {
-                item.text = name;
-            }
+            _text.text = name;
+            _shadow.text = name;
 
             yield return Routine.WaitForSubroutine(FadeInRoutine(cancellationToken));
 
