@@ -24,6 +24,10 @@ namespace Violoncello.Harlow {
 
         private CancellationTokenSource cts;
 
+        private void OnDestroy() {
+            Stop();
+        }
+
         private void OnValidate() {
             _frames ??= new();
         }
@@ -46,43 +50,41 @@ namespace Violoncello.Harlow {
         }
 
         public void Play(CancellationToken cancellationToken = default) {
-            ResetCancellationTokenSource();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            Routine.Run(PlayInternalRoutine(cancellationToken));
+            Routine.Run(PlayInternalRoutine(cts.Token));
         }
 
         public IEnumerator<Routine> PlayRoutine(CancellationToken cancellationToken = default) {
-            ResetCancellationTokenSource();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            yield return Routine.WaitForSubroutine(PlayInternalRoutine(cancellationToken));
+            yield return Routine.WaitForSubroutine(PlayInternalRoutine(cts.Token));
         }
 
         public void Stop() {
-            ResetCancellationTokenSource();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
         }
 
         private IEnumerator<Routine> PlayInternalRoutine(CancellationToken cancellationToken) {
             _image.enabled = true;
 
             while (_loop && !cancellationToken.IsCancellationRequested) {
-                foreach (var sprite in _frames) {
-                    _image.sprite = sprite;
+                for (int i = 0; i < _frames.Count && !cancellationToken.IsCancellationRequested; i++) {
+                    _image.sprite = _frames[i];
 
                     yield return Routine.WaitForSeconds(_delaySeconds, cancellationToken);
-
-                    if (cancellationToken.IsCancellationRequested) {
-                        break;
-                    }
                 }
             }
-            
-            _image.enabled = false;
-        }
 
-        private void ResetCancellationTokenSource() {
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = new();
+            if (_image != null) {
+                _image.enabled = false;
+            }
         }
     }
 }

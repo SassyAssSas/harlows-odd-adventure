@@ -65,7 +65,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public abstract class IdentifiableScriptableObject : ScriptableObject, IEquatable<IdentifiableScriptableObject> {
-            [field: SerializeField]
+            [field: SerializeField, InspectorReadOnly]
             public int Id { get; set; }
 
             public bool Equals(IdentifiableScriptableObject other) {

@@ -96,7 +96,7 @@ namespace Violoncello.Harlow.Global.UI {
                 yield break;
             }
 
-            var rightBound = 1f;
+            var elapsedTime = 1f;
             var previousRightBound = 1;
 
             var playDub = textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value;
@@ -106,22 +106,39 @@ namespace Violoncello.Harlow.Global.UI {
                 _audioPlayer.PlayOneShot(textLine.VoiceDubSoundConfig.Name);
             }
 
-            while (!cancellationToken.IsCancellationRequested && rightBound != textLine.Text.Length) {
-                rightBound = skippable && input.Player.X.WasPressedThisFrame()
+            while (!cancellationToken.IsCancellationRequested && elapsedTime != textLine.Text.Length) {
+                elapsedTime = skippable && input.Player.X.WasPressedThisFrame()
                     ? textLine.Text.Length
-                    : Mathf.Min(rightBound + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
+                    : Mathf.Min(elapsedTime + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
 
-                var roundRightBound = (int)rightBound;
+                var rightBound = Mathf.RoundToInt(elapsedTime);
 
-                if (roundRightBound != previousRightBound) {
-                    _textMeshPro.text = textLine.Text[0..roundRightBound];
-                    var delta = textLine.Text[previousRightBound..roundRightBound];
+                if (rightBound != previousRightBound) {
+                    var delta = textLine.Text[previousRightBound..rightBound];
+                    var tagOpeningBracketId = delta.IndexOf('<');
 
-                    if (playTextSfx && delta.Any(c => c != ' ')) {
-                        _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
+                    if (tagOpeningBracketId == -1) {
+                        if (playTextSfx && delta.Any(c => c != ' ')) {
+                            _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
+                        }
+                    }
+                    else {
+                        var tagClosingBracketId = textLine.Text[previousRightBound..^1].IndexOf('>');
+
+                        if (tagClosingBracketId == -1) {
+                            Debug.LogError("Couldn't find rich text tag closing bracket.");
+                            rightBound = textLine.Text.Length;
+                        }
+                        else {
+                            rightBound = Mathf.Max(rightBound, previousRightBound + tagClosingBracketId + 1);
+                        }
+
+                        elapsedTime = rightBound;
                     }
 
-                    previousRightBound = roundRightBound;
+                    _textMeshPro.text = textLine.Text[0..rightBound];
+
+                    previousRightBound = rightBound;
                 }
 
                 yield return Routine.NextFrame();

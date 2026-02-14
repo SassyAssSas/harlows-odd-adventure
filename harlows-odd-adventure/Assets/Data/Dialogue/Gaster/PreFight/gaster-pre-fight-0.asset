@@ -44,7 +44,7 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Harlow...
 
-        * I know you''re genocides.'
+        * I know you''re <color=#FF0000>genocides</color>.'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 08a28fca88465e341adbf3c527de0717, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

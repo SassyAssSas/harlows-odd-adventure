@@ -17,6 +17,10 @@ namespace Violoncello.Harlow {
 
         private CancellationTokenSource cts;
 
+        private void OnDestroy() {
+            Stop();
+        }
+
         private void OnValidate() {
             _frames ??= new();
         }
@@ -33,19 +37,25 @@ namespace Violoncello.Harlow {
         }
         
         public void Play(CancellationToken cancellationToken = default) {
-            ResetCts();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            Routine.Run(PlayInternalRoutine(cancellationToken));
+            Routine.Run(PlayInternalRoutine(cts.Token));
         }
 
         public IEnumerator<Routine> PlayRoutine(CancellationToken cancellationToken = default) {
-            ResetCts();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            yield return Routine.WaitForSubroutine(PlayInternalRoutine(cancellationToken));
+            yield return Routine.WaitForSubroutine(PlayInternalRoutine(cts.Token));
         }
 
         public void Stop() {
-            ResetCts();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
         }
 
         private IEnumerator<Routine> PlayInternalRoutine(CancellationToken cancellationToken) {
@@ -61,13 +71,9 @@ namespace Violoncello.Harlow {
                 }
             }
 
-            _spriteRenderer.enabled = false;
+            if (_spriteRenderer != null) {
+                _spriteRenderer.enabled = false;
+            }
         } 
-
-        private void ResetCts() {
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = new();
-        }
     }
 }
