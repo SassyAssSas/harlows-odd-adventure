@@ -21,17 +21,38 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Encounter _encounter;
 
+        [Header("Delays")]
+        [SerializeField, Min(0f)]
+        private float _preEncounterDialogueDelaySeconds = 1f;
+
+        [SerializeField, Min(0f)]
+        private float _heComesDialogueDelaySeconds = 1f;
+
+        [SerializeField, Min(0f)]
+        private float _postEncounterDialogueDelaySeconds = 1f;
+
+        [SerializeField, Min(0f)]
+        private float _loadCreditsDelaySeconds = 2f;
+
         private EncounterStarter _encounterStarter;
         private Cover _cover;
         private AudioPlayer _audioPlayer;
         private Textbox _textbox;
+        private SaveManager _saveManager;
 
         [Inject]
-        private void Construct(EncounterStarter encounterStarter, Cover cover, AudioPlayer audioPlayer, Textbox textbox) {
+        private void Construct(
+            EncounterStarter encounterStarter,
+            Cover cover,
+            AudioPlayer audioPlayer,
+            Textbox textbox,
+            SaveManager saveManager
+        ) {
             _encounterStarter = encounterStarter;
             _cover = cover;
             _audioPlayer = audioPlayer;
             _textbox = textbox;
+            _saveManager = saveManager;
         }
 
         protected override IEnumerator<Routine> OnPerformRoutine(CancellationToken cancellationToken) {
@@ -40,11 +61,11 @@ namespace Violoncello.Harlow.Gameplay {
                 Routine.Run(_cover.ShowRoutine(0.5f))
             );
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(_preEncounterDialogueDelaySeconds);
 
             yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_preEncounterDialogue, cancellationToken));
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(_heComesDialogueDelaySeconds);
 
             yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_heComesDialogue, cancellationToken));
 
@@ -64,14 +85,16 @@ namespace Violoncello.Harlow.Gameplay {
                 yield break;
             }
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(_postEncounterDialogueDelaySeconds);
 
             yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_postEncounterDialogue, cancellationToken));
+
+            yield return Routine.WaitForSubroutine(_saveManager.AddCompletedMainStoryAchievement());
 
             var asyncOperation = SceneManager.LoadSceneAsync("credits");
             asyncOperation.allowSceneActivation = false;
 
-            yield return Routine.WaitForSeconds(2f);
+            yield return Routine.WaitForSeconds(_loadCreditsDelaySeconds);
 
             asyncOperation.allowSceneActivation = true;
 

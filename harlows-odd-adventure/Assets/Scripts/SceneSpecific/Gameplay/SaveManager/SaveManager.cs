@@ -44,6 +44,26 @@ namespace Violoncello.Harlow.Gameplay {
             _camera = camera;
         }
 
+        public IEnumerator<Routine> AddCompletedMainStoryAchievement() {
+            var container = new HeapContainer<AchievementsFile>();
+            
+            yield return Routine.WaitForSubroutine(SaveService.LoadAchievementsFileRoutine(container));
+
+            container.Value.CompletedMainStory = true;
+
+            yield return Routine.WaitForSubroutine(SaveService.SaveAchievementsRoutine(container.Value));
+        }
+
+        public IEnumerator<Routine> AddCompletedExtraStageAchievement() {
+            var container = new HeapContainer<AchievementsFile>();
+
+            yield return Routine.WaitForSubroutine(SaveService.LoadAchievementsFileRoutine(container));
+
+            container.Value.CompletedExtraStage = true;
+
+            yield return Routine.WaitForSubroutine(SaveService.SaveAchievementsRoutine(container.Value));
+        }
+
         public IEnumerator<Routine> UpdateSettingsFileFromCurrentSettingsRoutine() {
             var settings = CreateSettingsFileFromCurrentSettings();
 

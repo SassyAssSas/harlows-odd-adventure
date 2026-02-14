@@ -46,19 +46,19 @@ namespace Violoncello.Harlow {
         }
 
         public void Play(CancellationToken cancellationToken = default) {
-            ResetCts();
+            ResetCancellationTokenSource();
 
             Routine.Run(PlayInternalRoutine(cancellationToken));
         }
 
         public IEnumerator<Routine> PlayRoutine(CancellationToken cancellationToken = default) {
-            ResetCts();
+            ResetCancellationTokenSource();
 
             yield return Routine.WaitForSubroutine(PlayInternalRoutine(cancellationToken));
         }
 
         public void Stop() {
-            ResetCts();
+            ResetCancellationTokenSource();
         }
 
         private IEnumerator<Routine> PlayInternalRoutine(CancellationToken cancellationToken) {
@@ -79,7 +79,7 @@ namespace Violoncello.Harlow {
             _image.enabled = false;
         }
 
-        private void ResetCts() {
+        private void ResetCancellationTokenSource() {
             cts?.Cancel();
             cts?.Dispose();
             cts = new();

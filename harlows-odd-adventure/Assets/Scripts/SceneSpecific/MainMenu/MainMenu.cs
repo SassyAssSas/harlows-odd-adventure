@@ -9,9 +9,9 @@ using Violoncello.Routines;
 using Zenject;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.MM {
     public class MainMenu : Menu {
-        [SerializeField]
+        [SerializeField, GetComponent]
         private RectTransform _rectTransform;
 
         [SerializeField]
@@ -34,7 +34,7 @@ namespace Violoncello.Harlow {
 
         [SerializeField]
         private ContinueMenu _continueMenu;
-
+        
         private AudioPlayer _audioPlayer;
         private ProjectModel _projectModel;
 

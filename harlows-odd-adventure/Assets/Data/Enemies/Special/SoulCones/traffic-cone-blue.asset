@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Integrity Cone
   <ShortName>k__BackingField: Integrity Cone
-  <MaxHealth>k__BackingField: 500
+  <MaxHealth>k__BackingField: 1
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 44
   <MaxAttack>k__BackingField: 48
@@ -30,8 +30,5 @@ MonoBehaviour:
   <MaxExperienceReward>k__BackingField: 0
   <MinReducedExperienceReward>k__BackingField: 0
   <MaxReducedExperienceReward>k__BackingField: 0
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
-  - {fileID: 11400000, guid: e5d9d4ba98997ab47a187457934d3ba4, type: 2}
-  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
+  <Attacks>k__BackingField: []
   <ImmuneToSkills>k__BackingField: []

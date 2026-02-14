@@ -56,7 +56,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Wait, wha-'
+      <Text>k__BackingField: '* Wait, what?!'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 2a79672914bec214d8c84db643a79b91, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

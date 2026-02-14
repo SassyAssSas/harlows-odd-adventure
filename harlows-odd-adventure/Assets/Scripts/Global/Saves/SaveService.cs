@@ -1,7 +1,6 @@
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using UnityEngine;
 using Violoncello.Routines;
 
@@ -58,12 +57,10 @@ namespace Violoncello.Harlow.Global.Saves {
             }
         }
 
-
         public static IEnumerator<Routine> CreateSaveFileRoutine(SaveFile saveData, int slotId) {
             EnsureSavesDirectoryExists();
 
             var path = GetSaveFilePath(slotId);
-
             var task = File.WriteAllTextAsync(path, JsonConvert.SerializeObject(saveData, Formatting.Indented));
 
             yield return Routine.WaitUntil(() => task.IsCompleted);
@@ -72,33 +69,54 @@ namespace Violoncello.Harlow.Global.Saves {
         public static IEnumerator<Routine> LoadSettingsFileRoutine(HeapContainer<SettingsFile> settingsFile) {
             var path = GetSettingsFilePath();
 
-            SettingsFile settingsData;
-
             if (File.Exists(path)) {
-                settingsData = JsonConvert.DeserializeObject<SettingsFile>(File.ReadAllText(path));
+                settingsFile.Value = JsonConvert.DeserializeObject<SettingsFile>(File.ReadAllText(path));
             }
             else {
-                settingsData = GetNewSettingsFile();
+                settingsFile.Value = GetNewSettingsFile();
 
-                yield return Routine.WaitForSubroutine(SaveSettingsRoutine(settingsData));
+                yield return Routine.WaitForSubroutine(SaveSettingsRoutine(settingsFile.Value));
             }
-
-            settingsFile.Value = settingsData;
         }
 
         public static IEnumerator<Routine> SaveSettingsRoutine(SettingsFile settingsData) {
             var path = GetSettingsFilePath();
-
-            var text = JsonConvert.SerializeObject(settingsData);
-            
             var task = File.WriteAllTextAsync(path, JsonConvert.SerializeObject(settingsData, Formatting.Indented));
 
             yield return Routine.WaitUntil(() => task.IsCompleted);
         }
 
-        private static string GetSaveFilePath(int id) => Path.Combine(SavesPath, $"slot-{id}.json");
+        public static IEnumerator<Routine> LoadAchievementsFileRoutine(HeapContainer<AchievementsFile> container) {
+            var path = GetAchievementsFilePath();
 
-        private static string GetSettingsFilePath() => Path.Combine(Application.persistentDataPath, $"settings.json");
+            if (File.Exists(path)) {
+                container.Value = JsonConvert.DeserializeObject<AchievementsFile>(File.ReadAllText(path));
+            }
+            else {
+                container.Value = new();
+
+                yield return Routine.WaitForSubroutine(SaveAchievementsRoutine(container.Value));
+            }
+        } 
+
+        public static IEnumerator<Routine> SaveAchievementsRoutine(AchievementsFile achievementsFile) {
+            var path = GetAchievementsFilePath();
+            var task = File.WriteAllTextAsync(path, JsonConvert.SerializeObject(achievementsFile, Formatting.Indented));
+
+            yield return Routine.WaitUntil(() => task.IsCompleted);
+        }
+
+        private static string GetSaveFilePath(int id) {
+            return Path.Combine(SavesPath, $"slot-{id}.json");
+        }
+
+        private static string GetSettingsFilePath() {
+            return Path.Combine(Application.persistentDataPath, $"settings.json");
+        }
+
+        private static string GetAchievementsFilePath() {
+            return Path.Combine(Application.persistentDataPath, $"achievements.json");
+        }
 
         private static void EnsureSavesDirectoryExists() {
             if (!Directory.Exists(SavesPath)) {

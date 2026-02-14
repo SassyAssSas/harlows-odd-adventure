@@ -3504,6 +3504,9 @@ MonoBehaviour:
   _menuTheme: {fileID: 11400000, guid: 1bb266c8afa48d7419a453bb9f9055ec, type: 2}
   _mainMenu: {fileID: 1622307667}
   _cover: {fileID: 147497784}
+  _stars: {fileID: 839119356}
+  _hideCoverDelaySeconds: 0.1
+  _hideCoverTimeSeconds: 0.65
 --- !u!1 &713122248
 GameObject:
   m_ObjectHideFlags: 0
@@ -3600,7 +3603,7 @@ MonoBehaviour:
   - {fileID: -3497892727927865473, guid: 59f5a7bed2c1d7e4a8b6d879d31a6d94, type: 3}
   _delaySeconds: 0.13333334
   _playOnAwake: 0
-  _loop: 0
+  _loop: 1
 --- !u!1 &716315030
 GameObject:
   m_ObjectHideFlags: 0
@@ -4006,7 +4009,7 @@ MonoBehaviour:
   - {fileID: -3497892727927865473, guid: 59f5a7bed2c1d7e4a8b6d879d31a6d94, type: 3}
   _delaySeconds: 0.13333334
   _playOnAwake: 0
-  _loop: 0
+  _loop: 1
 --- !u!1 &788552971
 GameObject:
   m_ObjectHideFlags: 0
@@ -4423,6 +4426,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 839119355}
+  - component: {fileID: 839119356}
   m_Layer: 5
   m_Name: Stars
   m_TagString: Untagged
@@ -4452,6 +4456,22 @@ RectTransform:
   m_AnchoredPosition: {x: 26, y: -140}
   m_SizeDelta: {x: 192, y: 64}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &839119356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839119354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3fa5ada3dbc1f146a4db866b9ee0472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.MainMenu::Violoncello.Harlow.MM.Stars
+  _stars:
+  - {fileID: 713122252}
+  - {fileID: 925080202}
+  - {fileID: 765996061}
 --- !u!1 &873953255
 GameObject:
   m_ObjectHideFlags: 0
@@ -5080,7 +5100,7 @@ MonoBehaviour:
   - {fileID: -3497892727927865473, guid: 59f5a7bed2c1d7e4a8b6d879d31a6d94, type: 3}
   _delaySeconds: 0.13333334
   _playOnAwake: 0
-  _loop: 0
+  _loop: 1
 --- !u!1 &926095349
 GameObject:
   m_ObjectHideFlags: 0

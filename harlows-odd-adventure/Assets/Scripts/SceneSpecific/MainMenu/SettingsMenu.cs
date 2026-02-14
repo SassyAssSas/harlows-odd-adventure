@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -7,7 +6,7 @@ using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
 
-namespace Violoncello.Harlow {
+namespace Violoncello.Harlow.MM {
     public class SettingsMenu : Menu {
         [SerializeField]
         private ListButtonSelector _settingsButtonSelector;

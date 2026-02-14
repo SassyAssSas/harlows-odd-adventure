@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Gaster
   <ShortName>k__BackingField: Gaster
-  <MaxHealth>k__BackingField: 3000
+  <MaxHealth>k__BackingField: 1
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 76
   <MaxAttack>k__BackingField: 82
@@ -22,8 +22,6 @@ MonoBehaviour:
   <Sprite>k__BackingField: {fileID: 21300000, guid: da51f8ca991c92f4b8021a1702443843, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 40, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <ImmuneToSkills>k__BackingField:
-  - {fileID: 11400000, guid: 476fe858f51df9a46a6d085af1c4fc0c, type: 2}
   <MinGoldReward>k__BackingField: 0
   <MaxGoldReward>k__BackingField: 0
   <MinReducedGoldReward>k__BackingField: 0
@@ -32,3 +30,7 @@ MonoBehaviour:
   <MaxExperienceReward>k__BackingField: 0
   <MinReducedExperienceReward>k__BackingField: 0
   <MaxReducedExperienceReward>k__BackingField: 0
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 02d5dd78868e91c40b1a5143367413a1, type: 2}
+  <ImmuneToSkills>k__BackingField:
+  - {fileID: 11400000, guid: 476fe858f51df9a46a6d085af1c4fc0c, type: 2}

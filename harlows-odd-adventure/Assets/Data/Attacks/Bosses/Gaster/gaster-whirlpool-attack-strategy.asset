@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 92be0544e3b8bc94dbef6b253080b8f0, type: 3}
-  m_Name: whirlpool-attack-strategy
+  m_Name: gaster-whirlpool-attack-strategy
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CirclesToCenterAttackStrategy
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
