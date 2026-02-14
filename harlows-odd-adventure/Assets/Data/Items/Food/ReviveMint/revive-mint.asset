@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Revive Mint
   <ShortName>k__BackingField: Revive Mint
   <ShortestName>k__BackingField: RevMint
+  <PluralName>k__BackingField: Revive Mints
   <BuyPrice>k__BackingField: 50
   <SellPrice>k__BackingField: 25
   _autoSellPrice: 1

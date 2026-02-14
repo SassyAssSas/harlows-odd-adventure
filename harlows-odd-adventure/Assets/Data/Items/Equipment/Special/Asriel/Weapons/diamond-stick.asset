@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Diamond Stick
   <ShortName>k__BackingField: Diamond Stick
   <ShortestName>k__BackingField: DmdStick
+  <PluralName>k__BackingField: Diamond Sticks
   <BuyPrice>k__BackingField: 640
   <SellPrice>k__BackingField: 320
   _autoSellPrice: 1
@@ -34,7 +35,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 18
   <Defense>k__BackingField: 0
-  <Slot>k__BackingField: 0
+  <Type>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:
   - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}

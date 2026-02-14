@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Bronze Spear
   <ShortName>k__BackingField: Bronze Spear
   <ShortestName>k__BackingField: BrnzSpear
+  <PluralName>k__BackingField: Bronze Spears
   <BuyPrice>k__BackingField: 40
   <SellPrice>k__BackingField: 20
   _autoSellPrice: 1
@@ -34,7 +35,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 4
   <Defense>k__BackingField: 0
-  <Slot>k__BackingField: 0
+  <Type>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:
   - {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}

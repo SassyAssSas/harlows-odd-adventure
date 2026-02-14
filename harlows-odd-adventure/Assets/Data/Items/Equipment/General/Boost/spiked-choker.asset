@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Spiked Choker
   <ShortName>k__BackingField: SpikedChoker
   <ShortestName>k__BackingField: SpkChoker
+  <PluralName>k__BackingField: Spiked Chokers
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1

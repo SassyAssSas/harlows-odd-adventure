@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Cloak C
   <ShortName>k__BackingField: Cloak C
   <ShortestName>k__BackingField: Cloak C
+  <PluralName>k__BackingField: Cloaks C
   <BuyPrice>k__BackingField: 40
   <SellPrice>k__BackingField: 20
   _autoSellPrice: 1

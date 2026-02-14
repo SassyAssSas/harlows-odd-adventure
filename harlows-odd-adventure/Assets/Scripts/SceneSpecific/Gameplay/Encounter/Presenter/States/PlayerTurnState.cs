@@ -217,7 +217,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             if (_encounter.ItemDropTable.TryGetDrop(out Item item)) {
-                lines.Add($"* You got a {item.Name}!\n");
+                lines.Add($"* You got a <color=#FFFF00>{item.Name}</color>!\n");
 
                 _sessionModel.AddItem(item, 1);
             }

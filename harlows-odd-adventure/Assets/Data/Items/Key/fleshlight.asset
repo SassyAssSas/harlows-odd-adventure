@@ -15,7 +15,8 @@ MonoBehaviour:
   <Id>k__BackingField: 0
   <Name>k__BackingField: Fleshlight
   <ShortName>k__BackingField: Fleshlight
-  <ShortestName>k__BackingField: 
+  <ShortestName>k__BackingField: Fleshlight
+  <PluralName>k__BackingField: Fleshlights
   <BuyPrice>k__BackingField: 0
   <SellPrice>k__BackingField: 0
   _autoSellPrice: 0

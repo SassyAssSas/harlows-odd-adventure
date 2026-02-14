@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Silver Knife
   <ShortName>k__BackingField: Silver Knife
   <ShortestName>k__BackingField: SilvKnife
+  <PluralName>k__BackingField: Silver Knives
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
@@ -34,7 +35,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 10
   <Defense>k__BackingField: 0
-  <Slot>k__BackingField: 0
+  <Type>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:
   - {fileID: 11400000, guid: bf80ef82651b7d541bd8dcab0e86578a, type: 2}

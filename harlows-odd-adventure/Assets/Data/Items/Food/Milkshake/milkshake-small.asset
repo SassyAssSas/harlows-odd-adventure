@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Small Milkshake
   <ShortName>k__BackingField: S-Milkshake
   <ShortestName>k__BackingField: S-Shake
+  <PluralName>k__BackingField: Small Milkshakes
   <BuyPrice>k__BackingField: 5
   <SellPrice>k__BackingField: 2
   _autoSellPrice: 0
@@ -39,5 +40,7 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 1
   <RestoreHealth>k__BackingField: 0
   <RestoreHealthInPercents>k__BackingField: 0
-  <CanBeUsedOnDead>k__BackingField: 0
+  <RestoreHealthForFallen>k__BackingField: 0
+  <RestoreHealthForFallenInPercents>k__BackingField: 0
+  <CanBeUsedOnFallen>k__BackingField: 0
   <ClearsStatusEffects>k__BackingField: 0

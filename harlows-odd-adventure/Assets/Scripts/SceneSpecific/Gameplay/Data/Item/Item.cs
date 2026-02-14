@@ -3,6 +3,7 @@ using Violoncello.Harlow.Global.UI;
 
 namespace Violoncello.Harlow.Gameplay {
     public abstract class Item : GameData.IdentifiableScriptableObject {
+        [field: Header("Singular")]
         [field: SerializeField]
         public string Name { get; private set; }
 
@@ -12,6 +13,11 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public string ShortestName { get; private set; }
 
+        [field: Header("Plural")]
+        [field: SerializeField]
+        public string PluralName { get; private set; }
+
+        [field: Header("Prices")]
         [field: SerializeField, Min(0)]
         public int BuyPrice { get; private set; }
 
@@ -21,6 +27,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private bool _autoSellPrice;
 
+        [field: Header("Descriptions")]
         [field: SerializeField]
         public DialogueLine Description { get; private set; }
 

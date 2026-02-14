@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Medium Jamburger
   <ShortName>k__BackingField: M-Jambuger
   <ShortestName>k__BackingField: M-JBurg
+  <PluralName>k__BackingField: Medium Jamburgers
   <BuyPrice>k__BackingField: 10
   <SellPrice>k__BackingField: 5
   _autoSellPrice: 0
@@ -37,5 +38,7 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 25
   <RestoreHealthInPercents>k__BackingField: 0
-  <CanBeUsedOnDead>k__BackingField: 0
+  <RestoreHealthForFallen>k__BackingField: 0
+  <RestoreHealthForFallenInPercents>k__BackingField: 0
+  <CanBeUsedOnFallen>k__BackingField: 0
   <ClearsStatusEffects>k__BackingField: 0

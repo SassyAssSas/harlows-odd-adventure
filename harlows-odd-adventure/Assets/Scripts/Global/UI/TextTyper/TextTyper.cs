@@ -95,12 +95,14 @@ namespace Violoncello.Harlow.Global.UI {
                 Debug.LogWarning($"Text was null or empty.", gameObject);
                 yield break;
             }
-
+            
             var elapsedTime = 1f;
             var previousRightBound = 1;
 
             var playDub = textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value;
             var playTextSfx = textLine.HasTextSfx && !playDub;
+
+            var displayText = string.Empty;
 
             if (playDub) {
                 _audioPlayer.PlayOneShot(textLine.VoiceDubSoundConfig.Name);

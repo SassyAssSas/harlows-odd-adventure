@@ -74,7 +74,8 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(_textbox.PlayDialogue(_preInteractionDialogue, cancellationToken));
                 }
 
-                var line = new DialogueLine(new TextLine($"* (You found <color=#FFFF00>{_item.Name}</color>.)", 25, textSfx: _textSfx));
+                var name = _amount == 1 ? _item.Name : _item.PluralName;
+                var line =  new DialogueLine(new TextLine($"* (You found <color=#FFFF00>{name}</color>.)", 25, textSfx: _textSfx));
 
                 yield return Routine.WaitForSubroutine(_textbox.DisplayLineRoutine(line, cancellationToken));
 

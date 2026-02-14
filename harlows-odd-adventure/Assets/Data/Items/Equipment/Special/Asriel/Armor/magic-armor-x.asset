@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Magic Armor X
   <ShortName>k__BackingField: MgcArmor X
   <ShortestName>k__BackingField: M.Armor X
+  <PluralName>k__BackingField: Magic Armor X
   <BuyPrice>k__BackingField: 640
   <SellPrice>k__BackingField: 320
   _autoSellPrice: 1

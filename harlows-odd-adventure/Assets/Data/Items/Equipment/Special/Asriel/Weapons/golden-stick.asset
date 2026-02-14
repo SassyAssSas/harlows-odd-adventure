@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Golden Stick
   <ShortName>k__BackingField: Golden Stick
   <ShortestName>k__BackingField: GoldStick
+  <PluralName>k__BackingField: Golden Sticks
   <BuyPrice>k__BackingField: 160
   <SellPrice>k__BackingField: 80
   _autoSellPrice: 1
@@ -34,7 +35,7 @@ MonoBehaviour:
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   <Attack>k__BackingField: 10
   <Defense>k__BackingField: 0
-  <Slot>k__BackingField: 0
+  <Type>k__BackingField: 0
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:
   - {fileID: 11400000, guid: 3392012030551184588b351d18387091, type: 2}

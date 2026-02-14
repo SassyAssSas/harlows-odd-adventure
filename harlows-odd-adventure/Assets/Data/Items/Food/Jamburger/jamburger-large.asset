@@ -16,8 +16,10 @@ MonoBehaviour:
   <Name>k__BackingField: Large Jamburger
   <ShortName>k__BackingField: L-Jamburger
   <ShortestName>k__BackingField: L-JBurg
+  <PluralName>k__BackingField: Large Jamburgers
   <BuyPrice>k__BackingField: 20
   <SellPrice>k__BackingField: 10
+  _autoSellPrice: 0
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
@@ -36,5 +38,7 @@ MonoBehaviour:
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 50
   <RestoreHealthInPercents>k__BackingField: 0
-  <CanBeUsedOnDead>k__BackingField: 0
+  <RestoreHealthForFallen>k__BackingField: 0
+  <RestoreHealthForFallenInPercents>k__BackingField: 0
+  <CanBeUsedOnFallen>k__BackingField: 0
   <ClearsStatusEffects>k__BackingField: 0

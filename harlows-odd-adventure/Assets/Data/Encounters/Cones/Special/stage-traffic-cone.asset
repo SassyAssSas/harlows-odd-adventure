@@ -27,10 +27,7 @@ MonoBehaviour:
   - <Config>k__BackingField: {fileID: 11400000, guid: 14e162714681c804591aa90d78e51d16, type: 2}
     <Level>k__BackingField: 1
     <Position>k__BackingField: {x: 0, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: 06051169d877c8d439e18b815bd950b1, type: 2}
-  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
+    <Priority>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

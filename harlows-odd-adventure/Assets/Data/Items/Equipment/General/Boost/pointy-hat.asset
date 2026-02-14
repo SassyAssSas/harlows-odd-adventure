@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Pointy Hat
   <ShortName>k__BackingField: PointyHat
   <ShortestName>k__BackingField: PntyHat
+  <PluralName>k__BackingField: Pointy Hats
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1

@@ -16,6 +16,7 @@ MonoBehaviour:
   <Name>k__BackingField: Trash Can Lid A
   <ShortName>k__BackingField: Trash Can Lid A
   <ShortestName>k__BackingField: Can Lid A
+  <PluralName>k__BackingField: Trash Can Lids A
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 0
