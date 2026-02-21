@@ -27,7 +27,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Then what are you\n  doing here?\n* Go find it."
+      <Text>k__BackingField: "* Then what are you\n  doing here?^0.5\n* Go find it."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 265403ea4a8a0014fa0fc3841f008141, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

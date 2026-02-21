@@ -410,6 +410,7 @@ TilemapCollider2D:
   m_UseDelaunayMesh: 0
 --- !u!483693784 &252273932
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -455,6 +456,7 @@ TilemapRenderer:
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 10
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -462,7 +464,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &252273933
 Tilemap:
   m_ObjectHideFlags: 0
@@ -1771,6 +1772,7 @@ GameObject:
   m_IsActive: 0
 --- !u!212 &683335130
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1816,6 +1818,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -5424819672440665655, guid: d5a411e7e1ab2a8499720bd94a7705a8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1825,7 +1828,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &683335131
 Transform:
@@ -2051,6 +2053,7 @@ TilemapCollider2D:
   m_UseDelaunayMesh: 0
 --- !u!483693784 &695637152
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2096,6 +2099,7 @@ TilemapRenderer:
   m_SortingLayerID: -1052029775
   m_SortingLayer: 4
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -2103,7 +2107,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &695637153
 Tilemap:
   m_ObjectHideFlags: 0
@@ -2241,6 +2244,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1233325041
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2286,6 +2290,7 @@ TilemapRenderer:
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 20
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -2293,7 +2298,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &1233325042
 Tilemap:
   m_ObjectHideFlags: 0
@@ -2434,8 +2438,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\n* [Camera's LV
-        20]"
+      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
+        LV 20]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -2497,6 +2501,7 @@ BoxCollider2D:
   m_EdgeRadius: 0
 --- !u!212 &1523486489
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2542,6 +2547,7 @@ SpriteRenderer:
   m_SortingLayerID: -1052029775
   m_SortingLayer: 4
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -1705643532, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
@@ -2551,7 +2557,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1717205197
 GameObject:
@@ -2588,6 +2593,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1717205199
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2633,6 +2639,7 @@ TilemapRenderer:
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -2640,7 +2647,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &1717205200
 Tilemap:
   m_ObjectHideFlags: 0
@@ -3286,6 +3292,10 @@ MonoBehaviour:
   _heComesDialogue: {fileID: 11400000, guid: d8b6b0ba20ddd0642ba5c5e2cb657820, type: 2}
   _postEncounterDialogue: {fileID: 0}
   _encounter: {fileID: 11400000, guid: a65f9495f833ecb46ae72b8fa502ccc0, type: 2}
+  _preEncounterDialogueDelaySeconds: 1
+  _heComesDialogueDelaySeconds: 1
+  _postEncounterDialogueDelaySeconds: 1
+  _loadCreditsDelaySeconds: 2
 --- !u!61 &1721625313
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3720,6 +3730,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &2063980606
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3765,6 +3776,7 @@ TilemapRenderer:
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 20
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -3772,7 +3784,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &2063980607
 Tilemap:
   m_ObjectHideFlags: 0
@@ -3849,6 +3860,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &2128801147
 TilemapRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3894,6 +3906,7 @@ TilemapRenderer:
   m_SortingLayerID: 2039744465
   m_SortingLayer: -1
   m_SortingOrder: 30
+  m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -3901,7 +3914,6 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
-  m_MaskInteraction: 0
 --- !u!1839735485 &2128801148
 Tilemap:
   m_ObjectHideFlags: 0

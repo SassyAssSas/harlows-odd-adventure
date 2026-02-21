@@ -11305,7 +11305,7 @@ MonoBehaviour:
   _subPages:
   - {fileID: 1001627925}
   _fadeInTimeSeconds: 0.25
-  _showPageTimeSeconds: 6
+  _showPageTimeSeconds: 8
   _fadeOutTimeSeconds: 0.25
   _nextSubPageDelaySeconds: 0.1
 --- !u!1 &1809815450
@@ -11444,11 +11444,12 @@ MonoBehaviour:
   _mainTitleShowDelaySeconds: 0.5
   _mainTitleFadeInTimeSeconds: 0.5
   _mainTitleFadeOutTimeSeconds: 0.5
-  _theEndTextShowDelaySeconds: 0.5
+  _fullCoverAppearDelaySeconds: 0.25
+  _fullCoverFadeInTimeSeconds: 1.5
+  _theEndTextShowDelaySeconds: 0.25
   _theEndTextShowTimeSeconds: 3
   _theEndTextFadeInTimeSeconds: 2
   _theEndTextFadeOutTimeSeconds: 2
-  _fullCoverFadeInTimeSeconds: 1.5
   _loadSceneDelaySeconds: 1
   _sceneAfterCreditsName: main-menu
 --- !u!1 &1870395416

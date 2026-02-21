@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: vc-gaster-post-fight-5
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
-  _name: vc-gaster-post-fight-4
-  _auidoClip: {fileID: 8300000, guid: def7a9ca119025c41aea7b725bb4ed51, type: 3}
+  _name: vc-gaster-post-fight-5
+  _auidoClip: {fileID: 8300000, guid: 6c200cf51733c9c4aac75af7a7ff192e, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2

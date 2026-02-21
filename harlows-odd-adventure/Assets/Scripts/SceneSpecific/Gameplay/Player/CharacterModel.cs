@@ -26,7 +26,7 @@ namespace Violoncello.Harlow.Gameplay {
         public EquipmentSlot ShieldSlot { get; private set; }
 
         [field: SerializeField]
-        public EquipmentSlot<BoostItem> BoostSlot { get; private set; }
+        public EquipmentSlot BoostSlot { get; private set; }
 
         [field: SerializeField]
         public int Experience { get; set; }
@@ -106,7 +106,7 @@ namespace Violoncello.Harlow.Gameplay {
             WeaponSlot = new EquipmentSlot(EquipmentType.Weapon);
             ArmorSlot = new EquipmentSlot(EquipmentType.Armor);
             ShieldSlot = new EquipmentSlot(EquipmentType.Shield);
-            BoostSlot = new EquipmentSlot<BoostItem>(EquipmentType.Boost);
+            BoostSlot = new EquipmentSlot(EquipmentType.Boost);
         }
 
         public CharacterModel(Character character, int level) {
@@ -118,7 +118,7 @@ namespace Violoncello.Harlow.Gameplay {
             WeaponSlot = new EquipmentSlot(EquipmentType.Weapon);
             ArmorSlot = new EquipmentSlot(EquipmentType.Armor);
             ShieldSlot = new EquipmentSlot(EquipmentType.Shield);
-            BoostSlot = new EquipmentSlot<BoostItem>(EquipmentType.Boost);
+            BoostSlot = new EquipmentSlot(EquipmentType.Boost);
         }
 
         public void Heal(int value) {

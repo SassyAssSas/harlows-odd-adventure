@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: vc-gaster-pre-fight-8
-  _auidoClip: {fileID: 8300000, guid: 783f0dea93e054d45b0ec590714f6bde, type: 3}
+  _auidoClip: {fileID: 8300000, guid: 579beeb59cb6c544c8811788cf2449c5, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2

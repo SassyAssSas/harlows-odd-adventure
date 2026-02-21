@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using TMPro;
 using UnityEngine;
@@ -22,6 +24,8 @@ namespace Violoncello.Harlow.Global.UI {
 
         private CancellationTokenSource cts;
 
+        private const string DelayRegex = @"[""^""][0-9]{1,}(?:[.][0-9]{1,})*";
+
         [Inject]
         private void Construct(AudioPlayer audioPlayer, SettingsModel settingsModel) {
             _audioPlayer = audioPlayer;
@@ -41,6 +45,10 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         private void OnDestroy() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
+
             input.Disable();
             input.Dispose();
         }
@@ -96,54 +104,85 @@ namespace Violoncello.Harlow.Global.UI {
                 yield break;
             }
             
-            var elapsedTime = 1f;
-            var previousRightBound = 1;
-
             var playDub = textLine.HasVoiceDub && _settingsModel.TTSVoiceDubbing.Value;
             var playTextSfx = textLine.HasTextSfx && !playDub;
-
-            var displayText = string.Empty;
 
             if (playDub) {
                 _audioPlayer.PlayOneShot(textLine.VoiceDubSoundConfig.Name);
             }
+            
+            var matches = Regex.Matches(textLine.Text, DelayRegex);
+            var parts = Regex.Split(textLine.Text, DelayRegex);
+            var completedPartsText = string.Empty;
 
-            while (!cancellationToken.IsCancellationRequested && elapsedTime != textLine.Text.Length) {
-                elapsedTime = skippable && input.Player.X.WasPressedThisFrame()
-                    ? textLine.Text.Length
-                    : Mathf.Min(elapsedTime + Time.deltaTime * textLine.CharactersPerSecond, textLine.Text.Length);
+            var skip = false;
 
-                var rightBound = Mathf.RoundToInt(elapsedTime);
+            for (int i = 0; i < parts.Length && !cancellationToken.IsCancellationRequested; i++) {
+                var part = parts[i];
 
-                if (rightBound != previousRightBound) {
-                    var delta = textLine.Text[previousRightBound..rightBound];
-                    var tagOpeningBracketId = delta.IndexOf('<');
+                var elapsedTime = 1f;
+                var previousRightBound = i == 0 ? 1 : 0;
 
-                    if (tagOpeningBracketId == -1) {
-                        if (playTextSfx && delta.Any(c => c != ' ')) {
-                            _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
-                        }
+                while (!cancellationToken.IsCancellationRequested && elapsedTime != part.Length) {
+                    skip |= skippable && input.Player.X.WasPressedThisFrame();
+
+                    if (skip) {
+                        break;
                     }
-                    else {
-                        var tagClosingBracketId = textLine.Text[previousRightBound..^1].IndexOf('>');
 
-                        if (tagClosingBracketId == -1) {
-                            Debug.LogError("Couldn't find rich text tag closing bracket.");
-                            rightBound = textLine.Text.Length;
+                    elapsedTime = Mathf.Min(elapsedTime + Time.deltaTime * textLine.CharactersPerSecond, part.Length);
+                    
+                    var rightBound = Mathf.RoundToInt(elapsedTime);
+
+                    if (rightBound != previousRightBound) {
+                        var delta = part[previousRightBound..rightBound];
+
+                        if (delta.Contains("§")) {
+                            skip = true;
+                            break;
+                        }
+
+                        var tagOpeningBracketId = delta.IndexOf('<');
+
+                        if (tagOpeningBracketId == -1) {
+                            if (playTextSfx && delta.Any(c => c != ' ')) {
+                                _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
+                            }
                         }
                         else {
-                            rightBound = Mathf.Max(rightBound, previousRightBound + tagClosingBracketId + 1);
+                            var tagClosingBracketId = part[previousRightBound..].IndexOf('>');
+
+                            if (tagClosingBracketId == -1) {
+                                Debug.LogError("Couldn't find rich text tag closing bracket.");
+                                rightBound = part.Length;
+                            }
+                            else {
+                                rightBound = Mathf.Max(rightBound, previousRightBound + tagClosingBracketId + 1);
+                            }
+
+                            elapsedTime = rightBound;
                         }
 
-                        elapsedTime = rightBound;
+                        _textMeshPro.text = completedPartsText + part[0..rightBound];
+
+                        previousRightBound = rightBound;
                     }
 
-                    _textMeshPro.text = textLine.Text[0..rightBound];
-
-                    previousRightBound = rightBound;
+                    yield return Routine.NextFrame();
                 }
 
-                yield return Routine.NextFrame();
+                if (skip) {
+                    _textMeshPro.text = string.Concat(parts.Select(p => p.Replace("§", string.Empty)));
+                    break;
+                } 
+
+                completedPartsText += part;
+
+                if (i != parts.Length - 1) {
+                    var delay = float.Parse(matches[i].Value[1..], CultureInfo.InvariantCulture);
+
+                    yield return Routine.WaitForSeconds(delay, cancellationToken);
+                }
             }
         }
 

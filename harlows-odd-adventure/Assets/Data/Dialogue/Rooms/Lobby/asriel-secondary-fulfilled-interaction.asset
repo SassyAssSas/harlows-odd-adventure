@@ -15,13 +15,13 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Hey, I brought\n  something that\n  might help."
+      <Text>k__BackingField: "* Hey,^0.25 I brought\n  something that\n  might help."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 4f6173dd5d387984b908ef9be7880af7, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Oh yes!
+      <Text>k__BackingField: '* Oh yes!^0.5
 
         * That''s perfect!'
       <CharactersPerSecond>k__BackingField: 25
@@ -29,7 +29,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* So...
+      <Text>k__BackingField: '* So...^0.5
 
         * Will you help me now?'
       <CharactersPerSecond>k__BackingField: 25

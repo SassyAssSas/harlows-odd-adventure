@@ -21,7 +21,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* I can''t find my knife!
+      <Text>k__BackingField: '* I can''t find my knife!^0.5
 
         * It''s gone!'
       <CharactersPerSecond>k__BackingField: 25
@@ -29,15 +29,15 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* There are a lot of\n  knives. Just take one\n  and
-        let's go."
+      <Text>k__BackingField: "* There are a lot of\n  knives.^0.25 Just take one\n 
+        and let's go."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 4823b5d9cc82c4144babdafcbf849c0d, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* No, they all suck!\n* I'm not going anywhere\n  without
-        mine!"
+      <Text>k__BackingField: "* No,^0.3 they all suck!^0.3\n* I'm not going anywhere\n 
+        without mine!"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: d1cc129875867d443924f4d99ab697ac, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -61,7 +61,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Fine I'll look for\n  your knife."
+      <Text>k__BackingField: "* Fine, I'll look for\n  your knife."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 8271274a28ab0604ab448f9064ed7bb7, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

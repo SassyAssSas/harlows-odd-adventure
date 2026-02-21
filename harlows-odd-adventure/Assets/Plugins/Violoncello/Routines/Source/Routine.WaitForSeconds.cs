@@ -5,21 +5,21 @@ using UnityEngine;
 namespace Violoncello.Routines {
     public readonly partial struct Routine {
         public static Routine WaitForSeconds(float value, CancellationToken cancellationToken = default) {
-            return new Routine(PlayerLoopTiming.FixedUpdate, WaitForSecondsRoutine(value, cancellationToken));
+            return new Routine(PlayerLoopTiming.Update, WaitForSecondsRoutine(value, cancellationToken));
         }
 
         private static IEnumerator<Routine> WaitForSecondsRoutine(float value, CancellationToken cancellationToken = default) {
             if (value <= 0) {
-                yield return WaitForFixedUpdate();
+                yield return NextFrame();
                 yield break;
             }
 
             var elapsedTime = 0f;
 
-            while (!cancellationToken.IsCancellationRequested && elapsedTime < value) {
-                elapsedTime += Time.fixedDeltaTime;
+            while (elapsedTime < value && !cancellationToken.IsCancellationRequested) {
+                elapsedTime += Time.deltaTime;
 
-                yield return WaitForFixedUpdate();
+                yield return NextFrame();
             }
         }
 

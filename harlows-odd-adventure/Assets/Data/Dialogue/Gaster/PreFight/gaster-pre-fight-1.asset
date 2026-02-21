@@ -15,7 +15,7 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Oh shit.
+      <Text>k__BackingField: '* Oh shit.^0.25
 
         * He comes.'
       <CharactersPerSecond>k__BackingField: 25

@@ -20,6 +20,12 @@ namespace Violoncello.Harlow.Gameplay {
             return equipment != null;
         }
 
+        public bool TryGetEquipment<T>(out T equipment) where T : Equipment {
+            equipment = Equipment as T;
+
+            return equipment != null;
+        }
+
         public bool TrySetEquipment(Equipment equipment) {
             if (equipment.Type != Type) {
                 Debug.LogWarning($"Tried putting {equipment.Name} {equipment.Type} in a slot that only takes {Type}");
@@ -38,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay {
             Equipment = null;
         }
     }
-
+    /*
     [Serializable]
     public class EquipmentSlot<T> : EquipmentSlot where T : Equipment {
         [field: SerializeField]
@@ -63,5 +69,5 @@ namespace Violoncello.Harlow.Gameplay {
             TEquipment = equipment;
             return true;
         }
-    }
+    }*/
 }

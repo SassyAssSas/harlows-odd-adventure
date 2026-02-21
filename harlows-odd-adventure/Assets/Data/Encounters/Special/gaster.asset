@@ -32,11 +32,11 @@ MonoBehaviour:
     <Priority>k__BackingField: 1
   - <Config>k__BackingField: {fileID: 11400000, guid: e14e6568147330d498814063f3e0ad9a, type: 2}
     <Level>k__BackingField: 20
-    <Position>k__BackingField: {x: 145, y: 45}
+    <Position>k__BackingField: {x: 145, y: 50}
     <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: 7d4665ee5d6dfcc4f8c231e195df2960, type: 2}
     <Level>k__BackingField: 20
-    <Position>k__BackingField: {x: -145, y: 45}
+    <Position>k__BackingField: {x: -145, y: 50}
     <Priority>k__BackingField: 0
   - <Config>k__BackingField: {fileID: 11400000, guid: 85779bdf88e402540abb9c561a3fdac7, type: 2}
     <Level>k__BackingField: 20

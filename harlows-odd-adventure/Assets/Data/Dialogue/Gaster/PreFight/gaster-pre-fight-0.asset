@@ -15,7 +15,7 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Harlow...
+      <Text>k__BackingField: '* Harlow...^0.5
 
         * My child...'
       <CharactersPerSecond>k__BackingField: 25
@@ -29,22 +29,21 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* DAD IT'S NOT WHAT IT\n  LOOKS LIKE!\n* I WAS JUST-"
+      <Text>k__BackingField: "* DAD IT'S NOT WHAT IT\n  LOOKS LIKE!^0.25\n* I WAS
+        JUST-"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: ff649a8cbc9842c4287b441d6d8b87e1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Oh, my child.\n* I know exactly what\n  you were
-        doing."
+      <Text>k__BackingField: "* Oh,^0.35 my child.^0.65\n* I know exactly what\n 
+        you were doing."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a0d5e294de9c2a247aac1b565e7a78d0, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Harlow...
-
-        * I know you''re <color=#FF0000>genocides</color>.'
+      <Text>k__BackingField: "* Harlow...^0.5 I know you're\n  <color=#FF0000>genocides</color>."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 08a28fca88465e341adbf3c527de0717, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -62,20 +61,20 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* I've genocided dozens\n  of timelines, Harlow!\n*
+      <Text>k__BackingField: "* I've genocided dozens\n  of timelines,^0.5 Harlow!^0.5\n*
         I love genocides."
-      <CharactersPerSecond>k__BackingField: 25
+      <CharactersPerSecond>k__BackingField: 23
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 07d5324df866a0e4ea5043e62ec29fe5, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Now...\n* Show me how strong\n  you've become!"
+      <Text>k__BackingField: "* Now...^0.5\n* Show me how strong\n  you've become!"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: e87824d8da3184644ad1988cc77636d0, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Your genocides against\n  mine, Harlow!"
+      <Text>k__BackingField: "* Your genocides against\n  mine,^0.5 Harlow!"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5117b441e8d7b564089931e7f2b9d4d0, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

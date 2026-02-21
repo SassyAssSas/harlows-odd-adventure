@@ -67,6 +67,12 @@ namespace Violoncello.Harlow.Credits {
 
         [Header("The End")]
         [SerializeField]
+        private float _fullCoverAppearDelaySeconds = 1f;
+
+        [SerializeField]
+        private float _fullCoverFadeInTimeSeconds = 0.5f;
+
+        [SerializeField]
         private float _theEndTextShowDelaySeconds = 0.25f;
 
         [SerializeField]
@@ -77,9 +83,6 @@ namespace Violoncello.Harlow.Credits {
 
         [SerializeField]
         private float _theEndTextFadeOutTimeSeconds = 2f;
-
-        [SerializeField]
-        private float _fullCoverFadeInTimeSeconds = 0.5f;
 
         [Header("Scene Loading")]
         [SerializeField]
@@ -141,7 +144,7 @@ namespace Violoncello.Harlow.Credits {
 
                                 // Show Credits
                                 .WaitForSubroutine(_credits.ShowRoutine(cancellationToken))
-                                .WaitForSeconds(1f, cancellationToken)
+                                .WaitForSeconds(_fullCoverAppearDelaySeconds, cancellationToken)
 
                                 // Show The End text
                                 .WaitForSubroutine(FadeInRoutine(_fullCover, _fullCoverFadeInTimeSeconds, (t) => Easing.OutCubic(t), cancellationToken))

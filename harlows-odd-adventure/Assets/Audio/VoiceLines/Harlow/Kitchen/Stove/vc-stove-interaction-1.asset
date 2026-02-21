@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
   m_Name: vc-stove-interaction-1
   m_EditorClassIdentifier: 
+  _matchNameAndAudioFileName: 1
   _name: vc-stove-interaction-1
-  _auidoClip: {fileID: 8300000, guid: 6382ccb4e90a18f43bb164c76f0fb9d3, type: 3}
+  _auidoClip: {fileID: 8300000, guid: 1862e9471b73f2d498c1783373974c7b, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2

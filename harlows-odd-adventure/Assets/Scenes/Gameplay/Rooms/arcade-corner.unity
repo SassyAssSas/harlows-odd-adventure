@@ -171,8 +171,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\n* [Camera's LV
-        12]"
+      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
+        LV 12]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -7282,7 +7282,7 @@ Transform:
   m_GameObject: {fileID: 1925562420}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.325, y: -28.25, z: 0}
+  m_LocalPosition: {x: -5.525, y: -28.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7306,8 +7306,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\n* [Trash Can's
-        LV 9]"
+      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\xA7\n  <color=#808080>[Trash
+        Can's LV 9]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

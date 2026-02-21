@@ -9,6 +9,9 @@ using System;
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(SpriteRenderer))]
     public abstract class PartyMemberInteraction : PixelPerfectMonobehaviour, IInteractable {
+        [SerializeField, GetComponent]
+        private SpriteRenderer _spriteRenderer;
+
         [SerializeField]
         private Dialogue _firstInteractionDialogue;
 
@@ -29,9 +32,6 @@ namespace Violoncello.Harlow.Gameplay {
         public Character Character => _character;
 
         [Header("Sprites")]
-        [SerializeField]
-        private SpriteRenderer _spriteRenderer;
-
         [SerializeField]
         private Sprite _upSprite;
 
@@ -100,30 +100,31 @@ namespace Violoncello.Harlow.Gameplay {
                 }
             }
 
-            _spriteRenderer.sprite = _defaultDirection switch {
-                Direction.Up => _upSprite,
-                Direction.Down => _downSprite,
-                Direction.Left => _leftSprite,
-                Direction.Right => _rightSprite,
-                _ => throw new NotImplementedException($"Unhandled case: {_defaultDirection}"),
-            };
+            _spriteRenderer.sprite = GetDirectionSprite(_defaultDirection);
 
             _textbox.Hide();
         }
 
         private void LookAtPlayer(Player player) {
-            var relativePosition = player.RawPosition - RawPosition;
+            var playerFacingDirection = (player.FacingDirection.Value.x, player.FacingDirection.Value.y); // TODO: Refactor this shit lmao why is it a vector
 
-            if (Mathf.Abs(relativePosition.x) > Mathf.Abs(relativePosition.y)) {
-                _spriteRenderer.sprite = relativePosition.x > 0
-                    ? _rightSprite
-                    : _leftSprite;
-            }
-            else {
-                _spriteRenderer.sprite = relativePosition.y > 0
-                    ? _upSprite
-                    : _downSprite;
-            }
+            _spriteRenderer.sprite = playerFacingDirection switch {
+                (1f, 0f) => _leftSprite,
+                (-1f, 0f) => _rightSprite,
+                (0f, 1f) => _downSprite,
+                (0f, -1f) => _upSprite,
+                _ => GetDirectionSprite(_defaultDirection)
+            };
+        }
+
+        private Sprite GetDirectionSprite(Direction direction) {
+            return direction switch {
+                Direction.Up => _upSprite,
+                Direction.Down => _downSprite,
+                Direction.Left => _leftSprite,
+                Direction.Right => _rightSprite,
+                _ => throw new NotImplementedException($"Unhandled case: {direction}"),
+            };
         }
 
         private IEnumerator<Routine> AddPartyMemberRoutine(CancellationToken cancellationToken) {

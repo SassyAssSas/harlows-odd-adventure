@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: vc-harlow-camera-defeated-0
-  _auidoClip: {fileID: 8300000, guid: 5c916dc2a0df3334e9955dbeefd4d8bb, type: 3}
+  _auidoClip: {fileID: 8300000, guid: d6b02a9a27da2fd41becf13864e170f7, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2

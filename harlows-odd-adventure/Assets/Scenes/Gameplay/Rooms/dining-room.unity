@@ -3089,8 +3089,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\n* [Camera's LV
-        4]"
+      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
+        LV 4]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -3598,8 +3598,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\n* [Camera's LV
-        4]"
+      <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
+        LV 4]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -4914,8 +4914,8 @@ MonoBehaviour:
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\n* [Trash Can's
-        LV 1]"
+      <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\xA7\n  <color=#808080>[Trash
+        Can's LV 1]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -6346,6 +6346,10 @@ MonoBehaviour:
   _heComesDialogue: {fileID: 11400000, guid: d8b6b0ba20ddd0642ba5c5e2cb657820, type: 2}
   _postEncounterDialogue: {fileID: 0}
   _encounter: {fileID: 11400000, guid: a65f9495f833ecb46ae72b8fa502ccc0, type: 2}
+  _preEncounterDialogueDelaySeconds: 1
+  _heComesDialogueDelaySeconds: 1
+  _postEncounterDialogueDelaySeconds: 1
+  _loadCreditsDelaySeconds: 2
 --- !u!61 &1498639504
 BoxCollider2D:
   m_ObjectHideFlags: 0

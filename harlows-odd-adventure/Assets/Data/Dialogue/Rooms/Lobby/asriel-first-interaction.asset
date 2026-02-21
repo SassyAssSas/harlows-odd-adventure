@@ -15,7 +15,7 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Huh.
+      <Text>k__BackingField: '* Huh.^0.5
 
         * It''s closed.'
       <CharactersPerSecond>k__BackingField: 25
@@ -23,26 +23,26 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Asriel, are you \n  in there?"
+      <Text>k__BackingField: "* Asriel,^0.25 are you \n  in there?"
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 18b173dba719bc5429db4c0e623dd0f1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Can't a god\n  of hyperdeath-"
+      <Text>k__BackingField: '* Can''t a god hyperdeath-'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 667c15e9519ac1a4fba028e11418e897, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
   - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Fondle his diddle\n  in peace in this\n  fucking
+      <Text>k__BackingField: "* Fondle his diddle in\n  peace in this fucking\n 
         restroom."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 57229436268c6c245908cb84c32d50cf, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Asriel, you yiffy\n  piece of shit."
+      <Text>k__BackingField: "* Asriel,^0.15 you yiffy\n  piece of shit."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: d8a24f6f49fb84d4a8fd9194dcd1dce9, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -54,7 +54,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* No.
+      <Text>k__BackingField: '* No.^0.5
 
         * Leave me alone.'
       <CharactersPerSecond>k__BackingField: 25
@@ -62,7 +62,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
   - <Avatar>k__BackingField: {fileID: -1731708036, guid: b9cb991104ca6cb4f94a33645e27c40e, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Unless you want\n  to help me get it\n  done faster."
+      <Text>k__BackingField: "* Unless you want to \n  help me get it done\n  faster."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a48700af4791f6f468e089df2c66bdf8, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 4ef3b3addf857bd4ea3e4ed04c7d2e63, type: 2}
