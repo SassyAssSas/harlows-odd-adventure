@@ -15,7 +15,8 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* Chara, what are you\n  doing here?\n* Come help me."
+      <Text>k__BackingField: "* Chara,^0.25 what are you\n  doing here?^0.5\n* Come
+        help me."
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: e80af23981f987c47b4786c533b79d31, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
@@ -43,7 +44,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Chara I swear to god.'
+      <Text>k__BackingField: '* Chara, I swear to god.'
       <CharactersPerSecond>k__BackingField: 25
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1a0a3ae8a6fd1334b8d92b0e7755f202, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: chara-first-interaction-7
-  _auidoClip: {fileID: 8300000, guid: 059b34e5743a887429fe2f9c8f8e756c, type: 3}
+  _auidoClip: {fileID: 8300000, guid: b20af6b12d02a454ba14988c7c41cff8, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2
