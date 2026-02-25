@@ -167,14 +167,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             onButtonSwitch.Invoke(0, 0);
 
-            _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
-            _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
-
             var skillConfirmedSelection = new HeapContainer<bool>();
             var skillSelectedId = new HeapContainer<int>();
 
             while (!cancellationToken.IsCancellationRequested) {
                 _view.SkillDescription.gameObject.SetActive(true);
+
+                _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+                _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
 
                 yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
                     confirmedSelection: skillConfirmedSelection,

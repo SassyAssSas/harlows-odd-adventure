@@ -175,6 +175,10 @@ namespace Violoncello.Harlow.Global.UI {
                 yield break;
             }
 
+            if (_pageDisplay != null) {
+                _pageDisplay.SelectDot(currentPage);
+            }
+
             _selectionMarker.gameObject.SetActive(true);
 
             _selectionMarker.anchoredPosition = _buttons[currentButtonId].RectTransform.anchoredPosition + _selectionMarkerOffset;

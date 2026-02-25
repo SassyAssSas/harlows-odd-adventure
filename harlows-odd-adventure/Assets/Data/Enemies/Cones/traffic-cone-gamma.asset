@@ -34,4 +34,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d56f1fb823cf15a44b7ccf518b73f55e, type: 2}
   - {fileID: 11400000, guid: e0904ab6654e94b478d7228f79a1454f, type: 2}
   - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
+  - {fileID: 11400000, guid: 33585650cb2ec7e46b1702309101b1b1, type: 2}
   <ImmuneToSkills>k__BackingField: []

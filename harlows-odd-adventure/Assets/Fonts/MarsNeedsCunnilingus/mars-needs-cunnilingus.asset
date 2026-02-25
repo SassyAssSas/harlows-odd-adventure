@@ -5075,7 +5075,7 @@ Texture2D:
     serializedVersion: 2
     Hash: 00000000000000000000000000000000
   m_IsAlphaChannelOptional: 0
-  serializedVersion: 3
+  serializedVersion: 4
   m_Width: 64
   m_Height: 128
   m_CompleteImageSize: 8192

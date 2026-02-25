@@ -30,7 +30,7 @@ namespace Violoncello.Routines {
                 routines = new();
             }
 
-            public SequenceBuilder Run(IEnumerator<Routine> routine) {
+            public SequenceBuilder Add(IEnumerator<Routine> routine) {
                 routines.Add(new RoutineWrapper(routine, Mode.Forget));
 
                 return this;

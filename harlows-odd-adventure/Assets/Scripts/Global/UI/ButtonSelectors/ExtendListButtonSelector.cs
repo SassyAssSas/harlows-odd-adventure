@@ -141,7 +141,6 @@ namespace Violoncello.Harlow.Global.UI {
             var currentContentId = Mathf.Clamp(selectedContentId.Value, 0, _contentSourceLength - 1);
             var previousContentId = currentContentId;
 
-
             previousPage = currentPage;
 
             int currentButtonId = currentContentId - currentPage;
@@ -164,6 +163,10 @@ namespace Violoncello.Harlow.Global.UI {
                 confirmedSelection.Value = false;
                 Debug.LogWarning("Buttons gameobjects are inactive.");
                 yield break;
+            }
+
+            if (_pageDisplay != null) {
+                _pageDisplay.SelectDot(currentPage);
             }
 
             _selectionMarker.gameObject.SetActive(true);

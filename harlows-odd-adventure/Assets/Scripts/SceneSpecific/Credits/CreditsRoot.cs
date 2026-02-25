@@ -128,11 +128,11 @@ namespace Violoncello.Harlow.Credits {
             yield return Routine.Sequence()
                                 // Show Main Title
                                 .WaitForSeconds(_mainTitleShowDelaySeconds, cancellationToken)
-                                .Run(FadeInRoutine(_mainTitle, _mainTitleFadeInTimeSeconds, cancellationToken))
+                                .Add(FadeInRoutine(_mainTitle, _mainTitleFadeInTimeSeconds, cancellationToken))
                                 .WaitForSeconds(0.5f, cancellationToken)
 
                                 // Open and animate the right side of the screen
-                                .Run(_ornament.MoveRoutine(6f, cancellationToken))
+                                .Add(_ornament.MoveRoutine(6f, cancellationToken))
                                 .WaitForSubroutine(MoveCoverRoutine(_rightCover, _coverScreenVerticalPosition, _coverBelowScreenVerticalPosition, cancellationToken))
                                 .WaitForSeconds(5.55f - _coverMoveTimeSeconds * 3, cancellationToken)
 

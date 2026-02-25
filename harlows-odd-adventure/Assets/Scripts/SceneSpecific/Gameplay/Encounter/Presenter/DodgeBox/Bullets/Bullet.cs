@@ -14,7 +14,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public float Alpha {
             get => _spriteRenderer.color.a;
             set => _spriteRenderer.color = _spriteRenderer.color.But(a: value);
-        } 
+        }
+
+        public bool FlipX {
+            get => _spriteRenderer.flipX;
+            set => _spriteRenderer.flipX = value;
+        }
+
+        public bool FlipY {
+            get => _spriteRenderer.flipY;
+            set => _spriteRenderer.flipY = value;
+        }
 
         public bool IsFadingOut { get; private set; }
 

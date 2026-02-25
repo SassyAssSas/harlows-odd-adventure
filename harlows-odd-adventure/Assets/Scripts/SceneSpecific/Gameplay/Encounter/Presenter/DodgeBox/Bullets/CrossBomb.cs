@@ -3,13 +3,10 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    public class CrossBomb : PixelPerfectMonobehaviour {
-        [Header("Flicker")]
-        [SerializeField]
-        private SpriteRenderer _spriteRenderer;
-
+    public class CrossBomb : Bullet {
         [SerializeField, Min(0.001f)]
         private float _flickerAnimationDelaySeconds;
 
@@ -44,13 +41,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Sprite[] _verticalFrames;
 
+        [Header("Sounds")]
+        [SerializeField]
+        private SoundConfig _warningSound;
+
         [SerializeField]
         private SoundConfig _explosionSound;
 
         private CancellationTokenSource cts;
 
         private AudioPlayer _audioPlayer;
-
+        
         private void OnValidate() {
             ValidateArray(ref _middleFrames, _framesAmount);
             ValidateArray(ref _horizontalFrames, _framesAmount);
@@ -65,24 +66,33 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
+            cts = null;
         }
 
         public void Initialize(AudioPlayer audioPlayer) {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> FlickerRoutine(CancellationToken cancellationToken) {
+        public IEnumerator<Routine> FlickerAndExplodeRoutine(int flickerCycles = 2, CancellationToken cancellationToken = default, bool playWarningSound = false) {
             CancelAndResetCancellationTokenSource(cancellationToken);
 
-            while (!cancellationToken.IsCancellationRequested) {
-                for (int i = 0; i < _flickerFrames.Length; i++) {
-                    if (cancellationToken.IsCancellationRequested) {
-                        break;
-                    }
+            yield return Routine.WaitForSubroutine(FlickerRoutine(flickerCycles, playWarningSound, cancellationToken));
 
-                    _spriteRenderer.sprite = _flickerFrames[i];
+            yield return Routine.WaitForSubroutine(ExplodeRoutine(cancellationToken));
+        }
 
-                    yield return Routine.WaitForSeconds(_flickerAnimationDelaySeconds);
+        public IEnumerator<Routine> FlickerRoutine(int flickerCycles, bool playWarningSound, CancellationToken cancellationToken) {
+            CancelAndResetCancellationTokenSource(cancellationToken);
+
+            for (int i = 0; i < flickerCycles && !cancellationToken.IsCancellationRequested; i++) {
+                if (playWarningSound) {
+                    _audioPlayer.PlayOneShot(_warningSound.Name);
+                }
+                
+                for (int j = 0; j < _flickerFrames.Length && !cancellationToken.IsCancellationRequested; j++) {
+                    SpriteRenderer.sprite = _flickerFrames[j];
+                    
+                    yield return Routine.WaitForSeconds(_flickerAnimationDelaySeconds, cancellationToken);
                 }
             }
         }
@@ -90,9 +100,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public IEnumerator<Routine> ExplodeRoutine(CancellationToken cancellationToken) {
             CancelAndResetCancellationTokenSource(cancellationToken);
 
-            _spriteRenderer.color = _spriteRenderer.color.But(a: 0);
+            _explosion.SetActive(true);
 
-            _audioPlayer.Play(_explosionSound.Name);
+            SpriteRenderer.color = SpriteRenderer.color.But(a: 0);
+
+            _audioPlayer.PlayOneShot(_explosionSound.Name);
 
             for (int i = 0; i < _framesAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
@@ -110,6 +122,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _explosionMiddleSpriteRenderer.sprite = _middleFrames[i];
 
                 yield return Routine.WaitForSeconds(_explosionAnimationDelaySeconds, cancellationToken);
+            }
+
+            if (!cancellationToken.IsCancellationRequested) {
+                Destroy(gameObject);
             }
         }
 

@@ -30,7 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
         private Color _maxColor;
 
         [SerializeField]
-        private ShadowPercentageValueView _valueDisplay;
+        private TensionPointsValueView _valueDisplay;
 
         [SerializeField]
         private float _decreaseAnimationTimeSeconds;

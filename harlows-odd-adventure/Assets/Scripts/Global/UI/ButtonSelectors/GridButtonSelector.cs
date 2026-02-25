@@ -183,6 +183,10 @@ namespace Violoncello.Harlow.Global.UI {
 
             BindButtonsContent(currentPageButtonId.PageId);
 
+            if (pageDisplay != null) {
+                pageDisplay.SelectDot(currentPageButtonId.PageId);
+            }
+            
             _selectionMarker.gameObject.SetActive(true);
 
             _selectionMarker.anchoredPosition = gridButtons[currentPageButtonId.ButtonId.x][currentPageButtonId.ButtonId.y].RectTransform.anchoredPosition + _selectionMarkerOffset;

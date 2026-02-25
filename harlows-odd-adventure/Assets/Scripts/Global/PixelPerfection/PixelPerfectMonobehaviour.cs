@@ -85,6 +85,28 @@ namespace Violoncello.Harlow {
             SetRawPosition3D(transform.position);
         }
 
+        public void SetRawPositionAndRotation(Vector2 position, Quaternion rotation) {
+            var position3D = new Vector3(position.x, position.y, rawPosition.z);
+
+            rawPosition = position3D;
+            roundPosition = position3D.RoundToNearestMultiple(PixelLength);
+
+            rawLocalPosition = transform.localPosition;
+            roundLocalPosition = transform.localPosition.RoundToNearestMultiple(PixelLength);
+
+            transform.SetPositionAndRotation(roundPosition, rotation);
+        }
+
+        public void SetRawPositionAndRotation(Vector3 position, Quaternion rotation) {
+            rawPosition = position;
+            roundPosition = position.RoundToNearestMultiple(PixelLength);
+
+            rawLocalPosition = transform.localPosition;
+            roundLocalPosition = transform.localPosition.RoundToNearestMultiple(PixelLength);
+
+            transform.SetPositionAndRotation(roundPosition, rotation);
+        }
+
         public void SetRawPosition3D(Vector3 rawPosition) {
             this.rawPosition = rawPosition;
 
