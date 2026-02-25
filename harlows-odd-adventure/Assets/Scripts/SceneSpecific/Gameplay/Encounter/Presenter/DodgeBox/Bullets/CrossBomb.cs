@@ -73,17 +73,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> FlickerAndExplodeRoutine(int flickerCycles = 2, CancellationToken cancellationToken = default, bool playWarningSound = false) {
+        public IEnumerator<Routine> FlickerAndExplodeRoutine(int flickerCycles = 2, CancellationToken cancellationToken = default, bool playWarningSound = false, float delaySeconds = 0f) {
             CancelAndResetCancellationTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSeconds(delaySeconds, cancellationToken);
 
             yield return Routine.WaitForSubroutine(FlickerRoutine(flickerCycles, playWarningSound, cancellationToken));
 
             yield return Routine.WaitForSubroutine(ExplodeRoutine(cancellationToken));
+
+            Destroy(gameObject);
         }
 
-        public IEnumerator<Routine> FlickerRoutine(int flickerCycles, bool playWarningSound, CancellationToken cancellationToken) {
-            CancelAndResetCancellationTokenSource(cancellationToken);
-
+        private IEnumerator<Routine> FlickerRoutine(int flickerCycles, bool playWarningSound, CancellationToken cancellationToken) {
             for (int i = 0; i < flickerCycles && !cancellationToken.IsCancellationRequested; i++) {
                 if (playWarningSound) {
                     _audioPlayer.PlayOneShot(_warningSound.Name);
@@ -97,8 +99,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        public IEnumerator<Routine> ExplodeRoutine(CancellationToken cancellationToken) {
-            CancelAndResetCancellationTokenSource(cancellationToken);
+        private IEnumerator<Routine> ExplodeRoutine(CancellationToken cancellationToken) {
+            if (cancellationToken.IsCancellationRequested) {
+                yield break;
+            }
 
             _explosion.SetActive(true);
 
@@ -106,7 +110,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _audioPlayer.PlayOneShot(_explosionSound.Name);
 
-            for (int i = 0; i < _framesAmount; i++) {
+            for (int i = 0; i < _framesAmount && !cancellationToken.IsCancellationRequested; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;
                 }
@@ -122,10 +126,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _explosionMiddleSpriteRenderer.sprite = _middleFrames[i];
 
                 yield return Routine.WaitForSeconds(_explosionAnimationDelaySeconds, cancellationToken);
-            }
-
-            if (!cancellationToken.IsCancellationRequested) {
-                Destroy(gameObject);
             }
         }
 

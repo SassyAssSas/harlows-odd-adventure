@@ -162,7 +162,7 @@ namespace Violoncello.Harlow.Gameplay {
             if (_projectModel.CurrentSaveFileID == -1) {
                 yield return Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
 
-                yield return Routine.WaitForSeconds(0.75f, cancellationToken);
+                yield return Routine.WaitForSeconds(0.5f, cancellationToken);
 
                 _textbox.Show();
 

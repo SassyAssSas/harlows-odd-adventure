@@ -6,6 +6,10 @@ namespace Violoncello.Extensions {
     public static class CameraExtensions {
         private static Dictionary<Camera, FrameCache<Bounds>> cachedBounds = new();
 
+        public static float GetMinY(this Camera camera) {
+            return camera.transform.position.y - camera.orthographicSize;
+        }
+
         public static Bounds GetBounds(this Camera camera, Vector2 additionalSize) {
             var bounds = GetBounds(camera);
             bounds.size += (Vector3)additionalSize;
