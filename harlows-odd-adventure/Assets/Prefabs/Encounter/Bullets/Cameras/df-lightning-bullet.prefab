@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 124721657715924633}
+  _collider: {fileID: 908899690688170031}
 --- !u!58 &908899690688170031
 CircleCollider2D:
   m_ObjectHideFlags: 0

@@ -153,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 8181327602434721232}
+  _collider: {fileID: 2386829584927587551}
   _boxCollider: {fileID: 2386829584927587551}
 --- !u!1 &8593280246971505617
 GameObject:

@@ -23,7 +23,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private CancellationTokenSource cts;
 
         private void OnDestroy() {
-            Stop();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
         }
 
         public void Flicker(CancellationToken cancellationToken = default) {
@@ -35,7 +37,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             ResetCancellationTokenSource(cancellationToken);
 
-            Routine.Run(FlickerRoutine(cancellationToken));
+            Routine.Run(FlickerRoutine(cts.Token));
         }
 
         public void Stop() {
@@ -44,6 +46,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts = null;
 
             IsFlickering = false;
+        }
+
+        public void MoveToDodgeBoxCorner(DodgeBox dodgeBox) {
+            RawPosition = dodgeBox.RawPosition + new Vector2(dodgeBox.Size.x / 2 - 0.825f, -dodgeBox.Size.y / 2 + 0.45f);
         }
 
         public void MoveToDodgeBoxCorner(Vector2 center, Vector2 size) {
@@ -60,6 +66,22 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSeconds(_flickerDelay, cancellationToken);
             }
+        }
+
+        public void Record() {
+            SetState(State.Record);
+        }
+
+        public void RecordAndResetFlicker(CancellationToken cancellationToken = default) {
+            SetStateAndResetFlicker(State.Record, cancellationToken);
+        }
+
+        public void Rewind() {
+            SetState(State.Rewind);
+        }
+
+        public void RewindAndResetFlicker(CancellationToken cancellationToken = default) {
+            SetStateAndResetFlicker(State.Rewind, cancellationToken);
         }
 
         public void SetState(State state) {

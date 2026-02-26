@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a642458715c802a4c91edfbd9a2f3249, type: 3}
+  m_Name: camera-walls
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraWallsAttackStrategy
+  <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 888
+  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
+  _spawnLinesDistance: 2.25
+  _spawnLinesLength: 2.6
+  _firstWallsSpawnDelaySeconds: 0.15
+  _wallsSpawnDelaySeconds: 0.2
+  _bulletSpawnDelaySeconds: 0.1
+  _bulletsPerWall: 5
+  _wallStartMovementDelaySeconds: 0.1
+  _wallMovementTimeSeconds: 0.8
+  _wallMovementDistance: 4.5
+  _bulletSpawnAnimationTimeSeconds: 0.1
+  _bulletAnimationDistance: 0.1
+  _bulletAnimationRotation: 15

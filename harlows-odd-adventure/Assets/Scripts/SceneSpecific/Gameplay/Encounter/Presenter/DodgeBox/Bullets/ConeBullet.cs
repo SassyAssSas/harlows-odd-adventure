@@ -3,9 +3,9 @@ using UnityEngine;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [RequireComponent(typeof(BoxCollider2D))]
     public class ConeBullet : Bullet {
-        [SerializeField]
-        private BoxCollider2D _collider;
-        protected BoxCollider2D Collider => _collider;
+        [SerializeField, GetComponent]
+        private BoxCollider2D _boxCollider;
+        protected BoxCollider2D BoxCollider => _boxCollider;
 
         [Header("Default Hitbox")]
         [SerializeField]
@@ -23,13 +23,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
 
         public void SetDefaultHitboxSize() {
-            _collider.size = _defaultHitboxSize;
-            _collider.offset = _defaultHitboxOffset;
+            _boxCollider.size = _defaultHitboxSize;
+            _boxCollider.offset = _defaultHitboxOffset;
         }
 
         public void SetFullWidthHitboxSize() {
-            _collider.size = _fullWidthSize;
-            _collider.offset = _fullWidthOffset;
+            _boxCollider.size = _fullWidthSize;
+            _boxCollider.offset = _fullWidthOffset;
         }
     }
 }

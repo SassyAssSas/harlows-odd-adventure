@@ -10,7 +10,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, GetComponent]
         private SpriteRenderer _spriteRenderer;
         protected SpriteRenderer SpriteRenderer => _spriteRenderer;
-        
+
+        [SerializeField, GetComponent]
+        private Collider2D _collider;
+
+        public int SortingOrder {
+            get => _spriteRenderer.sortingOrder;
+            set => _spriteRenderer.sortingOrder = value;
+        }
+
         public float Alpha {
             get => _spriteRenderer.color.a;
             set => _spriteRenderer.color = _spriteRenderer.color.But(a: value);
@@ -26,51 +34,47 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             set => _spriteRenderer.flipY = value;
         }
 
+        public bool ColliderEnabled {
+            get => _collider.enabled;
+            set => _collider.enabled = value;
+        }
+
         public bool IsFadingOut { get; private set; }
 
         private CancellationTokenSource cts;
-        
-        public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+
+        private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
-            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            cts = null;
+        }
 
+        public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellationTokenSource(cancellationToken);
+            
             IsFadingOut = false;
 
-            yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cancellationToken));
-
-            cts?.Dispose();
-            cts = null;
+            yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cts.Token));
         }
 
         public IEnumerator<Routine> FadeOutRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = true;
 
-            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
-
-            cts?.Dispose();
-            cts = null;
+            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token));
         }
 
         public IEnumerator<Routine> FadeOutAndDestroyRoutine(float timeSeconds, CancellationToken cancellationToken = default, bool destroyOnCancellation = true) {
-            cts?.Cancel();
-            cts?.Dispose();
-            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = true;
 
-            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cancellationToken));
+            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token));
 
             if (destroyOnCancellation) {
                 Destroy(gameObject);
             }
-
-            cts?.Dispose();
-            cts = null;
         }
 
         private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken) {
@@ -99,6 +103,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.NextFrame();
             }
+        }
+
+        private void ResetCancellationTokenSource(CancellationToken cancellationToken = default) {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         }
     }
 }

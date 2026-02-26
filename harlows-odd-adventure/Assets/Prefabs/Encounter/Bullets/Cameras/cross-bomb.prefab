@@ -143,6 +143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CrossBomb
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 8773591444892776607}
+  _collider: {fileID: 0}
   _flickerAnimationDelaySeconds: 0.033333335
   _flickerFrames:
   - {fileID: -474006045330791466, guid: 324f05c882ad08943b691ed6a4e58da8, type: 3}
@@ -336,6 +337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 4501405709759992808}
+  _collider: {fileID: 5899277992814589739}
 --- !u!1 &1255828053111857872
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,6 +491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 4501405709759992808}
+  _collider: {fileID: 3075173686054520108}
 --- !u!1 &1697114443277733592
 GameObject:
   m_ObjectHideFlags: 0
@@ -642,6 +645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 4501405709759992808}
+  _collider: {fileID: 7755612311935472115}
 --- !u!1 &3543528787753013063
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,6 +799,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 4501405709759992808}
+  _collider: {fileID: 4013471905572583020}
 --- !u!1 &4124634764334464660
 GameObject:
   m_ObjectHideFlags: 0
@@ -948,3 +953,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 4501405709759992808}
+  _collider: {fileID: 4266208462005160487}

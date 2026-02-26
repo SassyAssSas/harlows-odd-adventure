@@ -18,7 +18,7 @@ namespace Violoncello.Harlow {
                 return;
             }
 
-            var points = new Vector3[12];
+            var points = new Vector3[pointsAmount];
             var step = 360f / points.Length;
 
             for (int i = 0; i < points.Length; i++) {

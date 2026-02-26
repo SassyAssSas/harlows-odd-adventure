@@ -22,4 +22,9 @@ MonoBehaviour:
   _bulletsPerBatch: 18
   _firstBulletSpawnDelaySeconds: 0.15
   _bulletSpawnDelaySeconds: 0.75
+  _explosionInitialRadius: 0.1
   _bulletMovementSpeed: 3
+  _lasersSpawnVerticalDistance: 0
+  _firstLaserSpawnDelaySeconds: 0
+  _laserSpawnDelaySeconds: 0
+  _bulletFadeInTimeSeconds: 0.15

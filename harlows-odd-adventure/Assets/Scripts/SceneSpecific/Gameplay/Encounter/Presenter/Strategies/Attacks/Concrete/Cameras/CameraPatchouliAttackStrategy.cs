@@ -29,6 +29,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [Header("Bullets Movement")]
         [SerializeField, Min(0f)]
+        private float _explosionInitialRadius;
+
+        [SerializeField, Min(0f)]
         private float _bulletMovementSpeed;
 
         [Header("Lasers Spawning")]
@@ -41,6 +44,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField, Min(0.001f)]
         private float _laserSpawnDelaySeconds;
+
+        [Header("Visuals")]
+        [SerializeField, Min(0f)]
+        private float _bulletFadeInTimeSeconds;
 
         private List<Bullet> bullets;
 
@@ -77,8 +84,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             while (!cancellationToken.IsCancellationRequested) {
                 var shift = Mathf.FloorToInt(count) % 2 == 0;
 
-                SpawnBulletsBatch(DodgeBox.RawPosition + new Vector2(_bulletsSpawnPositionsHorizontalDistance, _bulletsSpawnPositionsVerticallDistance), shift, false);
-                SpawnBulletsBatch(DodgeBox.RawPosition + new Vector2(-_bulletsSpawnPositionsHorizontalDistance, _bulletsSpawnPositionsVerticallDistance), shift, true);
+                SpawnBulletsBatch(DodgeBox.RawPosition + new Vector2(_bulletsSpawnPositionsHorizontalDistance, _bulletsSpawnPositionsVerticallDistance), shift, false, cancellationToken);
+                SpawnBulletsBatch(DodgeBox.RawPosition + new Vector2(-_bulletsSpawnPositionsHorizontalDistance, _bulletsSpawnPositionsVerticallDistance), shift, true, cancellationToken);
 
                 count += 0.5f;
 
@@ -105,7 +112,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        private void SpawnBulletsBatch(Vector3 center, bool shift, bool flipX) {
+        private void SpawnBulletsBatch(Vector3 center, bool shift, bool flipX, CancellationToken cancellationToken) {
             var angleStep = 360f / _bulletsPerBatch;
             var halfAngleStep = angleStep / 2f;
 
@@ -113,10 +120,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var rotation = shift
                     ? Quaternion.Euler(0f, 0f, angleStep * i + halfAngleStep)
                     : Quaternion.Euler(0f, 0f, angleStep * i);
-                var position = center + rotation * Vector3.up;
+                var position = center + rotation * new Vector2(0f, _explosionInitialRadius);
 
                 var bullet = Instantiate(_bulletPrefab, position, rotation);
                 bullet.FlipX = flipX;
+
+                Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
 
                 bullets.Add(bullet);
             }

@@ -154,6 +154,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 7373046131903817061}
   _collider: {fileID: 6811232542609819764}
+  _boxCollider: {fileID: 6811232542609819764}
   _defaultHitboxOffset: {x: 0, y: -0.075}
   _defaultHitboxSize: {x: 0.1, y: 0.25}
   _fullWidthOffset: {x: 0, y: -0.075}
