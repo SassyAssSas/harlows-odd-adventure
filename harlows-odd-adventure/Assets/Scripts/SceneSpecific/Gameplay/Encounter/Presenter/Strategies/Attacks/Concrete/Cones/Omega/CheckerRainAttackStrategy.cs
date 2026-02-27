@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "omega-checker", menuName = "Project/Encounters/Attack/Traffic Cones/OMEGA/Checker", order = 4)]
-    public class CheckerRainAttackStrategy : TimedAttackStrategy {
+    public class CheckerRainAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -50,7 +50,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<Bullet> bullets;
         private List<Bullet> aimedBullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             aimedBullets = new();
 

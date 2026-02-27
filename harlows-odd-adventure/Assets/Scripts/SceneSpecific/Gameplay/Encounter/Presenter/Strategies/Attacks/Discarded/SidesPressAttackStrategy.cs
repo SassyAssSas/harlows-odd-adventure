@@ -7,7 +7,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "side-walls-press-attack-strategy", menuName = "Project/Encounters/Attack/DISCARDED/Side Walls Press")]
-    public class SidesPressAttackStrategy : TimedAttackStrategy {
+    public class SidesPressAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -49,7 +49,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _shootLongDelayTimeSeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             var leftWall = SpawnLeftWall();
             var rightWall = SpawnRightWall();
 

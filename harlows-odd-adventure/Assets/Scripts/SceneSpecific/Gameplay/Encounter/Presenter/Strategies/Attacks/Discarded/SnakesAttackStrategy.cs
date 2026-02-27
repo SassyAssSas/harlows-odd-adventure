@@ -8,7 +8,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "snakes-attack-strategy", menuName = "Project/Encounters/Attack/DISCARDED/Snakes")]
-    public class SnakesAttackStrategy : TimedAttackStrategy {
+    public class SnakesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -37,7 +37,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private float _snakeBulletsFadeInDelaySeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             var margin = new Vector2(0.1f, -1.5f);
 
             var topRightPosition = DodgeBox.RoundPosition + DodgeBox.Size / 2 + Vector2.right * 2 + new Vector2(0f, 0.25f);

@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gamma-edge-bombs", menuName = "Project/Encounters/Attack/Traffic Cones/GAMMA/Edge Bombs")]
-    public class EdgeBombsAttackStrategy : TimedAttackStrategy {
+    public class EdgeBombsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -82,7 +82,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private WeightsFairnessSystem weightsFairnessSystem;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(SpawnBombsRoutine(cancellationToken));
         }
 

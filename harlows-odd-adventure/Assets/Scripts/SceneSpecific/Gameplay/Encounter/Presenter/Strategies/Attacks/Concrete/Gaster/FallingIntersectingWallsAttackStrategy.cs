@@ -5,13 +5,13 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gaster-falling-intersecting-walls", menuName = "Project/Encounters/Attack/Gaster/Falling Intersecting Walls")]
-    public class FallingIntersectingWallsAttackStrategy : TimedAttackStrategy {
+    public class FallingIntersectingWallsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
         private List<Bullet> bullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
 
             

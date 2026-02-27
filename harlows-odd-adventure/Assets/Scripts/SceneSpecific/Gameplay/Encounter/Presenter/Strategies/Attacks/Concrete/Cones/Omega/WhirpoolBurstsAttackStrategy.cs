@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "omega-whirpool-bursts", menuName = "Project/Encounters/Attack/Traffic Cones/OMEGA/Whirpool Bursts", order = 4)]
-    public class WhirpoolBurstsAttackStrategy : TimedAttackStrategy {
+    public class WhirpoolBurstsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -71,7 +71,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _burstPositions ??= System.Array.Empty<Vector2>();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bursts = new();
 
             yield return Routine.WaitForAll(

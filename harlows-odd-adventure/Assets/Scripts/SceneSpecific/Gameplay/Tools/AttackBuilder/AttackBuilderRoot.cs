@@ -54,6 +54,9 @@ namespace Violoncello.Harlow.Gameplay.Tools {
 
         private void OnDrawGizmos() {
             _attackStrategy.DrawGizmos(_dodgebox, _soul);
+            foreach (var module in _attackStrategy.Modules) {
+                module.DrawGizmos(_dodgebox, _soul);
+            }
         }
 
         public void UpdateDodgeBoxAndSoul() {

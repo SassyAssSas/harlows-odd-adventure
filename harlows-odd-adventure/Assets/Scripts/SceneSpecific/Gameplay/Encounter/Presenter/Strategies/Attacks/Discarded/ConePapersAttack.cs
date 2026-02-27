@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "cone-papers-attack-strategy", menuName = "Project/Encounters/Attack/DISCARDED/Berdly Papers")]
-    public class ConePapersAttack : TimedAttackStrategy {
+    public class ConePapersAttack : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -54,7 +54,7 @@ namespace Violoncello.Harlow.Gameplay {
             _waveSpawnBounds ??= System.Array.Empty<Bounds>();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             previousBoundsId = -1;
 
             for (int i = 0; i < _wavesAmount; i++) {

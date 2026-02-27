@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "alpha-spinning-cone-shapes", menuName = "Project/Encounters/Attack/Traffic Cones/ALPHA/Spinning Shapes", order = 0)]
-    public class SpinningConeCirclesAttackStrategy : TimedAttackStrategy {
+    public class SpinningConeCirclesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -39,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _circleExpandTimeSeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForSeconds(_initialSpawnDelay);
 
             for (int i = 0; i < _circlesAmount; i++) {

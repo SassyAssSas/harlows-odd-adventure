@@ -6,11 +6,11 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "gaster-first-attack-strategy", menuName = "Project/Encounters/Attack/Gaster/First Attack")]
-    public class GasterFirstAttackStrategy : TimedAttackStrategy {
+    public class GasterFirstAttackStrategy : AttackStrategy {
         [SerializeField]
         private GasterBlaster _gasterBlasterPrefab;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSeconds(0.25f);
 
             Routine.Run(DiagonalCrossWaveRoutine(cancellationToken));

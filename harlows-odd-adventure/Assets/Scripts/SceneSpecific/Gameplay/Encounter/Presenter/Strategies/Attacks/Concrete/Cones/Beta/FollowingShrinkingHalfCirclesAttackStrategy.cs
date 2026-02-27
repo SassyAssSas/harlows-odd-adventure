@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "beta-following-shrinking-halfcircles", menuName = "Project/Encounters/Attack/Traffic Cones/BETA/Following Shrinking Half-Circles")]
-    public class FollowingShrinkingHalfCirclesAttackStrategy : TimedAttackStrategy {
+    public class FollowingShrinkingHalfCirclesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -38,7 +38,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private WeightsFairnessSystem weights;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             weights = new(4, 1f);
 
             yield return Routine.WaitForSubroutine(SpawnCirclesRoutine(cancellationToken) );

@@ -7,7 +7,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "beta-shrinking-encasing-circles", menuName = "Project/Encounters/Attack/Traffic Cones/BETA/Shinking Encasing Circles", order = 1)]
-    public class BiasedShrinkingCirclesAttackStrategy : TimedAttackStrategy {
+    public class BiasedShrinkingCirclesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -74,7 +74,7 @@ namespace Violoncello.Harlow.Gameplay {
             _fairnessGrid.OnValidate();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             _fairnessGrid.Initialize();
 
             yield return Routine.WaitForSubroutine(SpawnCirclesRoutine(cancellationToken));

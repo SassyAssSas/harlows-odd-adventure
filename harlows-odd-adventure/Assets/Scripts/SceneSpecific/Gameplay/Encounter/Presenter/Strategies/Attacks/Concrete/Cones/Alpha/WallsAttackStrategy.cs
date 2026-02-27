@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "alpha-walls", menuName = "Project/Encounters/Attack/Traffic Cones/ALPHA/Walls")]
-    public class WallsAttackStrategy : TimedAttackStrategy {
+    public class WallsAttackStrategy : AttackStrategy {
         [SerializeField]
         private ConeBullet _trafficConeBulletPrefab;
 
@@ -40,7 +40,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Side previousSide;
         private int previousHoleId = 2;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _wallsAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;

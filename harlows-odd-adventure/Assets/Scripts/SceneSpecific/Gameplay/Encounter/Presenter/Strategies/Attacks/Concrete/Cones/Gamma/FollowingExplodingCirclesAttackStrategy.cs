@@ -7,7 +7,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gamma-following-exploding-circles", menuName = "Project/Encounters/Attack/Traffic Cones/GAMMA/Following Exploding Circles")]
-    public class FollowingExplodingCirclesAttackStrategy : TimedAttackStrategy {
+    public class FollowingExplodingCirclesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -67,7 +67,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _bulletFadeInTimeSeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForAll(
                 SpawnCirclesRoutine(cancellationToken)
             );

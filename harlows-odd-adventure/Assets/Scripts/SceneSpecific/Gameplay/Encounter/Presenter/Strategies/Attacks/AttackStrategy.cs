@@ -1,12 +1,20 @@
-using ModestTree;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Assertions;
 using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public abstract class AttackStrategy : ScriptableObject {
+        [field: SerializeField, Min(0f)]
+        protected float AttackTimeSeconds { get; private set; } = 8f;
+
+        [field: SerializeField]
+        private AttackModule[] _modules = Array.Empty<AttackModule>();
+        public IReadOnlyCollection<AttackModule> Modules => _modules;
+
         [field: SerializeField]
         public Vector2 BoxSize { get; protected set; }
 
@@ -40,20 +48,31 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Soul = soul;
 
             IsInitialized = true;
+
+            foreach (var module in _modules) {
+                module.Initialize(audioPlayer, dodgeBox, soul);
+            }
         }
 
         public IEnumerator<Routine> PerformAttackRoutine(CancellationToken cancellationToken = default) {
             if (!IsInitialized) {
-                throw new System.Exception("Attack Strategy wasn't initialized.");
+                throw new Exception("Attack Strategy wasn't initialized.");
             }
 
-            yield return Routine.WaitForSubroutine(OnPerformAttack(cancellationToken));
+            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+            Routine.Run(OnPerformAttackRoutine(cts.Token));
+
+            yield return Routine.WaitForSeconds(AttackTimeSeconds, cancellationToken);
+
+            cts.Cancel();
+            cts.Dispose();
         }
 
         public virtual void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
             
         }
 
-        protected abstract IEnumerator<Routine> OnPerformAttack(CancellationToken cancellationToken);
+        protected abstract IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken);
     }
 }

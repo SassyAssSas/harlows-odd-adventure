@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "final-fireworks", menuName = "Project/Encounters/Attack/Traffic Cones/FINAL/Fireworks", order = 5)]
-    public class FireworksAttackStrategy : TimedAttackStrategy {
+    public class FireworksAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -44,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<BulletVelocityPair> pairs = new();
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForAll(
                 Routine.Run(SpawnFireworksRoutine(cancellationToken)),
                 Routine.Run(MoveBulletsRoutine(cancellationToken))

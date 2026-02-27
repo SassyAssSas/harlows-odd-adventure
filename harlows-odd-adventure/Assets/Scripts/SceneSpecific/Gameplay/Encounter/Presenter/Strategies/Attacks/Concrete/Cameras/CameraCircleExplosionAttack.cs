@@ -5,14 +5,14 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-test", menuName = "Project/Encounters/Attack/Cameras/Test")]
-    public class CameraCircleExplosionAttack : TimedAttackStrategy {
+    public class CameraCircleExplosionAttack : AttackStrategy {
         [SerializeField]
         private RecordSign _recordSignPrefab;
 
         [SerializeField]
         private CrossBomb _crossBombPrefab;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             var recordSign = Instantiate(_recordSignPrefab);
             recordSign.MoveToDodgeBoxCorner(DodgeBox.RawPosition, BoxSize);
             recordSign.Flicker(cancellationToken);

@@ -29,5 +29,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         protected abstract IEnumerator<Routine> OnPerformRoutine(CancellationToken cancellationToken);
+
+        public virtual void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
+            
+        }
     }
 }

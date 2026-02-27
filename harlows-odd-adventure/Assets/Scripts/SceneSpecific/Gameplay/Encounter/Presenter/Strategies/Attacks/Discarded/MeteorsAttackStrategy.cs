@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "meteors", menuName = "Project/Encounters/Attack/DISCARDED/Meteors")]
-    public class MeteorsAttackStrategy : TimedAttackStrategy {
+    public class MeteorsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _meteorBulletPrefab;
 
@@ -30,7 +30,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<Meteor> meteors;
         private List<Vector2> explosionsPositions;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             meteors = new();
 
             yield return Routine.WaitForAll(

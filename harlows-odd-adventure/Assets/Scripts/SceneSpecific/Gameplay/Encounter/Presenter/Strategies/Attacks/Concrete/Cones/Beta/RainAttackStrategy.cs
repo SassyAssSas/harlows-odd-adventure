@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "beta-rain", menuName = "Project/Encounters/Attack/Traffic Cones/BETA/Rain")]
-    public class RainAttackStrategy : TimedAttackStrategy {
+    public class RainAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -60,7 +60,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<BulletMetadata> bullets;
         
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken = default) {
             bullets = new();
             _fairnessLines.Initialize();
 

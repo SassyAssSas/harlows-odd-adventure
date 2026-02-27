@@ -21,16 +21,28 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public void Show(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
             ResetCancellationTokenSource(cancellationToken);
 
-            Routine.Run(ShowRoutine(position, width, angle, timeSeconds, cts.Token));
+            Routine.Run(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
         }
 
         public void ShowAndDestroy(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
             ResetCancellationTokenSource(cancellationToken);
 
-            Routine.Run(ShowAndDestroyRoutine(position, width, angle, timeSeconds, cts.Token));
+            Routine.Run(ShowAndDestroyInternalRoutine(position, width, angle, timeSeconds, cts.Token));
         }
 
-        private IEnumerator<Routine> ShowRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> ShowRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+            ResetCancellationTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+        }
+
+        public IEnumerator<Routine> ShowAndDestroyRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+            ResetCancellationTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSubroutine(ShowAndDestroyInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+        }
+
+        private IEnumerator<Routine> ShowInternalRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
             SetRawPositionAndRotation(position, angle);
             transform.localScale = transform.localScale.But(x: width);
             
@@ -40,9 +52,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             });
         }
 
-        private IEnumerator<Routine> ShowAndDestroyRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(ShowRoutine(position, width, angle, timeSeconds, cts.Token));
-
+        private IEnumerator<Routine> ShowAndDestroyInternalRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+            
             Destroy(gameObject);
         }
 

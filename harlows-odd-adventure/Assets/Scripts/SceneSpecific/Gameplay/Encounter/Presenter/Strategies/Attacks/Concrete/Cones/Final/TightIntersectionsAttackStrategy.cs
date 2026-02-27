@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "final-tight-intersections", menuName = "Project/Encounters/Attack/Traffic Cones/FINAL/Tight Intersections", order = 5)]
-    public class TightIntersectionsAttackStrategy : TimedAttackStrategy {
+    public class TightIntersectionsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -59,7 +59,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private double[] _rowsBlockTimes;
         private List<Bullet> bullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             _rowsBlockTimes = new double[_bulletsPerLine * 2];
             System.Array.Fill(_rowsBlockTimes, -1);

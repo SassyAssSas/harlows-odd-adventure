@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "trashcan-pour-trash", menuName = "Project/Encounters/Attack/Trashcans/Pour Trash")]
-    public class TrashcanPourTrashAttackStrategy : TimedAttackStrategy {
+    public class TrashcanPourTrashAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -93,7 +93,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private DistanceFairnessSystem _fairness;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             _fairness = new(_bulletsPerLayer, 2);
 
             yield return Routine.WaitForAll(

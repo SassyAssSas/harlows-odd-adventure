@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "omega-splitting-snakes", menuName = "Project/Encounters/Attack/Traffic Cones/OMEGA/Splitting Snakes", order = 4)]
-    public class SplittingSnakesAttackStrategy : TimedAttackStrategy {
+    public class SplittingSnakesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -127,7 +127,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private float[] rowsWeights;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             rowsWeights = new float[_rowsAmount];
             System.Array.Fill(rowsWeights, 1f / _rowsAmount);
 

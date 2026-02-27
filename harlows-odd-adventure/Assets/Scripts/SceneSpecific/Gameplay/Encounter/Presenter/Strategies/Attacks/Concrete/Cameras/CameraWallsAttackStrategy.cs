@@ -5,7 +5,8 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-walls", menuName = "Project/Encounters/Attack/Cameras/Walls")]
-    public class CameraWallsAttackStrategy : TimedAttackStrategy {
+    public class CameraWallsAttackStrategy : AttackStrategy
+    {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -56,7 +57,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Stack<Wall> walls;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             walls = new();
             fairnesSystem = new(_bulletsPerWall - 2, 1f);
 

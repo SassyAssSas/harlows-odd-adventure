@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "alpha-sides", menuName = "Project/Encounters/Attack/Traffic Cones/ALPHA/Sides", order = 0)]
-    public class SidesAttackStrategy : TimedAttackStrategy {
+    public class SidesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -97,7 +97,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             leftRowsLastSpawnTimes = new float[_spreadRowsAmount];
             rightRowsLastSpawnTimes = new float[_spreadRowsAmount];

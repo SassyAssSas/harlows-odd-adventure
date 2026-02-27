@@ -7,7 +7,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "gamma-circle-explosions", menuName = "Project/Encounters/Attack/Traffic Cones/GAMMA/Circle Explosions", order = 3)]
-    public class CircleExplosionsAttackStrategy : TimedAttackStrategy {
+    public class CircleExplosionsAttackStrategy : AttackStrategy {
         [SerializeField]
         private BulletBox _boxPrefab;
 
@@ -51,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay {
             _bounds ??= System.Array.Empty<Bounds>();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             while (!cancellationToken.IsCancellationRequested) {
                 foreach (var bounds in _bounds) {
                     Routine.Run(SpawnBoxRoutine(DodgeBox.RawPosition + bounds.RandomPosition(), cancellationToken));

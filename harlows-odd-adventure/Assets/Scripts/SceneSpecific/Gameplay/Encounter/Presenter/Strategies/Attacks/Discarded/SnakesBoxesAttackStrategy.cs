@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "snakes-boxes-attack-strategy", menuName = "Project/Encounters/Attack/DISCARDED/Snakes Boxes")]
-    public class SnakesBoxesAttackStrategy : TimedAttackStrategy {
+    public class SnakesBoxesAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -21,7 +21,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<Snake> snakes;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             snakes = new();
 
             yield return Routine.NextFrame();

@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gaster-whirlpool-attack-strategy", menuName = "Project/Encounters/Attack/Gaster/Whirlpool")]
-    public class CirclesToCenterAttackStrategy : TimedAttackStrategy {
+    public class CirclesToCenterAttackStrategy : AttackStrategy {
         [SerializeField]
         private GasterBlaster _gasterBlaster;
 
@@ -53,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             spawnersPositions = new(_spawnersAmount);
 

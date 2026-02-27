@@ -68,6 +68,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             if (hit) {
                 if (hit.TryGetComponent(out bullet)) {
+                    Debug.Log("Bullet", bullet.gameObject);
                     return true;
                 }
                 else {

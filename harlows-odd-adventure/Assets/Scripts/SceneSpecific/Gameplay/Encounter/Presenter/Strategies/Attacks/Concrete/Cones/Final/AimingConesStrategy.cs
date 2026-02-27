@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "final-aiming-cones", menuName = "Project/Encounters/Attack/Traffic Cones/FINAL/Aiming Cones", order = 5)]
-    public class AimingConesStrategy : TimedAttackStrategy {
+    public class AimingConesStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -35,7 +35,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<Bullet> bullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             weights = new(_spawnpointsAmount, 0.5f);
 

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa87ba4b3e7efe64abc94b3e5c04910b, type: 3}
+  m_Name: camera-falling-shooting-boxes
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraFallingBoxesAttackStrategy
+  <BoxSize>k__BackingField: {x: 4.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 8
+  _boxPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _lightningPrefab: {fileID: 8098734130992743774, guid: 4deba60f051282e43bb2771c1d3c9a62, type: 3}
+  _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
+  _warningRayPrefab: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  _spawnAreaVerticalDistance: 5.5
+  _spawnAreaExtents: {x: 2, y: 0.5}
+  _boxSpawnDelaySeconds: 0.8
+  _firstLightningsBatchSpawnDelaySeconds: 0.25
+  _lightningsBatchSpawnDelaySeconds: 0.5
+  _lightningsBatchLayerSpawnDelaySeconds: 0.001
+  _columnsAmount: 4
+  _boxMovementSpeed: 8
+  _boxHorizontalMovementMaxDirectionBias: 0.1
+  _boxInitialRotationSpeed: 40
+  _boxMaxRotationSpeed: 180
+  _boxRotationSpeedAcceleration: 60
+  _lightningsPerBatch: 4
+  _lightningBatchesPerShot: 2
+  _lightningsBatchAngleOffset: 45
+  _lightningsSpawnDistance: 0.1
+  _lightningsMinInitialMovementSpeed: 0
+  _lightningsMaxInitialMovementSpeed: 2
+  _lightningsMaxMovementSpeed: 2
+  _lightningsMovementSpeedAcceleration: 1
+  _boxMaxScale: 3
+  _boxDefaultScale: 2
+  _boxSpawnAnimationTimeSeconds: 0.5

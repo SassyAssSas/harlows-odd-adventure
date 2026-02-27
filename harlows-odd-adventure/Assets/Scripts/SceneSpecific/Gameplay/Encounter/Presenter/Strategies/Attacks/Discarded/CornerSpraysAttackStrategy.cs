@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "corner-sprays", menuName = "Project/Encounters/Attack/DISCARDED/Corner Sprays")]
-    public class CornerSpraysAttackStrategy : TimedAttackStrategy {
+    public class CornerSpraysAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -25,7 +25,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<Bullet> bullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
 
             yield return Routine.WaitForAll(

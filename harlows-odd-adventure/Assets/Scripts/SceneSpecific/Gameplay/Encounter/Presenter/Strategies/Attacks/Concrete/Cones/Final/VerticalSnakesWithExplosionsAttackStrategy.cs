@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "final-vertical-snakes-with-explosions", menuName = "Project/Encounters/Attack/Traffic Cones/FINAL/Vertical Snakes with Explosions", order = 5)]
-    public class VerticalSnakesWithExplosionsAttackStrategy : TimedAttackStrategy {
+    public class VerticalSnakesWithExplosionsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -112,7 +112,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<Snake> snakes;
         private double _columnBlockTimes;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             _fairnessColumns.Initialize();
 
             snakes = new();

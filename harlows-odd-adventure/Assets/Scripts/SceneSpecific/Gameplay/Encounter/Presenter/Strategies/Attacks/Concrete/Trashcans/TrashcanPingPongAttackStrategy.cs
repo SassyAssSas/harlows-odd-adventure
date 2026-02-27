@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "trashcan-ping-pong", menuName = "Project/Encounters/Attack/Trashcans/Ping Pong")]
-    public class TrashcanPingPongAttackStrategy : TimedAttackStrategy {
+    public class TrashcanPingPongAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -52,7 +52,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private PixelPerfectMonobehaviour _leftLid;
         private PixelPerfectMonobehaviour _rightLid;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             SpawnObjects();
 
             yield return Routine.WaitForSubroutine(HandleBulletMovementRoutine(cancellationToken));

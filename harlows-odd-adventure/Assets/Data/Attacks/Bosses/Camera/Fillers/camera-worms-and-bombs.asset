@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce72477cdda109a48a32083113e65921, type: 3}
+  m_Name: camera-worms-and-bombs
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraWormsAndBombsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 8
+  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _crossBombPrefab: {fileID: 2599273391499179502, guid: a1d49efe9ee0191458d130e0b40e6be1, type: 3}
+  _warningRayPrefab: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  _bombsSpawnLineVerticalDistance: 3
+  _bombsSpawnLineLength: 3
+  _firstBombSpawnDelaySeconds: 0.25
+  _bombsSpawnDelaySeconds: 0.8
+  _bombFlickerCycles: 8
+  _bombsColumnsAmount: 6
+  _bombFadeInTimeSeconds: 0.5

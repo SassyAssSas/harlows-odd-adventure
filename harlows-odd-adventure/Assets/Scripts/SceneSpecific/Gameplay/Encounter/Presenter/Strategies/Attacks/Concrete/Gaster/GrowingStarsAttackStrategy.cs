@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gaster-growing-stars", menuName = "Project/Encounters/Attack/Gaster/Growing Stars")]
-    public class GrowingStarsAttackStrategy : TimedAttackStrategy {
+    public class GrowingStarsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -70,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _gasterBlasterConfigs ??= System.Array.Empty<GasterBlaster.Config>();
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             stars = new();
 
             yield return Routine.WaitForAll(

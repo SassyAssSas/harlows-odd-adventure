@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-patchouli", menuName = "Project/Encounters/Attack/Cameras/Patchouli")]
-    public class CameraPatchouliAttackStrategy : TimedAttackStrategy {
+    public class CameraPatchouliAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -51,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<Bullet> bullets;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
 
             yield return Routine.WaitForAll(

@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-meteors", menuName = "Project/Encounters/Attack/Cameras/Meteors")]
-    public class CameraMeteorsAttackStrategy : TimedAttackStrategy {
+    public class CameraMeteorsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _boxBulletPrefab;
 
@@ -88,7 +88,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Stack<State> states;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             boxes = new();
             lightningLayers = new();
             states = new();

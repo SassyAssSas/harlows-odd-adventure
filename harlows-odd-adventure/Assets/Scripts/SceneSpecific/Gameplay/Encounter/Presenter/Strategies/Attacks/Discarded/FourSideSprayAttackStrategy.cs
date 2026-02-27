@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "four-side-sprays-attack-strategy", menuName = "Project/Encounters/Attack/DISCARDED/Sprays")]
-    public class FourSideSprayAttackStrategy : TimedAttackStrategy {
+    public class FourSideSprayAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -53,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             var horizontalSprays = new Spray[] {
                 new(DodgeBox.RoundPosition + new Vector2(DodgeBox.Size.x / 2 + _sprayEdgeDistance, 0f), 90f),
                 new(DodgeBox.RoundPosition + new Vector2(-DodgeBox.Size.x / 2 - _sprayEdgeDistance, 0f), 270f),

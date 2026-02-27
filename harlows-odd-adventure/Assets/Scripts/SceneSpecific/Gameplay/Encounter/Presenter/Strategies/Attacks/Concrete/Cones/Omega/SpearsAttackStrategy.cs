@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "omega-spears", menuName = "Project/Encounters/Attack/Traffic Cones/OMEGA/Spears", order = 4)]
-    public class SpearsAttackStrategy : TimedAttackStrategy {
+    public class SpearsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -79,7 +79,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private List<Spear> spears;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             spears = new();
             
             yield return Routine.WaitForAll(

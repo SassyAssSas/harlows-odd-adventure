@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "alpha-shrinking-circles", menuName = "Project/Encounters/Attack/Traffic Cones/ALPHA/Shrinking Circles", order = 0)]
-    public class ShrinkingCircleAttack : TimedAttackStrategy {
+    public class ShrinkingCircleAttack : AttackStrategy {
         [SerializeField]
         private Bullet _prefab;
 
@@ -36,7 +36,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private float _bulletFadeInTimeSeconds;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken = default) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken = default) {
             for (int i = 0; i < _circlesAmount; i++) {
                 if (cancellationToken.IsCancellationRequested) {
                     break;

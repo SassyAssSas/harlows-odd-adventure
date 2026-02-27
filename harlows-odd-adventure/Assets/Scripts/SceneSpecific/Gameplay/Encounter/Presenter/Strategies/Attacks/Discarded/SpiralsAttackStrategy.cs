@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "spirals", menuName = "Project/Encounters/Attack/DISCARDED/Spirals")]
-    public class SpiralsAttackStrategy : TimedAttackStrategy { // TODO: Rework. This makes me dizzy
+    public class SpiralsAttackStrategy : AttackStrategy { // TODO: Rework. This makes me dizzy
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private float spawnerRotation;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             bullets = new();
             
             yield return Routine.WaitForAll(

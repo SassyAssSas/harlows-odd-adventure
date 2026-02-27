@@ -6,7 +6,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-box-lines-with-bombs", menuName = "Project/Encounters/Attack/Cameras/Box Lines with Bombs")]
-    public class CameraBoxLinesWithBombsAttackStrategy : TimedAttackStrategy {
+    public class CameraBoxLinesWithBombsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;
 
@@ -82,7 +82,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private List<Line> lines;
         private WeightsFairnessSystem _bombsFairnessSystem;
 
-        protected override IEnumerator<Routine> OnPerformTimedAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             lines = new();
             _bombsFairnessSystem = new(_bombsColumnsAmount, 1f);
 
