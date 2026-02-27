@@ -912,6 +912,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Development",
+            "id": "750648f4-8db0-4e91-b547-086269e7a2f3",
+            "actions": [
+                {
+                    "name": "Restart",
+                    "type": "Button",
+                    "id": "ef47a54f-5435-46b8-8a4f-30328f458d77",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "b93f1337-e1ce-49ff-917d-fb242fe12f9e",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

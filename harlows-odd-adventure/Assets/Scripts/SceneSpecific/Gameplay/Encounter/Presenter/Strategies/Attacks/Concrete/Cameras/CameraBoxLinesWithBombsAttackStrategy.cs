@@ -91,7 +91,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 HandleLinesMovementRoutine(cancellationToken),
                 SpawnBombsRoutine(cancellationToken)
             );
-
+            
             foreach (var line in lines) {
                 line.Destroy();
             }

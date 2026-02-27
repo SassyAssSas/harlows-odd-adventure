@@ -138,7 +138,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public IEnumerator<Routine> PerformProjectileAttackRoutine(AttackStrategy attack, Action<Bullet, Vector2> onHit = null, CancellationToken cancellationToken = default) {
             Resize(attack.BoxSize);
             RawLocalPosition = attack.BoxPosition;
-
+            
             gameObject.SetActive(true);
             _soul.gameObject.SetActive(true);
 

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95996b7fcea0c9d42b4fcd1ec837cd63, type: 3}
-  m_Name: camera-box-lines-with-bombs
+  m_Name: camera-lines-and-bombs
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraBoxLinesWithBombsAttackStrategy
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}

@@ -7,9 +7,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-top-bombs", menuName = "Project/Encounters/Attack Module/Camera/Top Bombs")]
     public class CameraTopBombsAttackModule : AttackModule {
         [SerializeField]
-        private Bullet _boxPrefab;
-
-        [SerializeField]
         private CrossBomb _crossBombPrefab;
 
         [SerializeField]
@@ -23,9 +20,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _bombsSpawnLineLength;
 
         [Header("Spawn Delays")]
-        [SerializeField, Min(0.001f)]
-        private float _wormSpawnDelaySeconds;
-
         [SerializeField, Min(0.001f)]
         private float _firstBombSpawnDelaySeconds;
 

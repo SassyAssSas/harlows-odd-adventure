@@ -20,6 +20,8 @@ namespace Violoncello.Harlow.Gameplay.Tools {
 
         private CancellationTokenSource cts;
 
+        private InputService input;
+
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
             _audioPlayer = audioPlayer;
@@ -27,16 +29,24 @@ namespace Violoncello.Harlow.Gameplay.Tools {
 
         private void Awake() {
             cts = new();
+            input = new();
         }
 
         private void Start() {
             Routine.Run(StartRoutine(cts.Token));
         }
 
+        private void OnEnable() {
+            input.Enable();
+        }
+
         private void OnDestroy() {
             cts?.Cancel();
             cts.Dispose();
             cts = null;
+
+            input.Disable();
+            input.Dispose();
         }
 
         private IEnumerator<Routine> StartRoutine(CancellationToken cancellationToken) {
@@ -45,17 +55,29 @@ namespace Violoncello.Harlow.Gameplay.Tools {
                 yield break;
             }
 
-            yield return Routine.NextFrame();
+            while (!cancellationToken.IsCancellationRequested) {
+                var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
+                _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
 
-            Routine.Run(_dodgebox.PerformProjectileAttackRoutine(_attackStrategy, cancellationToken: cancellationToken));
+                Routine.Run(_dodgebox.PerformProjectileAttackRoutine(_attackStrategy, cancellationToken: cts.Token));
+
+                yield return Routine.WaitUntil(input.Development.Restart.WasCompletedThisFrame);
+
+                cts.Cancel();
+                cts.Dispose();
+
+                yield return Routine.NextFrame();
+                yield return Routine.NextFrame();
+            }
         }
-
+        
         private void OnDrawGizmos() {
             _attackStrategy.DrawGizmos(_dodgebox, _soul);
             foreach (var module in _attackStrategy.Modules) {
-                module.DrawGizmos(_dodgebox, _soul);
+                if (module != null) {
+                    module.DrawGizmos(_dodgebox, _soul);
+                }
             }
         }
 

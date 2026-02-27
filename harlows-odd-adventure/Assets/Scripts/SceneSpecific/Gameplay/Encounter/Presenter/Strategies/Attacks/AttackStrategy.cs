@@ -63,6 +63,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             Routine.Run(OnPerformAttackRoutine(cts.Token));
 
+            foreach (var module in Modules) {
+                Routine.Run(module.PerformRoutine(cts.Token));
+            }
+
             yield return Routine.WaitForSeconds(AttackTimeSeconds, cancellationToken);
 
             cts.Cancel();
