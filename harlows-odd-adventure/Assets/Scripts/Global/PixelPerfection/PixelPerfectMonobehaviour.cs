@@ -85,6 +85,10 @@ namespace Violoncello.Harlow {
             SetRawPosition3D(transform.position);
         }
 
+        public void SetRawPositionAndRotation(Vector2 position, float zEuler) {
+            SetRawPositionAndRotation(position, Quaternion.Euler(0f, 0f, zEuler));
+        }
+
         public void SetRawPositionAndRotation(Vector2 position, Quaternion rotation) {
             var position3D = new Vector3(position.x, position.y, rawPosition.z);
 

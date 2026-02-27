@@ -18,20 +18,22 @@ MonoBehaviour:
   <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
   _crossBombPrefab: {fileID: 2599273391499179502, guid: a1d49efe9ee0191458d130e0b40e6be1, type: 3}
+  _warningRayPrefab: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
   _spawnVerticalDistance: 3.25
   _spawnRayPointHoritontalDistance: 3
   _bombsSpawnLineVerticalDistance: 4.5
   _bombsSpawnLineLength: 3
   _firstLineSpawnDelaySeconds: 0.15
-  _linesSpawnDelaySeconds: 0.95
+  _linesSpawnDelaySeconds: 1
   _firstBombSpawnDelaySeconds: 0.25
-  _bombsSpawnDelaySeconds: 0.75
+  _bombsSpawnDelaySeconds: 0.8
+  _bombFlickerCycles: 8
   _bulletsPerLine: 8
-  _distanceBetweenBoxes: 1.85
-  _lineHorizontalMovementSpeed: 1.5
+  _distanceBetweenBoxes: 2
+  _lineHorizontalMovementSpeed: 1
   _lineVerticalMovementSpeed: 2
-  _bulletRotationRadius: 0.15
-  _bulletRotationSpeed: 420
+  _bulletRotationRadius: 0.04
+  _bulletRotationSpeed: 500
   _bombsColumnsAmount: 6
   _bombFadeInTimeSeconds: 0.5
   _bulletBeginFadeOutDistance: 4.5

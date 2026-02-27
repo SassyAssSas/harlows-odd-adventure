@@ -3,7 +3,6 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
 using Violoncello.Routines;
-using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class CrossBomb : Bullet {
@@ -47,6 +46,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private SoundConfig _explosionSound;
+
+        public float CycleTimeSeconds => _flickerAnimationDelaySeconds * 2;
 
         private CancellationTokenSource cts;
 

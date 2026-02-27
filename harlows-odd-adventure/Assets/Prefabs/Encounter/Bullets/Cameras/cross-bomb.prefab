@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 6104276487306659354}
   - component: {fileID: 8773591444892776607}
   - component: {fileID: 2599273391499179502}
+  - component: {fileID: 169979744700595625}
   m_Layer: 9
   m_Name: cross-bomb
   m_TagString: Untagged
@@ -143,7 +144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CrossBomb
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 8773591444892776607}
-  _collider: {fileID: 0}
+  _collider: {fileID: 169979744700595625}
   _flickerAnimationDelaySeconds: 0.033333335
   _flickerFrames:
   - {fileID: -474006045330791466, guid: 324f05c882ad08943b691ed6a4e58da8, type: 3}
@@ -184,6 +185,42 @@ MonoBehaviour:
   - {fileID: -206433634, guid: e09968586ffcabd499a8d762645cd061, type: 3}
   _warningSound: {fileID: 11400000, guid: 297a04b8ff59b06478b6e27940c53c3d, type: 2}
   _explosionSound: {fileID: 11400000, guid: 3efb3a508a453e34297f5e2a99b41719, type: 2}
+--- !u!58 &169979744700595625
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944634124567591522}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.1
 --- !u!1 &1136439278228485725
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,7 +358,7 @@ BoxCollider2D:
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15, y: 10}
+  m_Size: {x: 0.1, y: 10}
   m_EdgeRadius: 0
 --- !u!114 &3062950626798486930
 MonoBehaviour:
@@ -475,7 +512,7 @@ BoxCollider2D:
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 0.15}
+  m_Size: {x: 10, y: 0.1}
   m_EdgeRadius: 0
 --- !u!114 &4851172108052999191
 MonoBehaviour:
@@ -629,7 +666,7 @@ BoxCollider2D:
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15, y: 10}
+  m_Size: {x: 0.1, y: 10}
   m_EdgeRadius: 0
 --- !u!114 &4575626338898200709
 MonoBehaviour:
@@ -783,7 +820,7 @@ BoxCollider2D:
     drawMode: 2
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 0.15}
+  m_Size: {x: 10, y: 0.1}
   m_EdgeRadius: 0
 --- !u!114 &6535434159143424549
 MonoBehaviour:

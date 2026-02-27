@@ -24,8 +24,8 @@ MonoBehaviour:
   _bulletMovementSpeed: 3.5
   _bulletFadeInTimeSeconds: 1
   _bulletSpawnDelaySeconds: 0.5
-  _gasterBlasterSpawnDelaySeconds: 0.2
-  _gasterShootDelaySeconds: 0.8
+  _gasterBlasterSpawnDelaySeconds: 0.05
+  _gasterShootDelaySeconds: 0.75
   _gasterBlasterSpawns:
   - values:
     - <ShootPosition>k__BackingField: {x: 4, y: 1.5}

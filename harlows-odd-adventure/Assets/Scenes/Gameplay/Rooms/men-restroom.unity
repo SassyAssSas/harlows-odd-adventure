@@ -3054,7 +3054,7 @@ MonoBehaviour:
   _postBattleDialogueLine:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* I fucking did it!
+      <Text>k__BackingField: '* I fucking did it!^0.2
 
         * Eat my shit!'
       <CharactersPerSecond>k__BackingField: 25

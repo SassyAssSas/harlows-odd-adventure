@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
   m_Name: camera-left-hallway
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Left Hallway Camera
-  <ShortName>k__BackingField: L. Hallway Camera
+  <Name>k__BackingField: Camera
+  <ShortName>k__BackingField: Camera
   <MaxHealth>k__BackingField: 3000
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 72
@@ -32,4 +32,5 @@ MonoBehaviour:
   <MaxReducedExperienceReward>k__BackingField: 8000
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: ef01d99f243ca8742af3b600d8c96fe6, type: 2}
+  - {fileID: 11400000, guid: a02823210d8699f4da3fc1777e9972a5, type: 2}
   <ImmuneToSkills>k__BackingField: []

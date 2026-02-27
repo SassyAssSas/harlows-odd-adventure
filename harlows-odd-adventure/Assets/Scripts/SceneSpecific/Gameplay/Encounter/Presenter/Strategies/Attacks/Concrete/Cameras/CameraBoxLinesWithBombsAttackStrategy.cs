@@ -13,6 +13,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private CrossBomb _crossBombPrefab;
 
+        [SerializeField]
+        private WarningRay _warningRayPrefab;
+
         [Header("Spawn Areas")]
         [SerializeField, Min(0f)]
         private float _spawnVerticalDistance;
@@ -38,6 +41,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField, Min(0.001f)]
         private float _bombsSpawnDelaySeconds;
+
+        [Header("Bomb Properties")]
+        [SerializeField, Min(1)]
+        private int _bombFlickerCycles;
 
         [Header("Lines Properties")]
         [SerializeField, Min(0)]
@@ -113,7 +120,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private IEnumerator<Routine> HandleBombRoutine(CrossBomb bomb, CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(bomb.FadeInRoutine(_bombFadeInTimeSeconds, cancellationToken));
 
-            yield return Routine.WaitForSubroutine(bomb.FlickerAndExplodeRoutine(5, cancellationToken));
+            var warning = Instantiate(_warningRayPrefab);
+            warning.ShowAndDestroy(bomb.RawPosition, 0.5f, 0f, bomb.CycleTimeSeconds * _bombFlickerCycles, cancellationToken);
+
+            yield return Routine.WaitForSubroutine(bomb.FlickerAndExplodeRoutine(_bombFlickerCycles, cancellationToken));
         }
 
         private IEnumerator<Routine> SpawnBoxesRoutine(CancellationToken cancellationToken) {
