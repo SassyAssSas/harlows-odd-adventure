@@ -13,7 +13,15 @@ namespace Violoncello.Routines {
             return new Routine(PlayerLoopTiming.Update, DoOverTimeRoutine(timeSeconds, cancellationToken, action));
         }
 
-        private static IEnumerator<Routine> DoOverTimeRoutine(float timeSeconds, CancellationToken cancellationToken, Action<float> action) {
+        public static Routine DoOverTime(float timeSeconds, PlayerLoopTiming playerLoopTiming, CancellationToken cancellationToken, Action<float> action) {
+            return new Routine(playerLoopTiming, DoOverTimeRoutine(timeSeconds, cancellationToken, action, playerLoopTiming));
+        }
+
+        public static Routine DoOverTime(float timeSeconds, PlayerLoopTiming playerLoopTiming, CancellationToken cancellationToken, Action<float, float> action) {
+            return new Routine(playerLoopTiming, DoOverTimeRoutine(timeSeconds, cancellationToken, action, playerLoopTiming));
+        }
+
+        private static IEnumerator<Routine> DoOverTimeRoutine(float timeSeconds, CancellationToken cancellationToken, Action<float> action, PlayerLoopTiming playerLoopTiming = PlayerLoopTiming.Update) {
             var t = 0f;
 
             while (t != 1f && !cancellationToken.IsCancellationRequested) {
@@ -23,11 +31,11 @@ namespace Violoncello.Routines {
 
                 action?.Invoke(t);
 
-                yield return Routine.NextFrame();
+                yield return WaitForPlayerLoopTiming(playerLoopTiming);
             }
         }
 
-        private static IEnumerator<Routine> DoOverTimeRoutine(float timeSeconds, CancellationToken cancellationToken, Action<float, float> action) {
+        private static IEnumerator<Routine> DoOverTimeRoutine(float timeSeconds, CancellationToken cancellationToken, Action<float, float> action, PlayerLoopTiming playerLoopTiming = PlayerLoopTiming.Update) {
             var t = 0f;
             var elapsedTime = 0f;
 
@@ -40,7 +48,7 @@ namespace Violoncello.Routines {
 
                 action?.Invoke(t, elapsedTime);
 
-                yield return Routine.NextFrame();
+                yield return WaitForPlayerLoopTiming(playerLoopTiming);
             }
         }
     }

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3375f70971e13fd47bc7778fd0ce7e69, type: 3}
+  m_Name: camera-opposite-sticks
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraOppositeSticksAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
+  <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
+  _timeBeforeRewindSeconds: 3.5
+  _slowdownTimeSeconds: 1
+  _spawnLineLength: 3
+  _spawnLineDistance: 2.5
+  _spawnLinesAmount: 4
+  _firstSpawnDelaySeconds: 0.15
+  _spawnDelaySeconds: 1
+  _bulletsPerLine: 6
+  _wallChargeDistance: 0.5
+  _wallChargeTimeSeconds: 0.1
+  _wallMaxMovementSpeed: 4
+  _wallAccelerationTimeSeconds: 0.5
+  _bulletSpawnAnimationRotation: 15
+  _bulletSpawnAnimationDistance: 0.15
+  _bulletSpawnAnimationMaxScale: 1.25
+  _bulletSpawnAnimationDelaySeconds: 0.1
+  _bulletSpawnAnimationTimeSeconds: 0.15

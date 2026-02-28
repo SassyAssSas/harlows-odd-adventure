@@ -67,8 +67,7 @@ namespace Violoncello.Harlow.Gameplay.Tools {
                 cts.Cancel();
                 cts.Dispose();
 
-                yield return Routine.NextFrame();
-                yield return Routine.NextFrame();
+                yield return Routine.WaitForSeconds(0.15f);
             }
         }
         

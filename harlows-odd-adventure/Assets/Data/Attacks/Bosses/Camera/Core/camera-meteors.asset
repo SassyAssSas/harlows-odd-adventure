@@ -12,14 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0236a57c00cc75e4a8145f91eba8f6fa, type: 3}
   m_Name: camera-meteors
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraMeteorsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 11
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.6, y: 4.6}
   <BoxPosition>k__BackingField: {x: 0, y: -1.3}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 11
   _boxBulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
   _lightningBulletPrefab: {fileID: 8098734130992743774, guid: 4deba60f051282e43bb2771c1d3c9a62, type: 3}
   _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
-  _timeUntilRewindSeconds: 6
+  _timeUntilRewindSeconds: 5
+  _slowdownTimeSeconds: 1
   _boxesSpawnDistance: 4.5
   _firstBoxSpawnDelaySeconds: 0.1
   _boxSpawnDelaySeconds: 2.15

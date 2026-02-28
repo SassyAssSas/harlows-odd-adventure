@@ -27,5 +27,9 @@ namespace Violoncello.Harlow {
 
             Gizmos.DrawLineStrip(new(points), true);
         }
+
+        public static void DrawMarker(Vector3 position) {
+            Gizmos.DrawCube(position, new Vector2(0.25f, 0.25f));
+        }
     }
 }

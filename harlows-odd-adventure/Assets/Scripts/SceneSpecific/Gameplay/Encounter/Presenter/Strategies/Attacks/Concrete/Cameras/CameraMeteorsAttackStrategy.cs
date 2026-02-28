@@ -17,8 +17,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private RecordSign _recordSignPrefab;
 
         [Header("Rewind")]
-        [SerializeField]
+        [SerializeField, Min(0f)]
         private float _timeUntilRewindSeconds;
+
+        [SerializeField, Min(0f)]
+        private float _slowdownTimeSeconds;
 
         [Header("Spawning")]
         [SerializeField]
@@ -88,7 +91,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Stack<State> states;
 
+        private float timeScale;
+
         protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
+            timeScale = 1f;
             boxes = new();
             lightningLayers = new();
             states = new();
@@ -97,14 +103,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            Routine.Run(RecordRoutine(cts.Token));
             Routine.Run(SpawnBoxesRoutine(cts.Token));
 
-            yield return Routine.WaitForSeconds(_timeUntilRewindSeconds, cancellationToken);
+            yield return Routine.DoOverTime(_timeUntilRewindSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
+                SaveState();
+            });
+
+            yield return Routine.DoOverTime(_slowdownTimeSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
+                timeScale = 1f - t;
+                SaveState();
+            });
+
             recordSign.RewindAndResetFlicker(cancellationToken);
 
             cts.Cancel();
             cts.Dispose();
+
+            timeScale = 1f;
 
             yield return Routine.WaitForSubroutine(RewindRoutine(cancellationToken));
 
@@ -119,17 +134,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Destroy(recordSign.gameObject);
         }
 
-        private IEnumerator<Routine> RecordRoutine(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                var boxesStates = boxes.Select(box => new BoxState(box)).ToArray();
-                var lightningLayersStates = lightningLayers.Select(layer => new LightningsLayerState(layer)).ToArray();
+        private void SaveState() {
+            var boxesStates = boxes.Select(box => new BoxState(box)).ToArray();
+            var lightningLayersStates = lightningLayers.Select(layer => new LightningsLayerState(layer)).ToArray();
 
-                var state = new State(Time.timeAsDouble, boxesStates, lightningLayersStates);
+            var state = new State(Time.timeAsDouble, boxesStates, lightningLayersStates);
 
-                states.Push(state);
-
-                yield return Routine.WaitForFixedUpdate();
-            }
+            states.Push(state);
         }
 
         private IEnumerator<Routine> RewindRoutine(CancellationToken cancellationToken) {
@@ -174,7 +185,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Routine.Run(HandleBoxRoutine(box, cancellationToken));
 
-                yield return Routine.WaitForSeconds(_boxSpawnDelaySeconds, cancellationToken);
+                yield return Routine.WaitForSeconds(_boxSpawnDelaySeconds * timeScale, cancellationToken);
             }
         }
 
@@ -183,18 +194,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var rotationDirection = RandomEx.Sign;
             var rotationSpeed = _boxInitialRotationSpeed * rotationDirection;
 
-            Routine.Run(box.FadeInRoutine(_boxMovementTimeSeconds / 3f));
+            Routine.Run(box.FadeInRoutine(_boxMovementTimeSeconds * timeScale / 3f));
 
-            yield return Routine.DoOverTime(_boxMovementTimeSeconds, cancellationToken, (t) => {
-                rotationSpeed += Time.deltaTime * _boxRotationSpeedAcceleration * rotationDirection;
-                rotationSpeed = rotationDirection == 1
-                    ? Mathf.Min(rotationSpeed, _boxMaxRotationSpeed)
-                    : Mathf.Max(rotationSpeed, -_boxMaxRotationSpeed);
+            yield return Routine.DoOverTime(_boxMovementTimeSeconds * timeScale, cancellationToken, (t) => {
+                UpdateBoxRotation(box, ref rotationSpeed, rotationDirection);
 
-                var position = Vector2.Lerp(startPosition, DodgeBox.RoundPosition, Easing.InOutSine(t));
-                var rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * rotationSpeed);
-
-                box.SetRawPositionAndRotation(position, rotation);
+                box.RawPosition = Vector2.Lerp(startPosition, DodgeBox.RoundPosition, Easing.InOutSine(t));
             });
 
             box.ColliderEnabled = false;
@@ -202,25 +207,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Routine.Run(SpawnLightningsRoutine(DodgeBox.RoundPosition, cancellationToken));
 
             yield return Routine.DoOverTime(_boxDisappearDelaySeconds, cancellationToken, (t) => {
-                rotationSpeed += Time.deltaTime * _boxRotationSpeedAcceleration * rotationDirection;
-                rotationSpeed = rotationDirection == 1
-                     ? Mathf.Min(rotationSpeed, _boxMaxRotationSpeed)
-                     : Mathf.Max(rotationSpeed, -_boxMaxRotationSpeed);
-
-                box.transform.rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * rotationSpeed);
+                UpdateBoxRotation(box, ref rotationSpeed, rotationDirection);
             });
 
             yield return Routine.DoOverTime(_boxDisappearTimeSeconds, cancellationToken, (t) => {
-                rotationSpeed += Time.deltaTime * _boxRotationSpeedAcceleration * rotationDirection;
-                rotationSpeed = rotationDirection == 1
-                     ? Mathf.Min(rotationSpeed, _boxMaxRotationSpeed)
-                     : Mathf.Max(rotationSpeed, -_boxMaxRotationSpeed);
-
-                box.transform.rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * rotationSpeed);
+                UpdateBoxRotation(box, ref rotationSpeed, rotationDirection);
 
                 box.SetLocalScale(Mathf.Lerp(_boxDefaultScale, _boxMaxScale, t));
                 box.Alpha = Easing.InSine(1f - t);
             });
+        }
+
+        private void UpdateBoxRotation(Bullet box, ref float rotationSpeed, float rotationDirection) {
+            rotationSpeed += Time.deltaTime * timeScale * _boxRotationSpeedAcceleration * rotationDirection;
+            rotationSpeed = rotationDirection == 1
+                 ? Mathf.Min(rotationSpeed, _boxMaxRotationSpeed)
+                 : Mathf.Max(rotationSpeed, -_boxMaxRotationSpeed);
+
+            box.transform.rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * timeScale * rotationSpeed);
         }
 
         private IEnumerator<Routine> SpawnLightningsRoutine(Vector2 position, CancellationToken cancellationToken) {
@@ -248,7 +252,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Routine.Run(HandleLightningsMovementRoutine(layer, cancellationToken));
 
-                yield return Routine.WaitForSeconds(_lightningLayerSpawnDelaySeconds, cancellationToken);
+                yield return Routine.WaitForSeconds(_lightningLayerSpawnDelaySeconds * timeScale, cancellationToken);
             }
         }
 
@@ -256,10 +260,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Routine.Run(layer.FadeInRoutine(_lightningFadeInTimeSeconds, cancellationToken));
 
             while (!cancellationToken.IsCancellationRequested) {
-                layer.MovementSpeed += Time.deltaTime * _lightningsMovementAcceleration;
+                layer.MovementSpeed += Time.deltaTime * timeScale * _lightningsMovementAcceleration;
                 layer.MovementSpeed = Mathf.Min(layer.MovementSpeed, _lightningsMaxMovementSpeed);
 
-                layer.Distance += Time.deltaTime * layer.MovementSpeed;
+                layer.Distance += Time.deltaTime * timeScale * layer.MovementSpeed;
 
                 layer.UpdateBullets();
 

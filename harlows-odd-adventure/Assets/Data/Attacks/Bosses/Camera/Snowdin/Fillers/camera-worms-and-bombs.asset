@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce72477cdda109a48a32083113e65921, type: 3}
+  m_Name: camera-worms-and-bombs
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraWormsAndBombsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules:
+  - {fileID: 11400000, guid: 73bbc3063460d7f4abfe9ac51ad13443, type: 2}
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _boxPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _spawnLineDistance: 3
+  _spawnLineLength: 2.4
+  _wormsAmount: 3
+  _firstWormSpawnDelaySeconds: 0.15
+  _wormSpawnDelaySeconds: 0.1
+  _boxMaxScale: 2
+  _boxMinScale: 1
+  _boxesPerWorm: 3
+  _boxesAngleOffset: 20
+  _wormBoxesSpawnDelaySeconds: 0.1
+  _wormWaitingRotationSpeed: 120
+  _wormAttackingRotationSpeed: 320
+  _wormSpawnAnimationTimeSeconds: 0.2
+  _wormSpawnAnimationEasingIntensity: 3
+  _wormRestTimeSeconds: 0.1
+  _wormChargeDistance: 0.5
+  _wormAttackDelaySeconds: 0.5
+  _wormChargeTimeSeconds: 0.5
+  _wormMoveThroughTimeSeconds: 2

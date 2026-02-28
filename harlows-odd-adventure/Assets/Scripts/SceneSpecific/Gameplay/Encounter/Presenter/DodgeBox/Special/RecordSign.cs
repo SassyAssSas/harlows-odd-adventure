@@ -56,18 +56,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             RawPosition = center + new Vector2(size.x / 2 - 0.825f, -size.y / 2 + 0.45f);
         }
 
-        private IEnumerator<Routine> FlickerRoutine(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                _spriteRenderer.color = _spriteRenderer.color.But(a: 1f);
-
-                yield return Routine.WaitForSeconds(_flickerDelay, cancellationToken);
-
-                _spriteRenderer.color = _spriteRenderer.color.But(a: 0f);
-
-                yield return Routine.WaitForSeconds(_flickerDelay, cancellationToken);
-            }
-        }
-
         public void Record() {
             SetState(State.Record);
         }
@@ -96,7 +84,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SetState(state);
 
             Stop();
+
             Flicker(cancellationToken);
+        }
+
+        private IEnumerator<Routine> FlickerRoutine(CancellationToken cancellationToken) {
+            while (!cancellationToken.IsCancellationRequested) {
+                _spriteRenderer.color = _spriteRenderer.color.But(a: 1f);
+
+                yield return Routine.WaitForSeconds(_flickerDelay, cancellationToken);
+
+                if (cancellationToken.IsCancellationRequested) {
+                    break;
+                }
+
+                _spriteRenderer.color = _spriteRenderer.color.But(a: 0f);
+
+                yield return Routine.WaitForSeconds(_flickerDelay, cancellationToken);
+            }
         }
 
         private void ResetCancellationTokenSource(CancellationToken linkedCancellationToken) {
