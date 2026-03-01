@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Violoncello.Harlow {
@@ -7,10 +9,38 @@ namespace Violoncello.Harlow {
         public static float Angle => Random.Range(0f, 360f);
         public static Quaternion Rotation2D => Quaternion.Euler(0f, 0f, Angle);
 
-        public static Vector2 GetPositionWithinBounds(Vector2 boundsCenter, Vector2 boundsSize) {
-            var extents = boundsSize / 2f;
+        public static Vector2 GetPositionWithinBounds(Vector2 center, Vector2 size) {
+            var extents = size / 2f;
 
-            return boundsCenter + new Vector2(Random.Range(-extents.x, extents.x), Random.Range(-extents.y, extents.y));
-        } 
+            return center + new Vector2(Random.Range(-extents.x, extents.x), Random.Range(-extents.y, extents.y));
+        }
+
+        public static Vector2 GetPositionWithinSplitBounds(Vector2 center, Vector2 size, int partsAmount, int partId) {
+            var minX = center.x - size.x / 2f;
+            var step = size.x / partsAmount;
+
+            var x = minX + partId * step + Random.Range(0f, step);
+            var y = Random.Range(center.y - size.y / 2f, center.y + size.y / 2f);
+
+            return new Vector2(x, y);
+        }
+
+        public static int[] ShuffledIds(int start, int count) {
+            var ids = Enumerable.Range(start, count).ToArray();
+
+            Shuffle(ids);
+
+            return ids;
+        }
+
+        public static void Shuffle<T>(T[] list) {
+            int n = list.Length;
+
+            while (n > 1) {
+                int k = Random.Range(0, n);
+                n--;
+                (list[n], list[k]) = (list[k], list[n]);
+            }
+        }
     }
 }
