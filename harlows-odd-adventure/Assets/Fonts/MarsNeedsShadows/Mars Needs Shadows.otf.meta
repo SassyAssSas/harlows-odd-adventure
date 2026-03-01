@@ -1,18 +1,18 @@
 fileFormatVersion: 2
-guid: bc8ffe41fbf9a7b4391f397d2d0aee3b
+guid: 85806507bb523164d9dccc47a7a00ad3
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
-  fontSize: 16
+  fontSize: 24
   forceTextureCase: -2
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Mars Needs Shadows
+  - Mystery Font
   fallbackFontReferences: []
   customCharacters: 
-  fontRenderingMode: 0
+  fontRenderingMode: 2
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
   shouldRoundAdvanceValue: 1
