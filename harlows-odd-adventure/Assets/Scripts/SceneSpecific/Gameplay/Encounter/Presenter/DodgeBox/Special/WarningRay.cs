@@ -12,39 +12,39 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             get => _spriteRenderer.color.a;
             set => _spriteRenderer.color = _spriteRenderer.color.But(a: value);
         }
-
+        
         [SerializeField]
         private float _targetAlpha;
 
         private CancellationTokenSource cts;
 
-        public void Show(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        public void Show(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken, float length = 50f) {
             ResetCancellationTokenSource(cancellationToken);
 
-            Routine.Run(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+            Routine.Run(ShowInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
         }
 
-        public void ShowAndDestroy(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        public void ShowAndDestroy(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken, float length = 50f) {
             ResetCancellationTokenSource(cancellationToken);
 
-            Routine.Run(ShowAndDestroyInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+            Routine.Run(ShowAndDestroyInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
         }
 
-        public IEnumerator<Routine> ShowRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> ShowRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken, float length = 50f) {
             ResetCancellationTokenSource(cancellationToken);
 
-            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
         }
 
-        public IEnumerator<Routine> ShowAndDestroyRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> ShowAndDestroyRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken, float length = 50f) {
             ResetCancellationTokenSource(cancellationToken);
 
-            yield return Routine.WaitForSubroutine(ShowAndDestroyInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(ShowAndDestroyInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
         }
 
-        private IEnumerator<Routine> ShowInternalRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> ShowInternalRoutine(Vector2 position, float width, float length, float angle, float timeSeconds, CancellationToken cancellationToken) {
             SetRawPositionAndRotation(position, angle);
-            transform.localScale = transform.localScale.But(x: width);
+            transform.localScale = new Vector3(width, length, 1f);
             
             yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
                 Alpha = Mathf.Lerp(0f, _targetAlpha, Easing.OutSine(t));
@@ -52,8 +52,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             });
         }
 
-        private IEnumerator<Routine> ShowAndDestroyInternalRoutine(Vector2 position, float width, float angle, float timeSeconds, CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, angle, timeSeconds, cts.Token));
+        private IEnumerator<Routine> ShowAndDestroyInternalRoutine(Vector2 position, float width, float length, float angle, float timeSeconds, CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
             
             Destroy(gameObject);
         }

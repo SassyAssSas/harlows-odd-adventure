@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe900392928c4ca4b8907d557a55d04c, type: 3}
+  m_Name: trashcan-lids-press-and-flying-balls
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanLidsPressAndFlyingBallsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _trashBulletPrefab: {fileID: 4453647591926017888, guid: c137bf5d878ab174790b7282c3c850a4, type: 3}
+  _trashcanLidBulletPrefab: {fileID: 4599662447161695322, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+  _warningRayPrefab: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  _trashcanLidPress: {fileID: 6792441618457323400, guid: fc266127b785ba84694ef8a8e93b4e7a, type: 3}
+  _trashcanLidsSpawnVerticalDistance: 2.5
+  _firstTrashcanLidsSpawnDelaySeconds: 0.15
+  _trashcanLidsSpawnDelaySeconds: 3
+  _firstBallSpawnDelaySeconds: 0
+  _ballsSpawnDelaySeconds: 0
+  _trashcanLidsHorizontalDistance: 5
+  _pressFallSpeed: 0.85
+  _pressWarningTimeSeconds: 0.8
+  _pressRestSpreadTimeSeconds: 0.5
+  _pressRestPressedTimeSeconds: 0.2

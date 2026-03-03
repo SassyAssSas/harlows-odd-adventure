@@ -49,12 +49,34 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts = null;
         }
 
+        public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellationTokenSource(cancellationToken);
+
+            IsFadingOut = false;
+
+            Routine.Run(FadeInInternalRoutine(timeSeconds, cts.Token));
+        }
+
         public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             ResetCancellationTokenSource(cancellationToken);
-            
+
             IsFadingOut = false;
 
             yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cts.Token));
+        }
+
+        private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
+                Alpha = Easing.OutSine(t);
+            });
+        }
+
+        public void FadeOut(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellationTokenSource(cancellationToken);
+
+            IsFadingOut = true;
+
+            Routine.Run(FadeOutRoutine(timeSeconds, cts.Token));
         }
 
         public IEnumerator<Routine> FadeOutRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
@@ -77,32 +99,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = timeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
-                    : 1f;
-
-                Alpha = Easing.InSine(elapsedTime);
-
-                yield return Routine.NextFrame();
-            }
-        }
-
-        private IEnumerator<Routine> FadeOutInternalRoutine(float timeSeconds, CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = timeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
-                    : 1f;
-
-                Alpha = Easing.OutSine(1f - elapsedTime);
-
-                yield return Routine.NextFrame();
-            }
+        private IEnumerator<Routine> FadeOutInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
+                Alpha = Easing.InSine(1f - t);
+            });
         }
 
         private void ResetCancellationTokenSource(CancellationToken cancellationToken = default) {

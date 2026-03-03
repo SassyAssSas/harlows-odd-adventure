@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanBouncyBallsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
   _modules: []
-  <BoxSize>k__BackingField: {x: 4.25, y: 3.5}
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
   _bulletPrefab: {fileID: 4453647591926017888, guid: c137bf5d878ab174790b7282c3c850a4, type: 3}
   _spawnAreaVerticalDistance: 2.5
   _spawnAreaSize: {x: 3, y: 1}
-  _ballsAmount: 4
+  _ballsAmount: 3
   _firstSpawnDelaySeconds: 0.15
   _spawnDelaySeconds: 1
   _ballMinScale: 1.5
