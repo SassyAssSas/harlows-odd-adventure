@@ -6,19 +6,10 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-opposite-sticks", menuName = "Project/Encounters/Attack/Cameras/Opposite Sticks")]
-    public class CameraOppositeSticksAttackStrategy : AttackStrategy {
+    public class CameraOppositeSticksAttackStrategy : RewindableAttackStrategy {
+        [Header("Prefabs")]
         [SerializeField]
         private Bullet _bulletPrefab;
-
-        [SerializeField]
-        private RecordSign _recordSignPrefab;
-
-        [Header("Rewind")]
-        [SerializeField, Min(0f)]
-        private float _timeBeforeRewindSeconds;
-
-        [SerializeField, Min(0f)]
-        private float _slowdownTimeSeconds;
 
         [Header("Spawn Lines")]
         [SerializeField, Min(0f)]
@@ -26,7 +17,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField, Min(0f)]
         private float _spawnLineDistance;
-
 
         [SerializeField, Min(0f)]
         private float _spawnLinesAmount;
@@ -71,11 +61,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _bulletSpawnAnimationTimeSeconds;
 
-        private Stack<WallState[]> states;
-
         private List<Wall> walls;
-        private float timeScale;
-
+        private Stack<WallState[]> states;
+        
         protected override void OnValidate() {
             base.OnValidate();
 
@@ -84,70 +72,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
+        protected override IEnumerator<Routine> OnPerformRewindableAttackRoutine(CancellationToken cancellationToken) {
             walls = new();
             states = new();
-            timeScale = 1f;
 
-            var recordSign = Instantiate(_recordSignPrefab);
-            recordSign.MoveToDodgeBoxCorner(DodgeBox);
-            recordSign.RecordAndResetFlicker(cancellationToken);
+            yield return Routine.WaitForSubroutine(SpawnBulletsRoutine(cancellationToken));
+        }
 
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            Routine.Run(SpawnBulletsRoutine(cts.Token));
-
-            yield return Routine.DoOverTime(_timeBeforeRewindSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
-                SaveState();
-            });
-
-            yield return Routine.DoOverTime(_slowdownTimeSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
-                SaveState();
-                timeScale = 1f - t;
-            });
-
-            cts.Cancel();
-            cts.Dispose();
-
-            timeScale = 1f;
-
-            recordSign.RewindAndResetFlicker(cancellationToken);
-
-            while (!cancellationToken.IsCancellationRequested && states.TryPop(out WallState[] state)) {
-                if (walls.Count > state.Length) {
-                    for (int i = walls.Count - 1; i >= state.Length; i--) {
-                        Routine.Run(AnimateWallDespawnRoutine(walls[i], cancellationToken))
-                               .Then(walls[i].Destroy);
-
-                        walls.RemoveAt(i);
-                    }
-                }
-
-                for (int i = 0; i < state.Length; i++) {
-                    state[i].Apply(walls[i]);
-                }
-
-                yield return Routine.WaitForFixedUpdate();
-            }
-
-            Destroy(recordSign.gameObject);
-
-            foreach (var wall in walls) {
-                wall.Destroy();
-            }
-
-            walls.Clear();
+        protected override void OnAttackFinished() {
+            walls.ClearAndDispose();
             states.Clear();
         }
 
-        private IEnumerator<Routine> RecordRoutine(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                yield break;
-            }
-        }
-
         private IEnumerator<Routine> SpawnBulletsRoutine(CancellationToken cancellationToken) {
-            yield return Routine.WaitForSeconds(_firstSpawnDelaySeconds * timeScale, cancellationToken);
+            yield return Routine.WaitForSeconds(_firstSpawnDelaySeconds * AttackTimeScale, cancellationToken);
 
             var orientationFairness = new WeightsFairnessSystem(2, 0.5f);
 
@@ -159,7 +97,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     Routine.Run(SpawnHorizontalPairRoutine(RandomEx.Sign, cancellationToken));
                 }
 
-                yield return Routine.WaitForSeconds(_spawnDelaySeconds * timeScale, cancellationToken);
+                yield return Routine.WaitForSeconds(_spawnDelaySeconds * AttackTimeScale, cancellationToken);
             }
         }
         
@@ -214,22 +152,22 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var startPosition = wall.Position;
             var targetPosition = wall.Position - _wallChargeDistance * wall.MovementDirection;
 
-            yield return Routine.DoOverTime(_wallChargeDistance * timeScale, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_wallChargeDistance * AttackTimeScale, cancellationToken, (t) => {
                 wall.Position = Vector2.Lerp(startPosition, targetPosition, Easing.InOutSine(t));
                 wall.UpdateBullets();
             });
 
             var movementSpeed = 0f;
 
-            yield return Routine.DoOverTime(_wallAccelerationTimeSeconds * timeScale, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_wallAccelerationTimeSeconds * AttackTimeScale, cancellationToken, (t) => {
                 movementSpeed = Mathf.Lerp(0f, _wallMaxMovementSpeed, t);
 
-                wall.Position += Time.deltaTime * _wallMaxMovementSpeed * timeScale * wall.MovementDirection;
+                wall.Position += Time.deltaTime * _wallMaxMovementSpeed * AttackTimeScale * wall.MovementDirection;
                 wall.UpdateBullets();
             });
 
             while (!cancellationToken.IsCancellationRequested) {
-                wall.Position += Time.deltaTime * _wallMaxMovementSpeed * timeScale * wall.MovementDirection;
+                wall.Position += Time.deltaTime * _wallMaxMovementSpeed * AttackTimeScale * wall.MovementDirection;
                 wall.UpdateBullets();
 
                 yield return Routine.NextFrame();
@@ -243,7 +181,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     Routine.Run(AnimateBulletSpawnRoutine(bullet, wall.MovementDirection, cancellationToken));
 
-                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * timeScale, cancellationToken);
+                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * AttackTimeScale, cancellationToken);
                 }
             }
             else {
@@ -252,7 +190,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     Routine.Run(AnimateBulletSpawnRoutine(bullet, wall.MovementDirection, cancellationToken));
 
-                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * timeScale, cancellationToken);
+                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * AttackTimeScale, cancellationToken);
                 }
             }
         }
@@ -266,7 +204,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var startScale = _bulletSpawnAnimationMaxScale;
             var targetScale = bullet.transform.localScale.x;
 
-            yield return Routine.DoOverTime(_bulletSpawnAnimationTimeSeconds * timeScale, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_bulletSpawnAnimationTimeSeconds * AttackTimeScale, cancellationToken, (t) => {
                 bullet.Alpha = Easing.OutSine(t);
 
                 var position = Vector2.Lerp(startPosition, targetPosition, t);
@@ -286,7 +224,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     awaiters.Add(Routine.Run(AnimateBulletDespawnRoutine(bullet, wall.MovementDirection, cancellationToken)));
 
-                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * timeScale, cancellationToken);
+                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * AttackTimeScale, cancellationToken);
                 }
             }
             else {
@@ -295,7 +233,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     awaiters.Add(Routine.Run(AnimateBulletDespawnRoutine(bullet, wall.MovementDirection, cancellationToken)));
 
-                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * timeScale, cancellationToken);
+                    yield return Routine.WaitForSeconds(_bulletSpawnAnimationDelaySeconds * AttackTimeScale, cancellationToken);
                 }
             }
                 yield return Routine.WaitForAll(awaiters);
@@ -310,7 +248,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var startScale = bullet.transform.localScale.x;
             var targetScale = _bulletSpawnAnimationMaxScale;
 
-            yield return Routine.DoOverTime(_bulletSpawnAnimationTimeSeconds * timeScale, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_bulletSpawnAnimationTimeSeconds * AttackTimeScale, cancellationToken, (t) => {
                 bullet.Alpha = Easing.OutSine(1f - t);
 
                 var position = Vector2.Lerp(startPosition, targetPosition, t);
@@ -321,8 +259,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             });
         }
 
-
-        private void SaveState() {
+        protected override void SaveState() {
             var state = new WallState[walls.Count];
 
             for (int i = 0; i < walls.Count; i++) {
@@ -330,6 +267,58 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             states.Push(state);
+        }
+
+        protected override IEnumerator<Routine> RewindRoutine(CancellationToken cancellationToken) {
+            var elapsedTime = 0f;
+
+            WallState[] wallStates = null;
+
+            while (states.Count != 0 && !cancellationToken.IsCancellationRequested) {
+                elapsedTime += Time.deltaTime;
+
+                var ratio = elapsedTime / Time.fixedDeltaTime;
+                var calls = Mathf.FloorToInt(ratio);
+                var rest = ratio - calls;
+
+                elapsedTime -= Time.fixedDeltaTime * calls;
+
+                for (int i = 0; i < calls; i++) {
+                    states.TryPop(out wallStates);
+                }
+
+                if (wallStates != null) {
+                    if (states.TryPeek(out WallState[] nextWallStates)) {
+                        var interpolatedLightningsLayers = new WallState[nextWallStates.Length];
+
+                        for (int i = 0; i < interpolatedLightningsLayers.Length; i++) {
+                            interpolatedLightningsLayers[i] = WallState.Lerp(wallStates[i], nextWallStates[i], rest);
+                        }
+
+                        ApplyAndDisposeExcess(walls, interpolatedLightningsLayers, cancellationToken);
+                    }
+                    else {
+                        ApplyAndDisposeExcess(walls, wallStates, cancellationToken);
+                    }
+                }
+
+                yield return Routine.NextFrame();
+            } 
+        }
+
+        private void ApplyAndDisposeExcess(List<Wall> walls, WallState[] states, CancellationToken cancellationToken) {
+            if (walls.Count > states.Length) {
+                for (int i = walls.Count - 1; i >= states.Length; i--) {
+                    Routine.Run(AnimateWallDespawnRoutine(walls[i], cancellationToken))
+                           .Then(walls[i].Dispose);
+
+                    walls.RemoveAt(i);
+                }
+            }
+
+            for (int i = 0; i < states.Length; i++) {
+                states[i].Apply(walls[i]);
+            }
         }
 
         public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
@@ -373,7 +362,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        private class Wall {
+        private class Wall : System.IDisposable {
             public List<Bullet> Bullets { get; }
             public Vector2 MovementDirection { get; }
             public Vector2 Step { get; }
@@ -395,15 +384,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 }
             }
 
-            public void Destroy() {
+            public void Dispose() {
                 foreach (var bullet in Bullets) {
-                    Object.Destroy(bullet.gameObject);
+                    Destroy(bullet.gameObject);
                 }
             }
         }
 
-        private class WallState {
+        private class WallState : IAttackObjectState<Wall> {
             public Vector2 Position { get; set; }
+
+            public WallState(Vector2 position) {
+                Position = position;
+            }
 
             public WallState(Wall wall) {
                 Position = wall.Position;
@@ -412,6 +405,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             public void Apply(Wall wall) {
                 wall.Position = Position;
                 wall.UpdateBullets();
+            }
+
+            public static WallState Lerp(WallState from, WallState to, float t) {
+                var position = Vector2.Lerp(from.Position, to.Position, t);
+
+                return new WallState(position);
             }
         }
     }

@@ -16,10 +16,10 @@ MonoBehaviour:
   _modules: []
   <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
   _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
-  _timeBeforeRewindSeconds: 3.5
+  _timeUntilRewindSeconds: 3.5
   _slowdownTimeSeconds: 1
+  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
   _spawnLineLength: 3
   _spawnLineDistance: 2.5
   _spawnLinesAmount: 4
