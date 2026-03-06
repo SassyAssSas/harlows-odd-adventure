@@ -70,6 +70,11 @@ namespace Violoncello.Harlow {
                 roundLocalPosition = transform.localPosition.RoundToNearestMultiple(PixelLength);
             }
         }
+        
+        public float Rotation {
+            get => transform.eulerAngles.z;
+            set => transform.eulerAngles = transform.eulerAngles.But(z: value);
+        }
 
         public Vector2 RoundPosition => roundPosition;
         public Vector2 RoundLocalPosition => roundLocalPosition;

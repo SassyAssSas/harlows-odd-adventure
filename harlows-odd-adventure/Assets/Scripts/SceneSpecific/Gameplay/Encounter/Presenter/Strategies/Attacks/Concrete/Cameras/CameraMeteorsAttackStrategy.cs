@@ -6,22 +6,12 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "camera-meteors", menuName = "Project/Encounters/Attack/Cameras/Meteors")]
-    public class CameraMeteorsAttackStrategy : AttackStrategy {
+    public class CameraMeteorsAttackStrategy : RewindableAttackStrategy {
         [SerializeField]
         private Bullet _boxBulletPrefab;
 
         [SerializeField]
         private Bullet _lightningBulletPrefab;
-
-        [SerializeField]
-        private RecordSign _recordSignPrefab;
-
-        [Header("Rewind")]
-        [SerializeField, Min(0f)]
-        private float _timeUntilRewindSeconds;
-
-        [SerializeField, Min(0f)]
-        private float _slowdownTimeSeconds;
 
         [Header("Spawning")]
         [SerializeField]
@@ -84,90 +74,76 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _lightningFadeInTimeSeconds;
 
-        private RecordSign recordSign;
-
         private List<Bullet> boxes;
         private List<LightningsLayer> lightningLayers;
 
         private Stack<State> states;
 
-        private float timeScale;
-
-        protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
-            timeScale = 1f;
+        protected override IEnumerator<Routine> OnPerformRewindableAttackRoutine(CancellationToken cancellationToken) {
             boxes = new();
             lightningLayers = new();
             states = new();
 
-            CreateRecordSign(cancellationToken);
-
-            var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-
-            Routine.Run(SpawnBoxesRoutine(cts.Token));
-
-            yield return Routine.DoOverTime(_timeUntilRewindSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
-                SaveState();
-            });
-
-            yield return Routine.DoOverTime(_slowdownTimeSeconds, PlayerLoopTiming.FixedUpdate, cancellationToken, (t) => {
-                timeScale = 1f - t;
-                SaveState();
-            });
-
-            recordSign.RewindAndResetFlicker(cancellationToken);
-
-            cts.Cancel();
-            cts.Dispose();
-
-            timeScale = 1f;
-
-            yield return Routine.WaitForSubroutine(RewindRoutine(cancellationToken));
-
-            foreach (var box in boxes) {
-                Destroy(box.gameObject);
-            }
-
-            foreach (var layer in lightningLayers) {
-                layer.Destroy();
-            }
-
-            Destroy(recordSign.gameObject);
+            yield return Routine.WaitForSubroutine(SpawnBoxesRoutine(cancellationToken));
         }
 
-        private void SaveState() {
+        protected override void OnAttackFinished() {
+            boxes.ClearAndDestroy();
+            lightningLayers.ClearAndDispose();
+        }
+
+        protected override void SaveState() {
             var boxesStates = boxes.Select(box => new BoxState(box)).ToArray();
             var lightningLayersStates = lightningLayers.Select(layer => new LightningsLayerState(layer)).ToArray();
 
-            var state = new State(Time.timeAsDouble, boxesStates, lightningLayersStates);
+            var state = new State(boxesStates, lightningLayersStates);
 
             states.Push(state);
         }
 
-        private IEnumerator<Routine> RewindRoutine(CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested && states.TryPop(out State state)) {
-                if (boxes.Count > state.BoxStates.Length) {
-                    for (int i = boxes.Count - 1; i >= state.BoxStates.Length; i--) {
-                        Destroy(boxes[i].gameObject);
-                        boxes.RemoveAt(i);
+        protected override IEnumerator<Routine> RewindRoutine(CancellationToken cancellationToken) {
+            var elapsedTime = 0f;
+
+            State state = null;
+
+            while (states.Count != 0 && !cancellationToken.IsCancellationRequested) {
+                elapsedTime += Time.deltaTime;
+
+                var ratio = elapsedTime / Time.fixedDeltaTime;
+                var calls = Mathf.FloorToInt(ratio);
+                var rest = ratio - calls;
+
+                elapsedTime -= Time.fixedDeltaTime * calls;
+
+                for (int i = 0; i < calls; i++) {
+                    states.TryPop(out state);
+                }
+
+                if (state != null) {
+                    if (states.TryPeek(out State nextState)) {
+                        var interpolatedBoxStates = new BoxState[nextState.BoxStates.Length];
+
+                        for (int i = 0; i < interpolatedBoxStates.Length; i++) {
+                            interpolatedBoxStates[i] = BoxState.Lerp(state.BoxStates[i], nextState.BoxStates[i], rest);
+                        }
+
+                        ApplyStatesAndDestroyExcess(boxes, interpolatedBoxStates);
+
+                        var interpolatedLightningsLayers = new LightningsLayerState[nextState.LightningsLayerStates.Length];
+
+                        for (int i = 0; i < interpolatedLightningsLayers.Length; i++) {
+                            interpolatedLightningsLayers[i] = LightningsLayerState.Lerp(state.LightningsLayerStates[i], nextState.LightningsLayerStates[i], rest);
+                        }
+
+                        ApplyStatesAndDisposeExcess(lightningLayers, interpolatedLightningsLayers);
+                    }
+                    else {
+                        ApplyStatesAndDestroyExcess(boxes, state.BoxStates);
+                        ApplyStatesAndDisposeExcess(lightningLayers, state.LightningsLayerStates);
                     }
                 }
 
-                for (int i = 0; i < state.BoxStates.Length; i++) {
-                    state.BoxStates[i].Apply(boxes[i]);
-                }
-
-                if (lightningLayers.Count > state.LightningsLayerStates.Length) {
-                    for (int i = lightningLayers.Count - 1; i >= state.LightningsLayerStates.Length; i--) {
-                        lightningLayers[i].Destroy();
-                        lightningLayers.RemoveAt(i);
-                    }
-                }
-
-                for (int i = 0; i < state.LightningsLayerStates.Length; i++) {
-                    state.LightningsLayerStates[i].Apply(lightningLayers[i]);
-                }
-                
-                yield return Routine.WaitForFixedUpdate();
+                yield return Routine.NextFrame();
             }
         }
 
@@ -185,7 +161,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Routine.Run(HandleBoxRoutine(box, cancellationToken));
 
-                yield return Routine.WaitForSeconds(_boxSpawnDelaySeconds * timeScale, cancellationToken);
+                yield return Routine.WaitForSeconds(_boxSpawnDelaySeconds * AttackTimeScale, cancellationToken);
             }
         }
 
@@ -194,9 +170,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var rotationDirection = RandomEx.Sign;
             var rotationSpeed = _boxInitialRotationSpeed * rotationDirection;
 
-            Routine.Run(box.FadeInRoutine(_boxMovementTimeSeconds * timeScale / 3f));
+            Routine.Run(box.FadeInRoutine(_boxMovementTimeSeconds * AttackTimeScale / 3f));
 
-            yield return Routine.DoOverTime(_boxMovementTimeSeconds * timeScale, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_boxMovementTimeSeconds * AttackTimeScale, cancellationToken, (t) => {
                 UpdateBoxRotation(box, ref rotationSpeed, rotationDirection);
 
                 box.RawPosition = Vector2.Lerp(startPosition, DodgeBox.RoundPosition, Easing.InOutSine(t));
@@ -219,12 +195,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void UpdateBoxRotation(Bullet box, ref float rotationSpeed, float rotationDirection) {
-            rotationSpeed += Time.deltaTime * timeScale * _boxRotationSpeedAcceleration * rotationDirection;
+            rotationSpeed += Time.deltaTime * AttackTimeScale * _boxRotationSpeedAcceleration * rotationDirection;
             rotationSpeed = rotationDirection == 1
                  ? Mathf.Min(rotationSpeed, _boxMaxRotationSpeed)
                  : Mathf.Max(rotationSpeed, -_boxMaxRotationSpeed);
 
-            box.transform.rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * timeScale * rotationSpeed);
+            box.transform.rotation = Quaternion.Euler(0f, 0f, box.transform.eulerAngles.z + Time.deltaTime * AttackTimeScale * rotationSpeed);
         }
 
         private IEnumerator<Routine> SpawnLightningsRoutine(Vector2 position, CancellationToken cancellationToken) {
@@ -252,7 +228,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Routine.Run(HandleLightningsMovementRoutine(layer, cancellationToken));
 
-                yield return Routine.WaitForSeconds(_lightningLayerSpawnDelaySeconds * timeScale, cancellationToken);
+                yield return Routine.WaitForSeconds(_lightningLayerSpawnDelaySeconds * AttackTimeScale, cancellationToken);
             }
         }
 
@@ -260,10 +236,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Routine.Run(layer.FadeInRoutine(_lightningFadeInTimeSeconds, cancellationToken));
 
             while (!cancellationToken.IsCancellationRequested) {
-                layer.MovementSpeed += Time.deltaTime * timeScale * _lightningsMovementAcceleration;
+                layer.MovementSpeed += Time.deltaTime * AttackTimeScale * _lightningsMovementAcceleration;
                 layer.MovementSpeed = Mathf.Min(layer.MovementSpeed, _lightningsMaxMovementSpeed);
 
-                layer.Distance += Time.deltaTime * timeScale * layer.MovementSpeed;
+                layer.Distance += Time.deltaTime * AttackTimeScale * layer.MovementSpeed;
 
                 layer.UpdateBullets();
 
@@ -271,18 +247,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }    
         }
 
-        private void CreateRecordSign(CancellationToken cancellationToken) {
-            recordSign = Instantiate(_recordSignPrefab);
-            recordSign.MoveToDodgeBoxCorner(DodgeBox);
-            recordSign.RecordAndResetFlicker(cancellationToken);
-        }
-
         public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
             Gizmos.color = Color.green;
             GizmosEx.DrawWireCircle(dodgeBox.transform.position, _boxesSpawnDistance, 36);
         }
 
-        private class LightningsLayer {
+        private class LightningsLayer : System.IDisposable {
             public List<Bullet> Bullets { get; }
 
             public Vector3 Center { get; }
@@ -323,9 +293,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 });
             }
 
-            public void Destroy() {
+            public void Dispose() {
                 foreach (var bullet in Bullets) {
-                    Object.Destroy(bullet.gameObject);
+                    Destroy(bullet.gameObject);
                 }
 
                 Bullets.Clear();
@@ -333,18 +303,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private class State {
-            public double Time { get; }
             public BoxState[] BoxStates { get; }
             public LightningsLayerState[] LightningsLayerStates { get; }
 
-            public State(double time, BoxState[] boxStates, LightningsLayerState[] layerStates) {
-                Time = time;
+            public State(BoxState[] boxStates, LightningsLayerState[] layerStates) {
                 BoxStates = boxStates;
                 LightningsLayerStates = layerStates;
             }
         }
 
-        private class LightningsLayerState {
+        private class LightningsLayerState : IAttackObjectState<LightningsLayer> {
             public float Distance { get; }
             public float Alpha { get; }
 
@@ -364,9 +332,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 layer.UpdateBullets();
             }
+
+            public static LightningsLayerState Lerp(LightningsLayerState from, LightningsLayerState to, float t) {
+                var distance = Mathf.Lerp(from.Distance, to.Distance, t);
+                var alpha = Mathf.Lerp(from.Alpha, to.Alpha, t);
+
+                return new LightningsLayerState(distance, alpha);
+            }
         }
 
-        private class BoxState {
+        private class BoxState : IAttackObjectState<Bullet> {
             public Vector2 Position { get; }
             public float Angle { get; }
             public float Alpha { get; }
@@ -395,6 +370,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 box.Alpha = Alpha;
                 box.transform.rotation = Quaternion.Euler(0f, 0f, Angle);
                 box.ColliderEnabled = ColliderEnabled;
+            }
+
+            public static BoxState Lerp(BoxState from, BoxState to, float t) {
+                var position = Vector2.Lerp(from.Position, to.Position, t);
+                var angle = Mathf.LerpAngle(from.Angle, to.Angle, t);
+                var alpha = Mathf.Lerp(from.Alpha, to.Alpha, t);
+                var scale = Mathf.Lerp(from.Scale, to.Scale, t);
+
+                return new BoxState(position, angle, alpha, scale, from.ColliderEnabled);
             }
         }
     }

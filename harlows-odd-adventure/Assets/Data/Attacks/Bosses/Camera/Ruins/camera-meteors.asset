@@ -16,11 +16,11 @@ MonoBehaviour:
   _modules: []
   <BoxSize>k__BackingField: {x: 4.6, y: 4.6}
   <BoxPosition>k__BackingField: {x: 0, y: -1.3}
-  _boxBulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
-  _lightningBulletPrefab: {fileID: 8098734130992743774, guid: 4deba60f051282e43bb2771c1d3c9a62, type: 3}
   _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
   _timeUntilRewindSeconds: 5
   _slowdownTimeSeconds: 1
+  _boxBulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _lightningBulletPrefab: {fileID: 8098734130992743774, guid: 4deba60f051282e43bb2771c1d3c9a62, type: 3}
   _boxesSpawnDistance: 4.5
   _firstBoxSpawnDelaySeconds: 0.1
   _boxSpawnDelaySeconds: 2.15
@@ -34,7 +34,7 @@ MonoBehaviour:
   _boxDisappearDelaySeconds: 0.65
   _boxDisappearTimeSeconds: 0.8
   _lightningLayersPerBox: 3
-  _lightningsPerLayer: 6
+  _lightningsPerLayer: 5
   _lightningsMinInitialMovementSpeed: 0.5
   _lightningsMaxInitialMovementSpeed: 2.25
   _lightningsMovementAcceleration: 1
