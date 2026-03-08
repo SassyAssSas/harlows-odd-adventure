@@ -12,15 +12,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d59eaea958a83049aeee1ae0e87afe8, type: 3}
   m_Name: camera-shooting-worms
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraShootingWormsAttackStrategy
-  <AttackTimeSeconds>k__BackingField: 10
+  <AttackTimeSeconds>k__BackingField: 12
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
   _recordSignPrefab: {fileID: 8104228845321100558, guid: f18dedfe3bed1c74a930317497d9a6ef, type: 3}
-  _timeUntilRewindSeconds: 4
+  _timeUntilRewindSeconds: 5.5
   _slowdownTimeSeconds: 1
   _boxPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
-  _lightningPrefab: {fileID: 4944582161806266907, guid: 8ee93a32dcb202c479578aeed7bc2de4, type: 3}
-  _firstBoxSpawnDelaySeconds: 0.15
-  _boxesSpawnDelaySeconds: 1
-  interpolate: 1
+  _lightningPrefab: {fileID: 8098734130992743774, guid: 4deba60f051282e43bb2771c1d3c9a62, type: 3}
+  _boxHorizontalSpawnPositionOffset: 5.5
+  _lightningsShootAreasHorizontalDistance: 4.5
+  _lightningsShootAreasSize: {x: 1.5, y: 3.5}
+  _firstWormSpawnDelaySeconds: 0
+  _wormsSpawnDelaySeconds: 1
+  _boxesSpawnDelaySeconds: 0.15
+  _boxesPerWorm: 3
+  _wormMaxBoxSize: 2.5
+  _wormMinBoxSize: 1
+  _wormBoxRotationOffset: 5
+  _boxMoveInTimeSeconds: 1.5
+  _boxRestShakeMovementTimeSeconds: 0.5
+  _boxRestShakeDistance: 0.35
+  _boxRestShakeCyclesAmount: 0
+  _boxRestRotationSpeed: 120
+  _boxChargeRotationSpeed: 360
+  _lightningLayersPerBurst: 3
+  _lightningsPerLayer: 4
+  _lightningsAngleDistance: 35
+  _lightningMinInitialMovementSpeed: 0.25
+  _lightningMaxInitialMovementSpeed: 2
+  _lightningMaxMovementSpeed: 4
+  _lightningMovementSpeedAcceleration: 2
+  _rowsAmount: 5
+  _weightsCost: 1
+  _lightningFadeInTimeSeconds: 0.5

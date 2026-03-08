@@ -15,13 +15,23 @@ namespace Violoncello.Harlow {
             return center + new Vector2(Random.Range(-extents.x, extents.x), Random.Range(-extents.y, extents.y));
         }
 
-        public static Vector2 GetPositionWithinSplitBounds(Vector2 center, Vector2 size, int partsAmount, int partId) {
+        public static Vector2 GetPositionWithinBoundsColumns(Vector2 center, Vector2 size, int partsAmount, int partId) {
             var minX = center.x - size.x / 2f;
             var step = size.x / partsAmount;
 
             var x = minX + partId * step + Random.Range(0f, step);
             var y = Random.Range(center.y - size.y / 2f, center.y + size.y / 2f);
 
+            return new Vector2(x, y);
+        }
+
+        public static Vector2 GetPositionWithinBoundsRows(Vector2 center, Vector2 size, int partsAmount, int partId) {
+            var minY = center.y - size.y / 2f;
+            var step = size.y / partsAmount;
+
+            var x = Random.Range(center.x - size.x / 2f, center.x + size.x / 2f);
+            var y = minY + partId * step + Random.Range(0f, step);
+            
             return new Vector2(x, y);
         }
 

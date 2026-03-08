@@ -29,7 +29,7 @@ namespace Violoncello.Routines {
                     ? Mathf.Clamp01(t + Time.deltaTime / timeSeconds)
                     : 1f;
 
-                action?.Invoke(t);
+                action.Invoke(t);
 
                 yield return WaitForPlayerLoopTiming(playerLoopTiming);
             }
@@ -46,7 +46,7 @@ namespace Violoncello.Routines {
 
                 elapsedTime += Time.deltaTime;
 
-                action?.Invoke(t, elapsedTime);
+                action.Invoke(t, elapsedTime);
 
                 yield return WaitForPlayerLoopTiming(playerLoopTiming);
             }

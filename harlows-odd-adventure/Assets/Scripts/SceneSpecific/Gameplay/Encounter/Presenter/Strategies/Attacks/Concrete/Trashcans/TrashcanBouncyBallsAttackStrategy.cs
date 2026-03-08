@@ -101,7 +101,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             for (int i = 0; i < _ballsAmount && !cancellationToken.IsCancellationRequested; i++) {
                 var id = spawnAreaFairness.GetRandomIdAndRecalculateWeights();
 
-                var position = RandomEx.GetPositionWithinSplitBounds(DodgeBox.RawPosition + new Vector2(0f, _spawnAreaVerticalDistance), _spawnAreaSize, _columnsAmount, id);
+                var position = RandomEx.GetPositionWithinBoundsColumns(DodgeBox.RawPosition + new Vector2(0f, _spawnAreaVerticalDistance), _spawnAreaSize, _columnsAmount, id);
                 var rotation = RandomEx.Rotation2D;
 
                 var bullet = Instantiate(_bulletPrefab, position, rotation);

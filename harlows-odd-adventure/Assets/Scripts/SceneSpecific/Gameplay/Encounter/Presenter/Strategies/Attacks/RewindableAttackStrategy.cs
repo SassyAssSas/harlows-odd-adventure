@@ -17,7 +17,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _slowdownTimeSeconds = 1f;
         
         protected float AttackTimeScale { get; private set; }
-        protected float AttackScaledDeltaTime => Time.deltaTime * AttackTimeSeconds;
+        protected float AttackScaledDeltaTime => Time.deltaTime * AttackTimeScale;
 
         protected sealed override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             AttackTimeScale = 1f;
@@ -83,6 +83,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             for (int i = 0; i < states.Count; i++) {
                 states[i].Apply(objects[i]);
             }
+        }
+
+        protected float GetAttackTimeScale() {
+            return AttackTimeScale;
+        }
+
+        protected float GetAttackScaledDeltaTime() {
+            return AttackScaledDeltaTime;
         }
     }
 }
