@@ -49,59 +49,67 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts = null;
         }
 
-        public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default) {
+        public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = false;
 
-            Routine.Run(FadeInInternalRoutine(timeSeconds, cts.Token));
+            Routine.Run(FadeInInternalRoutine(timeSeconds, cts.Token, delay));
         }
 
-        public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> FadeInRoutine(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = false;
 
-            yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(FadeInInternalRoutine(timeSeconds, cts.Token, delay));
         }
 
-        private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken, float delay) {
+            if (delay > 0f) {
+                yield return Routine.WaitForSeconds(delay, cancellationToken);
+            }
+
             yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
-                Alpha = Easing.OutSine(t);
+                Alpha = Easing.InSine(t);
             });
         }
 
-        public void FadeOut(float timeSeconds, CancellationToken cancellationToken = default) {
+        public void FadeOut(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = true;
 
-            Routine.Run(FadeOutRoutine(timeSeconds, cts.Token));
+            Routine.Run(FadeOutInternalRoutine(timeSeconds, cts.Token, delay));
         }
 
-        public IEnumerator<Routine> FadeOutRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> FadeOutRoutine(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = true;
 
-            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token, delay));
         }
 
-        public IEnumerator<Routine> FadeOutAndDestroyRoutine(float timeSeconds, CancellationToken cancellationToken = default, bool destroyOnCancellation = true) {
+        public IEnumerator<Routine> FadeOutAndDestroyRoutine(float timeSeconds, CancellationToken cancellationToken = default, bool destroyOnCancellation = true, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 
             IsFadingOut = true;
 
-            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(FadeOutInternalRoutine(timeSeconds, cts.Token, delay));
 
             if (destroyOnCancellation) {
                 Destroy(gameObject);
             }
         }
 
-        private IEnumerator<Routine> FadeOutInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> FadeOutInternalRoutine(float timeSeconds, CancellationToken cancellationToken, float delay) {
+            if (delay > 0f) {
+                yield return Routine.WaitForSeconds(delay, cancellationToken);
+            }
+
             yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
-                Alpha = Easing.InSine(1f - t);
+                Alpha = Easing.OutSine(1f - t);
             });
         }
 

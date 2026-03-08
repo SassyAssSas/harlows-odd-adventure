@@ -73,14 +73,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private IEnumerator<Routine> FadeInInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
-                Alpha = Easing.OutSine(t);
+                Alpha = Easing.InSine(t);
             });
         }
 
         public void FadeOut(float timeSeconds, CancellationToken cancellationToken = default) {
             ResetAnimationCancellationTokenSource(cancellationToken);
 
-            Routine.Run(FadeOutRoutine(timeSeconds, animationCancellationTokenSource.Token));
+            Routine.Run(FadeOutInternalRoutine(timeSeconds, animationCancellationTokenSource.Token));
         }
 
         public IEnumerator<Routine> FadeOutRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
@@ -91,7 +91,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private IEnumerator<Routine> FadeOutInternalRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
             yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
-                Alpha = Easing.InSine(1f - t);
+                Alpha = Easing.OutSine(1f - t);
             });
         }
 
