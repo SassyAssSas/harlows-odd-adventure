@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Violoncello.Harlow.Gameplay.Encounters {
+namespace Violoncello.Harlow {
     [System.Serializable]
     public class TimedFairnessLines {
         [field: SerializeField, Min(0)]

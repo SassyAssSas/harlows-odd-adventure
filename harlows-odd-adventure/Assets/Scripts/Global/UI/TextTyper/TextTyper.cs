@@ -117,22 +117,27 @@ namespace Violoncello.Harlow.Global.UI {
 
             var skip = false;
 
+            var weights = new WeightsFairnessSystem(textLine.TotalTextSfxSoundsAmount, 1f);
+
             for (int i = 0; i < parts.Length && !cancellationToken.IsCancellationRequested; i++) {
                 var part = parts[i];
 
-                var elapsedTime = 1f;
+                var soundTimeCount = 0f;
+
+                var boundTimeCount = 1f;
                 var previousRightBound = i == 0 ? 1 : 0;
 
-                while (!cancellationToken.IsCancellationRequested && elapsedTime != part.Length) {
+                while (!cancellationToken.IsCancellationRequested && boundTimeCount != part.Length) {
                     skip |= skippable && input.Player.X.WasPressedThisFrame();
 
                     if (skip) {
                         break;
                     }
 
-                    elapsedTime = Mathf.Min(elapsedTime + Time.deltaTime * textLine.CharactersPerSecond, part.Length);
+                    soundTimeCount += Time.deltaTime;
+                    boundTimeCount = Mathf.Min(boundTimeCount + Time.deltaTime * textLine.CharactersPerSecond, part.Length);
                     
-                    var rightBound = Mathf.RoundToInt(elapsedTime);
+                    var rightBound = Mathf.RoundToInt(boundTimeCount);
 
                     if (rightBound != previousRightBound) {
                         var delta = part[previousRightBound..rightBound];
@@ -145,8 +150,11 @@ namespace Violoncello.Harlow.Global.UI {
                         var tagOpeningBracketId = delta.IndexOf('<');
 
                         if (tagOpeningBracketId == -1) {
-                            if (playTextSfx && delta.Any(c => c != ' ')) {
-                                _audioPlayer.PlayOneShot(textLine.TextSfxSoundConfig.Name);
+                            if (playTextSfx && delta.Any(c => c != ' ') && soundTimeCount >= textLine.TextSfxMinDelaySeconds) {
+                                var sound = textLine.GetTextSFX(weights.GetRandomIdAndRecalculateWeights());
+
+                                _audioPlayer.PlayOneShot(sound.Name);
+                                soundTimeCount = 0f;
                             }
                         }
                         else {
@@ -160,7 +168,7 @@ namespace Violoncello.Harlow.Global.UI {
                                 rightBound = Mathf.Max(rightBound, previousRightBound + tagClosingBracketId + 1);
                             }
 
-                            elapsedTime = rightBound;
+                            boundTimeCount = rightBound;
                         }
 
                         _textMeshPro.text = completedPartsText + part[0..rightBound];
@@ -178,7 +186,7 @@ namespace Violoncello.Harlow.Global.UI {
 
                 completedPartsText += part;
 
-                if (i != parts.Length - 1) {
+                if (i != parts.Length - 1 && playDub) {
                     var delay = float.Parse(matches[i].Value[1..], CultureInfo.InvariantCulture);
 
                     yield return Routine.WaitForSeconds(delay, cancellationToken);

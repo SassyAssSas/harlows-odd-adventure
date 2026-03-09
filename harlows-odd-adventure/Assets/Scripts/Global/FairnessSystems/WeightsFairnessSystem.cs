@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Violoncello.Harlow.Gameplay {
+namespace Violoncello.Harlow {
     [Serializable]
     public class WeightsFairnessSystem {
         private float[] _weights;

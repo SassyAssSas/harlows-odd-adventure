@@ -19,62 +19,124 @@ MonoBehaviour:
 
         * My child...'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a4d395349dae563449b3f85040a07596, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* DAD!?'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 9eca02af78d76af4da2a393ada79b87e, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* DAD IT'S NOT WHAT IT\n  LOOKS LIKE!^0.25\n* I WAS
         JUST-"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: ff649a8cbc9842c4287b441d6d8b87e1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Oh,^0.35 my child.^0.65\n* I know exactly what\n 
         you were doing."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a0d5e294de9c2a247aac1b565e7a78d0, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Harlow...^0.5 I know you're\n  <color=#FF0000>genocides</color>."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 08a28fca88465e341adbf3c527de0717, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* And you didn't invite\n  your dad to the party!"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: c6221b33d1d831942b77a1d5463865fe, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Wait, what?!'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 2a79672914bec214d8c84db643a79b91, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* I've genocided dozens\n  of timelines,^0.5 Harlow!^0.5\n*
         I love genocides."
       <CharactersPerSecond>k__BackingField: 23
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 07d5324df866a0e4ea5043e62ec29fe5, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Now...^0.5\n* Show me how strong\n  you've become!"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: e87824d8da3184644ad1988cc77636d0, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Your genocides against\n  mine,^0.5 Harlow!"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5117b441e8d7b564089931e7f2b9d4d0, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}

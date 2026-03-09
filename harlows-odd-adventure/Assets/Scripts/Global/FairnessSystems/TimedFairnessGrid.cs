@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Violoncello.Extensions;
 
-namespace Violoncello.Harlow.Gameplay {
+namespace Violoncello.Harlow {
     [System.Serializable]
     public class TimedFairnessGrid {
         [field: SerializeField]

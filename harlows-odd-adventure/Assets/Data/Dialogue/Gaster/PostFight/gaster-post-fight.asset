@@ -17,43 +17,87 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Harlow...'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 3a15cc52776fe8e4187bb59f7a1966a4, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* You''ve grown so strong.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: dbcf5f5e7b2d8a842a8e2a6616cb5b76, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* I''m so proud of you.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 731b43c0d7c363842989f358f6331d1c, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Thanks dad.^0.25
 
         * I love you.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 0596da9fca6498f499782d6be94c3aa7, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* I love you too,^0.35 Harlow.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a4c7378300e451b49a3f4ca6d1b2af04, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 783592937, guid: 32517081117049447b9597d8cb7f23ec, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* But now we need to\n  talk about all that\n  swearing."
       <CharactersPerSecond>k__BackingField: 25
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 47b1fb75310a9d249a861249891f5dc1, type: 2}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <TextSfxMinDelaySeconds>k__BackingField: 0.065
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField:
+      - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}
+      - {fileID: 11400000, guid: ebdc520dda013f04a8d205046b9a7b2a, type: 2}
+      - {fileID: 11400000, guid: 2870ef87d406ee34e82e94dc53738e43, type: 2}
+      - {fileID: 11400000, guid: b65f6f5c70ff4a74eaeafbaafb701e21, type: 2}
+      - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
+      - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Oh no.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 2b774ed7b86b90e4ea495ca59a9c2e31, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
