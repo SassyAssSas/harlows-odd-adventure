@@ -51,8 +51,7 @@ MonoBehaviour:
   _leftBullet: {fileID: 4372728641729016542}
   _rightBullet: {fileID: 4294116025826212532}
   _warningRay: {fileID: 1130918121064151074}
-  _warningRayWidth: 1.25
-  <DefaultWarningTimeSeconds>k__BackingField: 1
+  _warningRayWidth: 1.5
   <DefaultPressTimeSeconds>k__BackingField: 0.1
   <DefaultSpreadTimeSeconds>k__BackingField: 0.5
 --- !u!1001 &250588767451737732

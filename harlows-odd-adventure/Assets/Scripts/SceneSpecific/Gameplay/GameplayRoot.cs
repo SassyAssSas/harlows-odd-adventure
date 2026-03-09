@@ -5,6 +5,7 @@ using System.Threading;
 using Zenject;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Harlow.Gameplay.Encounters;
+using UnityEngine.SceneManagement;
 
 namespace Violoncello.Harlow.Gameplay {
     public class GameplayRoot : MonoBehaviour {
@@ -19,6 +20,26 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private EncounterStarter _encounterStarter;
+
+        [SerializeField]
+        private QuitMenu _quitMenu;
+
+        [Header("Scene Enter")]
+        [SerializeField, Min(0f)]
+        private float _coverFadeOutDelaySeconds = 0.2f;
+
+        [SerializeField, Min(0f)]
+        private float _coverFadeOutTimeSeconds = 1.5f;
+
+        [SerializeField, Min(0f)]
+        private float _introDialogueDelaySeconds = 0.5f;
+
+        [Header("Scene Quit")]
+        [SerializeField, Min(0f)]
+        private float _coverFadeInTimeSeconds = 1f;
+
+        [SerializeField]
+        private string _mainMenuSceneName;
 
         private CancellationTokenSource cts;
 
@@ -82,6 +103,8 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> UpdateGroup1Routine(CancellationToken cancellationToken) {
+            var wantsToQuit = new HeapContainer<bool>();
+
             while (!cancellationToken.IsCancellationRequested) {
                 _player.AttemptMove();
 
@@ -111,6 +134,22 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(_encounterStarter.AttemptStartEncounterRoutine(new(), cancellationToken));
 
                 yield return Routine.WaitForSubroutine(_navigationMenu.BrowseRoutine(cancellationToken));
+
+                yield return Routine.WaitForSubroutine(_quitMenu.TryBrowseRoutine(wantsToQuit, cancellationToken));
+
+                if (wantsToQuit) {
+                    var asyncOperation = SceneManager.LoadSceneAsync(_mainMenuSceneName);
+                    asyncOperation.allowSceneActivation = false;
+
+                    yield return Routine.WaitForAll(
+                        _cover.ShowRoutine(_coverFadeInTimeSeconds, cancellationToken),
+                        _audioPlayer.EaseBackgroundMusicVolumeToDeafRoutine()
+                    );
+                    
+                    asyncOperation.allowSceneActivation = true;
+
+                    break;
+                }
 
                 yield return Routine.NextFrame();
             }
@@ -155,14 +194,14 @@ namespace Violoncello.Harlow.Gameplay {
         private IEnumerator<Routine> PlayIntroRoutine(CancellationToken cancellationToken) {
             _audioPlayer.SetBackgroundMusicVolume(0f);
 
-            yield return Routine.WaitForSeconds(0.2f, cancellationToken);
+            yield return Routine.WaitForSeconds(_coverFadeOutDelaySeconds, cancellationToken);
 
-            _cover.Hide(1.5f);
+            _cover.Hide(_coverFadeOutTimeSeconds);
 
             if (_projectModel.CurrentSaveFileID == -1) {
                 yield return Routine.WaitForSubroutine(_audioPlayer.EaseBackgroundMusicVolumeToDialogueRoutine());
 
-                yield return Routine.WaitForSeconds(0.5f, cancellationToken);
+                yield return Routine.WaitForSeconds(_introDialogueDelaySeconds, cancellationToken);
 
                 _textbox.Show();
 

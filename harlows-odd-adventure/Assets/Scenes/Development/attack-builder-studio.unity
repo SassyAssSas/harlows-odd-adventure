@@ -717,7 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dodgebox: {fileID: 1061151807}
   _soul: {fileID: 778301918}
-  _attackStrategy: {fileID: 11400000, guid: f7214081770480b44af979391f4d8355, type: 2}
+  _attackStrategy: {fileID: 11400000, guid: 88ecad0c4b3fd004189af88921d377db, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

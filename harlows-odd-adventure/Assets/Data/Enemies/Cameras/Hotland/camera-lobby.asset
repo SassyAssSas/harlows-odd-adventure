@@ -31,6 +31,9 @@ MonoBehaviour:
   <MinReducedExperienceReward>k__BackingField: 3000
   <MaxReducedExperienceReward>k__BackingField: 3000
   <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: ef01d99f243ca8742af3b600d8c96fe6, type: 2}
+  - {fileID: 11400000, guid: f7214081770480b44af979391f4d8355, type: 2}
+  - {fileID: 11400000, guid: 3d6590539f337dd418b12bb65debba33, type: 2}
+  - {fileID: 11400000, guid: 6f3344cb30e2ab34382f6de7ebe04810, type: 2}
+  - {fileID: 11400000, guid: c443c5d03a8575d40b130e82a3b7f592, type: 2}
   - {fileID: 11400000, guid: a02823210d8699f4da3fc1777e9972a5, type: 2}
   <ImmuneToSkills>k__BackingField: []

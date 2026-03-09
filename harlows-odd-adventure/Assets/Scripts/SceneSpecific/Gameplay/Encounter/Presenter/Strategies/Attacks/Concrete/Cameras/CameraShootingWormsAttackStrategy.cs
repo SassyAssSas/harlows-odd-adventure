@@ -241,7 +241,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     bullet.transform.up = direction;
                     bullet.SortingOrder = 5;
 
-                    Routine.Run(bullet.FadeInRoutine(_lightningFadeInTimeSeconds));
+                    Routine.Run(bullet.FadeInRoutine(_lightningFadeInTimeSeconds, cancellationToken));
 
                     var lightning = new Lightning(bullet, initialMovementSpeed);
 

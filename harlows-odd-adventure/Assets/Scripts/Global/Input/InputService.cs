@@ -183,6 +183,15 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ESC"",
+                    ""type"": ""Button"",
+                    ""id"": ""14517577-b02c-4e81-94fb-33555599e862"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -480,6 +489,17 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""WindowScaleToggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""625dd54f-1a64-4077-a205-bd491f0cc91a"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ESC"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1105,6 +1125,7 @@ namespace Violoncello.Harlow
             m_Player_C = m_Player.FindAction("C", throwIfNotFound: true);
             m_Player_FullscreenToggle = m_Player.FindAction("FullscreenToggle", throwIfNotFound: true);
             m_Player_WindowScaleToggle = m_Player.FindAction("WindowScaleToggle", throwIfNotFound: true);
+            m_Player_ESC = m_Player.FindAction("ESC", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1212,6 +1233,7 @@ namespace Violoncello.Harlow
         private readonly InputAction m_Player_C;
         private readonly InputAction m_Player_FullscreenToggle;
         private readonly InputAction m_Player_WindowScaleToggle;
+        private readonly InputAction m_Player_ESC;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1263,6 +1285,10 @@ namespace Violoncello.Harlow
             /// Provides access to the underlying input action "Player/WindowScaleToggle".
             /// </summary>
             public InputAction @WindowScaleToggle => m_Wrapper.m_Player_WindowScaleToggle;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/ESC".
+            /// </summary>
+            public InputAction @ESC => m_Wrapper.m_Player_ESC;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1319,6 +1345,9 @@ namespace Violoncello.Harlow
                 @WindowScaleToggle.started += instance.OnWindowScaleToggle;
                 @WindowScaleToggle.performed += instance.OnWindowScaleToggle;
                 @WindowScaleToggle.canceled += instance.OnWindowScaleToggle;
+                @ESC.started += instance.OnESC;
+                @ESC.performed += instance.OnESC;
+                @ESC.canceled += instance.OnESC;
             }
 
             /// <summary>
@@ -1360,6 +1389,9 @@ namespace Violoncello.Harlow
                 @WindowScaleToggle.started -= instance.OnWindowScaleToggle;
                 @WindowScaleToggle.performed -= instance.OnWindowScaleToggle;
                 @WindowScaleToggle.canceled -= instance.OnWindowScaleToggle;
+                @ESC.started -= instance.OnESC;
+                @ESC.performed -= instance.OnESC;
+                @ESC.canceled -= instance.OnESC;
             }
 
             /// <summary>
@@ -1826,6 +1858,13 @@ namespace Violoncello.Harlow
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnWindowScaleToggle(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ESC" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnESC(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

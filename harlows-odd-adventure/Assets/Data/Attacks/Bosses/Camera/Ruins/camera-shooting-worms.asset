@@ -39,7 +39,7 @@ MonoBehaviour:
   _boxChargeRotationSpeed: 360
   _lightningLayersPerBurst: 3
   _lightningsPerLayer: 4
-  _lightningsAngleDistance: 35
+  _lightningsAngleDistance: 30
   _lightningMinInitialMovementSpeed: 0.25
   _lightningMaxInitialMovementSpeed: 2
   _lightningMaxMovementSpeed: 4

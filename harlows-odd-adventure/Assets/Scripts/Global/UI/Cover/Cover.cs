@@ -14,47 +14,36 @@ namespace Violoncello.Harlow.Global.UI {
         private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
+            cts = null;
         }
 
-        public void Show(float timeSeconds) {
-            cts?.Cancel();
-            cts?.Dispose();
-
-            cts = new();
+        public void Show(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellatonTokenSource(cancellationToken);
 
             Routine.Run(EaseAlpha(cts.Token, 0, 1, timeSeconds));
         }
 
-        public void Hide(float timeSeconds) {
-            cts?.Cancel();
-            cts?.Dispose();
-
-            cts = new();
+        public void Hide(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellatonTokenSource(cancellationToken);
 
             Routine.Run(EaseAlpha(cts.Token, 1, 0, timeSeconds));
         }
 
-        public IEnumerator<Routine> ShowRoutine(float timeSeconds) {
-            cts?.Cancel();
-            cts?.Dispose();
-
-            cts = new();
+        public IEnumerator<Routine> ShowRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellatonTokenSource(cancellationToken);
 
             yield return Routine.WaitForSubroutine(EaseAlpha(cts.Token, 0, 1, timeSeconds));
         }
 
-        public IEnumerator<Routine> HideRoutine(float timeSeconds) {
-            cts?.Cancel();
-            cts?.Dispose();
-
-            cts = new();
+        public IEnumerator<Routine> HideRoutine(float timeSeconds, CancellationToken cancellationToken = default) {
+            ResetCancellatonTokenSource(cancellationToken);
 
             yield return Routine.WaitForSubroutine(EaseAlpha(cts.Token, 1, 0, timeSeconds));
         }
 
         private IEnumerator<Routine> EaseAlpha(CancellationToken cancellationToken, float startAlpha, float targetAlpha, float timeSeconds) {
             var elapsedTime = Mathf.InverseLerp(startAlpha, targetAlpha, _canvasGroup.alpha);
-
+            
             while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
                 elapsedTime = timeSeconds > 0
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds)
@@ -64,6 +53,12 @@ namespace Violoncello.Harlow.Global.UI {
 
                 yield return Routine.NextFrame();
             }
+        }
+
+        private void ResetCancellatonTokenSource(CancellationToken linkedCancellationToken) {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = CancellationTokenSource.CreateLinkedTokenSource(linkedCancellationToken);
         }
     }
 }

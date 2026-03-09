@@ -21,7 +21,7 @@ MonoBehaviour:
   _spawnAreaSize: {x: 3, y: 1}
   _ballsAmount: 3
   _firstSpawnDelaySeconds: 0.15
-  _spawnDelaySeconds: 1
+  _spawnDelaySeconds: 1.2
   _ballMinScale: 1.5
   _ballMaxScale: 2
   _ballMinHorizontalVelocity: 1
