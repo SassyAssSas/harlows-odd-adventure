@@ -229,7 +229,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             spawnedEffectPopupViews.RemoveAtFixedId(fixedId);
         }
 
-        public IEnumerator<Routine> AnimateAndDespawnAllEffectPopups() {
+        public IEnumerator<Routine> AnimateAndDespawnAllEffectPopupsRoutine() {
             var awaiters = new List<RoutineAwaiter>(spawnedEffectPopupViews.Count);
             
             foreach (var view in spawnedEffectPopupViews) {

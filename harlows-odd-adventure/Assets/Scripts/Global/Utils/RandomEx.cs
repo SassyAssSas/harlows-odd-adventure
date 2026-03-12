@@ -35,6 +35,10 @@ namespace Violoncello.Harlow {
             return new Vector2(x, y);
         }
 
+        public static bool Roll(float chance) {
+            return Random.value <= chance;
+        }
+
         public static int[] ShuffledIds(int start, int count) {
             var ids = Enumerable.Range(start, count).ToArray();
 

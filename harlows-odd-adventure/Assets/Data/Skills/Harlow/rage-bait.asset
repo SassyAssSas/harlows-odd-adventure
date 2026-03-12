@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2ef66b19a055b048bc2d8dc106b33e9, type: 3}
-  m_Name: rage-bait-harlow-skill
+  m_Name: rage-bait
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Rage Bait
   <ShortName>k__BackingField: Rage Bait
   <Description>k__BackingField: Harlow baits the enemies to target them instead of
-    other party members for a few turns or until Harlow dies.
-  <TensionPointsCost>k__BackingField: 25
-  <ManaCost>k__BackingField: 35
+    other party members for a few turns or until Harlow is down.
+  <UsageText>k__BackingField: 
+  <TensionPointsCost>k__BackingField: 80
+  <ManaCost>k__BackingField: 40
   <UnlockLevel>k__BackingField: 4
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: 7e34cd1692cfc2b4c9c12299168af7e5, type: 2}
   <StatusEffectChance>k__BackingField: 1
@@ -26,7 +27,9 @@ MonoBehaviour:
   <Insults>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* I \"befriended\"\n  your mom last night."
+      <Text>k__BackingField: "* I befriended your mom\n  last night."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: f325b7d844a33244187d4710c96ad567, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []

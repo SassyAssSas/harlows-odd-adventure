@@ -13,6 +13,9 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField, TextArea]
         public string Description { get; private set; }
 
+        [field: SerializeField, TextArea(2, 2)]
+        public string UsageText { get; private set; }
+
         [field: SerializeField]
         public int TensionPointsCost { get; private set; }
 

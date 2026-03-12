@@ -3,7 +3,6 @@ using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
-using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "knock-out-chara-skill", menuName = "Project/Skills/Chara/Knock Out")]
@@ -59,12 +58,13 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill.Icon, cancellationToken));
 
                     var turns = Random.Range(Skill.StatusEffect.MinLastsTurns, Skill.StatusEffect.MaxLastsTurns + 1);
-                    Model.Enemies.GetAtOrderId(targetId).StatusEffects.Add(Skill.StatusEffect, turns);
 
-                    var enemy = Model.Enemies.GetAtOrderId(targetId);
+                    var enemyModel = Model.Enemies.GetAtOrderId(targetId);
+                    
+                    enemyModel.StatusEffects.Add(Skill.StatusEffect, turns);
 
                     View.EffectIconViews.GetAtOrderId(targetId)
-                                        .Reinitialize(enemy.StatusEffects);
+                                        .Reinitialize(enemyModel.StatusEffects);
                 }
                 else {
                     yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
@@ -75,7 +75,7 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(DisappearDeadEnemiesRoutine());
 
                 Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
-                Routine.Run(View.AnimateAndDespawnAllEffectPopups());
+                Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
             }
         }
     }

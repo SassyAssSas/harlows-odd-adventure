@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67f0cfa0c88ef5643a175cbc9d11a074, type: 3}
-  m_Name: grenade-chara-skill
+  m_Name: grenade
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Grenade
   <ShortName>k__BackingField: Grenade
   <Description>k__BackingField: Chara throws a grenade that deals damage to all the
     enemies.
+  <UsageText>k__BackingField: Chara throws a grenade!
   <TensionPointsCost>k__BackingField: 20
   <ManaCost>k__BackingField: 20
   <UnlockLevel>k__BackingField: 0

@@ -25,6 +25,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public abstract IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken);
         public abstract IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken);
         public abstract Skill GetSkill();
+        public abstract string GetUsageText();
 
         protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
             View.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
@@ -133,6 +134,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override Skill GetSkill() {
             return Skill;
+        }
+
+        public override string GetUsageText() {
+            return Skill.UsageText;
         }
     }
 }

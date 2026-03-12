@@ -84,7 +84,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSeconds(1f);
 
             Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
-            Routine.Run(View.AnimateAndDespawnAllEffectPopups());
+            Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
 
             yield return Routine.WaitForSubroutine(View.ReticleTarget.DisappearRoutine(cancellationToken));
 

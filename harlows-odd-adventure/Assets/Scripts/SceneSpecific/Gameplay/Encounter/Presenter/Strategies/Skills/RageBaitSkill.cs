@@ -65,7 +65,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSeconds(0.25f);
 
-                Routine.Run(View.AnimateAndDespawnAllEffectPopups());
+                Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {

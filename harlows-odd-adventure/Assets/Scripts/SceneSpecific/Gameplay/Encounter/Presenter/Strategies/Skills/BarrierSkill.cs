@@ -48,6 +48,13 @@ namespace Violoncello.Harlow.Gameplay {
 
                 selectedPartyMemberId = selectedId;
             }
+
+            public override string GetUsageText() {
+                var name = Model.PartyMembers.GetAtOrderId(selectedPartyMemberId).CharacterModel.Name;
+                var text = Skill.UsageText.Replace("{target}", name);
+
+                return text;
+            }
         }
     }
 }

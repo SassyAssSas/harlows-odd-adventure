@@ -1,11 +1,9 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 using Zenject;
-using static UnityEngine.GraphicsBuffer;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EnemyTurnState {
@@ -155,7 +153,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSeconds(0.5f);
 
-                var damage = UnityEngine.Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1);
+                var isBlind = enemyModel.StatusEffects.HasEffect(Effect.Blind);
+                var accuracy = isBlind
+                    ? Random.Range(0f, 0.7f)
+                    : 1f;
+
+                var damage = Mathf.RoundToInt(Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1) * accuracy);
 
                 var defense = characterWrapper.IsDefending
                     ? characterWrapper.CharacterModel.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterWrapper.CharacterModel.Defense) * 1.5f)
@@ -165,7 +168,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     defense /= 2;
                 }
 
-                damage = Mathf.Max(damage - defense, 1);
+                damage = isBlind
+                    ? Mathf.Max(damage - defense, 0)
+                    : Mathf.Max(damage - defense, 1);
 
                 characterWrapper.CharacterModel.Damage(damage);
 
@@ -182,7 +187,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         break;
                     }
 
-                    var newTarget = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+                    var newTarget = aliveCharacters[Random.Range(0, aliveCharacters.Length)];
                     newTarget.Item.IsTargeted = true;
 
                     targets.Add(new(targets[i].EnemyFixedId, newTarget.FixedId));
@@ -194,11 +199,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _view.Stats.UpdateTargets();
 
                 if (AnyPartyMemberAlive()) {
-                    _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
+                    if (damage > 0) {
+                        _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
 
-                    text += characterWrapper.CharacterModel.Health > 0
-                        ? $"\n* {characterWrapper.CharacterModel.Name} takes {damage} damage!"
-                        : $"\n* {characterWrapper.CharacterModel.Name} is down!";
+                        text += characterWrapper.CharacterModel.Health > 0
+                            ? $"\n* {characterWrapper.CharacterModel.Name} takes {damage} damage!"
+                            : $"\n* {characterWrapper.CharacterModel.Name} is down!";
+                    }
+                    else {
+                        text += $"\n* And misses!";
+                    }
 
                     _view.NarrationTextTyper.SetTextImmediately(text);
                 }
@@ -234,7 +244,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
-            var onHit = new Action<Bullet, Vector2>((bullet, soulPosition) => {
+            var onHit = new System.Action<Bullet, Vector2>((bullet, soulPosition) => {
                 lastHitSoulPosition = soulPosition;
 
                 for (int i = targets.Count - 1; i >= 0; i--) {

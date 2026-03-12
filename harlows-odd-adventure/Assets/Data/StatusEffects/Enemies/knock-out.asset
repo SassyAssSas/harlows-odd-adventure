@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61c6f1d21a8444f40bb3d765461b62b2, type: 3}
   m_Name: knock-out
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 0
   <Icon>k__BackingField: {fileID: 21300000, guid: c02beef6bc609c849af6962e868c8f0c, type: 3}
   <Effects>k__BackingField: 1
   <MinLastsTurns>k__BackingField: 3
-  <MaxLastsTurns>k__BackingField: 4
+  <MaxLastsTurns>k__BackingField: 3

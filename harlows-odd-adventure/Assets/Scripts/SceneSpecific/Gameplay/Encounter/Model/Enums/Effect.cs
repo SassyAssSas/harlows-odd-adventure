@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay {
     [Flags]
@@ -11,6 +10,7 @@ namespace Violoncello.Harlow.Gameplay {
         DefenseUp = 8,
         AttackUp = 16,
         DefenseDown = 32,
-        AttackDown = 64
+        AttackDown = 64,
+        Blind = 128
     }
 }

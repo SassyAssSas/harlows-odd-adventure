@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c86bee0aa8f5207468e4d2400826ebb5, type: 3}
-  m_Name: heal-prayer-asriel-skill
+  m_Name: heal-prayer
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Heal Prayer
   <ShortName>k__BackingField: Heal Prayer
   <Description>k__BackingField: Asriel uses dark magic to heal all your party members
     by 50% of their max health.
+  <UsageText>k__BackingField: '* Asriel uses Heal Prayer!'
   <TensionPointsCost>k__BackingField: 35
   <ManaCost>k__BackingField: 50
   <UnlockLevel>k__BackingField: 0
