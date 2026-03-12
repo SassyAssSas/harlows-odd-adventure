@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98be5af86853b4a4e8d3f4781ecaac74, type: 3}
   m_Name: gamma-edge-bombs
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.EdgeBombsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8.5
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8.5
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _coneBombPrefab: {fileID: 3501920994673562843, guid: 122a9ae9044a8e84f9a3b69f7ff676fd, type: 3}
   _warningAreaPrefab: {fileID: 7389821871144919802, guid: 32f8ea505c5e83f438f199d401cfeac5, type: 3}
@@ -30,7 +30,9 @@ MonoBehaviour:
   _bombMovementAcceleration: 8
   _bulletsPerExplosion: 6
   _explosionAngle: 180
-  _explosionBulletMovementSpeed: 5
+  _explosionBulletInitialMovementSpeed: 0.5
+  _explosionBulletMaxMovementSpeed: 4
+  _explosionBulletMovementSpeedAcceleration: 2
   _warningLongSideLength: 1.2
   _warningShortSideLength: 3.9
   _warningTimeSeconds: 0.3

@@ -56,6 +56,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Gameplay/Rooms/Special/extra-stage.unity
     guid: 5f84cf5a656db5f4aa2e539be4eaeceb
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/Testing/room-test-3.unity
+    guid: 4a8e432ad10524349b8716a563e89358
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: b4aacbd3dd16efa4eb4a32e0a901bfd9, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4b4736291ddbf1e4aa9e15740df0cfdf, type: 3}

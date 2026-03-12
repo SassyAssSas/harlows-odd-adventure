@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b13c64f123538494cb8e500186de0577, type: 3}
   m_Name: omega-splitting-snakes
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.SplittingSnakesAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 12
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.5, y: 3.75}
   <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 12
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _linePrefab: {fileID: 9202342005546664744, guid: 64efeedc19cc6294fba90afdaf380447, type: 3}
   _snakesSpawnAreasHorisontalDistance: 3.8
@@ -42,10 +42,11 @@ MonoBehaviour:
   _bulletMaxY: 9
   _snakeBulletFadeInTimeSeconds: 0.5
   _snakeNextBulletFadeInDelaySeconds: 0.15
-  _guidelinesFadeInTimeSeconds: 0.1
-  _guidelinesFadeOutTimeSeconds: 0.2
-  _guidelinesColor: {r: 0.7058824, g: 0, b: 0, a: 1}
-  _guidelinesWidth: 0.05
+  _warningLinesFadeInTimeSeconds: 0.1
+  _warningLinesFadeOutTimeSeconds: 0.2
+  _warningLinesColor: {r: 1, g: 0, b: 0, a: 1}
+  _warningLinesWidth: 0.025
+  _warningLinesLength: 8
   _rowsAmount: 3
   _spawnCost: 0.5
   _drawSnakeGizmos: 0

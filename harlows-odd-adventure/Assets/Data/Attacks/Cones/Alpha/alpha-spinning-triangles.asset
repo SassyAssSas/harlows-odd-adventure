@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fce86308e6cb6884c8ccd88ea5e5ac60, type: 3}
   m_Name: alpha-spinning-triangles
   m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
   <BoxSize>k__BackingField: {x: 3.75, y: 3.75}
   <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8
   _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _circlesAmount: 9
   _initialSpawnDelay: 0

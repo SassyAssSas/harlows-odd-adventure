@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fce86308e6cb6884c8ccd88ea5e5ac60, type: 3}
   m_Name: gamma-encased-spinning-triangles
   m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules:
+  - {fileID: 11400000, guid: 4823dfd25cdf3aa4bbacf342caa84686, type: 2}
   <BoxSize>k__BackingField: {x: 3.75, y: 3.75}
   <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
-  <Modules>k__BackingField:
-  - {fileID: 11400000, guid: 4823dfd25cdf3aa4bbacf342caa84686, type: 2}
-  <AttackTimeSeconds>k__BackingField: 8
   _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _circlesAmount: 8
   _initialSpawnDelay: 0.4

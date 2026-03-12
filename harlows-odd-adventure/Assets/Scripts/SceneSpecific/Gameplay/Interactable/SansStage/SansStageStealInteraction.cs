@@ -49,7 +49,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_stealingDialogue, cancellationToken));
 
-                var line = new DialogueLine(new TextLine($"* (You found a {_item.Name}.)", 25, textSfx: _textSfx));
+                var line = new DialogueLine(new TextLine($"* (You found <color=#FFFF00>{_item.Name}</color>.)", 25, textSfx: _textSfx));
 
                 _sessionModel.KeyItems.Add(_item, 1);
 

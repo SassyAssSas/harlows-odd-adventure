@@ -3092,8 +3092,10 @@ MonoBehaviour:
       <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
         LV 4]</color>"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: dca143cc33be9c94daff7da4e39d7eee, type: 2}
   _postBattleDialogueLine:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -3102,8 +3104,10 @@ MonoBehaviour:
 
         * Eat my shit!'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: ba9f67caca6107e49bd4b442f7098552, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
 --- !u!61 &255745426
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3601,8 +3605,10 @@ MonoBehaviour:
       <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
         LV 4]</color>"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 97386f73ea5a1ee4cad4f6e850ac02f2, type: 2}
   _postBattleDialogueLine:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -3611,8 +3617,10 @@ MonoBehaviour:
 
         * Eat my shit!'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: ba9f67caca6107e49bd4b442f7098552, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
 --- !u!1 &625823100
 GameObject:
   m_ObjectHideFlags: 0
@@ -4917,8 +4925,10 @@ MonoBehaviour:
       <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\xA7\n  <color=#808080>[Trash
         Can's LV 1]</color>"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 3253ab81aa9a18844b45433aeb5b3d16, type: 2}
   _shop: {fileID: 147418693}
   _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}
@@ -6041,8 +6051,10 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Engage the traffic cone\n  motherfucker?"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: fc648e5c53c7b1b42b572ff227ecf644, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 80794884e21ed2c4cad2e7de96010927, type: 2}
 --- !u!61 &1247368939
 BoxCollider2D:
@@ -6082,7 +6094,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.7, y: 0.85}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 0.7, y: 0.85}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -11891,13 +11903,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.7, y: 0.85}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 0.7, y: 0.85}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 1.5}
+  m_Size: {x: 0.7, y: 2}
   m_EdgeRadius: 0
 --- !u!114 &1876986708
 MonoBehaviour:
@@ -11919,8 +11931,10 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Engage the traffic cone\n  motherfucker?"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: fc648e5c53c7b1b42b572ff227ecf644, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 81d99da80dd9f5d428af66355f65ccec, type: 2}
 --- !u!1 &1881569182
 GameObject:

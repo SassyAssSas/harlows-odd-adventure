@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f03328fdd83898438d4e522c5bf65fa, type: 3}
   m_Name: omega-whirpool-bursts
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.WhirpoolBurstsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 9.5
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 9.5
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _burstPositions:
   - {x: -5, y: 0}

@@ -95,6 +95,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             return new SaveFile() {
                 Gold = _sessionModel.Gold,
+                Kills = _sessionModel.Kills,
                 PlayerPositionX = _player.RawPosition.x,
                 PlayerPositionY = _player.RawPosition.y,
                 RoomId = _sessionModel.CurrentRoom.Id,
@@ -209,6 +210,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         private void InitializeCamera(SaveFile save) {
             var playerPosition = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
+
             var bounds = _gameData.Rooms[save.RoomId].Bounds
                                                      .Where(b => b.Contains(playerPosition))
                                                      .Last();
@@ -253,6 +255,7 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.SessionStartDateTime = DateTime.UtcNow;
 
             _sessionModel.Gold.Value = save.Gold;
+            _sessionModel.Kills.Value = save.Kills;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
 
             foreach (var pair in save.FoodItems) {

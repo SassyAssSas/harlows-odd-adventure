@@ -14,6 +14,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, GetComponent]
         private Collider2D _collider;
 
+        private BulletType _bulletType;
+        public BulletType Type {
+            get => _bulletType;
+            set {
+                _bulletType = value;
+                _spriteRenderer.color = value switch {
+                    BulletType.Default => Color.white,
+                    BulletType.Blue => new Color32(19, 169, 253, 255),
+                    BulletType.Orange => new Color32(255, 160, 60, 255),
+                    _ => throw new System.NotImplementedException($"Unhandled case: {value}"),
+                };
+            }
+        }
+
         public int SortingOrder {
             get => _spriteRenderer.sortingOrder;
             set => _spriteRenderer.sortingOrder = value;
@@ -46,7 +60,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private void OnDestroy() {
             cts?.Cancel();
             cts?.Dispose();
-            cts = null;
+            cts = null;           
         }
 
         public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {

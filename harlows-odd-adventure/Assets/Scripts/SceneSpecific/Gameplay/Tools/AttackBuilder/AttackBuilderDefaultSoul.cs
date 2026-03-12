@@ -39,7 +39,9 @@ namespace Violoncello.Harlow.Gameplay {
         [Header("Debug")]
         [SerializeField]
         private bool _drawBulletSensitiveHitboxGizmos = true;
-        
+
+        private bool movedThisFrame;
+
         protected InputService input;
 
         public override bool IsInvincible { get; protected set; }
@@ -64,15 +66,25 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public override bool TryGetTouchingBullet(out Bullet bullet) {
-            var hit = Physics2D.OverlapCircle(RoundPosition3D, _hitboxRadius, Layers.BulletLayerMask);
+            var hits = Physics2D.OverlapCircleAll(RoundPosition3D, _hitboxRadius, Layers.BulletLayerMask);
 
-            if (hit) {
-                if (hit.TryGetComponent(out bullet)) {
-                    Debug.Log($"Hit Bullet: {bullet.name}", bullet.gameObject);
-                    return true;
-                }
-                else {
-                    throw new MissingComponentException($"GameObject on Bullet layer is missing the Bullet component: {hit.name}");
+            if (hits.Length != 0) {
+                foreach (var hit in hits) {
+                    if (hit.TryGetComponent(out bullet)) {
+                        var isValid = bullet.Type switch {
+                            BulletType.Default => true,
+                            BulletType.Orange => !movedThisFrame,
+                            BulletType.Blue => movedThisFrame,
+                            _ => throw new System.NotImplementedException($"Unhandled case: {bullet.Type}"),
+                        };
+
+                        if (isValid) {
+                            return true;
+                        }
+                    }
+                    else {
+                        throw new MissingComponentException($"GameObject on Bullet layer is missing the Bullet component: {hit.name}");
+                    }
                 }
             }
 
@@ -83,11 +95,18 @@ namespace Violoncello.Harlow.Gameplay {
         public override void Move() {
             var movementDirection = input.Player.Move.ReadValue<Vector2>();
 
-            var movementSpeed = input.Player.X.inProgress
-                ? _preciseMovementSpeed
-                : _movementSpeed;
+            if (movementDirection != Vector2.zero) {
+                movedThisFrame = true;
 
-            PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask);
+                var movementSpeed = input.Player.X.inProgress
+                  ? _preciseMovementSpeed
+                  : _movementSpeed;
+
+                PixelPerfectMove(Time.deltaTime * movementSpeed * movementDirection, BoxCollider, Layers.WallLayerMask);
+            }
+            else {
+                movedThisFrame = false;
+            }
         }
 
         public override IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {

@@ -92,18 +92,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _snakeNextBulletFadeInDelaySeconds;
 
+        [Header("Warnings")]
         [SerializeField]
-        private float _guidelinesFadeInTimeSeconds;
+        private float _warningLinesFadeInTimeSeconds;
 
         [SerializeField]
-        private float _guidelinesFadeOutTimeSeconds;
+        private float _warningLinesFadeOutTimeSeconds;
 
         [SerializeField]
-        private Color _guidelinesColor;
+        private Color _warningLinesColor;
 
-        [SerializeField]
-        private float _guidelinesWidth;
+        [SerializeField, Min(0f)]
+        private float _warningLinesWidth;
 
+        [SerializeField, Min(0f)]
+        private float _warningLinesLength;
 
         [Header("Fairness")]
         [SerializeField]
@@ -291,27 +294,27 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             foreach (var bullet in snake.Bullets) {
                 var line = Instantiate(_linePrefab);
 
-                line.startWidth = _guidelinesWidth;
+                line.startWidth = _warningLinesWidth;
                 line.positionCount = 2;
                 line.SetPositions(new Vector3[] {
-                    bullet.RawPosition3D + bullet.transform.up * 0.5f,
-                    bullet.RawPosition3D + bullet.transform.up * 3f // TODO: Math
+                    bullet.RawPosition3D,
+                    bullet.RawPosition3D + bullet.transform.up * _warningLinesLength
                 });
 
                 guidelines.Add(line);
             }
 
-            yield return Routine.DoOverTime(_guidelinesFadeInTimeSeconds, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_warningLinesFadeInTimeSeconds, cancellationToken, (t) => {
                 foreach (var line in guidelines) {
-                    line.startColor = _guidelinesColor.But(a: t);
-                    line.endColor = _guidelinesColor.But(a: 0f);
+                    line.startColor = _warningLinesColor.But(a: t);
+                    line.endColor = _warningLinesColor.But(a: 0f);
                 }
             });
 
-            yield return Routine.DoOverTime(_guidelinesFadeOutTimeSeconds, cancellationToken, (t) => {
+            yield return Routine.DoOverTime(_warningLinesFadeOutTimeSeconds, cancellationToken, (t) => {
                 foreach (var line in guidelines) {
-                    line.startColor = _guidelinesColor.But(a: 1f - t);
-                    line.endColor = _guidelinesColor.But(a: 0f);
+                    line.startColor = _warningLinesColor.But(a: 1f - t);
+                    line.endColor = _warningLinesColor.But(a: 0f);
                 }
             });
 

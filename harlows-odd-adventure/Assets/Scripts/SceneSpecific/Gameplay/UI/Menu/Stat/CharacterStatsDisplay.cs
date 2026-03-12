@@ -1,24 +1,22 @@
 using UnityEngine;
-using UnityEngine.UI;
 using Violoncello.Harlow.Global.UI;
 using TMPro;
 
 namespace Violoncello.Harlow.Gameplay {
     public class CharacterStatsDisplay : MonoBehaviour {
         [SerializeField]
-        private Image _avatarDisplay;
-        public Sprite Avatar {
-            get => _avatarDisplay.sprite;
-            set => _avatarDisplay.sprite = value;
-        }
-
-        [SerializeField]
         private TextMeshProUGUI _nameDisplay;
+        private string _name;
         public string Name {
-            get => _nameDisplay.text;
-            set => _nameDisplay.text = value;
+            get => _name;
+            set {
+                _name = value;
+                
+                _nameDisplay.text = $"\"{Name}\"";
+            }
         }
-
+        
+        [Header("Regular Stats")]
         [SerializeField]
         private TextMeshProUGUI _levelDisplay;
         private int _level;
@@ -33,23 +31,19 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private TextMeshProUGUI _expDisplay;
-
         private int _experience;
         public int Experience {
             get => _experience;
             set {
                 _experience = value;
 
-                _expDisplay.text = value >= Constants.MaxExperience
-                    ? "(MAX!)"
-                    : value.ToString();
+                _expDisplay.text = value.ToString();
             }
         }
 
 
         [SerializeField]
         private TextMeshProUGUI _nextDisplay;
-
         private int _nextExperience;
         public int NextExperience {
             get => _nextExperience;
@@ -57,6 +51,22 @@ namespace Violoncello.Harlow.Gameplay {
                 _nextExperience = value;
 
                 _nextDisplay.text = value.ToString();
+            }
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _killsDisplay;
+        private int _kills;
+        public int Kills {
+            get => _kills;
+            set {
+                _kills = value;
+
+                _killsDisplay.text = value switch {
+                    < 0 => "bro",
+                    > 9999 => "A LOT",
+                    _ => value.ToString(),
+                };
             }
         }
 
@@ -115,6 +125,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
+        [Header("Equipment")]
         [SerializeField]
         private TextMeshProUGUI _weaponDisplay;
         public string Weapon {
@@ -143,8 +154,26 @@ namespace Violoncello.Harlow.Gameplay {
             set => _boostDisplay.text = value;
         }
 
-        public void Initialize(CharacterModel data) {
-            Avatar = data.Config.MenuAvatar;
+        [Header("Gold")]
+        [SerializeField]
+        private GameObject _goldStat;
+
+        [SerializeField]
+        private TextMeshProUGUI _goldValueDisplay;
+        private int _gold;
+        public int Gold {
+            get => _gold;
+            set {
+                _gold = value;
+
+                _goldValueDisplay.text = value.ToString();
+            } 
+        }
+
+        private const string NoneText = "(NONE)";
+        private static readonly Color32 NoneColor = new Color32(128, 128, 128, 255);
+
+        public void Initialize(CharacterModel data, int gold, int kills) {
             Name = data.Config.Name;
             Level = data.Level;
 
@@ -155,27 +184,52 @@ namespace Violoncello.Harlow.Gameplay {
             Health = data.Health;
 
             Mana = data.Mana;
+
+            Gold = gold;
+            Kills = kills;
             
             _attackDisplay.SetMainAndAdditionValues(data.Attack, data.GetTotalEquipmentAttack());
             _defenseDisplay.SetMainAndAdditionValues(data.Defense, data.GetTotalEquipmentDefense());
 
-            const string ItemMissingText = "(none)";
+            if (data.WeaponSlot.TryGetEquipment(out Equipment weapon)) {
+                Weapon = weapon.Name;
+                _weaponDisplay.color = Color.white;
+            }
+            else {
+                Weapon = NoneText;
+                _weaponDisplay.color = NoneColor;
+            }
 
-            Weapon = data.WeaponSlot.TryGetEquipment(out Equipment weapon)
-                ? weapon.Name
-                : ItemMissingText;
+            if (data.ArmorSlot.TryGetEquipment(out Equipment armor)) {
+                Armor = armor.Name;
+                _armorDisplay.color = Color.white;
+            }
+            else {
+                Armor = NoneText;
+                _armorDisplay.color = NoneColor;
+            }
 
-            Armor = data.ArmorSlot.TryGetEquipment(out Equipment armor)
-                ? armor.Name
-                : ItemMissingText;
+            if (data.ShieldSlot.TryGetEquipment(out Equipment shield)) {
+                Shield = shield.Name;
+                _shieldDisplay.color = Color.white;
+            }
+            else {
+                Shield = NoneText;
+                _shieldDisplay.color = NoneColor;
+            }
 
-            Shield = data.ShieldSlot.TryGetEquipment(out Equipment shield)
-                ? shield.Name
-                : ItemMissingText;
+            if (data.BoostSlot.TryGetEquipment(out Equipment boost)) {
+                Boost = boost.Name;
+                _boostDisplay.color = Color.white;
+            }
+            else {
+                Boost = NoneText;
+                _boostDisplay.color = NoneColor;
+            }
+        }
 
-            Boost = data.BoostSlot.TryGetEquipment(out BoostItem boost)
-                ? boost.Name
-                : ItemMissingText;
+        public void SetGoldStatVisible(bool value) {
+            _goldStat.SetActive(value);
         }
     }
 }

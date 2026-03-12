@@ -84,10 +84,19 @@ namespace Violoncello.Harlow.Gameplay {
                 return;
             }
 
-            scene.GetRootGameObjects()
-                 .FirstOrDefault(g => g.CompareTag("Room"))
-                 .GetComponent<RoomRoot>()
-                 .Initialize();
+            var rootGameObject = scene.GetRootGameObjects()
+                                      .FirstOrDefault(g => g.CompareTag("Room"));
+
+            if (rootGameObject == null) {
+                Debug.LogError("Room is missing a \"Room\" tagged object.");
+            }
+            
+            if (rootGameObject.TryGetComponent(out RoomRoot rootComponent)) {
+                rootComponent.Initialize();
+            }
+            else {
+                Debug.LogError($"Room root object is missing the {nameof(RoomRoot)} component.");
+            }  
         }
     }
 }

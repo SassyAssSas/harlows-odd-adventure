@@ -11,7 +11,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Bullet _bulletPrefab;
 
         [SerializeField]
-        private PixelPerfectMonobehaviour _trashcanLidPrefab;
+        private Bullet _trashcanLidPrefab;
 
         [Header("Delay")]
         [SerializeField, Min(0f)]
@@ -49,8 +49,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _lidImpactMovementTimeSeconds;
 
         private Bullet bullet;
-        private PixelPerfectMonobehaviour _leftLid;
-        private PixelPerfectMonobehaviour _rightLid;
+        private Bullet _leftLid;
+        private Bullet _rightLid;
 
         protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             SpawnObjects();
@@ -137,9 +137,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             bullet = Instantiate(_bulletPrefab, position, new());
             bullet.SetLocalScale(2);
+            bullet.SortingOrder = 9;
 
-            _leftLid = Instantiate(_trashcanLidPrefab, DodgeBox.RawPosition + new Vector2(-_lidsHorizontalDistance, 0f), Quaternion.Euler(0f, 0f, 90f));
-            _rightLid = Instantiate(_trashcanLidPrefab, DodgeBox.RawPosition + new Vector2(_lidsHorizontalDistance, 0f), Quaternion.Euler(0f, 0f, -90f));
+            _leftLid = Instantiate(_trashcanLidPrefab, DodgeBox.RawPosition + new Vector2(-_lidsHorizontalDistance, 0f), Quaternion.Euler(0f, 0f, -90f));
+            _leftLid.SortingOrder = 10;
+
+            _rightLid = Instantiate(_trashcanLidPrefab, DodgeBox.RawPosition + new Vector2(_lidsHorizontalDistance, 0f), Quaternion.Euler(0f, 0f, 90f));
+            _rightLid.SortingOrder = 10;
         }
 
 

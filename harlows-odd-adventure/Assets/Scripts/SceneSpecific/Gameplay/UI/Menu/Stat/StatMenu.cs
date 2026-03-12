@@ -26,12 +26,12 @@ namespace Violoncello.Harlow.Gameplay {
 
         private InputService input;
 
-        private SessionModel _playerData;
+        private SessionModel _sessionModel;
         private GameData _gameData;
 
         [Inject]
         private void Construct(SessionModel playerData, GameData gameData) {
-            _playerData = playerData;
+            _sessionModel = playerData;
             _gameData = gameData;
         }
 
@@ -52,27 +52,29 @@ namespace Violoncello.Harlow.Gameplay {
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken) {
             gameObject.SetActive(true);
 
-            if (_playerData.PartyMembers.Count > 1) {
-                var marker = _playerData.PartyMembers.Count == 2
+            if (_sessionModel.PartyMembers.Count > 1) {
+                _statsDisplay.SetGoldStatVisible(false);
+
+                var marker = _sessionModel.PartyMembers.Count == 2
                     ? _characterSelector2Marker
                     : _characterSelector3Marker;
 
-                var characterSelector = _playerData.PartyMembers.Count == 2
+                var characterSelector = _sessionModel.PartyMembers.Count == 2
                     ? _characterSelector2
                     : _characterSelector3;
 
                 characterSelector.gameObject.SetActive(true);
 
-                characterSelector.SetButtonsContent(_playerData.PartyMembers.Count, (id, button) => {
+                characterSelector.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
                     var imageButton = (ImageButton)button;
 
-                    imageButton.Sprite = _playerData.PartyMembers[id].Config.Icon;
-                    imageButton.SelectedColor = _playerData.PartyMembers[id].Config.AssociatedColor;
+                    imageButton.Sprite = _sessionModel.PartyMembers[id].Config.Icon;
+                    imageButton.SelectedColor = _sessionModel.PartyMembers[id].Config.AssociatedColor;
                 });
 
                 var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
-                    _statsDisplay.Initialize(_playerData.PartyMembers[currentId]);
-                    marker.color = _playerData.PartyMembers[currentId].AssociatedColor;
+                    _statsDisplay.Initialize(_sessionModel.PartyMembers[currentId], _sessionModel.Gold, _sessionModel.Kills);
+                    marker.color = _sessionModel.PartyMembers[currentId].AssociatedColor;
                 });
 
                 onButtonSwitch?.Invoke(0, 0);
@@ -98,7 +100,8 @@ namespace Violoncello.Harlow.Gameplay {
                 characterSelector.gameObject.SetActive(false);
             }
             else {
-                _statsDisplay.Initialize(_playerData.PartyMembers[0]);
+                _statsDisplay.SetGoldStatVisible(true);
+                _statsDisplay.Initialize(_sessionModel.PartyMembers[0], _sessionModel.Gold, _sessionModel.Kills);
 
                 while (!cancellationToken.IsCancellationRequested) {
                     if (input.Player.X.WasPressedThisFrame()) {

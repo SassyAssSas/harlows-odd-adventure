@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39f83787a6528c2489e93939101a54c4, type: 3}
   m_Name: beta-shrinking-encasing-circles
   m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8.5
+  _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8.5
   _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _spawnAreaSize: {x: 2.5, y: 2.5}
   _firstCircleSpawnDelaySeconds: 0.15

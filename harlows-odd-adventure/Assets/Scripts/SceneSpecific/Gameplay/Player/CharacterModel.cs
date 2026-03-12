@@ -29,7 +29,11 @@ namespace Violoncello.Harlow.Gameplay {
         public EquipmentSlot BoostSlot { get; private set; }
 
         [field: SerializeField]
-        public int Experience { get; set; }
+        private int _experience;
+        public int Experience {
+            get => _experience;
+            set => _experience = Mathf.Clamp(value, 0, 99999); 
+        }
 
         public int MaxHealth => Level == 20 ? 99 : 16 + Level * 4;
         public int Attack => Mathf.FloorToInt((Level * 2 - 2) * Config.AttackMultiplier);

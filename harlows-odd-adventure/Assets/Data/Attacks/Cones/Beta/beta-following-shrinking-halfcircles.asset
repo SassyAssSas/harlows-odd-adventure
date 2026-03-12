@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca7384597eeaf7f4fa8559b126162c40, type: 3}
   m_Name: beta-following-shrinking-halfcircles
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.FollowingShrinkingHalfCirclesAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 4}
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _circlesAmount: 13
   _firstSpawnDelay: 0.15

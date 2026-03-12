@@ -7,6 +7,9 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public Observable<int> Gold { get; private set; } = new();
 
+        [field: SerializeField]
+        public Observable<int> Kills { get; private set; } = new();
+
         private Room _currentRoom;
         public Room CurrentRoom {
             get => _currentRoom;

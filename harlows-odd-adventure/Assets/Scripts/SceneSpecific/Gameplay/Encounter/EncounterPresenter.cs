@@ -11,9 +11,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Camera _camera;
         
-        [Header("Button Selectors")]
         [SerializeField]
-        private ListButtonSelector _actionButtonSelector;        
+        private ActionButton _fleeButton;        
 
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
@@ -64,6 +63,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             SpawnEnemies(encounter);
             SpawnStatusEffectIcons();
             AddPartyMembers();
+
+            _fleeButton.ButtonEnabled = canFlee;
 
             _model.Encounter = encounter;
             _model.TensionPoints = _sessionModel.PartyMembers.Select(m => m.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.StartTensionPointsAddition : 0)

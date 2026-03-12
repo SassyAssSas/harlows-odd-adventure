@@ -144,6 +144,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _view.NarrationTextTyper.SetTextImmediately("\n* The secret technique!");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
+
                 yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
             }
             else {
@@ -185,6 +186,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.TensionPointsBar.SetValue(0);
 
             _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);
+            _sessionModel.Kills.Value += _encounter.Enemies.Length;
 
             var leveledUp = false;
 
@@ -201,7 +203,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var lines = new List<string>() {
                 "* YOU WON!\n",
-                $"* You got {experience} EXP and {gold} gold.\n",
+                $"* You got {experience} EXP and {gold}G.\n",
             };
 
             if (leveledUp) {

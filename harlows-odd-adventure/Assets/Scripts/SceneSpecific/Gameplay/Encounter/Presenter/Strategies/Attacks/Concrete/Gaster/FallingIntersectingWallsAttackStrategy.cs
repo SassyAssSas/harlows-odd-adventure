@@ -4,7 +4,6 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "gaster-falling-intersecting-walls", menuName = "Project/Encounters/Attack/Gaster/Falling Intersecting Walls")]
     public class FallingIntersectingWallsAttackStrategy : AttackStrategy {
         [SerializeField]
         private Bullet _bulletPrefab;

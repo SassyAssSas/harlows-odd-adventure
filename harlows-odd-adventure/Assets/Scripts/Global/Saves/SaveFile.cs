@@ -7,6 +7,9 @@ namespace Violoncello.Harlow.Global.Saves {
         [JsonProperty("gold")]
         public int Gold { get; set; }
 
+        [JsonProperty("kills")]
+        public int Kills { get; set; }
+
         [JsonProperty("player-position-x")]
         public float PlayerPositionX { get; set; }
 

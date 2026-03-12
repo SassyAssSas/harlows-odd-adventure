@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -53,7 +54,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _explosionAngle;
 
         [SerializeField, Min(0f)]
-        private float _explosionBulletMovementSpeed;
+        private float _explosionBulletInitialMovementSpeed;
+
+        [SerializeField, Min(0f)]
+        private float _explosionBulletMaxMovementSpeed;
+
+        [SerializeField, Min(0f)]
+        private float _explosionBulletMovementSpeedAcceleration;
 
         [Header("Warnings")]
         [SerializeField, Min(0f)]
@@ -68,6 +75,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [Header("Visuals")]
         [SerializeField]
         private float _bombFadeInTimeSeconds;
+
+        [SerializeField]
+        private float _bulletFadeInTimeSeconds;
 
         [Header("Sounds")]
         [SerializeField]
@@ -183,6 +193,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var bullet = Instantiate(_bulletPrefab, metadata.Bomb.RawPosition, Quaternion.Euler(0f, 0f, startRotation + angleStep * i));
                 bullet.transform.localScale = new Vector3(2f, 2f, 1f);
 
+                bullet.FadeIn(_bulletFadeInTimeSeconds, cancellationToken);
+
                 bullets.Add(bullet);
             }
 
@@ -193,17 +205,30 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 AudioPlayer.PlayOneShot(_explosionSound.Name);
             }
 
-            while (!cancellationToken.IsCancellationRequested) {
-                foreach (var bullet in bullets) {
-                    bullet.RawPosition3D += Time.deltaTime * _explosionBulletMovementSpeed * bullet.transform.up;
+            var cameraBounds = Camera.main.GetBounds(Vector2.one);
+            var movementSpeed = _explosionBulletInitialMovementSpeed;
+
+            while (bullets.Count > 0 && !cancellationToken.IsCancellationRequested) {
+                movementSpeed += Time.deltaTime * _explosionBulletMovementSpeedAcceleration;
+                if (movementSpeed > _explosionBulletMaxMovementSpeed) {
+                    movementSpeed = _explosionBulletMaxMovementSpeed;
+                }
+
+                for (int i = bullets.Count - 1; i >= 0; i--) {
+                    var bullet = bullets[i];
+
+                    bullet.RawPosition3D += Time.deltaTime * movementSpeed * bullet.transform.up;
+
+                    if (!cameraBounds.Contains(bullet.RawPosition)) {
+                        bullets.RemoveAt(i);
+                        Destroy(bullet.gameObject);
+                    }
                 }
 
                 yield return Routine.NextFrame();
             }
 
-            foreach (var bullet in bullets) {
-                Destroy(bullet.gameObject);
-            }
+            bullets.ClearAndDestroy();
         }
 
         private IEnumerator<Routine> ShowWarningRoutine(Vector2 position, Vector2 size, CancellationToken cancellationToken) {
