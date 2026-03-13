@@ -11,6 +11,7 @@ namespace Violoncello.Harlow.Gameplay {
         AttackUp = 16,
         DefenseDown = 32,
         AttackDown = 64,
-        Blind = 128
+        Blind = 128,
+        HarlowCover = 256
     }
 }

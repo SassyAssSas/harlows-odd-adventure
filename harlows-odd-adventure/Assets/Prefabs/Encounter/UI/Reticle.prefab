@@ -201,4 +201,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _rectTransform: {fileID: 3336856337446805376}
-  _pixelLength: 1
+  _pixelLength: 0.5

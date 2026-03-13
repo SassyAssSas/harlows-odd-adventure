@@ -105,9 +105,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var pairs = new List<EnemyIdCharacterIdPair>();
 
             foreach (var enemyFixedId in enabledEnemies) {
-                var characterFixedId = _model.Enemies.GetAtFixedId(enemyFixedId).StatusEffects.HasEffect(Effect.HarlowBait)
+                var enemyModel = _model.Enemies.GetAtFixedId(enemyFixedId);
+
+                var characterFixedId = enemyModel.StatusEffects.HasEffect(Effect.HarlowBait)
                     ? 0
-                    : aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
+                    : aliveCharacters[Random.Range(0, aliveCharacters.Length)];
+
+                if (_model.PartyMembers.GetAtFixedId(characterFixedId).StatusEffects.HasEffect(Effect.HarlowCover)) {
+                    characterFixedId = 0;
+                }
 
                 if (_sessionModel.PartyMembers.Count > 1) {
                     _model.PartyMembers.GetAtFixedId(characterFixedId).IsTargeted = true;

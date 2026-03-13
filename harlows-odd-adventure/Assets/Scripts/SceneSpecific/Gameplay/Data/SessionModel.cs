@@ -5,10 +5,10 @@ using System;
 namespace Violoncello.Harlow.Gameplay {
     public class SessionModel : MonoBehaviour {
         [field: SerializeField]
-        public Observable<int> Gold { get; private set; } = new();
+        public Observable<int> Gold { get; private set; } = new((value) => Mathf.Clamp(value, 0, 999999));
 
         [field: SerializeField]
-        public Observable<int> Kills { get; private set; } = new();
+        public Observable<int> Kills { get; private set; } = new((value) => Mathf.Max(0, value));
 
         private Room _currentRoom;
         public Room CurrentRoom {

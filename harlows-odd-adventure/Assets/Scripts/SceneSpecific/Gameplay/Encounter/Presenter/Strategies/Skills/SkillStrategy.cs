@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Global.UI;
@@ -28,18 +29,43 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public abstract string GetUsageText();
 
         protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
-            View.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Vertical);
-
-            View.Textbox.GridButtons.SetButtonsContent(SessionModel.PartyMembers.Count, (id, button) => {
+            View.Textbox.PartyMemberButtonSelector.SetButtonsContent(SessionModel.PartyMembers.Count, (id, button) => {
                 ((TextButton)button).Text = SessionModel.PartyMembers[id].Name;
             });
 
-            yield return Routine.WaitForSubroutine(View.Textbox.GridButtons.SelectButtonRoutine(
+            yield return Routine.WaitForSubroutine(View.Textbox.PartyMemberButtonSelector.SelectButtonRoutine(
                 confirmedSelection: confirmedSelection,
                 selectedContentId: selectedId,
                 cancellationToken: cancellationToken,
                 hideSelfAfterSelection: true
             ));
+        }
+
+        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CharacterModel exclusion, CancellationToken cancellationToken) {
+            var filteredMembers = new DoubleIdCollection<CharacterModel>();
+
+            for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
+                if (SessionModel.PartyMembers[i].Config == exclusion.Config) {
+                    continue;
+                }
+
+                filteredMembers.Add(i, SessionModel.PartyMembers[i]);
+            }   
+        
+            View.Textbox.PartyMemberButtonSelector.SetButtonsContent(filteredMembers.Count, (id, button) => {
+                ((TextButton)button).Text = filteredMembers.GetAtOrderId(id).Name;
+            });
+
+            yield return Routine.WaitForSubroutine(View.Textbox.PartyMemberButtonSelector.SelectButtonRoutine(
+                confirmedSelection: confirmedSelection,
+                selectedContentId: selectedId,
+                cancellationToken: cancellationToken,
+                hideSelfAfterSelection: true
+            ));
+
+            if (confirmedSelection) {
+                selectedId.Value = filteredMembers.GetAtOrderIdWithMeta(selectedId).FixedId;
+            }
         }
 
         protected IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {

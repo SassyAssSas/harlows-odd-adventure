@@ -21,7 +21,7 @@ MonoBehaviour:
   - {x: -5, y: 0}
   - {x: 5, y: 0}
   _bulletsPerBurst: 8
-  _firstBurstDelaySeconds: 0.5
+  _firstBurstDelaySeconds: 0.1
   _burstDelaySeconds: 0.8
   _bulletFadeInTimeSeconds: 0.25
   _bulletFadeOutTimeSeconds: 0.5

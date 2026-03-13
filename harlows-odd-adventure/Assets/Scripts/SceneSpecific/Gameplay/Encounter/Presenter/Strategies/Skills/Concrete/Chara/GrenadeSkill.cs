@@ -30,7 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
                 foreach (var enemy in Model.Enemies) {
                     AudioPlayer.PlayOneShot(Skill.EffectSound.Name);
 
-                    awaiters.Add(Routine.Run(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(0, enemy.OrderId, "grenade", cancellationToken)));
+                    awaiters.Add(Routine.Run(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(enemy.OrderId, "grenade", cancellationToken)));
 
                     var damage = Mathf.RoundToInt((CharacterModel.GetTotalAttack() + 10f) * Skill.TotalAttackMultiplier);
 

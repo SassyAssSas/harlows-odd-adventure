@@ -11,6 +11,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private const int MaxTensionPointsForHit = 5;
 
+        private static readonly Color DefaultSlashColor = new Color(1f, 0.411764705f, 0.411764705f);
+
         public FightPlayerActionStrategy(
             EncounterView view,
             EncounterModel model,
@@ -35,7 +37,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var awaiters = new RoutineAwaiter[actions.Length];
 
             for (int i = 0; i < actions.Length; i++) {
-                var characterModel = _sessionModel.PartyMembers[actions[i].CharacterOrderId];
+                var wrapper = Model.PartyMembers.GetAtOrderId(actions[i].CharacterOrderId);
 
                 var reticleQueueSettings = new ReticleQueueSettings(
                     amount: 1,
@@ -46,7 +48,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     spawnSide: (ReticleSpawnSide)Random.Range(0, 2),
                     color: _sessionModel.PartyMembers.Count == 1
                         ? Color.white
-                        : characterModel.AssociatedColor,
+                        : wrapper.CharacterModel.AssociatedColor,
                     hitSoundName: string.Empty
                 );
 
@@ -54,7 +56,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? actions[i].EnemyOrderId
                     : Model.Enemies.Count - 1;
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(i, enemyOrderId, characterModel, reticleQueueSettings, cancellationToken));
+                awaiters[i] = Routine.Run(HitEnemyRoutine(i, enemyOrderId, wrapper, reticleQueueSettings, cancellationToken));
             }
 
             yield return Routine.WaitForAll(awaiters);
@@ -91,7 +93,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             View.ReticleTarget.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, CharacterModel characterModel, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, EncounterModel.CharacterModelWrapper wrapper, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
+            var characterModel = wrapper.CharacterModel;
             var accuracy = new HeapContainer<float>();
 
             yield return Routine.WaitForSubroutine(View.ReticleTarget.HitRoutine(accuracy, reticlesQueueSettings, cancellationToken));
@@ -103,7 +106,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var slashColor = _sessionModel.PartyMembers.Count > 1
                 ? characterModel.AssociatedColor
-                : new Color(1f, 0.411764705f, 0.411764705f); // Default undertale slash color
+                : DefaultSlashColor;
             
             View.SpawnSlashOnEnemyOrderId(id, enemyOrderId, slashColor);
 
@@ -113,22 +116,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
 
-            int damage;
-
-            if (characterModel.Level >= enemyModel.Level) {
-                damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy) - enemyModel.Defense;
-            }
-            else {
-                var difference = enemyModel.Level - characterModel.Level;
-                var multiplier = Mathf.Clamp01(1f - difference * 0.2f);
-
-                damage = Mathf.RoundToInt((characterModel.GetTotalAttack() + 10) * accuracy * multiplier) - enemyModel.Defense;
-            }
-
-            if (damage < 0) {
-                damage = 0;
-            }
-
+            var damage = CalculateDamage(wrapper, enemyModel, accuracy);
+           
             var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 
             enemyModel.Health = Mathf.Max(enemyModel.Health - damage, 0);
@@ -166,6 +155,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Model.TensionPoints += Mathf.RoundToInt(accuracy * MaxTensionPointsForHit);
 
             View.TensionPointsBar.SetValue(Model.TensionPoints);
+        }
+
+        private int CalculateDamage(EncounterModel.CharacterModelWrapper wrapper, EnemyModel enemyModel, float accuracy) {
+            var characterModel = wrapper.CharacterModel;
+
+            var damage = (characterModel.GetTotalAttack() + 10) * accuracy;
+
+            if (characterModel.Level >= enemyModel.Level) {
+                damage *= Mathf.Clamp01(1f - 0.2f * (enemyModel.Level - characterModel.Level));
+            }
+
+            if (wrapper.StatusEffects.HasEffect(Effect.AttackUp)) {
+                damage *= 1.2f;
+            }
+
+            damage -= enemyModel.Defense;
+
+            return Mathf.RoundToInt(damage);
         }
     }
 }

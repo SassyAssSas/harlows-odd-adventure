@@ -24,3 +24,4 @@ MonoBehaviour:
   <DefenseMultiplier>k__BackingField: 2
   <Skills>k__BackingField:
   - {fileID: 11400000, guid: 476fe858f51df9a46a6d085af1c4fc0c, type: 2}
+  - {fileID: 11400000, guid: 03cc615de6bc5e24d9fba39d634b944f, type: 2}

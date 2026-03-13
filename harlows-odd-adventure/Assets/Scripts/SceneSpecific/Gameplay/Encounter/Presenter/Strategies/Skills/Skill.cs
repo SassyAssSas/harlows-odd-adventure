@@ -16,15 +16,14 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField, TextArea(2, 2)]
         public string UsageText { get; private set; }
 
+        [field: Header("Cost")]
         [field: SerializeField]
         public int TensionPointsCost { get; private set; }
 
         [field: SerializeField]
         public int ManaCost { get; private set; }
 
-        [field: SerializeField]
-        public int UnlockLevel { get; private set; }
-
+        [field: Header("Effect")]
         [field: SerializeField]
         public StatusEffectConfig StatusEffect { get; private set; }
 

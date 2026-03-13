@@ -185,7 +185,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _model.TensionPoints = 0;
             _view.TensionPointsBar.SetValue(0);
 
-            _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + gold, 0, Constants.MaxGold);
+            _sessionModel.Gold.Value += gold;
             _sessionModel.Kills.Value += _encounter.Enemies.Length;
 
             var leveledUp = false;

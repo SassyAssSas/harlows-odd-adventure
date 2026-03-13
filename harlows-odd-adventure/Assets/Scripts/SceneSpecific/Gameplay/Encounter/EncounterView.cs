@@ -245,7 +245,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             spawnedEffectPopupViews.Clear();
         }
 
-        public IEnumerator<Routine> SkillAnimateAndDespawnOnEnemyOrderIdRoutine(int id, int enemyOrderId, string animationName, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> SkillAnimateAndDespawnOnEnemyOrderIdRoutine(int enemyOrderId, string animationName, CancellationToken cancellationToken) {
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
             var skillView = _skillViewPool.Spawn(enemyView.transform.position, animationName);
 

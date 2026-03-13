@@ -26,7 +26,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public IEnumerator<Routine> SellFoodRoutine(CancellationToken cancellationToken = default) {
             var sellCallback = new Action<int>((id) => {
-                _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + _sessionModel.FoodItems[id].Item.SellPrice, 0, Constants.MaxGold);
+                _sessionModel.Gold.Value += _sessionModel.FoodItems[id].Item.SellPrice;
                 _sessionModel.FoodItems.RemoveAt(id, 1);
             });
 
@@ -47,7 +47,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
 
         public IEnumerator<Routine> SellEquipmentRoutine(CancellationToken cancellationToken = default) {
             var sellCallback = new Action<int>((id) => {
-                _sessionModel.Gold.Value = Mathf.Clamp(_sessionModel.Gold.Value + _sessionModel.EquipmentItems[id].Item.SellPrice, 0, Constants.MaxGold);
+                _sessionModel.Gold.Value += _sessionModel.EquipmentItems[id].Item.SellPrice;
                 _sessionModel.EquipmentItems.RemoveAt(id, 1);
             });
 

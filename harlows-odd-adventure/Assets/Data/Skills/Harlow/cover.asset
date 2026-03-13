@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8de2c3648df5d4448a29c46b334292a, type: 3}
+  m_Name: cover
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BarrierSkill
+  <Name>k__BackingField: Cover
+  <ShortName>k__BackingField: Cover
+  <Description>k__BackingField: Harlow protects one of your party members from the
+    attack by taking the hit instead of them.
+  <UsageText>k__BackingField: '* Harlow stands in front of {target}. '
+  <TensionPointsCost>k__BackingField: 25
+  <ManaCost>k__BackingField: 10
+  <StatusEffect>k__BackingField: {fileID: 11400000, guid: c591a3dee5b7efd41bba1539111f6b98, type: 2}
+  <StatusEffectChance>k__BackingField: 1

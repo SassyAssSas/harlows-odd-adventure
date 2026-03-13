@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Gameplay {
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 AudioPlayer.PlayOneShot(Skill.EffectSound.Name);
 
-                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(0, targetId, "knock-out", cancellationToken));
+                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "knock-out", cancellationToken));
 
                 var success = Random.value <= Skill.StatusEffectChance;
                 var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);

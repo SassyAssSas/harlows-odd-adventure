@@ -68,6 +68,7 @@ namespace Violoncello.Harlow.Global.UI {
         private Action<int, MenuButton> _bindItem;
         private Func<int, CustomSound> _customSounds;
         private Navigation _navigation;
+        private FloatDirection _floatDirection;
 
         [Inject]
         public void Construct(AudioPlayer audioPlayer) {
@@ -115,6 +116,10 @@ namespace Violoncello.Harlow.Global.UI {
             _navigation = navigation;
 
             UpdatePageDisplay();
+        }
+
+        public void SetFloat(FloatDirection floatDirection) {
+            _floatDirection = floatDirection;
         }
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {
@@ -300,7 +305,14 @@ namespace Violoncello.Harlow.Global.UI {
         }
 
         private PageIdButtonIdPair ContentIdToPageIdButtonIdPair(int contentId) {
-            return new PageIdButtonIdPair(contentId / Area, new(contentId % _gridSize.x, Mathf.FloorToInt(contentId % Area / _gridSize.x)));
+            var pageId = contentId / Area;
+            var buttonId = _floatDirection switch {
+                FloatDirection.Top => new Vector2Int(contentId % _gridSize.x, Mathf.FloorToInt(contentId % Area / _gridSize.x)),
+                FloatDirection.Left => new Vector2Int(Mathf.FloorToInt(contentId % Area / _gridSize.y), contentId % _gridSize.y),
+                _ => throw new NotImplementedException($"Unhandled case: {_floatDirection}"),
+            };
+
+            return new PageIdButtonIdPair(pageId, buttonId);
         }
 
         private bool WasCancelButtonPressedThisFrame() {
@@ -327,7 +339,7 @@ namespace Violoncello.Harlow.Global.UI {
             if (targetContentId < _contentSourceLength) {
                 return targetPageButtonId;
             }
-            else if (_navigation == Navigation.Horizontal) {
+            else /* if (_navigation == Navigation.Horizontal) */{
                 var options = new List<PageIdButtonIdPair>(_gridSize.y);
 
                 for (int y = 0; y < _gridSize.y; y++) {
@@ -366,7 +378,7 @@ namespace Violoncello.Harlow.Global.UI {
 
             var targetPageButtonId = MovePageIdButtonIdPair(currentPageButtonId, direction);
             var targetContentId = PageIdButtonIdPairToContentId(targetPageButtonId);
-
+            
             if (targetContentId < 0) {
                 return currentPageButtonId;
             }
@@ -374,7 +386,7 @@ namespace Violoncello.Harlow.Global.UI {
             if (targetContentId < _contentSourceLength) {
                 return targetPageButtonId;
             }
-            else if (_navigation == Navigation.Vertical) {
+            else /* if (_navigation == Navigation.Vertical)*/ {
                 var options = new List<PageIdButtonIdPair>(_gridSize.x);
 
                 for (int x = 0; x < _gridSize.x; x++) {
@@ -483,6 +495,11 @@ namespace Violoncello.Harlow.Global.UI {
         public enum Navigation {
             Horizontal = 0,
             Vertical
+        }
+
+        public enum FloatDirection {
+            Top = 0,
+            Left
         }
 
         [Flags]

@@ -174,6 +174,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _view.SkillDescription.gameObject.SetActive(true);
 
                 _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+                _view.Textbox.GridButtons.SetFloat(GridButtonSelector.FloatDirection.Top);
                 _view.Textbox.GridButtons.SetButtonsContent(character.Skills.Length, (id, button) => ((TextButton)button).Text = character.Skills[id].Name);
 
                 yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
@@ -203,11 +204,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 if (skillTargetConfirmedSelection) {
                     confirmedSelection.Value = true;
                     playerActions.Add(new SkillPlayerAction(characterId, skillStrategy));
+
+                    _model.TensionPoints -= skill.TensionPointsCost;
+                    character.Mana -= skill.ManaCost;
                     break;
                 }
-
-                _model.TensionPoints -= skill.TensionPointsCost;
-                character.Mana -= skill.ManaCost;
 
                 yield return Routine.NextFrame();
             }
@@ -247,6 +248,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             onButtonSwitch.Invoke(0, 0);
 
             _view.Textbox.GridButtons.SetNavigation(GridButtonSelector.Navigation.Horizontal);
+            _view.Textbox.GridButtons.SetFloat(GridButtonSelector.FloatDirection.Top);
 
             var itemSelectedId = new HeapContainer<int>();
             var itemConfirmedSelection = new HeapContainer<bool>();

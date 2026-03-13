@@ -191,7 +191,7 @@ namespace Violoncello.Harlow.Gameplay {
             var customSounds = new Func<int, CustomSound>((id) => id == 0 ? new(_loadSoundConfig) : CustomSound.DefaultSound);
 
             var selectedId = new HeapContainer<int>();
-            var question = new DialogueQuestion("* Unsaved progress will be lost.\n  Load the file?", 2, "Yes", "No");
+            var question = new DialogueQuestion("* Unsaved progress will be lost.\n* Load the file?", 2, "Yes", "No");
 
             yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
@@ -220,7 +220,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var customSounds = new Func<int, CustomSound>((id) => id == 0 ? new(_saveSoundConfig) : CustomSound.DefaultSound);
 
                 var selectedId = new HeapContainer<int>();
-                var question = new DialogueQuestion("* Save file will be overwritten.\n  Save in this slot?", 2, "Yes", "No");
+                var question = new DialogueQuestion("* Save file will be overwritten.\n* Save in this slot? (Wait 3...)", 2, "Yes", "No");
 
                 yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 

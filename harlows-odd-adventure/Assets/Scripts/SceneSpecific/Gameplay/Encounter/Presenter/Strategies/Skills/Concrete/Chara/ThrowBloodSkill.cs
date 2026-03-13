@@ -7,11 +7,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "throw-blood", menuName = "Project/Skills/Chara/Throw Blood")]
     public class ThrowBloodSkill : Skill {
         [Header("Health Cost")]
-        [SerializeField, Min(0)]
-        private int _minHealthCost;
+        [SerializeField, Min(0f)]
+        private float _minHealthCostPercentage;
 
-        [SerializeField, Min(0)]
-        private int _maxHealthCost;
+        [SerializeField, Min(0f)]
+        private float _maxHealthCostPercentage;
 
         [Header("Effect")]
         [SerializeField]
@@ -33,24 +33,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
             
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                var healthCost = Mathf.Min(Random.Range(Skill._minHealthCost, Skill._maxHealthCost + 1), CharacterModel.Health - 1);
+                TakeHealthCost();
 
-                AudioPlayer.PlayOneShot(Skill._hurtSoundConfig.Name);
-                CharacterModel.Health -= healthCost;
-                View.Stats.UpdateContent();
-
-                var enemyModel = Model.Enemies.GetAtOrderId(targetId);
-
-                enemyModel.StatusEffects.Add(Skill.StatusEffect);
-                View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
-
-                var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
-
-                yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._blindIcon, cancellationToken));
-
-                yield return Routine.WaitForSeconds(0.5f);
-
-                Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
+                yield return Routine.WaitForSubroutine(AnimateSkillRoutine(cancellationToken));
             }
 
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {
@@ -61,6 +46,33 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 if (confirmedSelection) {
                     targetId = selectedId.Value;
                 }
+            }
+
+            private void TakeHealthCost() {
+                AudioPlayer.PlayOneShot(Skill._hurtSoundConfig.Name);
+
+                var cost = Mathf.RoundToInt(CharacterModel.MaxHealth * Random.Range(Skill._minHealthCostPercentage, Skill._maxHealthCostPercentage));
+                var clampedCost = Mathf.Min(cost, CharacterModel.Health - 1);
+
+                CharacterModel.Health -= clampedCost;
+                View.Stats.UpdateContent();
+            }
+
+            private IEnumerator<Routine> AnimateSkillRoutine(CancellationToken cancellationToken) {
+                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "throw-blood", cancellationToken));
+
+                var enemyModel = Model.Enemies.GetAtOrderId(targetId);
+
+                enemyModel.StatusEffects.Add(Skill.StatusEffect);
+                View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
+
+                var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
+
+                yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._blindIcon, cancellationToken));
+
+                yield return Routine.WaitForSeconds(1);
+
+                Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
             }
         }
     }

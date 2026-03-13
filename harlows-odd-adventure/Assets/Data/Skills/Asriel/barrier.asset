@@ -15,11 +15,10 @@ MonoBehaviour:
   <Name>k__BackingField: Barrier
   <ShortName>k__BackingField: Barrier
   <Description>k__BackingField: Asriel summons a magic barrier that inreases one
-    of your party member's defense for three turns.
+    of your party member's DEF for three turns.
   <UsageText>k__BackingField: "* Asriel summons a magic barrier\n  around {target}!"
-  <TensionPointsCost>k__BackingField: 20
-  <ManaCost>k__BackingField: 25
-  <UnlockLevel>k__BackingField: 0
+  <TensionPointsCost>k__BackingField: 25
+  <ManaCost>k__BackingField: 20
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: 447a417dd26023e429387fb563f67a06, type: 2}
   <StatusEffectChance>k__BackingField: 1
   _sound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

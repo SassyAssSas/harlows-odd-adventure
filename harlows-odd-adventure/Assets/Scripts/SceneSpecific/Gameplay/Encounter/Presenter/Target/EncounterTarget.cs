@@ -36,13 +36,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Vector2 _thirdSize;
 
         [SerializeField]
-        private float _fullSizeHeight;
+        private float _fullSizeVerticalPosition;
 
         [SerializeField]
-        private float[] _halfSizeHeights;
+        private float[] _halfSizeVerticalPositions;
 
         [SerializeField]
-        private float[] _thirdSizeHeights;
+        private float[] _thirdSizeVerticalPositions;
 
         private InputService input;
 
@@ -226,9 +226,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             };
 
             var spawnY = settings.TotalRowsAmount switch {
-                1 => _fullSizeHeight,
-                2 => _halfSizeHeights[settings.RowOrderId],
-                3 => _thirdSizeHeights[settings.RowOrderId],
+                1 => _fullSizeVerticalPosition,
+                2 => _halfSizeVerticalPositions[settings.RowOrderId],
+                3 => _thirdSizeVerticalPositions[settings.RowOrderId],
                 _ => throw new System.NotImplementedException(),
             };
 

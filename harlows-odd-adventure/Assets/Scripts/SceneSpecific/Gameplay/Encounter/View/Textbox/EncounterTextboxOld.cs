@@ -25,6 +25,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private ListButtonSelector _enemyButtonSelector;
         public ListButtonSelector EnemyButtonSelector => _enemyButtonSelector;
 
+
+        [SerializeField]
+        private ListButtonSelector _partyMemberButtonSelector;
+        public ListButtonSelector PartyMemberButtonSelector => _partyMemberButtonSelector;
+
         [SerializeField]
         private TextMeshProUGUI _bottomDescription;
         public TextMeshProUGUI BottomDescription => _bottomDescription;
