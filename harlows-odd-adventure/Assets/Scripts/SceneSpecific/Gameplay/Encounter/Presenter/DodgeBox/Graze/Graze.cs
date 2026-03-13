@@ -17,8 +17,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private SoundConfig TensionPointsGainedSound;
-
         private float _lastFlickerTime;
+
+        public bool IsEnabled { get; set; } = true;
 
         private CancellationTokenSource cts;
         private bool _wasPreviousColorWhite;
@@ -43,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private void OnTriggerStay2D(Collider2D collision) {
             var delayPassed = Time.time - _lastFlickerTime >= Delay;
 
-            if (delayPassed && collision.gameObject.layer == Layers.Bullet) {
+            if (IsEnabled && delayPassed && collision.gameObject.layer == Layers.Bullet) {
                 Flicker();
 
                 _lastFlickerTime = Time.time;

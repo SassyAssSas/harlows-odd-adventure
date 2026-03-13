@@ -15,16 +15,20 @@ MonoBehaviour:
   <Lines>k__BackingField:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '* Here''s your knife.^0.5
+      <Text>k__BackingField: '* Here''s your knife.^0.25
 
         * Now come help
         me.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: d854bcb19213ef343a4f6eb6e44ea8e5, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 184352804, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: '* Yes.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 9e9ae3453f2f09940b82002167736a2b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []

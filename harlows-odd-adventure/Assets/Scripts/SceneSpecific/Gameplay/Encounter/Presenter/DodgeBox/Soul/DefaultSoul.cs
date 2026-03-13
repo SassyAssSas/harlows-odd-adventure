@@ -16,6 +16,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private BoxCollider2D _boxCollider;
         protected BoxCollider2D BoxCollider => _boxCollider;
 
+        [SerializeField, GetComponentInChildren]
+        private Graze _graze;
+
         [SerializeField]
         protected float _movementSpeed;
 
@@ -119,6 +122,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override IEnumerator<Routine> InvincibilityRoutine(CancellationToken cancellationToken) {
             IsInvincible = true;
+            _graze.IsEnabled = false;
 
             var isDarkened = false;
 
@@ -142,6 +146,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             SpriteRenderer.color = _defaultColor;
 
+            _graze.IsEnabled = true;
             IsInvincible = false;
         }
 

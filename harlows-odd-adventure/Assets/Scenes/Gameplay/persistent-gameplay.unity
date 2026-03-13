@@ -26333,6 +26333,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 623016482}
   _boxCollider: {fileID: 623016484}
+  _graze: {fileID: 1125457702}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _hitboxRadius: 0.175
