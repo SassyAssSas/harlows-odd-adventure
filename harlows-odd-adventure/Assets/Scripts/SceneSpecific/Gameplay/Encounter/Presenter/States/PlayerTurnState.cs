@@ -29,6 +29,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private ItemPlayerActionStrategy _itemPlayerActionStrategy;
         private DefendPlayerActionStrategy _defendPlayerActionStrategy;
 
+        private static readonly string[] FleePhrases = new string[] {
+            "Harlow's out.",
+            "The secret technique!",
+            "Fuck this shit. I'm out."
+        };
+
         [Inject]
         public PlayerTurnState(
             EncounterView view,
@@ -141,7 +147,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             if (fleeSuccessed.Value) {
                 _audioPlayer.StopBackgroundMusic();
 
-                _view.NarrationTextTyper.SetTextImmediately("\n* The secret technique!");
+                _view.NarrationTextTyper.SetTextImmediately($"\n* {FleePhrases[UnityEngine.Random.Range(0, FleePhrases.Length)]}");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
 

@@ -39765,7 +39765,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f5b449b457be54e9bb88ebc7439526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enableEncounters: 1
   _party: {fileID: 2055146067}
   _encounterHarlowView: {fileID: 496942500}
   _soul: {fileID: 1224523663}
@@ -39773,6 +39772,9 @@ MonoBehaviour:
   _cover: {fileID: 694301869}
   _mainCamera: {fileID: 1191524821}
   _encounterRunner: {fileID: 1088854916}
+  _ominousSound: {fileID: 11400000, guid: 53c88a6c2661f0342bb23354d7a1497e, type: 2}
+  _ominousSoundDelaySeconds: 0.15
+  _enableEncounters: 1
 --- !u!114 &1088854919
 MonoBehaviour:
   m_ObjectHideFlags: 0

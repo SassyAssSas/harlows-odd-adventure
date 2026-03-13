@@ -9,9 +9,6 @@ using System.Linq;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterStarter : MonoBehaviour {
         [SerializeField]
-        private bool _enableEncounters;
-
-        [SerializeField]
         private PartyManager _party;
 
         [SerializeField]
@@ -31,6 +28,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private EncounterPresenter _encounterRunner;
+
+        [Header("Ominous Sound")]
+        [SerializeField]
+        private SoundConfig _ominousSound;
+
+        [SerializeField, Min(0f)]
+        private float _ominousSoundDelaySeconds;
+
+        [Header("Debug")]
+        [SerializeField]
+        private bool _enableEncounters;
+
+        private int _stage;
 
         private Vector2 playerPreviousPosition;
         private float playerMovedDistance;
@@ -105,6 +115,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bool hideCoverAfterwards = true,
             bool resumeBackgroundMusicAfterwards = true
         ) {
+            _stage = CalculateCurrentStage();
+
             ResetWalkedDistanceCounter();
             RegenerateDistanceThreshold();
 
@@ -117,6 +129,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 hideCoverAfterwards: hideCoverAfterwards,
                 resumeBackgroundMusicAfterwards: resumeBackgroundMusicAfterwards
             ));
+
+            Routine.Run(OnEncounterFinishedRoutine(cancellationToken));
         }
 
         private IEnumerator<Routine> StartEncounterRoutine(
@@ -128,6 +142,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bool hideCoverAfterwards = true,
             bool resumeBackgroundMusicAfterwards = true
         ) {
+            _stage = CalculateCurrentStage();
+
             _audioPlayer.Pause("mus-location-main");
 
             _encounterMark.SetActive(true);
@@ -202,6 +218,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
             }
+
+            Routine.Run(OnEncounterFinishedRoutine(cancellationToken));
+        }
+
+        private IEnumerator<Routine> OnEncounterFinishedRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSeconds(_ominousSoundDelaySeconds, cancellationToken); 
+
+            if (_stage < CalculateCurrentStage() && !cancellationToken.IsCancellationRequested) {
+                _audioPlayer.PlayOneShot(_ominousSound.Name);
+            }
+        }
+
+        private int CalculateCurrentStage() {
+            return _sessionModel.PartyMembers.Min(c => Mathf.FloorToInt((c.Level - 1f) / 4f));
         }
     }
 }
