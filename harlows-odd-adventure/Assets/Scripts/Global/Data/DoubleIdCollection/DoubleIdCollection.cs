@@ -78,6 +78,10 @@ namespace Violoncello.Harlow {
             return _dictionary[fixedId];
         }
 
+        public bool TryGetAtFixedId(int fixedId, out T value) {
+            return _dictionary.TryGetValue(fixedId, out value);
+        }
+
         public void SetAtFixedId(int fixedId, T value) {
             if (!_dictionary.ContainsKey(fixedId)) {
                 throw new KeyNotFoundException(fixedId.ToString());

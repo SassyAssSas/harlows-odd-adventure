@@ -135,13 +135,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     yield break;
                 }
 
-                var characterWrapper = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
-                if (characterWrapper.CharacterModel.Health == 0) {
-                    characterWrapper.IsTargeted = false;
+                var characterModelWrapper = _model.PartyMembers.GetAtFixedId(target.CharacterFixedId);
+                if (characterModelWrapper.CharacterModel.Health == 0) {
+                    characterModelWrapper.IsTargeted = false;
 
-                    characterWrapper = _model.PartyMembers.FirstOrDefault(c => c.Item.CharacterModel.Health != 0).Item;
+                    characterModelWrapper = _model.PartyMembers.FirstOrDefault(c => c.Item.CharacterModel.Health != 0).Item;
 
-                    characterWrapper.IsTargeted = true;
+                    characterModelWrapper.IsTargeted = true;
 
                     _view.Stats.UpdateTargets();
                 }
@@ -149,7 +149,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var enemyModel = _model.Enemies.GetAtFixedId(target.EnemyFixedId);
                 var enemyView = _view.EnemyViews.GetAtFixedId(target.EnemyFixedId);
 
-                var text = _view.NarrationTextTyper.FormatText($"* {enemyModel.Name} attacks {characterWrapper.CharacterModel.Name}!");
+                var text = _view.NarrationTextTyper.FormatText($"* {enemyModel.Name} attacks {characterModelWrapper.CharacterModel.Name}!");
 
                 _view.NarrationTextTyper.SetTextImmediately(text);
 
@@ -159,44 +159,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSeconds(0.5f);
 
-                var isBlind = enemyModel.StatusEffects.HasEffect(Effect.Blind);
-                var accuracy = isBlind
-                    ? Random.Range(0f, 0.7f)
-                    : 1f;
+                var damage = CalculateDamage(characterModelWrapper, enemyModel);
 
-                var damage = Mathf.RoundToInt(Random.Range(enemyModel.MinAttack, enemyModel.MaxAttack + 1) * accuracy);
+                characterModelWrapper.CharacterModel.Damage(damage);
 
-                var defense = characterWrapper.IsDefending
-                    ? characterWrapper.CharacterModel.GetTotalDefense() + Mathf.CeilToInt(Mathf.Min(1, characterWrapper.CharacterModel.Defense) * 1.5f)
-                    : characterWrapper.CharacterModel.GetTotalDefense();
-
-                if (characterWrapper.CharacterModel.Level < enemyModel.Level) {
-                    defense /= 2;
-                }
-
-                damage = isBlind
-                    ? Mathf.Max(damage - defense, 0)
-                    : Mathf.Max(damage - defense, 1);
-
-                characterWrapper.CharacterModel.Damage(damage);
-
-                if (characterWrapper.CharacterModel.Health == 0) {
+                if (characterModelWrapper.CharacterModel.Health == 0) {
                     _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;
                     _view.TensionPointsBar.SetValue(_model.TensionPoints);
 
-                    characterWrapper.IsTargeted = false;
+                    characterModelWrapper.IsTargeted = false;
+
+                    if (target.CharacterFixedId == 0) { // if Harlow is down - remove Harlow Cover effect
+                        foreach (var member in _model.PartyMembers) {
+                            member.Item.StatusEffects.Remove(Effect.HarlowCover);
+                        }
+                    }
 
                     var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)
-                                                             .ToArray();
+                                                             .ToDoubleIdCollection();
 
-                    if (aliveCharacters.Length == 0) {
+                    if (aliveCharacters.Count == 0) {
                         break;
                     }
 
-                    var newTarget = aliveCharacters[Random.Range(0, aliveCharacters.Length)];
-                    newTarget.Item.IsTargeted = true;
+                    var newTargetId = Random.Range(0, aliveCharacters.Count);
+                    var newTarget = aliveCharacters.GetAtOrderId(newTargetId).StatusEffects.HasEffect(Effect.HarlowCover)
+                        ? aliveCharacters.GetAtFixedId(0)
+                        : aliveCharacters.GetAtOrderId(newTargetId);
 
-                    targets.Add(new(targets[i].EnemyFixedId, newTarget.FixedId));
+                    newTarget.IsTargeted = true;
+
+                    targets.Add(new(targets[i].EnemyFixedId, aliveCharacters.GetAtOrderIdWithMeta(newTargetId).FixedId));
 
                     targets.RemoveAt(i);
                 }
@@ -208,9 +201,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     if (damage > 0) {
                         _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
 
-                        text += characterWrapper.CharacterModel.Health > 0
-                            ? $"\n* {characterWrapper.CharacterModel.Name} takes {damage} damage!"
-                            : $"\n* {characterWrapper.CharacterModel.Name} is down!";
+                        text += characterModelWrapper.CharacterModel.Health > 0
+                            ? $"\n* {characterModelWrapper.CharacterModel.Name} takes {damage} damage!"
+                            : $"\n* {characterModelWrapper.CharacterModel.Name} is down!";
                     }
                     else {
                         text += $"\n* And misses!";
@@ -228,6 +221,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSeconds(0.15f);
             }
+        }
+
+        private int CalculateDamage(EncounterModel.CharacterModelWrapper characterModelWrapper, EnemyModel attackingEnemy) {
+            var defense = characterModelWrapper.CharacterModel.GetTotalDefense();
+
+            if (characterModelWrapper.IsDefending) {
+                defense += Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+            }
+
+            if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseUp)) {
+                defense += Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+            }
+
+            if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseDown)) {
+                defense -= Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+            }
+
+            if (characterModelWrapper.CharacterModel.Level < attackingEnemy.Level) {
+                defense = Mathf.RoundToInt(defense * 0.33f);
+            }
+
+            var isBlind = attackingEnemy.StatusEffects.HasEffect(Effect.Blind);
+            var accuracy = isBlind
+                ? Random.Range(0f, 0.7f)
+                : 1f;
+
+            var damage = Mathf.RoundToInt(Random.Range(attackingEnemy.MinAttack, attackingEnemy.MaxAttack + 1) * accuracy);
+
+            return isBlind // If they're blinded - they might miss
+                ? Mathf.Max(damage - defense, 0)
+                : Mathf.Max(damage - defense, 1);
         }
 
         private IEnumerator<Routine> PeformProjectileAttack(List<EnemyIdCharacterIdPair> targets, CancellationToken cancellationToken) {
@@ -254,34 +278,44 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 lastHitSoulPosition = soulPosition;
 
                 for (int i = targets.Count - 1; i >= 0; i--) {
-                    var characterWrapper = _model.PartyMembers.GetAtFixedId(targets[i].CharacterFixedId);
+                    var characterModelWrapper = _model.PartyMembers.GetAtFixedId(targets[i].CharacterFixedId);
                     var enemy = _model.Enemies.GetAtFixedId(targets[i].EnemyFixedId);
-                    var damage = characterWrapper.IsDefending
+                    var damage = characterModelWrapper.IsDefending
                         ? Mathf.Max(1, Mathf.RoundToInt(enemy.ProjectileDamage * 0.4f))
                         : enemy.ProjectileDamage;
 
-                    characterWrapper.CharacterModel.Damage(damage);
+                    characterModelWrapper.CharacterModel.Damage(damage);
 
-                    if (characterWrapper.CharacterModel.Health == 0) {
+                    if (characterModelWrapper.CharacterModel.Health == 0) {
                         _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;
                         _view.TensionPointsBar.SetValue(_model.TensionPoints);
 
-                        characterWrapper.IsTargeted = false;
+                        characterModelWrapper.IsTargeted = false;
+
+                        if (targets[i].CharacterFixedId == 0) { // if Harlow is down - remove Harlow Cover effect
+                            foreach (var member in _model.PartyMembers) {
+                                member.Item.StatusEffects.Remove(Effect.HarlowCover);
+                            }
+                        }
 
                         var aliveCharacters = _model.PartyMembers.Where(c => c.Item.CharacterModel.Health != 0)
-                                                                 .ToArray();
+                                                                 .ToDoubleIdCollection();
 
-                        if (aliveCharacters.Length == 0) {
+                        if (aliveCharacters.Count == 0) {
                             break;
                         }
 
-                        var newTarget = aliveCharacters[UnityEngine.Random.Range(0, aliveCharacters.Length)];
-                        newTarget.Item.IsTargeted = true;
+                        var newTargetId = Random.Range(0, aliveCharacters.Count);
+                        var newTarget = aliveCharacters.GetAtOrderId(newTargetId).StatusEffects.HasEffect(Effect.HarlowCover)
+                            ? aliveCharacters.GetAtFixedId(0)
+                            : aliveCharacters.GetAtOrderId(newTargetId);
 
-                        targets.Add(new(targets[i].EnemyFixedId, newTarget.FixedId));
+                        newTarget.IsTargeted = true;
 
-                        targets.RemoveAt(i);                        
-                    }                    
+                        targets.Add(new(targets[i].EnemyFixedId, aliveCharacters.GetAtOrderIdWithMeta(newTargetId).FixedId));
+
+                        targets.RemoveAt(i);
+                    }
                 }
 
                 _view.Stats.UpdateContent();

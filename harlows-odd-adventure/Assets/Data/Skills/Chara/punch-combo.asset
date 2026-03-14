@@ -15,11 +15,10 @@ MonoBehaviour:
   <Name>k__BackingField: Punch Combo
   <ShortName>k__BackingField: Punch Combo
   <Description>k__BackingField: Chara performs a series of punches that deal some
-    damage and might knock out the enemy for a few turns.
+    damage and might KNOCK OUT the enemy for a few turns.
   <UsageText>k__BackingField: "* Chara attempts to knock out\n  the enemy!"
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 50
-  <UnlockLevel>k__BackingField: 1
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}
   <StatusEffectChance>k__BackingField: 0.3
   <EffectSound>k__BackingField: {fileID: 11400000, guid: f6c254d54712ef14eb425b504acaa051, type: 2}

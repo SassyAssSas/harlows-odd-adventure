@@ -151,23 +151,26 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             spawnedDamageViews.Add(id, view);
         }
 
-        public void SpawnDamageDisplayOnEnemyId(int id, float startFilling, int enemyFixedId) {
+        public DamageView SpawnDamageDisplayOnEnemyFixedId(int id, float startFilling, int enemyFixedId) {
             var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
-            var view = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition, startFilling);
+            var damageView = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition, startFilling);
 
-            spawnedDamageViews.Add(id, view);
+            spawnedDamageViews.Add(id, damageView);
+
+            return damageView;
         }
 
-        public void SpawnDamageDisplayOnEnemyOrderId(int id, float startFilling, int enemyOrderId) {
+        public DamageView SpawnDamageDisplayOnEnemyOrderId(int id, float startFilling, int enemyOrderId) {
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
             var damageView = _damageViewPool.Spawn(enemyView.RectTransform.anchoredPosition, startFilling);
 
             spawnedDamageViews.Add(id, damageView);
+
+            return damageView;
         }
 
         public void SpawnEffectIconGroupOnEnemyOrderId(int id, int enemyOrderId) {
             var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
-
             var iconGroupView = _effectIconViewPool.Spawn(enemyView.GetEffectsIconsPosition());
 
             spawnedEffectIconViews.Add(id, iconGroupView);

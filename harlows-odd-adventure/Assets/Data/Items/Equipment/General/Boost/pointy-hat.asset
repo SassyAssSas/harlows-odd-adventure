@@ -25,14 +25,18 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: '"Pointy Hat" - '
       <CharactersPerSecond>k__BackingField: 0
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
-  <ShopDescription>k__BackingField: "* Gives extra\n    4% MANA\n    every turn."
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: "* Gives\n    5% MANA\n    every turn."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: '* Witchy!'
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Type>k__BackingField: 3
@@ -41,4 +45,5 @@ MonoBehaviour:
   <StartTensionPointsAddition>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 0
-  <ExtraManaEachTurn>k__BackingField: 4
+  <ExtraManaEachTurn>k__BackingField: 5
+  <HealHealthPercentageEachTurn>k__BackingField: 0

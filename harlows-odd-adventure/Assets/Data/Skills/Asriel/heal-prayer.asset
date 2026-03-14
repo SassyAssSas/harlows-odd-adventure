@@ -15,7 +15,7 @@ MonoBehaviour:
   <Name>k__BackingField: Heal Prayer
   <ShortName>k__BackingField: Heal Prayer
   <Description>k__BackingField: Asriel uses dark magic to heal all your party members
-    by 50% of their max health.
+    by 50% of their max HP.
   <UsageText>k__BackingField: '* Asriel uses Heal Prayer!'
   <TensionPointsCost>k__BackingField: 100
   <ManaCost>k__BackingField: 50

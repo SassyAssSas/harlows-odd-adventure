@@ -15,11 +15,10 @@ MonoBehaviour:
   <Name>k__BackingField: Throw Blood
   <ShortName>k__BackingField: Throw Blood
   <Description>k__BackingField: Chara cuts their palm and throws blood in the enemy's
-    eyes to blind them. This may hurt a little, but looks badass.
+    eyes to BLIND them. This may hurt a little.
   <UsageText>k__BackingField: "* Chara throws blood in the\n  enemy's eyes!"
   <TensionPointsCost>k__BackingField: 75
   <ManaCost>k__BackingField: 20
-  <UnlockLevel>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: 081414ca291c66f489da63303388eb41, type: 2}
   <StatusEffectChance>k__BackingField: 1
   _minHealthCostPercentage: 0.05

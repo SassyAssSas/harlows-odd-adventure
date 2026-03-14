@@ -6,6 +6,7 @@ namespace Violoncello.Harlow {
 
         public T GetAtOrderId(int orderId);
         public T GetAtFixedId(int fixedId);
+        public bool TryGetAtFixedId(int fixedId, out T value);
         public bool ContainsFixedId(int fixedId);
     }
 }

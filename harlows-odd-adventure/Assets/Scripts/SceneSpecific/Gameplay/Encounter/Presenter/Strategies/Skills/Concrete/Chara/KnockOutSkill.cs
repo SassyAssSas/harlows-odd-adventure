@@ -70,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
                 }
 
-                yield return Routine.WaitForSeconds(1f);
+                yield return Routine.WaitForSeconds(1f, cancellationToken);
 
                 yield return Routine.WaitForSubroutine(DisappearDeadEnemiesRoutine());
 

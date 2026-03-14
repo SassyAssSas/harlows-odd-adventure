@@ -44,11 +44,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float[] _thirdSizeVerticalPositions;
 
+        [SerializeField]
+        private float _backgroundDefaultWidth;
+
         private InputService input;
 
         private LinkedList<ReticleMetadata> allActiveReticles;
-
-        private float backgroundDefaultWidth;
 
         private CancellationTokenSource reticleFlickerCts;
         private List<ReticleView> spawnedReticles;
@@ -64,9 +65,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void Awake() {
             input = new();
-
-            backgroundDefaultWidth = _background.sizeDelta.x;
-
+            
             allActiveReticles = new();
             spawnedReticles = new();
         }
@@ -92,7 +91,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public void ResetBackground() {
-            _background.sizeDelta = _background.sizeDelta.But(x: backgroundDefaultWidth);
+            _background.sizeDelta = _background.sizeDelta.But(x: _backgroundDefaultWidth);
         }
 
         public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken) {
@@ -105,7 +104,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _backgroundShrinkTimeSeconds)
                     : 1f;
 
-                _background.sizeDelta = _background.sizeDelta.But(x: backgroundDefaultWidth * (1f - elapsedTime));
+                _background.sizeDelta = _background.sizeDelta.But(x: _backgroundDefaultWidth * (1f - elapsedTime));
 
                 yield return Routine.NextFrame();
             }
@@ -259,11 +258,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             reticleFlickerCts?.Dispose();
             reticleFlickerCts = null;
 
-            foreach (var reticle in spawnedReticles) {
-                _reticlePool.Despawn(reticle);
-            }
+            if (spawnedReticles != null) {
+                foreach (var reticle in spawnedReticles) {
+                    _reticlePool.Despawn(reticle);
+                }
 
-            spawnedReticles.Clear();
+                spawnedReticles.Clear();
+            }
         }
 
         private readonly struct ReticleMetadata {

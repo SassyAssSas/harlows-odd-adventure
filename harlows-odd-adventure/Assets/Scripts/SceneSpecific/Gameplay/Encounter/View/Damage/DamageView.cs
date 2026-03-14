@@ -40,13 +40,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _disappearTimeSeconds = 0.5f;
 
-        private CancellationTokenSource cts;
+        private CancellationTokenSource healthBarCancellationTokenSource;
 
         private int nextFreeId;
 
         private void OnDestroy() {
-            cts?.Cancel();
-            cts?.Dispose();
+            healthBarCancellationTokenSource?.Cancel();
+            healthBarCancellationTokenSource?.Dispose();
+            healthBarCancellationTokenSource = null;
         }
 
         public void StackMissValue(Color color, float targetFilling) {
@@ -61,16 +62,25 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             nextFreeId++;
         }
 
-        public void StackDamageValue(int damage, Color color, float targetFilling) {
-            cts?.Cancel();
-            cts?.Dispose();
+        public void StackDamageValue(int damage, Color color, float targetFilling, CancellationToken cancellationToken = default) {
+            ResetHealthBarCancellationTokenSource(cancellationToken);
 
-            cts = new();
-
-            Routine.Run(AnimateBarSlideRoutine(targetFilling, cts.Token));
+            Routine.Run(AnimateBarSlideRoutine(targetFilling, healthBarCancellationTokenSource.Token));
             Routine.Run(AnimateValueJumpRoutine(damage.ToString(), color, nextFreeId));
 
             nextFreeId++;
+        }
+
+        public void ShowDamageWithoutValue(float targetFilling, CancellationToken cancellationToken = default) {
+            ResetHealthBarCancellationTokenSource(cancellationToken);
+
+            Routine.Run(AnimateBarSlideRoutine(targetFilling, healthBarCancellationTokenSource.Token));
+        }
+
+        public IEnumerator<Routine> ShowDamageWithoutValueRoutine(float targetFilling, CancellationToken cancellationToken = default) {
+            ResetHealthBarCancellationTokenSource(cancellationToken);
+
+            yield return Routine.WaitForSubroutine(AnimateBarSlideRoutine(targetFilling, healthBarCancellationTokenSource.Token));
         }
 
         private IEnumerator<Routine> AnimateBarSlideRoutine(float targetFilling, CancellationToken cancellationToken) {
@@ -90,7 +100,26 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
+            var elapsedTime = 0f;
+
+            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
+                elapsedTime = _disappearTimeSeconds != 0
+                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
+                    : 1f;
+
+                _canvasGroup.alpha = 1f - elapsedTime;
+
+                yield return Routine.NextFrame();
+            }
+        }
+
         private IEnumerator<Routine> AnimateValueJumpRoutine(string value, Color color, int viewId, CancellationToken cancellationToken = default) {
+            if (viewId >= _valueViews.Length) {
+                Debug.LogWarning("Ran out of value views.");
+                yield break;
+            }
+
             _valueViews[viewId].gameObject.SetActive(true);
             _valueViews[viewId].text = value;
             _valueViews[viewId].color = color;
@@ -129,20 +158,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        public IEnumerator<Routine> DisappearRoutine(CancellationToken cancellationToken = default) {
-            var elapsedTime = 0f;
+        private void ResetHealthBarCancellationTokenSource(CancellationToken linkedCancellationToken) {
+            healthBarCancellationTokenSource?.Cancel();
+            healthBarCancellationTokenSource?.Dispose();
 
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _disappearTimeSeconds != 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _disappearTimeSeconds)
-                    : 1f;
-
-                _canvasGroup.alpha = 1f - elapsedTime;
-
-                yield return Routine.NextFrame();
-            }
+            healthBarCancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(linkedCancellationToken);
         }
-
+        
         public class Pool : MonoMemoryPool<Vector2, float, DamageView> {
             protected override void Reinitialize(Vector2 position, float startFilling, DamageView view) {
                 view.RectTransform.anchoredPosition = position;

@@ -15,8 +15,8 @@ MonoBehaviour:
   <Name>k__BackingField: Power Aura
   <ShortName>k__BackingField: Power Aura
   <Description>k__BackingField: Asriel creates a power aura around your party member
-    that increases their ATK for three turns.
-  <UsageText>k__BackingField: '* Asriel creates a power aura around {target}.'
+    that increases their ATK by 30% for three turns.
+  <UsageText>k__BackingField: '* Asriel creates a power aura around {target}!'
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: 1bfb3637a8e9e27459db9baf62148652, type: 2}

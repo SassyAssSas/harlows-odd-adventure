@@ -70,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._blindIcon, cancellationToken));
 
-                yield return Routine.WaitForSeconds(1);
+                yield return Routine.WaitForSeconds(1f, cancellationToken);
 
                 Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
             }

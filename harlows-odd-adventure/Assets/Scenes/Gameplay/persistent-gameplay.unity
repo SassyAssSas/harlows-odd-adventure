@@ -1231,7 +1231,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6007857137893288414, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
@@ -18222,7 +18222,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
@@ -26131,7 +26131,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: d1079479000000006bdd3f79b14c4bc1d9925ad961282bd95573708b
+  m_ApplyToSortingLayers: d1079479000000006bdd3f79b14c4bc1d9925ad961282bd95573708be768d6d1
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -28270,7 +28270,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6403259634049426326, guid: ef0beabc7a25ac24682c0b85e2e41064, type: 3}
@@ -53429,6 +53429,7 @@ MonoBehaviour:
   - 42
   - 0
   - -42
+  _backgroundDefaultWidth: 565
 --- !u!1 &1531761911
 GameObject:
   m_ObjectHideFlags: 0
@@ -56300,10 +56301,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rectTransform: {fileID: 1599612795}
   _canvasGroup: {fileID: 1599612797}
-  _changeAlphaFullCycleTimeSeconds: 1
+  _changeAlphaFullCycleTimeSeconds: 0.5
   _maxAlpha: 0.35
-  _minAlpha: 0.05
-  _playerCameraHorizontalDistanceThreshold: 2.5
+  _minAlpha: 0.03
+  _playerCameraHorizontalDistanceThreshold: 3
   _playerCameraVerticalDistanceThreshold: 0.5
   _outlineDisplay: {fileID: 2090055725}
   _fillingDisplay: {fileID: 1041231050}
@@ -61667,7 +61668,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}

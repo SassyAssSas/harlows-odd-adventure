@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c02beef6bc609c849af6962e868c8f0c
+guid: aa3e24af7f1e98e4e8bece4643cbe9f0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8731412321801452996
-    second: knocked-out-icon_0
+      213: -5976308661989984767
+    second: rage-bait-skill_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: knocked-out-icon_0
+      name: rage-bait-skill_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 5
-        width: 24
-        height: 15
+        x: 2
+        y: 4
+        width: 22
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4cdb174ee353c2970800000000000000
-      internalID: 8731412321801452996
+      spriteID: 1063ffd8fe2ef0da0800000000000000
+      internalID: -5976308661989984767
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      knocked-out-icon_0: 8731412321801452996
+      rage-bait-skill_0: -5976308661989984767
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

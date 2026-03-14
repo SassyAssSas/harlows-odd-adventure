@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Threading;
 using Violoncello.Routines;
 using UnityEngine;
+using Codice.CM.Client.Differences;
+using System.Linq;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class FightPlayerActionStrategy : PlayerActionStrategy<FightPlayerAction> {
@@ -27,63 +29,97 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public override IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken, FightPlayerAction[] actions) {
-            if (actions.Length == 0) {
+            if (actions.Length > 0) {
+                View.ReticleTarget.gameObject.SetActive(true);
+                View.ReticleTarget.ResetBackground();
+
+                var awaiters = new RoutineAwaiter[actions.Length];
+
+                for (int i = 0; i < actions.Length; i++) {
+                    var wrapper = Model.PartyMembers.GetAtOrderId(actions[i].CharacterOrderId);
+
+                    var reticleQueueSettings = new ReticleQueueSettings(
+                        amount: 1,
+                        rowOrderId: i,
+                        totalRowsAmount: actions.Length,
+                        firstSpawnDelaySeconds: Random.Range(0, 0.15f) + i * 0.33f,
+                        spawnDelaySeconds: 0,
+                        spawnSide: (ReticleSpawnSide)Random.Range(0, 2),
+                        color: _sessionModel.PartyMembers.Count == 1
+                            ? Color.white
+                            : wrapper.CharacterModel.AssociatedColor,
+                        hitSoundName: string.Empty
+                    );
+
+                    var enemyOrderId = actions[i].EnemyOrderId < Model.Enemies.Count
+                        ? actions[i].EnemyOrderId
+                        : Model.Enemies.Count - 1;
+
+                    awaiters[i] = Routine.Run(HitEnemyRoutine(i, enemyOrderId, wrapper, reticleQueueSettings, cancellationToken));
+                }
+
+                yield return Routine.WaitForAll(awaiters);
+            }
+
+            if (actions.Length == 0 && !Model.Enemies.Any(e => e.Item.StatusEffects.HasEffect(Effect.Bleeding))) {
                 yield break;
             }
 
-            View.ReticleTarget.gameObject.SetActive(true);
-            View.ReticleTarget.ResetBackground();
+            yield return Routine.WaitForSeconds(0.25f, cancellationToken);
 
-            var awaiters = new RoutineAwaiter[actions.Length];
+            // Applying bleeding damage
+            var appliedBleedingDamage = false;
+            var bleedingText = string.Empty;
+            var bleedingEnemiesAmount = 0;
 
-            for (int i = 0; i < actions.Length; i++) {
-                var wrapper = Model.PartyMembers.GetAtOrderId(actions[i].CharacterOrderId);
+            for (int i = 0; i < Model.Enemies.Count; i++) {
+                var enemyModel = Model.Enemies.GetAtOrderId(i);
 
-                var reticleQueueSettings = new ReticleQueueSettings(
-                    amount: 1,
-                    rowOrderId: i,
-                    totalRowsAmount: actions.Length,
-                    firstSpawnDelaySeconds: Random.Range(0, 0.15f) + i * 0.33f,
-                    spawnDelaySeconds: 0,
-                    spawnSide: (ReticleSpawnSide)Random.Range(0, 2),
-                    color: _sessionModel.PartyMembers.Count == 1
-                        ? Color.white
-                        : wrapper.CharacterModel.AssociatedColor,
-                    hitSoundName: string.Empty
-                );
+                if (enemyModel.StatusEffects.HasEffect(Effect.Bleeding)) {
+                    ApplyBleedingDamage(i, cancellationToken);
 
-                var enemyOrderId = actions[i].EnemyOrderId < Model.Enemies.Count
-                    ? actions[i].EnemyOrderId
-                    : Model.Enemies.Count - 1;
+                    bleedingText += $"* {enemyModel.Name} is bleeding.\n";
+                    bleedingEnemiesAmount++;
+                }
 
-                awaiters[i] = Routine.Run(HitEnemyRoutine(i, enemyOrderId, wrapper, reticleQueueSettings, cancellationToken));
+                appliedBleedingDamage = true;
             }
+            
+            if (appliedBleedingDamage) {
+                if (actions.Length == 0) {
+                    if (bleedingEnemiesAmount > 3) {
+                        View.NarrationTextTyper.SetTextImmediately("* Several enemies are bleeding.");
+                    }
+                    else {
+                        View.NarrationTextTyper.SetTextImmediately(bleedingText);
+                    }
+                }
 
-            yield return Routine.WaitForAll(awaiters);
+                yield return Routine.WaitForSeconds(0.25f, cancellationToken);
+            }
+            
+            // Removing dead enemies
+            var removedEnemies = false;
 
-            yield return Routine.WaitForSeconds(0.3f);
+            for (int i = Model.Enemies.Count - 1; i >= 0; i--) {
+                var element = Model.Enemies.GetAtOrderIdWithMeta(i);
 
-            var enemiesToRemoveFixedIds = new List<int>();
-
-            foreach (var element in Model.Enemies) {
                 if (element.Item.Health <= 0) {
-                    enemiesToRemoveFixedIds.Add(element.FixedId);
+                    Model.Enemies.RemoveAtFixedId(element.FixedId);
+                    View.DespawnEffectIconGroup(element.FixedId);
+                    Routine.Run(View.DespawnEnemyAnimatedRoutine(element.FixedId));
+
+                    removedEnemies = true;
                 }
             }
-
-            foreach (var enemyFixedId in enemiesToRemoveFixedIds) {
-                Model.Enemies.RemoveAtFixedId(enemyFixedId);
-                Routine.Run(View.DespawnEnemyAnimatedRoutine(enemyFixedId));
-                View.DespawnEffectIconGroup(enemyFixedId);
-            }
-
-            if (enemiesToRemoveFixedIds.Count != 0 && _audioConfig.DeathScreams.Length != 0) {
+            
+            if (removedEnemies && _audioConfig.DeathScreams.Length != 0) {
                 var screamId = Random.Range(0, _audioConfig.DeathScreams.Length);
 
                 _audioPlayer.PlayOneShot(_audioConfig.DeathScreams[screamId].Name);
             }
 
-            yield return Routine.WaitForSeconds(1f);
+            yield return Routine.WaitForSeconds(1f, cancellationToken);
 
             Routine.Run(View.AnimateAndDespawnAllDamageDisplaysRoutine());
             Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());
@@ -91,6 +127,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(View.ReticleTarget.DisappearRoutine(cancellationToken));
 
             View.ReticleTarget.gameObject.SetActive(false);
+            View.NarrationTextTyper.Clear();
         }
 
         private IEnumerator<Routine> HitEnemyRoutine(int id, int enemyOrderId, EncounterModel.CharacterModelWrapper wrapper, ReticleQueueSettings reticlesQueueSettings, CancellationToken cancellationToken) {
@@ -128,12 +165,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
             }
 
+            var damageView = View.DamageViews.GetAtFixedId(enemyOrderId);
+            
             if (accuracy == 0) {
                 var color = _sessionModel.PartyMembers.Count > 1
                     ? characterModel.AssociatedColor
                     : new Color(0.75f, 0.75f, 0.75f);
 
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackMissValue(color, targetFilling);
+                damageView.StackMissValue(color, targetFilling);
             }
             else if (damage == 0) {
                 var color = _sessionModel.PartyMembers.Count > 1
@@ -141,7 +180,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     : new Color(0.75f, 0.75f, 0.75f);
 
                 _audioPlayer.PlayOneShot(_audioConfig.HitBlockedSfx.Name);
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(color, targetFilling);
+                damageView.StackBlockedValue(color, targetFilling);
             }
             else {
                 var color = _sessionModel.PartyMembers.Count > 1
@@ -149,12 +188,32 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     : new Color(1f, 0f, 0f);
 
                 _audioPlayer.PlayOneShot(_audioConfig.EnemyGettingDamagedSfx.Name);
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, color, targetFilling);
+                damageView.StackDamageValue(damage, color, targetFilling);
             }
 
             Model.TensionPoints += Mathf.RoundToInt(accuracy * MaxTensionPointsForHit);
 
             View.TensionPointsBar.SetValue(Model.TensionPoints);
+        }
+
+        private void ApplyBleedingDamage(int enemyOrderId, CancellationToken cancellationToken) {
+
+            var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
+            var damage = Mathf.RoundToInt(enemyModel.MaxHealth * Random.Range(0.04f, 0.06f));
+
+            var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            enemyModel.Health = Mathf.Max(enemyModel.Health - damage, 0);
+
+            var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
+
+            DamageView damageView;
+
+            if (!View.DamageViews.TryGetAtFixedId(enemyOrderId, out damageView)) {
+                damageView = View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
+            }
+
+            damageView.StackDamageValue(damage, Color.red, targetFilling, cancellationToken);
         }
 
         private int CalculateDamage(EncounterModel.CharacterModelWrapper wrapper, EnemyModel enemyModel, float accuracy) {
@@ -167,7 +226,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             if (wrapper.StatusEffects.HasEffect(Effect.AttackUp)) {
-                damage *= 1.2f;
+                damage *= 1.3f;
             }
 
             damage -= enemyModel.Defense;
