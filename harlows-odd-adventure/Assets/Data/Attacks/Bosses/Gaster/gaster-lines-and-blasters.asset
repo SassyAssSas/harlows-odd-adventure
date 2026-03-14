@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093e2d485edc5a84688f44988003f41e, type: 3}
+  m_Name: gaster-lines-and-blasters
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterLinesAndBlastersAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
+  <BoxSize>k__BackingField: {x: 3, y: 6}
+  <BoxPosition>k__BackingField: {x: 0, y: -0.5999999}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
+  _linePairsVerticalSpawnDistance: 1.1
+  _linesVerticalSpawnOffset: 0.3
+  _conesHorizontalSpawnDistance: 3
+  _firstBulletSpawnDelaySeconds: 0
+  _bulletSpawnDelaySeconds: 0.75
+  _firstGasterBlasterSpawnDelaySeconds: 0.55
+  _gasterBlasterSpawnDelaySeconds: 1.1
+  _bulletMovementSpeed: 2.75
+  _conesHorizontalFullAlphaDistance: 2
+  _topGasterBlasterConfigs:
+  - <SpawnPosition>k__BackingField: {x: -10, y: 4}
+    <SpawnRotation>k__BackingField: -90
+    <ShootPosition>k__BackingField: {x: -4, y: 2}
+    <ShootRotation>k__BackingField: 90
+  - <SpawnPosition>k__BackingField: {x: 10, y: 4}
+    <SpawnRotation>k__BackingField: 90
+    <ShootPosition>k__BackingField: {x: 4, y: 2}
+    <ShootRotation>k__BackingField: -90
+  _middleGasterBlasterConfigs:
+  - <SpawnPosition>k__BackingField: {x: -11, y: 0}
+    <SpawnRotation>k__BackingField: -90
+    <ShootPosition>k__BackingField: {x: -4, y: 0}
+    <ShootRotation>k__BackingField: 90
+  - <SpawnPosition>k__BackingField: {x: 11, y: 0}
+    <SpawnRotation>k__BackingField: 90
+    <ShootPosition>k__BackingField: {x: 4, y: 0}
+    <ShootRotation>k__BackingField: -90
+  _bottomGasterBlasterConfigs:
+  - <SpawnPosition>k__BackingField: {x: -10, y: -4}
+    <SpawnRotation>k__BackingField: -90
+    <ShootPosition>k__BackingField: {x: -4, y: -2}
+    <ShootRotation>k__BackingField: 90
+  - <SpawnPosition>k__BackingField: {x: 10, y: -4}
+    <SpawnRotation>k__BackingField: 90
+    <ShootPosition>k__BackingField: {x: 4, y: -2}
+    <ShootRotation>k__BackingField: -90
+  _weightsCost: 1
+  _gasterBlasersShootDelaySeconds: 1.1

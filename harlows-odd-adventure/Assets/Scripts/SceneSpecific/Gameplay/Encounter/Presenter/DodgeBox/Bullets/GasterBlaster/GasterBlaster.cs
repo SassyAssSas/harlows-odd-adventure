@@ -19,6 +19,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private GasterBlasterBeam _beam;
 
         [SerializeField]
+        private WarningRay _warning;
+
+        [SerializeField]
         private SoundConfig _entranceSound;
 
         [SerializeField]
@@ -39,8 +42,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer = audioPlayer;
         }
 
-        public IEnumerator<Routine> PerformRoutine(Config config, CancellationToken cancellationToken) {
-            return PerformRoutine(config.SpawnPosition, config.ShootPosition, config.SpawnRotation, config.ShootRotation, config.ShootDelaySeconds, cancellationToken);
+        public IEnumerator<Routine> PerformRoutine(Config config, float shootDelaySeconds, CancellationToken cancellationToken) {
+            return PerformRoutine(config.SpawnPosition, config.ShootPosition, config.SpawnRotation, config.ShootRotation, shootDelaySeconds, cancellationToken);
         } 
 
         public IEnumerator<Routine> PerformRoutine(Vector2 startPosition, Vector2 targetPosition, float startRotation, float targetRotation, float delaySeconds, CancellationToken cancellationToken) {
@@ -51,7 +54,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 Routine.Run(MoveRoutine(startPosition, targetPosition, startRotation, targetRotation, cancellationToken))
             );
 
-            yield return Routine.WaitForSeconds(delaySeconds, cancellationToken);
+            yield return Routine.WaitForSubroutine(_warning.ShowRoutine(RawPosition3D - transform.up * 49.5f, 1.2f, Rotation, delaySeconds, cancellationToken));
 
             if (cancellationToken.IsCancellationRequested) {
                 Destroy(gameObject);
@@ -130,8 +133,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             [field: SerializeField]
             public float ShootRotation { get; set; }
 
-            [field: SerializeField, Min(0f)]
-            public float ShootDelaySeconds { get; set; }
+            public Config(Vector2 spawnPosition, float spawnRotation, Vector2 shootPosition, float shootRotation) {
+                SpawnPosition = spawnPosition;
+                SpawnRotation = spawnRotation;
+                ShootPosition = shootPosition;
+                ShootRotation = shootRotation;
+            }
 
             public void DrawGizmos(Vector2 offset = default) {
                 var markerSize = new Vector3(0.25f, 0.25f);
@@ -148,6 +155,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 Gizmos.DrawCube(shootPosition, markerSize);
                 Gizmos.DrawLine(shootPosition, shootPosition + shootDirection);
+            }
+
+            public Config CopyWithOffset(Vector2 offset) {
+                return new Config(SpawnPosition + offset, SpawnRotation, ShootPosition + offset, ShootRotation);
             }
         }
     }

@@ -79,8 +79,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -774477593
+  m_SortingLayer: 1
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 3afdfbbff9c0bbf41ba39bc11f18f41c, type: 3}
@@ -188,6 +188,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3901036387197148452}
+  - {fileID: 8198005677721584858}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3187217920347017994
@@ -235,8 +236,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -774477593
+  m_SortingLayer: 1
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7006919500846164023, guid: ab2700e87202cfe41a16d4dee3cbfe5a, type: 3}
@@ -265,6 +266,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 3187217920347017994}
   _animator: {fileID: 6013503471746332389}
   _beam: {fileID: 4586782347677760214}
+  _warning: {fileID: 8916586632174389328}
   _entranceSound: {fileID: 11400000, guid: 36371e9f86263a7489a762a9e915b543, type: 2}
   _shootSound: {fileID: 11400000, guid: 351b1640efd12c141a39d5d1f661d057, type: 2}
   _secondaryShootSound: {fileID: 11400000, guid: 1ac8b9502fa56b94db01c34ce6f730a3, type: 2}
@@ -290,3 +292,80 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1001 &4280024146112977371
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5356019608257038012}
+    m_Modifications:
+    - target: {fileID: 2319307688782119810, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_Name
+      value: WarningRay
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 50.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -24.875
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+--- !u!4 &8198005677721584858 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  m_PrefabInstance: {fileID: 4280024146112977371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8916586632174389328 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  m_PrefabInstance: {fileID: 4280024146112977371}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a6156bf8573b0e46ae9337ef0da4069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.WarningRay
