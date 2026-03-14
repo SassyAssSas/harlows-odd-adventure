@@ -17,6 +17,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private Soul _soul;
+        
+        [SerializeField]
+        private Graze _graze;
 
         private AudioPlayer _audioPlayer;
 
@@ -150,6 +153,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             while (!awaiter.IsComplete && !cancellationToken.IsCancellationRequested) {
                 _soul.Move();
+                _graze.TryGraze();
 
                 if (!_soul.IsInvincible && _soul.TryGetTouchingBullet(out Bullet bullet)) {
                     Routine.Run(_soul.InvincibilityRoutine(cancellationToken));

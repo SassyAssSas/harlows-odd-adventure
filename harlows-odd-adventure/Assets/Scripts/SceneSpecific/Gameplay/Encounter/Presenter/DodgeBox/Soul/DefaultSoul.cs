@@ -17,7 +17,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         protected BoxCollider2D BoxCollider => _boxCollider;
 
         [SerializeField, GetComponentInChildren]
-        private Graze _graze;
+        private DefaultGraze _graze;
 
         [SerializeField]
         protected float _movementSpeed;

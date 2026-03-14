@@ -19532,6 +19532,7 @@ MonoBehaviour:
   _polygonCollider: {fileID: 406355065}
   _spriteRenderer: {fileID: 406355063}
   _soul: {fileID: 623016485}
+  _graze: {fileID: 1125457702}
   _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.12
 --- !u!60 &406355065
@@ -40858,10 +40859,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1125457697}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0ab6dd884d09b848bb26590dfe9a142, type: 3}
+  m_Script: {fileID: 11500000, guid: 72278cebfce63224e917a72f1a29da53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pixelLength: 0.025
   _spriteRenderer: {fileID: 1125457700}
+  _collider: {fileID: 1125457703}
   ThirtyFpsFramesDelay: 4
   TensionPointsGainedSound: {fileID: 11400000, guid: 3b56ae1cb3bc3f2479f97984b5531754, type: 2}
 --- !u!60 &1125457703

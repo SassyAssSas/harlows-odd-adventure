@@ -28,15 +28,16 @@ MonoBehaviour:
   _bombInitialMovementSpeed: 6
   _bombMaxMovementSpeed: 12
   _bombMovementAcceleration: 8
-  _bulletsPerExplosion: 6
+  _bulletsPerExplosion: 5
   _explosionAngle: 180
-  _explosionBulletInitialMovementSpeed: 0.5
+  _explosionBulletInitialMovementSpeed: 2
   _explosionBulletMaxMovementSpeed: 4
-  _explosionBulletMovementSpeedAcceleration: 2
+  _explosionBulletMovementSpeedAcceleration: 2.5
   _warningLongSideLength: 1.2
   _warningShortSideLength: 3.9
   _warningTimeSeconds: 0.3
   _bombFadeInTimeSeconds: 0.25
+  _bulletFadeInTimeSeconds: 0
   _explosionSound: {fileID: 11400000, guid: 3efb3a508a453e34297f5e2a99b41719, type: 2}
   _drawSpawnLinesGizmos: 1
   _drawWarningGizmos: 1

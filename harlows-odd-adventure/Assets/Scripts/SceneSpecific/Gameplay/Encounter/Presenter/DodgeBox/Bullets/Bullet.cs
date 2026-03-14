@@ -53,6 +53,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             set => _collider.enabled = value;
         }
 
+        public int TensionPoints { get; set; } = 1;
+
         public bool IsFadingOut { get; private set; }
 
         private CancellationTokenSource cts;
@@ -62,7 +64,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts?.Dispose();
             cts = null;           
         }
-
+        
         public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 

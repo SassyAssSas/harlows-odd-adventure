@@ -53,6 +53,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _explosionAngle;
 
+        [Header("Bullet Properties")]
         [SerializeField, Min(0f)]
         private float _explosionBulletInitialMovementSpeed;
 
