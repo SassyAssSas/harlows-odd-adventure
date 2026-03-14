@@ -65,7 +65,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             CancellationTokenSource displayLineCts = null;
 
-            _view.Stats.SetSelectedCharacter(0, false);
+            _view.Stats.SetSelectedCharacter(characterOrderId, false);
 
             var textLine = turn == 0 || encounter.TextPool.Length == 0
                     ? encounter.IntroTextLine
