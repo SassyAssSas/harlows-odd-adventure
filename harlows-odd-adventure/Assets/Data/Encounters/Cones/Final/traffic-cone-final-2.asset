@@ -9,34 +9,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22146242746a1d1489bb506136216cac, type: 3}
+  m_Script: {fileID: 11500000, guid: 471d28a852c340747a078d993d919c28, type: 3}
   m_Name: traffic-cone-final-2
   m_EditorClassIdentifier: 
   <MusicBuildup>k__BackingField: {fileID: 0}
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: e85a2b8172a52954fbbd28bd7ced0d12, type: 2}
-  <IntroDialogue>k__BackingField: {fileID: 0}
-  <IntroTextLine>k__BackingField:
-    <Text>k__BackingField: '* Traffic Cones FINAL appeared!'
-    <CharactersPerSecond>k__BackingField: 25
-    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
-  <TextPool>k__BackingField: []
-  <Background>k__BackingField: {fileID: 21300000, guid: 0f7566bbd2060de4492f183110148f43, type: 3}
+  <FirstText>k__BackingField: '* Traffic Cones FINAL appeared!'
+  <FlavorText>k__BackingField: []
+  <Background>k__BackingField: {fileID: 0}
   <OverrideRoomBackground>k__BackingField: 0
-  <Enemies>k__BackingField:
-  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
-    <Level>k__BackingField: 17
-    <Position>k__BackingField: {x: -80, y: 110}
-  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
-    <Level>k__BackingField: 17
-    <Position>k__BackingField: {x: 80, y: 110}
-  <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: 2c05186629154b64e856417680a7b1e5, type: 2}
-  - {fileID: 11400000, guid: f65c4643d153d1547a3f6570b47eb7bd, type: 2}
-  - {fileID: 11400000, guid: ffd442456b63dcb4b84120b49dac29e2, type: 2}
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0.1
     _items:
     - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
     - {fileID: 11400000, guid: 4931dc8756662b04184ff0695fae9fae, type: 2}
-  <HarlowInsults>k__BackingField: []
+  _enemies:
+  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+    <Level>k__BackingField: 17
+    <Position>k__BackingField: {x: -80, y: 110}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+    <Level>k__BackingField: 17
+    <Position>k__BackingField: {x: 80, y: 110}
+    <Priority>k__BackingField: 0

@@ -39735,8 +39735,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2990ff086459be443bffb25a664d6524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _camera: {fileID: 1777866072}
-  _fleeButton: {fileID: 1458638586}
 --- !u!4 &1088854917
 Transform:
   m_ObjectHideFlags: 0
@@ -39790,6 +39788,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6882b81c312bfa0488565f18f123e187, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Camera>k__BackingField: {fileID: 1777866072}
+  <FleeButton>k__BackingField: {fileID: 1458638586}
   <SkillDescription>k__BackingField: {fileID: 1776474736}
   <NarrationTextTyper>k__BackingField: {fileID: 2036570046}
   <Dodgebox>k__BackingField: {fileID: 406355064}

@@ -289,7 +289,7 @@ namespace Violoncello.Harlow {
 
             backgroundMusic = loopSound;
 
-            yield return Routine.WaitUntil(() => cancellationToken.IsCancellationRequested);
+            yield return Routine.Never(cancellationToken);
 
             buildupSound.Stop();
             loopSound.Stop();

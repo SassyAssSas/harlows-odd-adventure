@@ -64,7 +64,7 @@ namespace Violoncello.Harlow.Gameplay {
             EnableMinimapOverlay = true;
         }
 
-        public List<Encounter> GetFilteredEncounters(SessionModel sessionModel) {
+        public List<EncounterStrategy> GetFilteredEncounters(SessionModel sessionModel) {
             return Encounters.Where(c => c.FitsCondition(sessionModel))
                              .Select(c => c.Encounter)
                              .ToList();
@@ -73,7 +73,7 @@ namespace Violoncello.Harlow.Gameplay {
         [Serializable]
         public class ConditionalEncounter { 
             [field: SerializeField]
-            public Encounter Encounter { get; private set; }
+            public EncounterStrategy Encounter { get; private set; }
             
             [field: Header("Initial conditions")]
             [field: SerializeField]

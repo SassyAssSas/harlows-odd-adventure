@@ -21,7 +21,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Vector2 lastHitSoulPosition;
 
-        private Encounter _encounter;
+        private EncounterStrategy _encounter;
 
         private const int TensionPointsForKilledPlayerPartyMember = 50;
 
@@ -48,7 +48,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _developmentSettings = settings;
         }
 
-        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> PerformRoutine(EncounterStrategy encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
             _encounter = encounter;
 
             var targets = SelectTargets();

@@ -19,7 +19,7 @@ namespace Violoncello.Harlow.Gameplay {
         private DialogueLine _confirmation;
 
         [SerializeField]
-        private Encounter _encounter;
+        private EncounterStrategy _encounter;
 
         private Textbox _textbox;
         protected Textbox Textbox => _textbox;

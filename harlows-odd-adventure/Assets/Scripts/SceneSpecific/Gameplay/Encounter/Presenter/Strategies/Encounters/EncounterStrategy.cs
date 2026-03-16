@@ -1,0 +1,176 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using UnityEngine;
+using Violoncello.Routines;
+
+namespace Violoncello.Harlow.Gameplay.Encounters {
+    [CreateAssetMenu(fileName = "New Encounter Strategy", menuName = "Project/Encounters/Encounter Strategy")]
+    public abstract class EncounterStrategy : ScriptableObject {
+        [field: Header("Music")]
+        [field: SerializeField]
+        public SoundConfig MusicBuildup { get; private set; }
+
+        [field: SerializeField]
+        public SoundConfig MusicLoop { get; private set; }
+
+        [field: Header("Flavor Text")]
+        [field: SerializeField, TextArea]
+        public string FirstText { get; private set; }
+
+        [field: SerializeField, TextArea]
+        public string[] FlavorText { get; private set; }
+
+        [field: Header("Background")]
+        [field: SerializeField]
+        public Sprite Background { get; private set; }
+
+        [field: SerializeField]
+        public bool OverrideRoomBackground { get; private set; }
+
+        [field: Header("Drops")]
+        [field: SerializeField]
+        public ItemDropTable ItemDropTable { get; private set; }
+
+        protected SessionModel SessionModel { get; private set; }
+        protected AudioPlayer AudioPlayer { get; private set; }
+
+        protected EncounterView View { get; private set; } 
+        protected EncounterModel Model { get; private set; }
+
+        protected PlayerTurnState DefaultPlayerTurnState { get; private set; }
+        protected EnemyTurnState DefaultEnemyTurnState { get; private set; }
+
+        public bool Fleeable { get; private set; }
+        public bool IsInitialized { get; private set; }
+
+        public void Initialize(EncounterView view, EncounterModel model, PlayerTurnState defaultPlayerTurnState, EnemyTurnState defaultEnemyTurnState, SessionModel sessionModel, AudioPlayer audioPlayer) {
+            View = view;
+            Model = model;
+            DefaultPlayerTurnState = defaultPlayerTurnState;
+            DefaultEnemyTurnState = defaultEnemyTurnState;
+            SessionModel = sessionModel;
+            AudioPlayer = audioPlayer;
+        }
+
+        public IEnumerator<Routine> PerformRoutine(HeapContainer<EncounterResult> result, bool fleeable, CancellationToken cancellationToken = default) {
+            Fleeable = fleeable;
+
+            var previousMainCamera = Camera.main;
+            previousMainCamera.enabled = false;
+            View.Camera.enabled = true;
+
+            var musicCancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            var previousBackgroundMusicName = AudioPlayer.CurrentBackgroundMusicName;
+
+            SwitchMusic(musicCancellationTokenSource.Token);
+
+            // Starting
+            InitializeModel();
+            InitializeView();
+
+            View.Cover.Hide(0.5f);
+
+            yield return Routine.WaitForSubroutine(OnPerformRoutine(result, cancellationToken));
+
+            // Finishing
+            musicCancellationTokenSource.Cancel();
+            musicCancellationTokenSource.Dispose();
+
+            yield return Routine.WaitForSubroutine(View.Cover.ShowRoutine(0.5f));
+
+            yield return Routine.WaitForSeconds(0.2f);
+
+            ResetView();
+            Model.Reset();
+
+            AudioPlayer.StopBackgroundMusic();
+            AudioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
+
+            View.Camera.enabled = false;
+            previousMainCamera.enabled = true;
+        }
+        
+        private void SwitchMusic(CancellationToken cancellationToken) {
+            if (MusicBuildup != null) {
+                Routine.Run(AudioPlayer.PlayBuildupAndLoopBackgroundMusicRoutine(MusicBuildup.Name, MusicLoop.Name, cancellationToken));
+            }
+            else {
+                AudioPlayer.SetBackgroundMusic(MusicLoop.Name);
+                AudioPlayer.PlayBackgroundMusic();
+            }            
+        }
+
+        private void InitializeView() {
+            View.Textbox.Show();
+            View.Textbox.SetSizeToDefault();
+            View.Textbox.SetPositionToDefault();
+
+            View.Background.sprite = OverrideRoomBackground
+                ? Background
+                : SessionModel.CurrentRoom.EncounterBackground;
+
+            View.TensionPointsBar.SetValue(Model.TensionPoints, false);
+
+            View.FleeButton.ButtonEnabled = Fleeable;
+
+            // Spawning enemies
+            var enemies = GetEnemies();
+
+            for (int i = 0; i < enemies.Count; i++) {
+                var enemy = enemies[i];
+
+                View.SpawnEnemy(i, enemy.Position, enemy.Config);
+                Model.Enemies.Add(i, new EnemyModel(enemy.Config, enemy.Priority, enemy.Level));
+            }
+
+            // Spawning status effect icons
+            for (int i = 0; i < View.EnemyViews.Count; i++) {
+                View.SpawnEffectIconGroupOnEnemyOrderId(i, i);
+            }
+            
+            View.Stats.UpdateContent();
+        }
+
+        private void InitializeModel() {
+            Model.Encounter = this;
+            Model.EnemyTensionPoints = 0;
+            Model.TensionPoints = 0;
+
+            for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
+                Model.PartyMembers.Add(i, new(SessionModel.PartyMembers[i]));
+            }
+            
+            foreach (var member in SessionModel.PartyMembers) {
+                if (member.BoostSlot.TryGetEquipment(out BoostItem boost)) {
+                    Model.TensionPoints += boost.StartTensionPointsAddition;
+                }
+            }
+        }
+
+        private void ResetView() {
+            View.DespawnAllEffectIconGroups();
+            View.DespawnAllEnemies();
+        }
+        
+        public abstract IReadOnlyList<Enemy> GetEnemies();
+
+        protected abstract IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken);
+
+        [Serializable]
+        public class Enemy {
+            [field: SerializeField]
+            public EnemyConfig Config { get; private set; }
+
+            [field: SerializeField]
+            public int Level { get; private set; }
+
+            [field: SerializeField]
+            public Vector2 Position { get; private set; }
+            public Vector3 Position3D => (Vector3)Position;
+
+            [field: SerializeField]
+            public int Priority { get; private set; }
+        }
+    }
+}

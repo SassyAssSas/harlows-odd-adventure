@@ -1,9 +1,8 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterModel {
-        public Encounter Encounter { get; set; }
+        public EncounterStrategy Encounter { get; set; }
 
         public DoubleIdCollection<EnemyModel> Enemies { get; set; }
         public DoubleIdCollection<CharacterModelWrapper> PartyMembers { get; set; }
@@ -12,6 +11,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public int TensionPoints { 
             get => _tensionPoints;
             set => _tensionPoints = Mathf.Clamp(value, 0, 100);
+        }
+
+        private int _enemyTensionPoints;
+        public int EnemyTensionPoints {
+            get => _enemyTensionPoints;
+            set => _enemyTensionPoints = Mathf.Clamp(value, 0, 100);
         }
 
         public int FleeAttempts { get; set; }
@@ -30,6 +35,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             FleeAttempts = 0;
             TensionPoints = 0;
+            EnemyTensionPoints = 0;
         }
 
         public class CharacterModelWrapper {

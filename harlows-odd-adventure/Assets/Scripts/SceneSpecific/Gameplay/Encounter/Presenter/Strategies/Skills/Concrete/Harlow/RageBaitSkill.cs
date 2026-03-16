@@ -31,10 +31,14 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
+                // TODO: Remake enemy specific insults
+                /* 
                 var insultId = Random.Range(0, Skill._insults.Length + Model.Encounter.HarlowInsults.Length);
                 var insult = insultId < Skill._insults.Length
                     ? Skill._insults[insultId]
                     : Model.Encounter.HarlowInsults[insultId - Skill._insults.Length];
+                */
+                var insult = Skill._insults[Random.Range(0, Skill._insults.Length)];
 
                 yield return Routine.WaitForSubroutine(View.Textbox.DisplayLineRoutine(insult, false, cancellationToken));
 

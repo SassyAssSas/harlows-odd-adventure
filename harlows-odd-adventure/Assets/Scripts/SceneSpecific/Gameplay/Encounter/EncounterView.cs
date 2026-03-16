@@ -5,10 +5,15 @@ using Violoncello.Routines;
 using Violoncello.Harlow.Global.UI;
 using Zenject;
 using System.Threading;
-using Violoncello.Extensions;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EncounterView : MonoBehaviour {
+        [field: SerializeField]
+        public Camera Camera { get; private set; }
+
+        [field: SerializeField]
+        public ActionButton FleeButton { get; private set; }
+
         [field: SerializeField]
         public SkillDescriptionView SkillDescription { get; private set; }
 

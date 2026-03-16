@@ -107,7 +107,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> ForceStartEncounterRoutine(
-            Encounter encounter,
+            EncounterStrategy encounter,
             HeapContainer<EncounterResult> result,
             CancellationToken cancellationToken = default,
             bool harlowInTheMiddle = false,
@@ -134,7 +134,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> StartEncounterRoutine(
-            Encounter encounter,
+            EncounterStrategy encounter,
             HeapContainer<EncounterResult> result,
             CancellationToken cancellationToken = default,
             bool harlowInTheMiddle = false,
@@ -144,7 +144,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         ) {
             _stage = CalculateCurrentStage();
 
-            _audioPlayer.Pause("mus-location-main");
+            _audioPlayer.Pause("mus-location-main"); // TODO: Replace hardcoded sound names
 
             _encounterMark.SetActive(true);
             _audioPlayer.PlayOneShot("sfx-encounter");
@@ -197,11 +197,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             yield return Routine.WaitForSeconds(0.1f);
 
-            var background = encounter.OverrideRoomBackground
-                ? encounter.Background
-                : _sessionModel.CurrentRoom.EncounterBackground;
-
-            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, background, canFlee, result, cancellationToken));
+            yield return Routine.WaitForSubroutine(_encounterRunner.RunEncounterRoutine(encounter, canFlee, result, cancellationToken));
 
             _soul.gameObject.SetActive(false);
             _player.gameObject.SetActive(true);

@@ -40,7 +40,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioConfig = audioConfig;
         }
 
-        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, Encounter encounter, bool canFlee, int turn, CancellationToken cancellationToken) {
+        public IEnumerator<Routine> SelectPlayerActionRoutine(HeapContainer<PlayerActions> selectedActions, EncounterStrategy encounter, int turn, CancellationToken cancellationToken) {
             playerActions = new();
             initialTensionPoints = _model.TensionPoints;
             initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
@@ -59,7 +59,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var mainBlockSelectionCondition = new Func<int, bool>((id) => id switch {
                 SkillMainActionId => _sessionModel.PartyMembers[characterOrderId].Skills.Length == 0,
                 ItemMainActionId => _sessionModel.FoodItems.Count == 0,
-                FleeActionId => !canFlee,
+                FleeActionId => !encounter.Fleeable,
                 _ => false,
             });
 
@@ -67,9 +67,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.Stats.SetSelectedCharacter(characterOrderId, false);
 
-            var textLine = turn == 0 || encounter.TextPool.Length == 0
-                    ? encounter.IntroTextLine
-                    : encounter.TextPool[UnityEngine.Random.Range(0, encounter.TextPool.Length)];
+            var flavorText = turn == 0 || encounter.FlavorText.Length == 0
+                    ? encounter.FirstText
+                    : encounter.FlavorText[UnityEngine.Random.Range(0, encounter.FlavorText.Length)];
 
             var typeTextboxText = true;
 
@@ -82,10 +82,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 
                 if (typeTextboxText) {
                     typeTextboxText = false;
-                    Routine.Run(_view.NarrationTextTyper.TypeTextRoutine(textLine, false, displayLineCts.Token));
+
+                    Routine.Run(_view.NarrationTextTyper.TypeTextRoutine(new TextLine(flavorText, 25, textSfx: _audioConfig.TextSfx), false, displayLineCts.Token));
                 }
                 else {
-                    _view.NarrationTextTyper.SetTextImmediately(textLine.Text);
+                    _view.NarrationTextTyper.SetTextImmediately(flavorText);
                 }
 
                 yield return Routine.WaitForSubroutine(_view.MainActionButtonSelector.SelectButtonRoutine(

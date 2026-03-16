@@ -19,7 +19,7 @@ namespace Violoncello.Harlow.Gameplay {
         private Dialogue _postEncounterDialogue;
 
         [SerializeField]
-        private Encounter _encounter;
+        private EncounterStrategy _encounter;
 
         [Header("Delays")]
         [SerializeField, Min(0f)]

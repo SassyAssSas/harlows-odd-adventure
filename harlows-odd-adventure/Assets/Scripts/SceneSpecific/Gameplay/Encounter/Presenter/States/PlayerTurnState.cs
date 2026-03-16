@@ -16,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private EncounterAudioConfig _audioConfig;
 
-        private Encounter _encounter;
+        private EncounterStrategy _encounter;
 
         private PlayerActions playerActions;
         private InputService input;
@@ -70,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             input.Dispose();
         }
 
-        public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, bool canFlee, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
+        public IEnumerator<Routine> PerformRoutine(EncounterStrategy encounter, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
             if (turn != 0) {
                 ApplyPartyMembersPerTurnEffects();
             }
@@ -79,7 +79,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var actions = new HeapContainer<PlayerActions>();
 
-            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, canFlee, turn, cancellationToken));
+            yield return Routine.WaitForSubroutine(_playerActionsSelector.SelectPlayerActionRoutine(actions, encounter, turn, cancellationToken));
 
             playerActions = actions.Value;
 
@@ -194,23 +194,25 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private IEnumerator<Routine> VictoryRoutine(CancellationToken cancellationToken) {
             _audioPlayer.StopBackgroundMusic();
 
+            var enemies = _encounter.GetEnemies();
+
             var experience = 0;
             var gold = 0;
 
-            foreach (var enemy in _encounter.Enemies) {
+            foreach (var enemy in enemies) {
                 var reduceRewards = _sessionModel.PartyMembers.All(m => m.Level >= enemy.Config.ReduceRewardsAtLevel);
 
                 experience += reduceRewards
-                    ? UnityEngine.Random.Range(enemy.Config.MinReducedExperienceReward, enemy.Config.MaxReducedExperienceReward)
-                    : UnityEngine.Random.Range(enemy.Config.MinExperienceReward, enemy.Config.MaxExperienceReward);
+                    ? Random.Range(enemy.Config.MinReducedExperienceReward, enemy.Config.MaxReducedExperienceReward)
+                    : Random.Range(enemy.Config.MinExperienceReward, enemy.Config.MaxExperienceReward);
 
                 gold += reduceRewards
-                    ? UnityEngine.Random.Range(enemy.Config.MinReducedGoldReward, enemy.Config.MaxReducedGoldReward)
-                    : UnityEngine.Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
+                    ? Random.Range(enemy.Config.MinReducedGoldReward, enemy.Config.MaxReducedGoldReward)
+                    : Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
             }
 
             // Bonus gold for fighting multiple enemies
-            var enemyAmountBonus = _encounter.Enemies.Length switch {
+            var enemyAmountBonus = enemies.Count switch {
                 2 => Mathf.RoundToInt(gold * 0.08f),
                 3 => Mathf.RoundToInt(gold * 0.15f),
                 _ => 0
@@ -225,7 +227,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.TensionPointsBar.SetValue(0);
 
             _sessionModel.Gold.Value += gold;
-            _sessionModel.Kills.Value += _encounter.Enemies.Length;
+            _sessionModel.Kills.Value += enemies.Count;
 
             var leveledUp = false;
 
