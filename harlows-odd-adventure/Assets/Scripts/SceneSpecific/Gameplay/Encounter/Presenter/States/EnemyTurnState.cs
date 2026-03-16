@@ -169,6 +169,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     characterModelWrapper.IsTargeted = false;
 
+                    characterModelWrapper.StatusEffects.Clear();
+
                     if (target.CharacterFixedId == 0) { // if Harlow is down - remove Harlow Cover effect
                         foreach (var member in _model.PartyMembers) {
                             member.Item.StatusEffects.Remove(Effect.HarlowCover);
@@ -291,6 +293,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         _view.TensionPointsBar.SetValue(_model.TensionPoints);
 
                         characterModelWrapper.IsTargeted = false;
+
+                        characterModelWrapper.StatusEffects.Clear();
 
                         if (targets[i].CharacterFixedId == 0) { // if Harlow is down - remove Harlow Cover effect
                             foreach (var member in _model.PartyMembers) {

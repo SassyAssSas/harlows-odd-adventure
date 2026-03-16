@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
-  m_Name: tem-bracelet
+  m_Name: high-caffeine-soda
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
-  <Id>k__BackingField: 0
-  <Name>k__BackingField: Tem Bracelet
-  <ShortName>k__BackingField: TemBracelet
-  <ShortestName>k__BackingField: TemBracelet
-  <PluralName>k__BackingField: Tem Bracelets
+  <Id>k__BackingField: 33
+  <Name>k__BackingField: High Caffeine Soda
+  <ShortName>k__BackingField: HighCaffeineSoda
+  <ShortestName>k__BackingField: CaffeineSoda
+  <PluralName>k__BackingField: High Caffeine Soda
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
@@ -29,9 +29,10 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: "* Heals\n  5% HP\n  every turn."
+  <ShopDescription>k__BackingField: "* Press\n    [Space] to\n    dash in\n    the
+    battle."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: 
+    <Text>k__BackingField: "* Almost \n  feels\n  like\n  cheats!"
     <CharactersPerSecond>k__BackingField: 25
     <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
@@ -43,7 +44,8 @@ MonoBehaviour:
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
   <StartTensionPointsAddition>k__BackingField: 0
+  <GiveManaPercentageEachTurn>k__BackingField: 0
+  <HealHealthPercentageEachTurn>k__BackingField: 0
+  <ExtraInvincibilityFrames>k__BackingField: 2
   <IncreaseGrazeArea>k__BackingField: 0
-  <ExtraInvincibilityFrames>k__BackingField: 0
-  <ExtraManaEachTurn>k__BackingField: 0
-  <HealHealthPercentageEachTurn>k__BackingField: 5
+  <EnableDashAbility>k__BackingField: 0

@@ -7,7 +7,7 @@ namespace Violoncello.Harlow.Gameplay {
     public class GoldView : MonoBehaviour {
         [SerializeField, GetComponent]
         private TextMeshProUGUI _textMeshPro;
-        
+
         private SessionModel _sessionModel;
 
         [Inject]

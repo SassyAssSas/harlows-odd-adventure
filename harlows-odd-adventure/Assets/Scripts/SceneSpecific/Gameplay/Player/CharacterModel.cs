@@ -39,6 +39,9 @@ namespace Violoncello.Harlow.Gameplay {
         public int Attack => Mathf.FloorToInt((Level * 2 - 2) * Config.AttackMultiplier);
         public int Defense => Mathf.FloorToInt((Level - 1) / 4) * Config.DefenseMultiplier;
 
+        public bool HasFullHealth => Health == MaxHealth;
+        public bool HasFullMana => Mana == 100;
+
         public EquipmentSlot[] EquipmentSlots => new EquipmentSlot[4] { WeaponSlot, ArmorSlot, ShieldSlot, BoostSlot };
 
         public int Level { 

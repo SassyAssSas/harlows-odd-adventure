@@ -13,6 +13,7 @@ namespace Violoncello.Harlow.Gameplay {
         AttackDown = 64,
         Blind = 128,
         HarlowCover = 256,
-        Bleeding = 512
+        Bleeding = 512,
+        HealAura = 1024
     }
 }

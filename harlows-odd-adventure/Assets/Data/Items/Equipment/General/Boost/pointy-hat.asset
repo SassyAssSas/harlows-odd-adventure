@@ -31,7 +31,7 @@ MonoBehaviour:
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: "* Gives\n    5% MANA\n    every turn."
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: '* Witchy!'
+    <Text>k__BackingField: "* Witch\n  sex.\n  "
     <CharactersPerSecond>k__BackingField: 25
     <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
@@ -43,7 +43,8 @@ MonoBehaviour:
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
   <StartTensionPointsAddition>k__BackingField: 0
-  <IncreaseGrazeArea>k__BackingField: 0
-  <ExtraInvincibilityFrames>k__BackingField: 0
-  <ExtraManaEachTurn>k__BackingField: 5
+  <GiveManaPercentageEachTurn>k__BackingField: 4
   <HealHealthPercentageEachTurn>k__BackingField: 0
+  <ExtraInvincibilityFrames>k__BackingField: 0
+  <IncreaseGrazeArea>k__BackingField: 0
+  <EnableDashAbility>k__BackingField: 0

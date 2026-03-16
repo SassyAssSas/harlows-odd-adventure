@@ -32970,6 +32970,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0ba54554454ec54ca71f125bac17a24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 872617686}
   _textMeshPro: {fileID: 872617687}
 --- !u!1 &874069893
 GameObject:
@@ -33023,7 +33024,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _labelDisplay: {fileID: 1654627986}
   _valueDisplay: {fileID: 129636174}
-  _positiveColor: {r: 0.4117647, g: 1, b: 0.4392157, a: 1}
+  _positiveColor: {r: 0.1981132, g: 0.7924528, b: 0.22620696, a: 1}
   _neutralColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _negativeColor: {r: 0.9433962, g: 0.29814878, b: 0.29814878, a: 1}
 --- !u!1 &874126862
@@ -40866,6 +40867,8 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 1125457700}
   _collider: {fileID: 1125457703}
   ThirtyFpsFramesDelay: 4
+  _whiteColorTimeSeconds: 0.134
+  _nextColorDelaySeconds: 0.033
   TensionPointsGainedSound: {fileID: 11400000, guid: 3b56ae1cb3bc3f2479f97984b5531754, type: 2}
 --- !u!60 &1125457703
 PolygonCollider2D:
@@ -49183,7 +49186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _labelDisplay: {fileID: 1354023431}
   _valueDisplay: {fileID: 1567834567}
-  _positiveColor: {r: 0.4117647, g: 1, b: 0.4392157, a: 1}
+  _positiveColor: {r: 0.1981132, g: 0.7924528, b: 0.22620696, a: 1}
   _neutralColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   _negativeColor: {r: 0.9433962, g: 0.29814878, b: 0.29814878, a: 1}
 --- !u!1 &1392789718

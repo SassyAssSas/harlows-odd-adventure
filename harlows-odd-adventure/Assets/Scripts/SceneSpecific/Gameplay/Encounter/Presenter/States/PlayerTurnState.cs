@@ -72,7 +72,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> PerformRoutine(Encounter encounter, int turn, bool canFlee, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken = default) {
-            UpdatePartyMembers();
+            if (turn != 0) {
+                ApplyPartyMembersPerTurnEffects();
+            }
 
             _encounter = encounter;
 
@@ -123,17 +125,31 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             result.Value = EncounterTurnResult.InProgress;
         }
 
-        private void UpdatePartyMembers() {
+        private void ApplyPartyMembersPerTurnEffects() {
+            var restoredAnything = false;
+
             foreach (var element in _model.PartyMembers) {
-                var partyMember = element.Item;
+                var wrapper = element.Item;
+                var characterModel = wrapper.CharacterModel;
 
-                partyMember.IsDefending = false;
+                wrapper.IsDefending = false;
+                wrapper.StatusEffects.SkipTurn();
+                
+                if (characterModel.Health != 0) {
+                    if (characterModel.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.GiveManaPercentageEachTurn > 0 && !characterModel.HasFullMana) {
+                        characterModel.RestoreMana(boost.GiveManaPercentageEachTurn);
+                        restoredAnything = true;
+                    }
 
-                partyMember.StatusEffects.SkipTurn();
-
-                if (partyMember.CharacterModel.Health != 0 && partyMember.CharacterModel.BoostSlot.TryGetEquipment(out BoostItem boost)) {
-                    partyMember.CharacterModel.RestoreMana(boost.ExtraManaEachTurn);
+                    if (wrapper.StatusEffects.HasEffect(Effect.HealAura) && !characterModel.HasFullHealth) {
+                        characterModel.Heal(Mathf.RoundToInt(characterModel.MaxHealth * 0.1f));
+                        restoredAnything = true;
+                    }
                 }
+            }
+
+            if (restoredAnything) {
+                _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
             }
 
             _view.Stats.UpdateContent();

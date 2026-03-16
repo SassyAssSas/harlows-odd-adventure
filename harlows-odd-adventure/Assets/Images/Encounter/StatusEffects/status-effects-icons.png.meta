@@ -199,7 +199,7 @@ TextureImporter:
         width: 12
         height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -208,6 +208,28 @@ TextureImporter:
       bones: []
       spriteID: 516833f535729434cac777fa9b1c4d54
       internalID: -584782265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HEAL-AURA
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb80b5d587e22746981826aaf774dde
+      internalID: -1629457554
       vertices: []
       indices: 
       edges: []
@@ -231,6 +253,7 @@ TextureImporter:
       DEF-DOWN: 1145726764
       DEF-UP: -8020870819712980914
       HARLOW-COVER: -584782265
+      HEAL-AURA: -1629457554
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
