@@ -154,6 +154,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 7373046131903817061}
   _collider: {fileID: 6811232542609819764}
+  <TensionPoints>k__BackingField: 1
   _boxCollider: {fileID: 6811232542609819764}
   _defaultHitboxOffset: {x: 0, y: -0.0625}
   _defaultHitboxSize: {x: 0.1, y: 0.225}

@@ -10,8 +10,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private ConeBullet _trafficConeBulletPrefab;
 
+        [Header("Spawning")]
         [SerializeField]
         private int _wallsAmount;
+
+        [SerializeField]
+        private float _wallMargin;
+
+        [Header("Spawn Delays")]
+        [SerializeField]
+        private float _wallSpawnDelayTimeSeconds;
+
+        [Header("Wall Properties")]
+        [SerializeField]
+        private float _wallMovementTimeSeconds;
 
         [SerializeField]
         private int _bulletsPerWall;
@@ -20,23 +32,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private int _holeSizeBulletAmount;
 
         [SerializeField]
-        private float _wallSpawnDelayTimeSeconds;
+        private int _holeMarginBulletsAmount;
 
-        [SerializeField]
-        private float _wallMovementTimeSeconds;
+        [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
 
+        [Header("Visuals")]
         [SerializeField]
         private float _bulletsFadeInTimeSeconds;
 
         [SerializeField]
         private float _bulletsFadeOutTimeSeconds;
-
-        [SerializeField]
-        private float _wallMargin;
-
-        [SerializeField]
-        private int _holeMarginBulletsAmount;
-
+       
         private Side previousSide;
         private int previousHoleId = 2;
 
@@ -123,7 +131,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     bulletsAmount = _bulletsPerWall;
                     break;
                 default:
-                    throw new System.NotImplementedException($"Unhandled case: {side}");
+                    throw new NotImplementedException($"Unhandled case: {side}");
             }
 
             var bullets = new List<BulletMetadata>();
@@ -146,7 +154,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var targetPosition = spawnPosition + movementDirection * DodgeBox.Size;
 
                 var bullet = Instantiate(_trafficConeBulletPrefab, spawnPosition, spawnRotation, DodgeBox.transform);
-                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+                bullet.SetLocalScale(2);
+                bullet.TensionPoints = _tensionPointsPerBullet;
 
                 if (i + 1 != holeId && i - 1 != holeId) {
                     bullet.SetFullWidthHitboxSize();

@@ -108,6 +108,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 2135797947252226179}
   _collider: {fileID: 3125723782858856183}
+  <TensionPoints>k__BackingField: 1
 --- !u!61 &3125723782858856183
 BoxCollider2D:
   m_ObjectHideFlags: 0

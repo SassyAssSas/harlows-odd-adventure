@@ -28,6 +28,7 @@ MonoBehaviour:
   _circleMaxDefaultShrinkTimeDistance: 1
   _circleAdditionalShrinkTimeSecondsPerUnitDistance: 0.15
   _circleGrowTimeSeconds: 0.75
+  _tensionPointsPerBullet: 3
   _fairnessGrid:
     <Size>k__BackingField: {x: 4, y: 4}
     <Shape>k__BackingField: 0

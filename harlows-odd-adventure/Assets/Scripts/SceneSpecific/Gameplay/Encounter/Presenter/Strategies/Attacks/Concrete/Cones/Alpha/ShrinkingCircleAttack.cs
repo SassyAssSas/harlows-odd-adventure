@@ -31,6 +31,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField, Min(0)]
         private float _shrinkTimeSeconds;
+        
+        [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
 
         [Header("Visuals")]
         [SerializeField, Min(0)]
@@ -66,7 +70,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     : Quaternion.Euler(0f, 0f, angle + 90f);
 
                 var bullet = Instantiate(_prefab, spawnPosition, spawnRotation, DodgeBox.transform);
-                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+                bullet.SetLocalScale(2);
+                bullet.TensionPoints = _tensionPointsPerBullet;
 
                 Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
 

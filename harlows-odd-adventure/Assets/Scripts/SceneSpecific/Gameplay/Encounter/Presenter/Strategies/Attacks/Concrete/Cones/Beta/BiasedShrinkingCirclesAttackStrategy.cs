@@ -48,9 +48,12 @@ namespace Violoncello.Harlow.Gameplay {
         private float _circleGrowTimeSeconds;
 
         [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
+
         [SerializeField]
         private TimedFairnessGrid _fairnessGrid;
-
+        
         [Header("Visuals")]
         [SerializeField]
         private float _bulletsFadeInTimeSeconds;
@@ -100,9 +103,12 @@ namespace Violoncello.Harlow.Gameplay {
                     var position = center + Quaternion.Euler(0f, 0f, angle) * new Vector2(0f, _startRadius);
 
                     var bullet = Instantiate(_prefab, position, Quaternion.Euler(0f, 0f, angle + sign * 90f));
+                    bullet.TensionPoints = _tensionPointsPerBullet;
+
                     if (bigBullet) {
-                        bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+                        bullet.SetLocalScale(2);
                     }
+
                     bullets.Add(bullet);
 
                     bigBullet = !bigBullet;

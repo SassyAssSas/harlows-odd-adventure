@@ -64,6 +64,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [Header("Fairness")]
         [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
+
+        [SerializeField, Min(1)]
         private int _columnsAmount;
 
         [SerializeField, Min(0f)]
@@ -106,6 +109,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 var bullet = Instantiate(_bulletPrefab, position, rotation);
                 bullet.SetLocalScale(Mathf.Lerp(_ballMaxScale, _ballMinScale, (float)sizesIds[i] / _ballsAmount));
+                bullet.TensionPoints = _tensionPointsPerBullet;
 
                 Routine.Run(bullet.FadeInRoutine(_ballFadeInTimeSeconds, cancellationToken));
 

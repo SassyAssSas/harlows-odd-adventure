@@ -108,6 +108,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 942502340994381479}
   _collider: {fileID: 7580756141623187076}
+  <TensionPoints>k__BackingField: 0
 --- !u!61 &7580756141623187076
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -138,7 +139,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

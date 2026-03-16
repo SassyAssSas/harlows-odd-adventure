@@ -41,6 +41,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _bulletRotationSpeed;
 
+        [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
+
         [Header("Visuals")]
         [SerializeField, Min(0f)]
         private float _lidImpactMovementDistance;
@@ -138,6 +142,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bullet = Instantiate(_bulletPrefab, position, new());
             bullet.SetLocalScale(2);
             bullet.SortingOrder = 9;
+            bullet.TensionPoints = _tensionPointsPerBullet;
 
             _leftLid = Instantiate(_trashcanLidPrefab, DodgeBox.RawPosition + new Vector2(-_lidsHorizontalDistance, 0f), Quaternion.Euler(0f, 0f, -90f));
             _leftLid.SortingOrder = 10;

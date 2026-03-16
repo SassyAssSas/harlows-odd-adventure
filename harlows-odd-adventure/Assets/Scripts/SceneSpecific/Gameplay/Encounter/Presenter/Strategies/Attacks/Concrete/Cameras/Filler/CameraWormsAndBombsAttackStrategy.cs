@@ -71,6 +71,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _wormMoveThroughTimeSeconds;
 
+        [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBullet = 1;
+
         protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForAll(SpawnWormsRoutine(cancellationToken));
         }
@@ -93,6 +97,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     var bullet = Instantiate(_boxPrefab, position, Quaternion.Euler(0f, 0f, angle + _boxesAngleOffset * j));
                     bullet.SetLocalScale(scale);
+                    bullet.TensionPoints = _tensionPointsPerBullet;
 
                     bullet.Alpha = 0f;
                     bullet.SortingOrder -= j;

@@ -37,3 +37,4 @@ MonoBehaviour:
   _wormAttackDelaySeconds: 0.5
   _wormChargeTimeSeconds: 0.5
   _wormMoveThroughTimeSeconds: 2
+  _tensionPointsPerBullet: 10

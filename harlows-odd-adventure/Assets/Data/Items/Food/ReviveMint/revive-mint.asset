@@ -24,16 +24,20 @@ MonoBehaviour:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* \"Revive Mint\" - revives a\n  fallen ally. Restores
-        50% HP. \n* A green minty crystal."
+        25% HP. \n* A green minty crystal."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Heals 50% HP\n* Revives a\n    fallen ally."
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: "* Heals 25% HP\n* Revives a\n    fallen ally."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Found it\n  in a\n  dark\n  closet!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 25

@@ -139,7 +139,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 for (int i = 0; i < _bulletsPerLine; i++) {
                     var position = startPosition + new Vector2(_distanceBetweenBoxes * i * direction, 0f);
                     var bullet = Instantiate(_bulletPrefab, position, new());
-                    
+
                     bullets.Add(bullet);
                 }
 

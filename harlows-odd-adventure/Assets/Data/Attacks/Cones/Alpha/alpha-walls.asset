@@ -18,11 +18,12 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
   _trafficConeBulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _wallsAmount: 13
-  _bulletsPerWall: 5
-  _holeSizeBulletAmount: 1
+  _wallMargin: 0.5
   _wallSpawnDelayTimeSeconds: 0.55
   _wallMovementTimeSeconds: 1.25
+  _bulletsPerWall: 5
+  _holeSizeBulletAmount: 1
+  _holeMarginBulletsAmount: 1
+  _tensionPointsPerBullet: 3
   _bulletsFadeInTimeSeconds: 0.35
   _bulletsFadeOutTimeSeconds: 0.15
-  _wallMargin: 0.5
-  _holeMarginBulletsAmount: 1

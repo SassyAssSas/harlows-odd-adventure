@@ -26,5 +26,6 @@ MonoBehaviour:
   _bulletMaxVerticalMovementSpeed: 4
   _bulletMargin: {x: -0.375, y: -0.5}
   _bulletRotationSpeed: 120
+  _tensionPointsPerBullet: 999999
   _lidImpactMovementDistance: 0.1
   _lidImpactMovementTimeSeconds: 0.1

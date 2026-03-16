@@ -24,4 +24,5 @@ MonoBehaviour:
   _startRadius: 5
   _circularMovementDistance: 100
   _shrinkTimeSeconds: 1.3
+  _tensionPointsPerBullet: 3
   _bulletFadeInTimeSeconds: 0.25

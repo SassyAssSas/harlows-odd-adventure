@@ -14,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, GetComponent]
         private Collider2D _collider;
 
+        [field: SerializeField]
+        public int TensionPoints { get; set; } = 1;
+        
         private BulletType _bulletType;
         public BulletType Type {
             get => _bulletType;
@@ -52,8 +55,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             get => _collider.enabled;
             set => _collider.enabled = value;
         }
-
-        public int TensionPoints { get; set; } = 1;
 
         public bool IsFadingOut { get; private set; }
 

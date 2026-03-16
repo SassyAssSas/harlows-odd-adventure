@@ -32,6 +32,7 @@ MonoBehaviour:
   _ballsRotationSpeed: 120
   _wallsHorizontalMargin: 0.5
   _floorVerticalMargin: 0.5
+  _tensionPointsPerBullet: 15
   _columnsAmount: 3
   _weightCost: 1
   _ballFadeInTimeSeconds: 0.5

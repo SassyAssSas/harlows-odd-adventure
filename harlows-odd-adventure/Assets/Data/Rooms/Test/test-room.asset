@@ -20,7 +20,7 @@ MonoBehaviour:
   <Bounds>k__BackingField:
   - m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 8, y: 6, z: 0}
-  <EnableCameraStaticOverlay>k__BackingField: 1
+  <EnableCameraStaticOverlay>k__BackingField: 0
   <EnableMinimapOverlay>k__BackingField: 0
   <EnableSaving>k__BackingField: 1
   <Difficulty>k__BackingField: 0
