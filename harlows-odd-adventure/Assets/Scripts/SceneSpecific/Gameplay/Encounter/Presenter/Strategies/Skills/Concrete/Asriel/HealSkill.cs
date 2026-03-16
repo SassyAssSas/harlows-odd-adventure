@@ -7,16 +7,16 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "heal-prayer-asriel-skill", menuName = "Project/Skills/Asriel/Heal")]
     public class HealSkill : Skill {
-        [field: SerializeField]
-        public float HealPercentage { get; set; }
+        [SerializeField]
+        private float _healPercentage;
 
-        [field: SerializeField]
-        public SoundConfig HealSound { get; set; }
+        [SerializeField]
+        private SoundConfig _healSound;
 
         protected override void OnValidate() {
             base.OnValidate();
 
-            HealPercentage = Mathf.Clamp01(HealPercentage);
+            _healPercentage = Mathf.Clamp01(_healPercentage);
         }
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel,CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
@@ -24,8 +24,6 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public class Strategy : SkillStrategy<HealSkill> {
-            private int selectedPartyMemberId;
-
             public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, HealSkill skill) : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
                 
             }
@@ -36,14 +34,14 @@ namespace Violoncello.Harlow.Gameplay {
                         continue;
                     }
 
-                    var healAmount = Mathf.RoundToInt(characterModel.MaxHealth * Skill.HealPercentage);
+                    var healAmount = Mathf.RoundToInt(characterModel.MaxHealth * Skill._healPercentage);
 
                     characterModel.Health = Mathf.Clamp(characterModel.Health + healAmount, 0, characterModel.MaxHealth);
                 }    
                 
                 View.Stats.UpdateContent();
 
-                AudioPlayer.PlayOneShot(Skill.HealSound.Name);
+                AudioPlayer.PlayOneShot(Skill._healSound.Name);
 
                 yield return Routine.WaitForSeconds(1f);
             }

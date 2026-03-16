@@ -8,10 +8,19 @@ namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "precise-cut", menuName = "Project/Skills/Chara/Precise Cut")]
     public class PreciseCutSkill : Skill {
         [SerializeField]
-        private Sprite _bleedingIcon;
+        private StatusEffectConfig _statusEffect;
+
+        [SerializeField]
+        private float _statusEffectChance;
 
         [SerializeField]
         private SoundConfig _sound;
+
+        [SerializeField]
+        private Sprite _effectPopup;
+
+        [SerializeField]
+        private float _effectPopupSpawnDelaySeconds = 0.5f;
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
@@ -29,17 +38,22 @@ namespace Violoncello.Harlow.Gameplay {
 
                 yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "precise-cut", cancellationToken));
 
-                var enemyModel = Model.Enemies.GetAtOrderId(targetId);
-
-                enemyModel.StatusEffects.Add(Skill.StatusEffect);
-                View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
+                yield return Routine.WaitForSeconds(Skill._effectPopupSpawnDelaySeconds, cancellationToken);
 
                 var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
 
-                yield return Routine.WaitForSeconds(0.25f, cancellationToken);
+                if (RandomEx.Roll(Skill._statusEffectChance)) {
+                    var enemyModel = Model.Enemies.GetAtOrderId(targetId);
 
-                yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._bleedingIcon, cancellationToken));
-
+                    enemyModel.StatusEffects.Add(Skill._statusEffect);
+                    View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
+                    
+                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
+                }
+                else {
+                    yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                }
+                
                 yield return Routine.WaitForSeconds(1f, cancellationToken);
 
                 Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());

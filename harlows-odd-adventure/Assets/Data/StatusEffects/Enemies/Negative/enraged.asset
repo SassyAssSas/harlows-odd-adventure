@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61c6f1d21a8444f40bb3d765461b62b2, type: 3}
-  m_Name: bleeding
+  m_Name: enraged
   m_EditorClassIdentifier: 
-  <Icon>k__BackingField: {fileID: 21300000, guid: 36a26e1b3c96c064fab9b415d29b39cb, type: 3}
-  <Effects>k__BackingField: 512
-  <MinLastsTurns>k__BackingField: 6
-  <MaxLastsTurns>k__BackingField: 8
+  <Icon>k__BackingField: {fileID: 21300000, guid: 8e37090460894e04e93d5cae44c1ace8, type: 3}
+  <Effects>k__BackingField: 4
+  <Type>k__BackingField: 1
+  <MinLastsTurns>k__BackingField: 3
+  <MaxLastsTurns>k__BackingField: 3

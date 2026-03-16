@@ -19,5 +19,4 @@ MonoBehaviour:
   <UsageText>k__BackingField: '* Harlow stands in front of {target}. '
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 10
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: c591a3dee5b7efd41bba1539111f6b98, type: 2}
-  <StatusEffectChance>k__BackingField: 1
+  _statusEffect: {fileID: 11400000, guid: c591a3dee5b7efd41bba1539111f6b98, type: 2}

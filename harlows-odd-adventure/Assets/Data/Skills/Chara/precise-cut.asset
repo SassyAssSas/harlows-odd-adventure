@@ -19,7 +19,8 @@ MonoBehaviour:
   <UsageText>k__BackingField: '* Chara aims for a vital spot!'
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: 27b69db57bdd525498e32066d67a5b92, type: 2}
-  <StatusEffectChance>k__BackingField: 0.1
-  _bleedingIcon: {fileID: 21300000, guid: 8bb51a10e42e95f4b9d815d8fefa0274, type: 3}
+  _statusEffect: {fileID: 11400000, guid: 27b69db57bdd525498e32066d67a5b92, type: 2}
+  _statusEffectChance: 0.1
   _sound: {fileID: 11400000, guid: 468d7ceb7993c784e8e03dd71c299d96, type: 2}
+  _effectPopup: {fileID: 21300000, guid: 8bb51a10e42e95f4b9d815d8fefa0274, type: 3}
+  _effectPopupSpawnDelaySeconds: 0.5

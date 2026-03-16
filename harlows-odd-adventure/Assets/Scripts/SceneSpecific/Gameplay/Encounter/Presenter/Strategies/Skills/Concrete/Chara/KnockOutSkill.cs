@@ -7,12 +7,17 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "knock-out-chara-skill", menuName = "Project/Skills/Chara/Knock Out")]
     public class KnockOutSkill : Skill {
-        [field: Header("Enemy targeted")]
-        [field: SerializeField]
-        public SoundConfig EffectSound { get; private set; }
+        [SerializeField]
+        private StatusEffectConfig _statusEffect;
 
-        [field: SerializeField]
-        public Sprite Icon { get; private set; }
+        [SerializeField]
+        private float _statusEffectChance;
+
+        [SerializeField]
+        private Sprite _effectPopup;
+
+        [SerializeField]
+        private SoundConfig _sound;
 
         public override SkillStrategy CreateStrategy(
             EncounterView view,
@@ -43,11 +48,11 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                AudioPlayer.PlayOneShot(Skill.EffectSound.Name);
+                AudioPlayer.PlayOneShot(Skill._sound.Name);
 
                 yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "knock-out", cancellationToken));
 
-                var success = Random.value <= Skill.StatusEffectChance;
+                var success = Random.value <= Skill._statusEffectChance;
                 var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
 
                 var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
@@ -55,13 +60,13 @@ namespace Violoncello.Harlow.Gameplay {
                 DamageEnemy(targetId, damage, CharacterModel, cancellationToken: cancellationToken);
 
                 if (success) {
-                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill.Icon, cancellationToken));
+                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
 
-                    var turns = Random.Range(Skill.StatusEffect.MinLastsTurns, Skill.StatusEffect.MaxLastsTurns + 1);
+                    var turns = Random.Range(Skill._statusEffect.MinLastsTurns, Skill._statusEffect.MaxLastsTurns + 1);
 
                     var enemyModel = Model.Enemies.GetAtOrderId(targetId);
                     
-                    enemyModel.StatusEffects.Add(Skill.StatusEffect, turns);
+                    enemyModel.StatusEffects.Add(Skill._statusEffect, turns);
 
                     View.EffectIconViews.GetAtOrderId(targetId)
                                         .Reinitialize(enemyModel.StatusEffects);

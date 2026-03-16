@@ -19,7 +19,6 @@ MonoBehaviour:
   <UsageText>k__BackingField: '* Asriel uses Heal Prayer!'
   <TensionPointsCost>k__BackingField: 100
   <ManaCost>k__BackingField: 50
-  <StatusEffect>k__BackingField: {fileID: 0}
-  <StatusEffectChance>k__BackingField: 0
-  <HealPercentage>k__BackingField: 0.5
-  <HealSound>k__BackingField: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}
+  _healPercentage: 0.5
+  _spellSound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}
+  _healSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

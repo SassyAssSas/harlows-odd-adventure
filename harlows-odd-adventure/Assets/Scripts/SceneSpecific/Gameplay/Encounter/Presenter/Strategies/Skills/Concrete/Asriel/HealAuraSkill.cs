@@ -8,6 +8,9 @@ namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "heal-aura", menuName = "Project/Skills/Asriel/Heal Aura")]
     public class HealAuraSkill : Skill {
         [SerializeField]
+        private StatusEffectConfig _statusEffect;
+
+        [SerializeField]
         private SoundConfig _sound;
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
@@ -24,7 +27,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 var target = Model.PartyMembers.GetAtOrderId(targetId);
-                target.StatusEffects.Add(Skill.StatusEffect);
+                target.StatusEffects.Add(Skill._statusEffect);
 
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 

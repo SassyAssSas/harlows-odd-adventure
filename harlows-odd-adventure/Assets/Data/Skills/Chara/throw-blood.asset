@@ -19,9 +19,9 @@ MonoBehaviour:
   <UsageText>k__BackingField: "* Chara throws blood in the\n  enemy's eyes!"
   <TensionPointsCost>k__BackingField: 75
   <ManaCost>k__BackingField: 20
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: 081414ca291c66f489da63303388eb41, type: 2}
-  <StatusEffectChance>k__BackingField: 1
-  _minHealthCostPercentage: 0.05
-  _maxHealthCostPercentage: 0.1
-  _blindIcon: {fileID: 21300000, guid: 772fb1b458131cb43a7c313006568986, type: 3}
+  _statusEffect: {fileID: 11400000, guid: 081414ca291c66f489da63303388eb41, type: 2}
+  _statusEffectChance: 1
+  _effectPopup: {fileID: 21300000, guid: 772fb1b458131cb43a7c313006568986, type: 3}
+  _minHealthCostPercentage: 0.1
+  _maxHealthCostPercentage: 0.15
   _hurtSoundConfig: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}

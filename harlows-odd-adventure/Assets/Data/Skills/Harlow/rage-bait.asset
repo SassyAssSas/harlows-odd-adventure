@@ -19,12 +19,7 @@ MonoBehaviour:
   <UsageText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 80
   <ManaCost>k__BackingField: 40
-  <UnlockLevel>k__BackingField: 4
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: 7e34cd1692cfc2b4c9c12299168af7e5, type: 2}
-  <StatusEffectChance>k__BackingField: 1
-  <EffectSound>k__BackingField: {fileID: 0}
-  <Icon>k__BackingField: {fileID: 21300000, guid: 5c92870ca09e3644db85926cd627e34f, type: 3}
-  <Insults>k__BackingField:
+  _insults:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* I befriended your mom\n  last night."
@@ -33,3 +28,6 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: f325b7d844a33244187d4710c96ad567, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  _statusEffect: {fileID: 11400000, guid: 7e34cd1692cfc2b4c9c12299168af7e5, type: 2}
+  _effectPopup: {fileID: 21300000, guid: 5c92870ca09e3644db85926cd627e34f, type: 3}
+  _statusEffectChance: 1

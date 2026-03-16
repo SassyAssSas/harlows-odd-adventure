@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Icon>k__BackingField: {fileID: 21300000, guid: aa3e24af7f1e98e4e8bece4643cbe9f0, type: 3}
   <Effects>k__BackingField: 1
+  <Type>k__BackingField: 1
   <MinLastsTurns>k__BackingField: 3
   <MaxLastsTurns>k__BackingField: 3

@@ -6,6 +6,16 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "throw-blood", menuName = "Project/Skills/Chara/Throw Blood")]
     public class ThrowBloodSkill : Skill {
+        [Header("Effect")]
+        [SerializeField]
+        private StatusEffectConfig _statusEffect;
+
+        [SerializeField]
+        private float _statusEffectChance;
+
+        [SerializeField]
+        private Sprite _effectPopup;
+
         [Header("Health Cost")]
         [SerializeField, Min(0f)]
         private float _minHealthCostPercentage;
@@ -13,14 +23,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _maxHealthCostPercentage;
 
-        [Header("Effect")]
-        [SerializeField]
-        private Sprite _blindIcon;
-
         [Header("Sounds")]
         [SerializeField]
         private SoundConfig _hurtSoundConfig;
-
+        
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
@@ -61,15 +67,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             private IEnumerator<Routine> AnimateSkillRoutine(CancellationToken cancellationToken) {
                 yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "throw-blood", cancellationToken));
 
-                var enemyModel = Model.Enemies.GetAtOrderId(targetId);
-
-                enemyModel.StatusEffects.Add(Skill.StatusEffect);
-                View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
-
                 var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
 
-                yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._blindIcon, cancellationToken));
+                if (RandomEx.Roll(Skill._statusEffectChance)) {
+                    var enemyModel = Model.Enemies.GetAtOrderId(targetId);
 
+                    enemyModel.StatusEffects.Add(Skill._statusEffect);
+                    View.EffectIconViews.GetAtOrderId(targetId).Reinitialize(enemyModel.StatusEffects);
+
+                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
+                }
+                else {
+                    yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                }
+                
                 yield return Routine.WaitForSeconds(1f, cancellationToken);
 
                 Routine.Run(View.AnimateAndDespawnAllEffectPopupsRoutine());

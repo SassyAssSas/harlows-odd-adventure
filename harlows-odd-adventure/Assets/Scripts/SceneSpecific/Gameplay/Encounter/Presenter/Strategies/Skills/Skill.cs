@@ -22,18 +22,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         [field: SerializeField]
         public int ManaCost { get; private set; }
-
-        [field: Header("Effect")]
-        [field: SerializeField]
-        public StatusEffectConfig StatusEffect { get; private set; }
-
-        [field: SerializeField]
-        public float StatusEffectChance { get; private set; }
-
+        
         protected virtual void OnValidate() {
             TensionPointsCost = Mathf.Clamp(TensionPointsCost, 0, 100);
             ManaCost = Mathf.Clamp(ManaCost, 0, 100);
-            StatusEffectChance = Mathf.Clamp01(StatusEffectChance);
         }
 
         public abstract SkillStrategy CreateStrategy(

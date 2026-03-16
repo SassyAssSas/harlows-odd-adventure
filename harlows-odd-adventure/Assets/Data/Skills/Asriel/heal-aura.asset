@@ -19,6 +19,5 @@ MonoBehaviour:
   <UsageText>k__BackingField: '* Asriel creates a healing aura around {target}.'
   <TensionPointsCost>k__BackingField: 20
   <ManaCost>k__BackingField: 50
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: c3a86bc505123df4ab4a17653bc4185a, type: 2}
-  <StatusEffectChance>k__BackingField: 1
+  _statusEffect: {fileID: 11400000, guid: c3a86bc505123df4ab4a17653bc4185a, type: 2}
   _sound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}

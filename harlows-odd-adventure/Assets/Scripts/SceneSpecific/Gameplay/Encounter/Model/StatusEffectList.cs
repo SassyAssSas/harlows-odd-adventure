@@ -56,6 +56,14 @@ namespace Violoncello.Harlow.Gameplay {
             _backingList.Clear();
         }
 
+        public void ClearPositive() {
+            _backingList.RemoveAll(s => s.Config.Type == EffectType.Positive);
+        }
+
+        public void ClearNegative() {
+            _backingList.RemoveAll(s => s.Config.Type == EffectType.Negative);
+        }
+
         public void SkipTurn() {
             var toRemove = new List<StatusEffectConfig>();
 

@@ -197,9 +197,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void ApplyBleedingDamage(int enemyOrderId, CancellationToken cancellationToken) {
-
             var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
-            var damage = Mathf.RoundToInt(enemyModel.MaxHealth * Random.Range(0.04f, 0.06f));
+            var damage = Mathf.CeilToInt(enemyModel.MaxHealth * Random.Range(0.04f, 0.06f));
 
             var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 
@@ -213,7 +212,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 damageView = View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
             }
 
-            damageView.StackDamageValue(damage, Color.red, targetFilling, cancellationToken);
+            damageView.StackDamageValue(damage, new Color32(192, 0, 0, 255), targetFilling, cancellationToken);
         }
 
         private int CalculateDamage(EncounterModel.CharacterModelWrapper wrapper, EnemyModel enemyModel, float accuracy) {

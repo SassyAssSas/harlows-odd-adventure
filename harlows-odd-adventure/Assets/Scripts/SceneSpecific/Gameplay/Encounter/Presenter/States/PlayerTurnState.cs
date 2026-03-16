@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -8,7 +7,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    public class PlayerTurnState : IDisposable {
+    public class PlayerTurnState : System.IDisposable {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
@@ -126,7 +125,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private void ApplyPartyMembersPerTurnEffects() {
-            var restoredAnything = false;
+            var healed = false;
+            var damaged = false;
+            var restoredMana = false;
 
             foreach (var element in _model.PartyMembers) {
                 var wrapper = element.Item;
@@ -134,21 +135,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 wrapper.IsDefending = false;
                 wrapper.StatusEffects.SkipTurn();
-                
+
                 if (characterModel.Health != 0) {
-                    if (characterModel.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.GiveManaPercentageEachTurn > 0 && !characterModel.HasFullMana) {
-                        characterModel.RestoreMana(boost.GiveManaPercentageEachTurn);
-                        restoredAnything = true;
-                    }
+                    // HEALTH
+                    var health = characterModel.Health;
 
                     if (wrapper.StatusEffects.HasEffect(Effect.HealAura) && !characterModel.HasFullHealth) {
                         characterModel.Heal(Mathf.RoundToInt(characterModel.MaxHealth * 0.1f));
-                        restoredAnything = true;
+                    }
+
+                    if (wrapper.StatusEffects.HasEffect(Effect.Poisoned)) {
+                        characterModel.Damage(Mathf.RoundToInt(characterModel.MaxHealth * 0.2f));
+                    }
+
+                    healed |= characterModel.Health > health;
+                    damaged |= characterModel.Health < health;
+
+                    // MANA
+                    if (characterModel.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.GiveManaPercentageEachTurn > 0 && !characterModel.HasFullMana) {
+                        characterModel.RestoreMana(boost.GiveManaPercentageEachTurn);
+                        restoredMana = true;
                     }
                 }
             }
 
-            if (restoredAnything) {
+            if (healed) {
+                _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
+            }
+            else if (damaged) {
+                _audioPlayer.PlayOneShot(_audioConfig.HurtSfx.Name);
+            }
+            else if (restoredMana) {
                 _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
             }
 

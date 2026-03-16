@@ -31,6 +31,9 @@ namespace Violoncello.Harlow.Gameplay {
         public SoundConfig HealSfx { get; private set; }
 
         [field: SerializeField]
+        public SoundConfig HurtSfx { get; private set; }
+
+        [field: SerializeField]
         public SoundConfig[] DeathScreams { get; private set; }
     }
 }

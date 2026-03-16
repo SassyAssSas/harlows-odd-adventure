@@ -10,6 +10,9 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private SoundConfig _sound;
 
+        [SerializeField]
+        private StatusEffectConfig _statusEffect;
+
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
@@ -23,7 +26,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 var target = Model.PartyMembers.GetAtOrderId(targetId);
-                target.StatusEffects.Add(Skill.StatusEffect);
+                target.StatusEffects.Add(Skill._statusEffect);
 
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 

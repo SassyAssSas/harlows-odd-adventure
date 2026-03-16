@@ -36,6 +36,10 @@ namespace Violoncello.Harlow {
         }
 
         public static bool Roll(float chance) {
+            if (chance == 0) {
+                return false;
+            }
+
             return Random.value <= chance;
         }
 

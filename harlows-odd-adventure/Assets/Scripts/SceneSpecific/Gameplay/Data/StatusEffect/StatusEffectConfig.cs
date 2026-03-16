@@ -9,6 +9,9 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public Effect Effects { get; private set; }
 
+        [field: SerializeField]
+        public EffectType Type { get; private set; }
+
         [field: SerializeField, Min(1)]
         public int MinLastsTurns { get; private set; }
 
