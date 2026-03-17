@@ -5,7 +5,6 @@ using UnityEngine;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    [CreateAssetMenu(fileName = "New Encounter Strategy", menuName = "Project/Encounters/Encounter Strategy")]
     public abstract class EncounterStrategy : ScriptableObject {
         [field: Header("Music")]
         [field: SerializeField]
@@ -38,17 +37,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         protected EncounterView View { get; private set; } 
         protected EncounterModel Model { get; private set; }
 
-        protected PlayerTurnState DefaultPlayerTurnState { get; private set; }
-        protected EnemyTurnState DefaultEnemyTurnState { get; private set; }
+        protected PlayerTurnState PlayerTurnState { get; private set; }
+        protected EnemyTurnState EnemyTurnState { get; private set; }
 
         public bool Fleeable { get; private set; }
         public bool IsInitialized { get; private set; }
 
-        public void Initialize(EncounterView view, EncounterModel model, PlayerTurnState defaultPlayerTurnState, EnemyTurnState defaultEnemyTurnState, SessionModel sessionModel, AudioPlayer audioPlayer) {
+        public void Initialize(EncounterView view, EncounterModel model, PlayerTurnState playerTurnState, EnemyTurnState enemyTurnState, SessionModel sessionModel, AudioPlayer audioPlayer) {
             View = view;
             Model = model;
-            DefaultPlayerTurnState = defaultPlayerTurnState;
-            DefaultEnemyTurnState = defaultEnemyTurnState;
+            PlayerTurnState = playerTurnState;
+            EnemyTurnState = enemyTurnState;
             SessionModel = sessionModel;
             AudioPlayer = audioPlayer;
         }
@@ -138,7 +137,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             Model.TensionPoints = 0;
 
             for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
-                Model.PartyMembers.Add(i, new(SessionModel.PartyMembers[i]));
+                Model.PartyMembers.Add(new(SessionModel.PartyMembers[i]));
             }
             
             foreach (var member in SessionModel.PartyMembers) {
@@ -154,6 +153,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
         
         public abstract IReadOnlyList<Enemy> GetEnemies();
+        public abstract EnemyActions GetEnemyActions();
 
         protected abstract IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken);
 

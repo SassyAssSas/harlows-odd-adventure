@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Threading;
 using Violoncello.Routines;
 using UnityEngine;
-using Codice.CM.Client.Differences;
 using System.Linq;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
@@ -36,7 +35,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var awaiters = new RoutineAwaiter[actions.Length];
 
                 for (int i = 0; i < actions.Length; i++) {
-                    var wrapper = Model.PartyMembers.GetAtOrderId(actions[i].CharacterOrderId);
+                    var wrapper = Model.PartyMembers[actions[i].CharacterId];
 
                     var reticleQueueSettings = new ReticleQueueSettings(
                         amount: 1,

@@ -129,8 +129,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var damaged = false;
             var restoredMana = false;
 
-            foreach (var element in _model.PartyMembers) {
-                var wrapper = element.Item;
+            foreach (var wrapper in _model.PartyMembers) {
                 var characterModel = wrapper.CharacterModel;
 
                 wrapper.IsDefending = false;

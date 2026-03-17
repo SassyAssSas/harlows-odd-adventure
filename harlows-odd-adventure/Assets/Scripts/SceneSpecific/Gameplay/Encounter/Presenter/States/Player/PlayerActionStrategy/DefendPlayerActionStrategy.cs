@@ -10,7 +10,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken, DefendPlayerAction[] actions) {
             foreach (var action in actions) {
-                Model.PartyMembers.GetAtFixedId(action.CharacterOrderId).IsDefending = true;
+                Model.PartyMembers[action.CharacterId].IsDefending = true;
             }
 
             yield break;

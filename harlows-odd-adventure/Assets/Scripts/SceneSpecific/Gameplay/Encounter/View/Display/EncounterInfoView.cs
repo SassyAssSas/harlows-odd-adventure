@@ -86,9 +86,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var characterInfoView = _characterInfoDisplays[i];
                
                 if (characterInfoView.isActiveAndEnabled) {
-                    var characterModelWrapper = _encounterModel.PartyMembers.GetAtOrderId(i);
-
-                    characterInfoView.IsTarget = characterModelWrapper.IsTargeted;
+                    characterInfoView.IsTarget = _encounterModel.PartyMembers[i].IsTargeted;
                 }
             }
         }
@@ -105,7 +103,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var characterInfoView = _characterInfoDisplays[i];
 
                 if (i < _encounterModel.PartyMembers.Count) {
-                    var characterModelWrapper = _encounterModel.PartyMembers.GetAtOrderId(i);
+                    var characterModelWrapper = _encounterModel.PartyMembers[i];
 
                     characterInfoView.gameObject.SetActive(true);
                     characterInfoView.Initialize(characterModelWrapper.CharacterModel, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);

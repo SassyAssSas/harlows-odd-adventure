@@ -34,7 +34,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                var target = Model.PartyMembers.GetAtOrderId(targetId);
+                var target = Model.PartyMembers[targetId];
                 target.StatusEffects.Add(Skill._statusEffect);
 
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
@@ -53,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override string GetUsageText() {
-                var targetCharacterModel = Model.PartyMembers.GetAtOrderId(targetId).CharacterModel;
+                var targetCharacterModel = Model.PartyMembers[targetId].CharacterModel;
                 
                 var name = targetCharacterModel.Config == CharacterModel.Config
                     ? "himself"

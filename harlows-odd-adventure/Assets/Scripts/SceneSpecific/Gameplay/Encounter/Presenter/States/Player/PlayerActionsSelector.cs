@@ -383,7 +383,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             for (int i = 0; i < initialCharactersMana.Length; i++) {
                 var characterModel = _sessionModel.PartyMembers[i];
-                var usedMana = playerActions.SkillActions.FirstOrDefault(s => s.CharacterOrderId == i)?
+                var usedMana = playerActions.SkillActions.FirstOrDefault(s => s.CharacterId == i)?
                                                          .SkillStrategy
                                                          .GetSkill()
                                                          .ManaCost ?? 0;
