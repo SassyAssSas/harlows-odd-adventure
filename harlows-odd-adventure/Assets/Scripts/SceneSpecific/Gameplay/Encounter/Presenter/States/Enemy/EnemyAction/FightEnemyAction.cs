@@ -1,11 +1,11 @@
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class FightEnemyAction {
-        public int EnemyOrderId { get; }
-        public int PartyMemberOrderId { get; }
+        public int EnemyFixedId { get; }
+        public int PartyMemberId { get; set; }
 
-        public FightEnemyAction(int enemyOrderId, int partyMemberId) {
-            EnemyOrderId = enemyOrderId;
-            PartyMemberOrderId = partyMemberId;
+        public FightEnemyAction(int enemyFixedId, int partyMemberId) {
+            EnemyFixedId = enemyFixedId;
+            PartyMemberId = partyMemberId;
         }
     }
 }

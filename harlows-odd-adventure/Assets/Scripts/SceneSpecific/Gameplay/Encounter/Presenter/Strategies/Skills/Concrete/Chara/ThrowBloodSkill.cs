@@ -61,7 +61,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var clampedCost = Mathf.Min(cost, CharacterModel.Health - 1);
 
                 CharacterModel.Health -= clampedCost;
-                View.Stats.UpdateContent();
+                View.BottomInfoPanel.UpdateContent();
             }
 
             private IEnumerator<Routine> AnimateSkillRoutine(CancellationToken cancellationToken) {

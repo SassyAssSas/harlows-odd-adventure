@@ -77,8 +77,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _encounterModel = encounterModel;
         }
 
-        public void UpdateStatusEffects() {
-            
+        public void UpdateNameAndLevel() {
+            var characterModel = _encounterModel.PartyMembers[selectedCharacterId].CharacterModel;
+
+            Name = characterModel.Name;
+            Level = characterModel.Level;
+        }
+
+        public void UpdateLevelPosition() {
+            _levelDisplayContainer.anchoredPosition = _sessionModel.PartyMembers.Count != 3
+                ? new Vector2(-132f, 0f)
+                : new Vector2(-146f, 0f);
         }
 
         public void UpdateTargets() {
@@ -86,19 +95,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var characterInfoView = _characterInfoDisplays[i];
                
                 if (characterInfoView.isActiveAndEnabled) {
-                    characterInfoView.IsTarget = _encounterModel.PartyMembers[i].IsTargeted;
+                    characterInfoView.IsTargeted = _encounterModel.PartyMembers[i].IsTargeted;
                 }
             }
         }
 
-        public void UpdateContent() {
-            Name = _sessionModel.PartyMembers[selectedCharacterId].Name;
-            Level = _sessionModel.PartyMembers[selectedCharacterId].Level;
-
-            _levelDisplayContainer.anchoredPosition = _sessionModel.PartyMembers.Count != 3
-                ? new Vector2(-132f, 0f)
-                : new Vector2(-146f, 0f);
-            
+        public void UpdatePartyMembersInformation() {
             for (int i = 0; i < _characterInfoDisplays.Length; i++) {
                 var characterInfoView = _characterInfoDisplays[i];
 
@@ -107,20 +109,27 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     characterInfoView.gameObject.SetActive(true);
                     characterInfoView.Initialize(characterModelWrapper.CharacterModel, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);
-                    characterInfoView.IsTarget = characterModelWrapper.IsTargeted;
+                    characterInfoView.IsTargeted = characterModelWrapper.IsTargeted;
                     characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0
                         ? _deadColor
                         : characterModelWrapper.CharacterModel.AssociatedColor;
                     characterInfoView.StatusEffectsView.SetEffects(characterModelWrapper.StatusEffects);
                 }
                 else {
-                    characterInfoView.IsTarget = false;
+                    characterInfoView.IsTargeted = false;
                     characterInfoView.gameObject.SetActive(false);
                 }
             }
 
             _bars.Initialize(_sessionModel.PartyMembers.Count);
             _selectionMarker.rectTransform.sizeDelta = _selectionMarker.rectTransform.sizeDelta.But(x: _characterInfoDisplays[0].RectTransform.sizeDelta.x + _markerPadding * 2);
+        }
+
+        public void UpdateContent() {
+            UpdateNameAndLevel();
+            UpdateLevelPosition();
+            UpdatePartyMembersInformation();
+            UpdateTargets();
         }
 
         public void SetSelectedCharacter(int id, bool animate = true) {

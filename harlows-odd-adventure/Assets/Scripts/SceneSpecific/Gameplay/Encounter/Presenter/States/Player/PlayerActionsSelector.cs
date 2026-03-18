@@ -65,7 +65,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             CancellationTokenSource displayLineCts = null;
 
-            _view.Stats.SetSelectedCharacter(characterOrderId, false);
+            _view.BottomInfoPanel.SetSelectedCharacter(characterOrderId, false);
 
             var flavorText = turn == 0 || encounter.FlavorText.Length == 0
                     ? encounter.FirstText
@@ -76,7 +76,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
-                _view.Stats.SetSelectedCharacter(characterOrderId);
+                _view.BottomInfoPanel.SetSelectedCharacter(characterOrderId);
 
                 displayLineCts ??= CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 
@@ -135,7 +135,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 aliveCharacterId++;
             }
 
-            _view.Stats.HideSelection();
+            _view.BottomInfoPanel.HideSelection();
 
             selectedActions.Value = playerActions;
         }
@@ -225,25 +225,32 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             var onButtonSwitch = new Action<int, int>((previousId, currentId) => {
-                var textItems = new List<string>(2);
-
-                if (items[currentId].Item.RestoreHealth != 0) {
-                    var text = items[currentId].Item.RestoreHealthInPercents
-                        ? $"{items[currentId].Item.RestoreHealth}% HP"
-                        : $"{items[currentId].Item.RestoreHealth} HP";
-
-                    textItems.Add(text);
+                var item = items[currentId].Item;
+                
+                if (item.OverrideEncounterDescription) {
+                    _view.Textbox.BottomDescription.text = item.EncounterDescription;
                 }
+                else {
+                    var textPieces = new List<string>(2);
 
-                if (items[currentId].Item.RestoreMana != 0) {
-                    var text = items[currentId].Item.RestoreManaInPercents
-                        ? $"{items[currentId].Item.RestoreMana}% MANA"
-                        : $"{items[currentId].Item.RestoreMana} MANA";
+                    if (item.RestoreHealth != 0) {
+                        var text = item.RestoreHealthInPercents
+                            ? $"{item.RestoreHealth}% HP"
+                            : $"{item.RestoreHealth} HP";
 
-                    textItems.Add(text);
-                }
+                        textPieces.Add(text);
+                    }
 
-                _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textItems)}.";
+                    if (item.RestoreMana != 0) {
+                        var text = item.RestoreManaInPercents
+                            ? $"{item.RestoreMana}% MANA"
+                            : $"{item.RestoreMana} MANA";
+
+                        textPieces.Add(text);
+                    }
+
+                    _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textPieces)}.";
+                } 
             });
 
             onButtonSwitch.Invoke(0, 0);
@@ -291,11 +298,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     var selectedTargetPartyMemberId = new HeapContainer<int>();
                     var confirmedTargetPartyMemberSelection = new HeapContainer<bool>();
 
-                    _view.Textbox.GridButtons.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
+                    _view.Textbox.PartyMemberButtonSelector.SetButtonsContent(_sessionModel.PartyMembers.Count, (id, button) => {
                         ((TextButton)button).Text = _sessionModel.PartyMembers[id].Name;
                     });
 
-                    yield return Routine.WaitForSubroutine(_view.Textbox.GridButtons.SelectButtonRoutine(
+                    yield return Routine.WaitForSubroutine(_view.Textbox.PartyMemberButtonSelector.SelectButtonRoutine(
                         confirmedSelection: confirmedTargetPartyMemberSelection,
                         selectedContentId: selectedTargetPartyMemberId,
                         cancellationToken: cancellationToken,
@@ -392,7 +399,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             _view.TensionPointsBar.SetValue(_model.TensionPoints);
-            _view.Stats.UpdateContent();
+            _view.BottomInfoPanel.UpdateContent();
         }
     }
 }

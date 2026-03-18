@@ -39,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 
-                View.Stats.UpdateContent();
+                View.BottomInfoPanel.UpdateContent();
 
                 yield return Routine.WaitForSeconds(1f);
             }

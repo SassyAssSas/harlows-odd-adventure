@@ -2,11 +2,16 @@ using System.Collections.Generic;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EnemyActions {
-        private List<FightEnemyAction> _fightActions;
-        public IReadOnlyList<FightEnemyAction> FightActions => _fightActions;
+        public List<FightEnemyAction> FightActions { get; }
+        public List<SkillEnemyAction> SkillActions { get; }
 
-        public EnemyActions(List<FightEnemyAction> fightActions) {
-            _fightActions = fightActions;
+        public EnemyActions() {
+            FightActions = new();
+            SkillActions = new();
+        }
+
+        public bool Any() {
+            return FightActions.Count > 0 || SkillActions.Count > 0;
         }
     }
 }

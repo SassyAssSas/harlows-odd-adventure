@@ -37,6 +37,12 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public TextLine CattyDescription { get; private set; }
 
+        [field: SerializeField]
+        public string EncounterDescription { get; private set; }
+
+        [field: SerializeField]
+        public bool OverrideEncounterDescription { get; private set; }
+
         private void OnValidate() {
             if (_autoSellPrice) {
                 SellPrice = BuyPrice / 2;

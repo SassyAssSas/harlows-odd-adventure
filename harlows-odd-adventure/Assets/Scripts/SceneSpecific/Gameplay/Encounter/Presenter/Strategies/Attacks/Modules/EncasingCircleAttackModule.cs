@@ -40,6 +40,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 var bullet = Instantiate(_prefab, position, rotation);
                 bullet.Alpha = 0f;
+                bullet.SortingOrder = -1;
 
                 bullets.Add(bullet);
             }

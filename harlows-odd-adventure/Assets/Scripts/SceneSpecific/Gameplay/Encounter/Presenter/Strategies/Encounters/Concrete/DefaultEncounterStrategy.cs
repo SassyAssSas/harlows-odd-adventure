@@ -1,8 +1,6 @@
-using System.Linq;
 using System.Collections.Generic;
-using System.Threading;
+using System.Linq;
 using UnityEngine;
-using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "New DefaultEncounterStrategy", menuName = "Project/Encounters/Default Strategy")]
@@ -10,64 +8,60 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private List<Enemy> _enemies = new();
 
-        public override IReadOnlyList<Enemy> GetEnemies() {
-            return _enemies;
+        private int nextSkillUserFixedId;
+        private int nextSkillId;
+        private WeightsFairnessSystem weights;
+
+        protected override void Initialize() {
+            nextSkillUserFixedId = -1;
+            nextSkillId = -1;
+            weights = new(2, 0.15f);
         }
 
         public override EnemyActions GetEnemyActions() {
-            var activeEnemiesIds = Model.Enemies.Where(e => !e.Item.StatusEffects.Any(s => s.Config.Effects.HasFlag(Effect.SkipTurn)))
-                                                .Select(e => e.FixedId)
-                                                .ToList();
+            var actions = new EnemyActions();
 
-            var aliveCharacterdsIds = new List<int>();
+            var activeEnemiesFixedIds = Model.GetActiveEnemiesFixedIds();
+            var alivePartyMembersIds = Model.GetAlivePartyMembersIds();
 
-            for (int i = 0; i < Model.PartyMembers.Count; i++) {
-                if (Model.PartyMembers[i].CharacterModel.Health > 0) {
-                    aliveCharacterdsIds.Add(i);
-                }
+            if (!activeEnemiesFixedIds.Contains(nextSkillUserFixedId)) {
+                var activeEnemiesWithSkillsFixedIds = Model.GetActiveEnemiesFixedIds()
+                                                       .Where(i => Model.Enemies.GetAtFixedId(i).HasSkills())
+                                                       .ToArray();
+
+                nextSkillUserFixedId = activeEnemiesWithSkillsFixedIds[Random.Range(0, activeEnemiesWithSkillsFixedIds.Length)];
+                nextSkillId = Random.Range(0, Model.Enemies.GetAtFixedId(nextSkillUserFixedId).Skills.Length);
             }
 
-            var pairs = new List<FightEnemyAction>();
-
-            foreach (var enemyFixedId in activeEnemiesIds) {
+            foreach (var enemyFixedId in activeEnemiesFixedIds) {
                 var enemyModel = Model.Enemies.GetAtFixedId(enemyFixedId);
 
-                var characterId = enemyModel.StatusEffects.HasEffect(Effect.HarlowBait)
-                    ? 0
-                    : aliveCharacterdsIds[Random.Range(0, aliveCharacterdsIds.Count)];
+                if (enemyFixedId == nextSkillUserFixedId && enemyModel.Skills[nextSkillId].Cost <= Model.EnemySkillPoints && weights.GetRandomIdAndRecalculateWeights() == 0) {
+                    Model.EnemySkillPoints -= enemyModel.Skills[nextSkillId].Cost;
 
-                if (Model.PartyMembers[characterId].StatusEffects.HasEffect(Effect.HarlowCover)) {
-                    characterId = 0;
+                    var strategy = enemyModel.Skills[nextSkillId].CreateEnemySkillStrategy();
+                    strategy.Initialize(View, Model, SessionModel, enemyModel, AudioPlayer);
+
+                    actions.SkillActions.Add(new SkillEnemyAction(0, strategy));
                 }
+                else {
+                    var characterId = enemyModel.StatusEffects.HasEffect(Effect.HarlowBait)
+                            ? 0
+                            : alivePartyMembersIds[Random.Range(0, alivePartyMembersIds.Count)];
 
-                pairs.Add(new(enemyFixedId, characterId));
+                    if (Model.PartyMembers[characterId].StatusEffects.HasEffect(Effect.HarlowCover)) {
+                        characterId = 0;
+                    }
+
+                    actions.FightActions.Add(new(enemyFixedId, characterId));
+                }  
             }
-            
-            return new EnemyActions(pairs);
+
+            return actions;
         }
 
-        protected override IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
-            var turnResult = new HeapContainer<EncounterTurnResult>();
-
-            var turn = 0;
-
-            while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(PlayerTurnState.PerformRoutine(this, turn, turnResult, cancellationToken));
-
-                if (turnResult.Value.FinishedEncounter) {
-                    result.Value = turnResult.Value.EncounterResult;
-                    break;
-                }
-
-                yield return Routine.WaitForSubroutine(EnemyTurnState.PerformRoutine(this, turn, turnResult, cancellationToken));
-
-                if (turnResult.Value.FinishedEncounter) {
-                    result.Value = turnResult.Value.EncounterResult;
-                    break;
-                }
-
-                turn++;
-            }
+        public override IReadOnlyList<Enemy> GetEnemies() {
+            return _enemies;
         }
     }
 }

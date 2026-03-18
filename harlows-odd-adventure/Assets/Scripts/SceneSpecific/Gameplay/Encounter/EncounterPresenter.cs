@@ -5,7 +5,7 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
-    public class EncounterPresenter : MonoBehaviour { // TODO: Is this class really needed at this point?
+    public class EncounterPresenter : MonoBehaviour {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
 
@@ -15,8 +15,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private PlayerTurnState _playerTurnState;
         private EnemyTurnState _enemyTurnState;
 
+
         [Inject]
-        private void Construct(EncounterView view, EncounterModel model, PlayerTurnState playerTurnState, EnemyTurnState enemyTurnState,  AudioPlayer audioPlayer,  SessionModel sessionModel  ) {
+        private void Construct(EncounterView view, EncounterModel model, PlayerTurnState playerTurnState, EnemyTurnState enemyTurnState, AudioPlayer audioPlayer, SessionModel sessionModel) {
             _view = view;
             _model = model;
             _playerTurnState = playerTurnState;

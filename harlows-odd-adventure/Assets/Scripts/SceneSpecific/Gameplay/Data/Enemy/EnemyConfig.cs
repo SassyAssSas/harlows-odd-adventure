@@ -66,11 +66,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public AttackStrategy[] Attacks { get; private set; }
 
         [field: SerializeField]
+        public EnemySkill[] Skills { get; private set; }
+
+        [field: SerializeField]
         public Skill[] ImmuneToSkills { get; private set; }
 
         private void OnValidate() {
             ImmuneToSkills ??= Array.Empty<Skill>();
             Attacks ??= Array.Empty<AttackStrategy>();
+            Skills ??= Array.Empty<EnemySkill>();
         }
     }
 }

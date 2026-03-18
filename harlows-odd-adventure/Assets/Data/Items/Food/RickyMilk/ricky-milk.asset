@@ -26,14 +26,20 @@ MonoBehaviour:
       <Text>k__BackingField: "* \"Ricky Milk\" - clears effects.\n* \"I turned myself
         into a carton \n  of milk! Funniest shit ever!\""
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: "* Clears all\n    negative\n    effects."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Funniest\n  shit\n  ever!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: Clears all status effects.
+  <OverrideEncounterDescription>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 0

@@ -18,6 +18,7 @@ MonoBehaviour:
   <FlavorText>k__BackingField: []
   <Background>k__BackingField: {fileID: 21300000, guid: f1bd92ffc6816e140ba07266855d5bf2, type: 3}
   <OverrideRoomBackground>k__BackingField: 1
+  <StartEnemySkillPoints>k__BackingField: 50
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

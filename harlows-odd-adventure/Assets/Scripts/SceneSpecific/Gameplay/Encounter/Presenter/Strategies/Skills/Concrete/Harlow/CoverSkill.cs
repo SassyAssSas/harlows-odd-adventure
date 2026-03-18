@@ -27,7 +27,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var target = Model.PartyMembers[targetId];
                 target.StatusEffects.Add(Skill._statusEffect);
 
-                View.Stats.UpdateContent();
+                View.BottomInfoPanel.UpdateContent();
 
                 yield return Routine.WaitForSeconds(1f);
             }

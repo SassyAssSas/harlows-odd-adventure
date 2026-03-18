@@ -28,33 +28,37 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             foreach (var action in actions) {
-                var character = _sessionModel.PartyMembers[action.CharacterId];
-                var targetCharacter = _sessionModel.PartyMembers[action.TargetPartyMemberId];
+                var character = Model.PartyMembers[action.CharacterId];
+                var targetCharacter = Model.PartyMembers[action.TargetPartyMemberId];
                 var item = _sessionModel.FoodItems[action.ItemId].Item;
 
-                var isFallen = targetCharacter.Health == 0;
+                var isFallen = targetCharacter.CharacterModel.Health == 0;
                 var restoreHealth = isFallen
                     ? item.RestoreHealthForFallenInPercents
-                        ? Mathf.RoundToInt(item.RestoreHealthForFallen / 100f * targetCharacter.MaxHealth)
+                        ? Mathf.RoundToInt(item.RestoreHealthForFallen / 100f * targetCharacter.CharacterModel.MaxHealth)
                         : item.RestoreHealthForFallen
                     : item.RestoreHealthInPercents
-                        ? Mathf.RoundToInt(item.RestoreHealth / 100f * targetCharacter.MaxHealth)
+                        ? Mathf.RoundToInt(item.RestoreHealth / 100f * targetCharacter.CharacterModel.MaxHealth)
                         : item.RestoreHealth;
 
-                targetCharacter.Health = Mathf.Clamp(targetCharacter.Health + restoreHealth, 0, targetCharacter.MaxHealth);
-                targetCharacter.Mana = Mathf.Clamp(targetCharacter.Mana + item.RestoreMana, 0, 100);
+                targetCharacter.CharacterModel.Health = Mathf.Clamp(targetCharacter.CharacterModel.Health + restoreHealth, 0, targetCharacter.CharacterModel.MaxHealth);
+                targetCharacter.CharacterModel.Mana = Mathf.Clamp(targetCharacter.CharacterModel.Mana + item.RestoreMana, 0, 100);
+
+                if (item.ClearsStatusEffects) {
+                    targetCharacter.StatusEffects.Clear();
+                }
 
                 _sessionModel.FoodItems.RemoveAt(action.ItemId, 1);
 
                 _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
 
-                var text = character.Config.Id == targetCharacter.Config.Id
-                    ? View.Textbox.Text.FormatNarrationText($"* {character.Name} uses the {item.Name}!")
-                    : View.Textbox.Text.FormatNarrationText($"* {character.Name} gives {targetCharacter.Name} the {item.Name}!");;
+                var text = character.CharacterModel.Config.Id == targetCharacter.CharacterModel.Config.Id
+                    ? View.Textbox.Text.FormatNarrationText($"* {character.CharacterModel.Name} uses the {item.Name}!")
+                    : View.Textbox.Text.FormatNarrationText($"* {character.CharacterModel.Name} gives {targetCharacter.CharacterModel.Name} the {item.Name}!");;
 
                 View.Textbox.Text.SetNarrationText(text);
 
-                View.Stats.UpdateContent();
+                View.BottomInfoPanel.UpdateContent();
 
                 yield return Routine.WaitForSeconds(1f);
 

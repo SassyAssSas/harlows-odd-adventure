@@ -39800,7 +39800,7 @@ MonoBehaviour:
   <Textbox>k__BackingField: {fileID: 965485434}
   <MainActionButtonSelector>k__BackingField: {fileID: 2036830455}
   <ReticleTarget>k__BackingField: {fileID: 1521411988}
-  <Stats>k__BackingField: {fileID: 1212209552}
+  <BottomInfoPanel>k__BackingField: {fileID: 1212209552}
   <SoulExplosion>k__BackingField: {fileID: 265285724}
   <TensionPointsBar>k__BackingField: {fileID: 145219904}
 --- !u!1 &1090298514
@@ -43154,7 +43154,7 @@ GameObject:
   - component: {fileID: 1212209551}
   - component: {fileID: 1212209552}
   m_Layer: 0
-  m_Name: Info
+  m_Name: BottomInfoPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

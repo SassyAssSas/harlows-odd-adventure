@@ -135,6 +135,14 @@ namespace Violoncello.Harlow.Gameplay {
         public void Damage(int value) {
             Health = Mathf.Clamp(Health - value, 0, MaxHealth);
         }
+
+        /// <summary>
+        /// Damages the character but leaves them at least 1 HP
+        /// </summary>
+        /// <param name="value">Damage value</param>
+        public void SafeDamage(int value) {
+            Health = Mathf.Clamp(Health - value, 1, MaxHealth);
+        }
         
         public void RestoreMana(int value) {
             Mana = Mathf.Clamp(Mana + value, 0, 100);

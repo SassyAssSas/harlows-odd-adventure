@@ -27,6 +27,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public bool OverrideRoomBackground { get; private set; }
 
+        [field: Header("Values")]
+        [field: SerializeField]
+        public int StartEnemySkillPoints { get; private set; }
+
         [field: Header("Drops")]
         [field: SerializeField]
         public ItemDropTable ItemDropTable { get; private set; }
@@ -67,6 +71,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             // Starting
             InitializeModel();
             InitializeView();
+            Initialize();
 
             View.Cover.Hide(0.5f);
 
@@ -128,12 +133,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 View.SpawnEffectIconGroupOnEnemyOrderId(i, i);
             }
             
-            View.Stats.UpdateContent();
+            View.BottomInfoPanel.UpdateContent();
         }
 
         private void InitializeModel() {
             Model.Encounter = this;
-            Model.EnemyTensionPoints = 0;
+            Model.EnemySkillPoints = StartEnemySkillPoints;
             Model.TensionPoints = 0;
 
             for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
@@ -152,10 +157,36 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             View.DespawnAllEnemies();
         }
         
+        protected virtual IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
+            var turnResult = new HeapContainer<EncounterTurnResult>();
+
+            var turn = 0;
+
+            while (!cancellationToken.IsCancellationRequested) {
+                yield return Routine.WaitForSubroutine(PlayerTurnState.PerformRoutine(this, turn, turnResult, cancellationToken));
+
+                if (turnResult.Value.FinishedEncounter) {
+                    result.Value = turnResult.Value.EncounterResult;
+                    break;
+                }
+
+                yield return Routine.WaitForSubroutine(EnemyTurnState.PerformRoutine(GetEnemyActions(), turn, turnResult, cancellationToken));
+
+                if (turnResult.Value.FinishedEncounter) {
+                    result.Value = turnResult.Value.EncounterResult;
+                    break;
+                }
+
+                turn++;
+            }
+        }
+
+        protected virtual void Initialize() {
+            
+        }
+
         public abstract IReadOnlyList<Enemy> GetEnemies();
         public abstract EnemyActions GetEnemyActions();
-
-        protected abstract IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken);
 
         [Serializable]
         public class Enemy {

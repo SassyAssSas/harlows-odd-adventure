@@ -1,33 +1,36 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EnemyModel {
-        private EnemyConfig _config;
-        public EnemyConfig Config => _config;
+        public EnemyConfig Config { get; }
 
-        public string Name => _config.Name;
-        public string ShortName => _config.ShortName;
-        public int MaxHealth => _config.MaxHealth;
-        public int Defense => _config.Defense;
-        public int MinAttack => _config.MinAttack;
-        public int MaxAttack => _config.MaxAttack;
-        public int ProjectileDamage => _config.ProjectileDamage;
-        public Sprite Sprite => _config.Sprite;
-        
+        public string Name => Config.Name;
+        public string ShortName => Config.ShortName;
+        public int MaxHealth => Config.MaxHealth;
+        public int Defense => Config.Defense;
+        public int MinAttack => Config.MinAttack;
+        public int MaxAttack => Config.MaxAttack;
+        public int ProjectileDamage => Config.ProjectileDamage;
+        public Sprite Sprite => Config.Sprite;
+        public EnemySkill[] Skills => Config.Skills;
+
         public int Health { get; set; }
         public int Level { get; set; }
         public StatusEffectList StatusEffects { get; private set; }
         public int Priority { get; private set; }
         public AttackTable Attacks { get; private set; }
 
+        public bool HasSkills() {
+            return Skills?.Length > 0;
+        }
+
         public bool IsImmuneToSkill(Skill skill) {
             return Config.ImmuneToSkills.Contains(skill);
         }
 
         public EnemyModel(EnemyConfig config, int priority, int level) {
-            _config = config;
+            Config = config;
             Health = config.MaxHealth;
             Level = level;
             StatusEffects = new();

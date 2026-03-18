@@ -221,7 +221,7 @@ TextureImporter:
         width: 12
         height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -230,6 +230,28 @@ TextureImporter:
       bones: []
       spriteID: bfb80b5d587e22746981826aaf774dde
       internalID: -1629457554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: POISONED
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 14
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b984c3596af892344b7964fd682d6b58
+      internalID: -1935179685
       vertices: []
       indices: 
       edges: []
@@ -254,6 +276,7 @@ TextureImporter:
       DEF-UP: -8020870819712980914
       HARLOW-COVER: -584782265
       HEAL-AURA: -1629457554
+      POISONED: -1935179685
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -32,11 +32,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [Header("Other")]
         [SerializeField]
         private PartyMemberTargetView _targetMarker;
-        private bool _isTarget;
-        public bool IsTarget {
-            get => _isTarget;
+        private bool _isTargeted;
+        public bool IsTargeted {
+            get => _isTargeted;
             set {
-                _isTarget = value;
+                _isTargeted = value;
 
                 if (value) {
                     _targetMarker.Show();

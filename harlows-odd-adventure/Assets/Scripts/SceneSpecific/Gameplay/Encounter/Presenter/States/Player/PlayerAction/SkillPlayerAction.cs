@@ -1,6 +1,4 @@
-using Violoncello.Harlow.Gameplay.Encounters;
-
-namespace Violoncello.Harlow.Gameplay {
+namespace Violoncello.Harlow.Gameplay.Encounters {
     public class SkillPlayerAction : PlayerAction {
         public SkillStrategy SkillStrategy { get; private set; }
 

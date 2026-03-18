@@ -30,7 +30,8 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: "* Heals 25% HP\n* Revives a\n    fallen ally."
+  <ShopDescription>k__BackingField: "* Heals 25% HP\n* Revives a\n    fallen ally\n   
+    with 50% HP."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Found it\n  in a\n  dark\n  closet!"
     <CharactersPerSecond>k__BackingField: 25
@@ -38,11 +39,13 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: Revives ally with 50% HP.
+  <OverrideEncounterDescription>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 25
   <RestoreHealthInPercents>k__BackingField: 1
-  <RestoreHealthForFallen>k__BackingField: 80
+  <RestoreHealthForFallen>k__BackingField: 50
   <RestoreHealthForFallenInPercents>k__BackingField: 1
   <CanBeUsedOnFallen>k__BackingField: 1
   <ClearsStatusEffects>k__BackingField: 0

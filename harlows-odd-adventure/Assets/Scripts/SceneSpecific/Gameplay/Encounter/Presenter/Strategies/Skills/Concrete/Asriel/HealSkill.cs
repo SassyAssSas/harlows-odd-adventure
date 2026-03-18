@@ -39,7 +39,7 @@ namespace Violoncello.Harlow.Gameplay {
                     characterModel.Health = Mathf.Clamp(characterModel.Health + healAmount, 0, characterModel.MaxHealth);
                 }    
                 
-                View.Stats.UpdateContent();
+                View.BottomInfoPanel.UpdateContent();
 
                 AudioPlayer.PlayOneShot(Skill._healSound.Name);
 

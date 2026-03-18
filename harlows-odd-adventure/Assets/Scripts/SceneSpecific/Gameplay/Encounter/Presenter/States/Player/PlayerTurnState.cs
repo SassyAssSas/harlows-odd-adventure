@@ -144,7 +144,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     }
 
                     if (wrapper.StatusEffects.HasEffect(Effect.Poisoned)) {
-                        characterModel.Damage(Mathf.RoundToInt(characterModel.MaxHealth * 0.2f));
+                        characterModel.SafeDamage(Mathf.RoundToInt(characterModel.MaxHealth * 0.15f));
                     }
 
                     healed |= characterModel.Health > health;
@@ -168,7 +168,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _audioPlayer.PlayOneShot(_audioConfig.HealSfx.Name);
             }
 
-            _view.Stats.UpdateContent();
+            _view.BottomInfoPanel.UpdateContent();
         }
 
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
@@ -254,7 +254,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     lines.Add("* Your party has leveled up!\n");
                 }
 
-                _view.Stats.UpdateContent();
+                _view.BottomInfoPanel.UpdateContent();
                 _audioPlayer.PlayOneShot(_audioConfig.LevelUpSfx.Name);
             }
 

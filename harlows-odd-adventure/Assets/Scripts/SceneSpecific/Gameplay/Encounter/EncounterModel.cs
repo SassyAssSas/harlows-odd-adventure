@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private int _enemyTensionPoints;
-        public int EnemyTensionPoints {
+        public int EnemySkillPoints {
             get => _enemyTensionPoints;
             set => _enemyTensionPoints = Mathf.Clamp(value, 0, 100);
         }
@@ -36,7 +37,25 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             FleeAttempts = 0;
             TensionPoints = 0;
-            EnemyTensionPoints = 0;
+            EnemySkillPoints = 0;
+        }
+
+        public List<int> GetActiveEnemiesFixedIds() {
+            return Enemies.Where(e => !e.Item.StatusEffects.Any(s => s.Config.Effects.HasFlag(Effect.SkipTurn)))
+                          .Select(e => e.FixedId)
+                          .ToList();
+        }
+
+        public List<int> GetAlivePartyMembersIds() {
+            var ids = new List<int>();
+
+            for (int i = 0; i < PartyMembers.Count; i++) {
+                if (PartyMembers[i].CharacterModel.Health > 0) {
+                    ids.Add(i);
+                }
+            }
+
+            return ids;
         }
 
         public class CharacterModelWrapper {
