@@ -185,8 +185,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             
         }
 
-        public abstract IReadOnlyList<Enemy> GetEnemies();
         public abstract EnemyActions GetEnemyActions();
+
+        public abstract IReadOnlyList<Enemy> GetEnemies();
+        
 
         [Serializable]
         public class Enemy {

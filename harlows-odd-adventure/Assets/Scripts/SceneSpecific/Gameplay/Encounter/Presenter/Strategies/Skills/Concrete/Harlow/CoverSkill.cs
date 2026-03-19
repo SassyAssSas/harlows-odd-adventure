@@ -35,7 +35,7 @@ namespace Violoncello.Harlow.Gameplay {
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {
                 var selectedId = new HeapContainer<int>();
 
-                yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(confirmedSelection, selectedId, CharacterModel, cancellationToken));
+                yield return Routine.WaitForSubroutine(SelectPartyMemberRoutine(confirmedSelection, selectedId, CharacterModel, cancellationToken, canSelectFallen: true));
 
                 targetId = selectedId;
             }

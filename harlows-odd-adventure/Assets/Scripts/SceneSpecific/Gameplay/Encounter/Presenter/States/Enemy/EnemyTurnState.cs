@@ -54,16 +54,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             if (actions.Any() && !_developmentSettings.SkipEnemyTurns) { // Might skip turn completely depending on the status effects
                 yield return Routine.WaitForSeconds(0.25f);
-
-                yield return Routine.WaitForSubroutine(PerformFightActionsRoutine(actions.FightActions, cancellationToken));
-
-                if (!AnyPartyMemberAlive()) {
-                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(Vector2.zero, false, cancellationToken));
-
-                    result.Value = EncounterTurnResult.Defeat;
-                    yield break;
-                }
-
+                
                 yield return Routine.WaitForSubroutine(PerformSkillActionsRoutine(actions.SkillActions, cancellationToken));
 
                 if (!AnyPartyMemberAlive()) {
@@ -73,6 +64,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     yield break;
                 }
 
+                yield return Routine.WaitForSubroutine(PerformFightActionsRoutine(actions.FightActions, cancellationToken));
+
+                if (!AnyPartyMemberAlive()) {
+                    yield return Routine.WaitForSubroutine(ShowGameOverScreenRoutine(Vector2.zero, false, cancellationToken));
+
+                    result.Value = EncounterTurnResult.Defeat;
+                    yield break;
+                }
+                
                 yield return Routine.WaitForSubroutine(PeformProjectileAttack(actions.FightActions, cancellationToken));
 
                 if (!AnyPartyMemberAlive()) {

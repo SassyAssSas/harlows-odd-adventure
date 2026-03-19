@@ -3,9 +3,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public int EnemyFixedId { get; }
         public EnemySkillStrategy SkillStrategy { get; }
 
-        public SkillEnemyAction(int enemyFixedId, EnemySkillStrategy skill) {
+        public SkillEnemyAction(int enemyFixedId, EnemySkillStrategy skillStrategy) {
             EnemyFixedId = enemyFixedId;
-            SkillStrategy = skill;
+            SkillStrategy = skillStrategy;
         }
     }
 }

@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
-  m_Name: traffic-cone-blue
+  m_Name: justice-cone
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Integrity Cone
-  <ShortName>k__BackingField: Integrity Cone
+  <Name>k__BackingField: Justice Cone
+  <ShortName>k__BackingField: Justice Cone
   <MaxHealth>k__BackingField: 1
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 44
   <MaxAttack>k__BackingField: 48
   <ProjectileDamage>k__BackingField: 8
-  <Sprite>k__BackingField: {fileID: -739852422, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
+  <Sprite>k__BackingField: {fileID: -2056103899, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
   <MinGoldReward>k__BackingField: 0

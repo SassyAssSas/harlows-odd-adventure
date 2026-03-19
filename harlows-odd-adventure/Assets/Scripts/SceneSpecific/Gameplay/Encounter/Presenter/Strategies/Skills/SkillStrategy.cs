@@ -28,20 +28,29 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public abstract Skill GetSkill();
         public abstract string GetUsageText();
 
-        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken, bool canSelectFallen = false) {
             View.Textbox.PartyMemberButtonSelector.SetButtonsContent(SessionModel.PartyMembers.Count, (id, button) => {
                 ((TextButton)button).Text = SessionModel.PartyMembers[id].Name;
+            });
+
+            var blockCondition = new System.Func<int, bool>((id) => {
+                if (canSelectFallen) {
+                    return false;
+                }
+
+                return Model.PartyMembers[id].CharacterModel.Health == 0;
             });
 
             yield return Routine.WaitForSubroutine(View.Textbox.PartyMemberButtonSelector.SelectButtonRoutine(
                 confirmedSelection: confirmedSelection,
                 selectedContentId: selectedId,
                 cancellationToken: cancellationToken,
-                hideSelfAfterSelection: true
+                hideSelfAfterSelection: true,
+                blockSelectionCondition: blockCondition
             ));
         }
 
-        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CharacterModel exclusion, CancellationToken cancellationToken) {
+        protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CharacterModel exclusion, CancellationToken cancellationToken, bool canSelectFallen = false) {
             var filteredMembers = new DoubleIdCollection<CharacterModel>();
 
             for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
@@ -56,11 +65,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ((TextButton)button).Text = filteredMembers.GetAtOrderId(id).Name;
             });
 
+            var blockCondition = new System.Func<int, bool>((id) => {
+                if (canSelectFallen) {
+                    return false;
+                }
+
+                return filteredMembers.GetAtOrderId(id).Health == 0;
+            });
+
             yield return Routine.WaitForSubroutine(View.Textbox.PartyMemberButtonSelector.SelectButtonRoutine(
                 confirmedSelection: confirmedSelection,
                 selectedContentId: selectedId,
                 cancellationToken: cancellationToken,
-                hideSelfAfterSelection: true
+                hideSelfAfterSelection: true,
+                blockSelectionCondition: blockCondition
             ));
 
             if (confirmedSelection) {

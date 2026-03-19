@@ -369,7 +369,7 @@ MonoBehaviour:
   _preEncounterDialogue: {fileID: 11400000, guid: 9d5d5af3dccc24c4ba8fe810156ca31e, type: 2}
   _heComesDialogue: {fileID: 11400000, guid: d8b6b0ba20ddd0642ba5c5e2cb657820, type: 2}
   _postEncounterDialogue: {fileID: 11400000, guid: 33281791815ec6f49916acc678ee7dff, type: 2}
-  _encounter: {fileID: 11400000, guid: a65f9495f833ecb46ae72b8fa502ccc0, type: 2}
+  _encounter: {fileID: 11400000, guid: 2eaab4571e48fb249a12a7fa54338375, type: 2}
   _preEncounterDialogueDelaySeconds: 1
   _heComesDialogueDelaySeconds: 1
   _postEncounterDialogueDelaySeconds: 1
@@ -493,8 +493,10 @@ MonoBehaviour:
       <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
         LV 20]</color>"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 88300820709b2364ba9ff31b130cf9b2, type: 2}
   _postBattleDialogueLine:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -503,8 +505,10 @@ MonoBehaviour:
 
         * Eat my shit!'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: ba9f67caca6107e49bd4b442f7098552, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
 --- !u!61 &127764328
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -597,7 +601,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -804,7 +808,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -2033,8 +2037,10 @@ MonoBehaviour:
       <Text>k__BackingField: "* Engage the trash can\n  motherfucker?\xA7\n  <color=#808080>[Trash
         Can's LV 17]</color>"
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 1d06c999a4624934fa5c58076a52ccc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 9fd5ab8f02e4f784789679e240e75a43, type: 2}
   _shop: {fileID: 12923676}
   _lightFlickerSfx: {fileID: 11400000, guid: ffafe8866c6487d438eb290074c37609, type: 2}

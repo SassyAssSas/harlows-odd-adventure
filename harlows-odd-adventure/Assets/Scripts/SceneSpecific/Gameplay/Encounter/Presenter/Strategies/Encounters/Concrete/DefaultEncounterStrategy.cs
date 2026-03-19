@@ -29,8 +29,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                                                        .Where(i => Model.Enemies.GetAtFixedId(i).HasSkills())
                                                        .ToArray();
 
-                nextSkillUserFixedId = activeEnemiesWithSkillsFixedIds[Random.Range(0, activeEnemiesWithSkillsFixedIds.Length)];
-                nextSkillId = Random.Range(0, Model.Enemies.GetAtFixedId(nextSkillUserFixedId).Skills.Length);
+                if (activeEnemiesWithSkillsFixedIds.Length != 0) {
+                    nextSkillUserFixedId = activeEnemiesWithSkillsFixedIds[Random.Range(0, activeEnemiesWithSkillsFixedIds.Length)];
+                    nextSkillId = Random.Range(0, Model.Enemies.GetAtFixedId(nextSkillUserFixedId).Skills.Length);
+                }
             }
 
             foreach (var enemyFixedId in activeEnemiesFixedIds) {

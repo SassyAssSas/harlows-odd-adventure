@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
-  m_Name: traffic-cone-green
+  m_Name: kindness-cone
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Kindness Cone
   <ShortName>k__BackingField: Kindness Cone

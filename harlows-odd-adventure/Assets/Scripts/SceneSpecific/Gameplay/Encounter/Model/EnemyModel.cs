@@ -21,6 +21,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public int Priority { get; private set; }
         public AttackTable Attacks { get; private set; }
 
+        /// <summary>
+        /// Restores all health.
+        /// </summary>
+        public void Heal() {
+            Health = MaxHealth;
+        }
+
         public bool HasSkills() {
             return Skills?.Length > 0;
         }

@@ -11,11 +11,11 @@ namespace Violoncello.Harlow.Gameplay {
             get => _name;
             set {
                 _name = value;
-                
+
                 _nameDisplay.text = $"\"{Name}\"";
             }
         }
-        
+
         [Header("Regular Stats")]
         [SerializeField]
         private TextMeshProUGUI _levelDisplay;
@@ -61,15 +61,15 @@ namespace Violoncello.Harlow.Gameplay {
             get => _kills;
             set {
                 _kills = value;
-
                 _killsDisplay.text = value switch {
-                    < 0 => "bro",
-                    > 9999 => "A LOT",
+                    < 0 => "bro.",
+                    >= 10000 and < 1000000 => FormatThousandsKills(value),
+                    >= 1000000 => "MANY",
                     _ => value.ToString(),
                 };
             }
         }
-
+        
         [SerializeField]
         private SlashValueDisplay _healthValueDisplay;
 
@@ -167,7 +167,7 @@ namespace Violoncello.Harlow.Gameplay {
                 _gold = value;
 
                 _goldValueDisplay.text = value.ToString();
-            } 
+            }
         }
 
         private const string NoneText = "(NONE)";
@@ -187,7 +187,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             Gold = gold;
             Kills = kills;
-            
+
             _attackDisplay.SetMainAndAdditionValues(data.Attack, data.GetTotalEquipmentAttack());
             _defenseDisplay.SetMainAndAdditionValues(data.Defense, data.GetTotalEquipmentDefense());
 
@@ -230,6 +230,14 @@ namespace Violoncello.Harlow.Gameplay {
 
         public void SetGoldStatVisible(bool value) {
             _goldStat.SetActive(value);
+        }
+
+        private string FormatThousandsKills(int value) {
+            var str = value.ToString();
+            str = str.Remove(str.Length - 3);
+            str += 'k';
+
+            return str;
         }
     }
 }
