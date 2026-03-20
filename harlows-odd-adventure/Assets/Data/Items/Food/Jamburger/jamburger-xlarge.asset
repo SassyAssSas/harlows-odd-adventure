@@ -26,14 +26,20 @@ MonoBehaviour:
       <Text>k__BackingField: "* \"XL-Jamburger\" - Heals all HP\n* Someone mixed
         up Ham and Jam\n  and now we have to eat this."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Heals all HP\n* Weird but\n    not too bad."
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: "    Heals all HP\n* Weird but\n    not too bad."
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: 
+  <OverrideEncounterDescription>k__BackingField: 0
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 99
