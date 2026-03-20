@@ -1231,7 +1231,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6007857137893288414, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
@@ -18209,7 +18209,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
@@ -19517,8 +19517,9 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 406355063}
   _soul: {fileID: 623016485}
   _graze: {fileID: 1125457702}
-  _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
   _borderWidth: 0.12
+  _hurtSfx: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+  _dashSfx: {fileID: 0}
 --- !u!60 &406355065
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -26185,15 +26186,22 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 623016482}
   _boxCollider: {fileID: 623016484}
+  _afterimages: []
   _graze: {fileID: 1125457702}
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
+  _dashMovementSpeed: 10
+  _dashCooldownTimeSeconds: 0.10000000149011612
+  _dashMaxDistance: 2
+  _afterimagesMinMovementTimeSeconds: 0.05
+  _afterimagesMaxMovementTimeSeconds: 0.25
   _hitboxRadius: 0.175
-  _invincibilityFrames: 5
+  _defaultInvincilityFrames: 5
   _invincibilityFrameDurationSeconds: 0.2
   _defaultColor: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
   _darkColor: {r: 0.56078434, g: 0.10980392, b: 0.5764706, a: 1}
   _drawBulletSensitiveHitboxGizmos: 1
+  _dashTensionPointsCost: 20
 --- !u!1 &623636449
 GameObject:
   m_ObjectHideFlags: 0
@@ -28122,7 +28130,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6403259634049426326, guid: ef0beabc7a25ac24682c0b85e2e41064, type: 3}
@@ -61668,7 +61676,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}

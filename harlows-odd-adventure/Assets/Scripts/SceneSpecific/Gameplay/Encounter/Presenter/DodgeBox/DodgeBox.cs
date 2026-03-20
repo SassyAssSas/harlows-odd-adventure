@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Extensions;
@@ -21,18 +22,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Graze _graze;
 
-        private AudioPlayer _audioPlayer;
+        [Header("Hitboxes")]
+        [SerializeField]
+        private float _borderWidth = 0.12f;
 
+        [Header("Sounds")]
         [SerializeField]
         private SoundConfig _hurtSfx;
 
         [SerializeField]
-        private float _borderWidth = 0.12f;
+        private SoundConfig _dashSfx;
         
         public Vector2 Size {
             get => _spriteRenderer.size;
             private set => _spriteRenderer.size = value;
         }
+
+        private AudioPlayer _audioPlayer;
 
         [Inject]
         private void Construct(AudioPlayer audioPlayer) {
@@ -145,13 +151,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             gameObject.SetActive(true);
             _soul.gameObject.SetActive(true);
 
-            _soul.SetRawPosition3D(RawPosition);
-
+            _soul.RawPosition = RawPosition;
+            _soul.Initialize();
+            
             attack.Initialize(_audioPlayer, this, _soul);
 
             var awaiter = Routine.Run(attack.PerformAttackRoutine(cancellationToken));
 
             while (!awaiter.IsComplete && !cancellationToken.IsCancellationRequested) {
+                if (_soul.TryDash()) {
+                    //   _audioPlayer.PlayOneShot(_dashSfx.Name);
+                }
+
                 _soul.Move();
                 _graze.TryGraze();
 

@@ -27,7 +27,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private SoundConfig TensionPointsGainedSound;
 
-        public bool IsEnabled { get; set; } = true;
+        public override bool IsEnabled { get; set; } = true;
 
         private bool wasPreviousColorWhite;
         private float lastFlickerTime;

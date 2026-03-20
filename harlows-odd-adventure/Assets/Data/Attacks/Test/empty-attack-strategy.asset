@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b027af3fb24581d4ea8a174aeee917f7, type: 3}
   m_Name: empty-attack-strategy
   m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}

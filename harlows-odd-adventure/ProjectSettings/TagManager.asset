@@ -46,6 +46,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Soul
+    uniqueID: 1029457763
+    locked: 0
   - name: Bullets
     uniqueID: 3520489703
     locked: 0

@@ -192,6 +192,15 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SPACE"",
+                    ""type"": ""Button"",
+                    ""id"": ""f8866bd0-1407-4b8a-854a-6c6f78a5b704"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -500,6 +509,17 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ESC"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ed47b4e2-314c-4fb5-a4c2-f96532fa84e7"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SPACE"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1126,6 +1146,7 @@ namespace Violoncello.Harlow
             m_Player_FullscreenToggle = m_Player.FindAction("FullscreenToggle", throwIfNotFound: true);
             m_Player_WindowScaleToggle = m_Player.FindAction("WindowScaleToggle", throwIfNotFound: true);
             m_Player_ESC = m_Player.FindAction("ESC", throwIfNotFound: true);
+            m_Player_SPACE = m_Player.FindAction("SPACE", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1234,6 +1255,7 @@ namespace Violoncello.Harlow
         private readonly InputAction m_Player_FullscreenToggle;
         private readonly InputAction m_Player_WindowScaleToggle;
         private readonly InputAction m_Player_ESC;
+        private readonly InputAction m_Player_SPACE;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1289,6 +1311,10 @@ namespace Violoncello.Harlow
             /// Provides access to the underlying input action "Player/ESC".
             /// </summary>
             public InputAction @ESC => m_Wrapper.m_Player_ESC;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/SPACE".
+            /// </summary>
+            public InputAction @SPACE => m_Wrapper.m_Player_SPACE;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1348,6 +1374,9 @@ namespace Violoncello.Harlow
                 @ESC.started += instance.OnESC;
                 @ESC.performed += instance.OnESC;
                 @ESC.canceled += instance.OnESC;
+                @SPACE.started += instance.OnSPACE;
+                @SPACE.performed += instance.OnSPACE;
+                @SPACE.canceled += instance.OnSPACE;
             }
 
             /// <summary>
@@ -1392,6 +1421,9 @@ namespace Violoncello.Harlow
                 @ESC.started -= instance.OnESC;
                 @ESC.performed -= instance.OnESC;
                 @ESC.canceled -= instance.OnESC;
+                @SPACE.started -= instance.OnSPACE;
+                @SPACE.performed -= instance.OnSPACE;
+                @SPACE.canceled -= instance.OnSPACE;
             }
 
             /// <summary>
@@ -1865,6 +1897,13 @@ namespace Violoncello.Harlow
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnESC(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "SPACE" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnSPACE(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

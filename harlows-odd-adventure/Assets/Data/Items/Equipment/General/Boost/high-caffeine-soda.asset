@@ -30,7 +30,7 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: Press <color=#FFFF00>[SPACE]</color> to dash
-    for 10% TP in battle.
+    in battle for 20% TP.
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Almost \n  feels\n  like\n  cheats!"
     <CharactersPerSecond>k__BackingField: 25
@@ -47,6 +47,6 @@ MonoBehaviour:
   <EquipWhilelist>k__BackingField: []
   <StartTensionPointsAddition>k__BackingField: 0
   <GiveManaPercentageEachTurn>k__BackingField: 0
-  <ExtraInvincibilityFrames>k__BackingField: 2
+  <ExtraInvincibilityFrames>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0
-  <EnableDashAbility>k__BackingField: 0
+  <EnableDashAbility>k__BackingField: 1
