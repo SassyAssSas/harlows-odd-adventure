@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: heal-aura
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.HealAuraSkill
   <Name>k__BackingField: Heal Aura
-  <ShortName>k__BackingField: Heal Aura
+  <SpacelessName>k__BackingField: HealAura
   <Description>k__BackingField: Asriel creates a healing aura around your party member
-    that restores 10% HP per turn for three turns.
+    that heals 10% HP per turn for three turns.
+  <StatMenuDescription>k__BackingField: Heals one of your party member's 10% HP per
+    turn for three turns.
   <UsageText>k__BackingField: '* Asriel creates a healing aura around {target}.'
   <TensionPointsCost>k__BackingField: 20
   <ManaCost>k__BackingField: 50

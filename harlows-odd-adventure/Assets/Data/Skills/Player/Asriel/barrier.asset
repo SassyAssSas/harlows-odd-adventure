@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: barrier
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BarrierSkill
   <Name>k__BackingField: Barrier
-  <ShortName>k__BackingField: Barrier
+  <SpacelessName>k__BackingField: Barrier
   <Description>k__BackingField: Asriel summons a magic barrier that inreases one
     of your party member's DEF by 30% for three turns.
+  <StatMenuDescription>k__BackingField: Increases one of your party member's DEF
+    stat by 30% for three turns.
   <UsageText>k__BackingField: '* Asriel summons a magic barrier around {target}!'
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20

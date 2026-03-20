@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: cover
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BarrierSkill
   <Name>k__BackingField: Cover
-  <ShortName>k__BackingField: Cover
+  <SpacelessName>k__BackingField: Cover
   <Description>k__BackingField: Harlow protects one of your party members from the
     attack by taking the hit instead of them.
+  <StatMenuDescription>k__BackingField: Harlow will take the damage instead of the
+    covered party member.
   <UsageText>k__BackingField: '* Harlow stands in front of {target}. '
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 10

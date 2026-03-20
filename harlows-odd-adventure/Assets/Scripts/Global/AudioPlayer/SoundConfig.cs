@@ -27,7 +27,7 @@ namespace Violoncello.Harlow {
         }
 
         public void OnValidate() {
-            if (_matchNameAndAudioFileName) {
+            if (_auidoClip != null && _matchNameAndAudioFileName) {
                 _name = _auidoClip.name;
             }
         }

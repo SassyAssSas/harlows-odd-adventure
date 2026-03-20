@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: heal-prayer
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Heal Prayer
-  <ShortName>k__BackingField: Heal Prayer
+  <SpacelessName>k__BackingField: HealPrayer
   <Description>k__BackingField: Asriel uses dark magic to heal all your party members
     by 50% of their max HP.
+  <StatMenuDescription>k__BackingField: Heals all your party member's 50% HP.
   <UsageText>k__BackingField: '* Asriel uses Heal Prayer!'
   <TensionPointsCost>k__BackingField: 100
   <ManaCost>k__BackingField: 50
   _healPercentage: 0.5
-  _spellSound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}
   _healSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: rage-bait
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Rage Bait
-  <ShortName>k__BackingField: Rage Bait
+  <SpacelessName>k__BackingField: RageBait
   <Description>k__BackingField: Harlow baits the enemies to target them instead of
     other party members for a few turns or until Harlow is down.
+  <StatMenuDescription>k__BackingField: Makes enemies attack Harlow instead of your
+    other party members.
   <UsageText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 80
   <ManaCost>k__BackingField: 40

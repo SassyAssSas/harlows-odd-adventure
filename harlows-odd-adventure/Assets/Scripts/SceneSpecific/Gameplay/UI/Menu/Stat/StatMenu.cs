@@ -13,6 +13,9 @@ namespace Violoncello.Harlow.Gameplay {
         private CharacterStatsDisplay _statsDisplay;
 
         [SerializeField]
+        private StatSkillsMenu _skillMenu;
+
+        [SerializeField]
         private ListButtonSelector _characterSelector2;
 
         [SerializeField]
@@ -24,15 +27,20 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private RawImage _characterSelector3Marker;
 
+        [SerializeField]
+        private SoundConfig _confirmSound;
+
         private InputService input;
 
         private SessionModel _sessionModel;
         private GameData _gameData;
+        private AudioPlayer _audioPlayer;
 
         [Inject]
-        private void Construct(SessionModel playerData, GameData gameData) {
+        private void Construct(SessionModel playerData, GameData gameData, AudioPlayer audioPlayer) {
             _sessionModel = playerData;
             _gameData = gameData;
+            _audioPlayer = audioPlayer;
         }
 
         private void Awake() {
@@ -51,6 +59,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected override IEnumerator<Routine> OnBrowseRoutine(CancellationToken cancellationToken) {
             gameObject.SetActive(true);
+            _statsDisplay.gameObject.SetActive(true);
 
             if (_sessionModel.PartyMembers.Count > 1) {
                 _statsDisplay.SetGoldStatVisible(false);
@@ -82,6 +91,8 @@ namespace Violoncello.Harlow.Gameplay {
                 var confirmedSelection = new HeapContainer<bool>();
                 var selectedId = new HeapContainer<int>();
 
+                yield return Routine.NextFrame();
+
                 while (!cancellationToken.IsCancellationRequested) {
                     yield return Routine.WaitForSubroutine(characterSelector.SelectButtonRoutine(
                         confirmedSelection: confirmedSelection,
@@ -94,6 +105,8 @@ namespace Violoncello.Harlow.Gameplay {
                         break;
                     }
 
+                    yield return Routine.WaitForSubroutine(ShowSkilsRoutine(_sessionModel.PartyMembers[selectedId], cancellationToken));
+
                     yield return Routine.NextFrame();
                 }
 
@@ -103,13 +116,17 @@ namespace Violoncello.Harlow.Gameplay {
                 _statsDisplay.SetGoldStatVisible(true);
                 _statsDisplay.Initialize(_sessionModel.PartyMembers[0], _sessionModel.Gold, _sessionModel.Kills);
 
+                yield return Routine.NextFrame();
+
                 while (!cancellationToken.IsCancellationRequested) {
                     if (input.Player.X.WasPressedThisFrame()) {
                         break;
                     }
 
                     if (input.Player.Z.WasPressedThisFrame()) {
-                        // Show skills
+                        _audioPlayer.PlayOneShot(_confirmSound.Name);
+
+                        yield return Routine.WaitForSubroutine(ShowSkilsRoutine(_sessionModel.PartyMembers[0], cancellationToken));
                     }
 
                     yield return Routine.NextFrame();
@@ -118,6 +135,14 @@ namespace Violoncello.Harlow.Gameplay {
             
 
             gameObject.SetActive(false);
+        }
+
+        private IEnumerator<Routine> ShowSkilsRoutine(CharacterModel characterModel, CancellationToken cancellationToken) {
+            _statsDisplay.gameObject.SetActive(false);
+
+            yield return Routine.WaitForSubroutine(_skillMenu.BrowseRoutine(characterModel, cancellationToken));
+
+            _statsDisplay.gameObject.SetActive(true);
         }
     }
 }

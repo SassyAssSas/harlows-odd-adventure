@@ -27,8 +27,10 @@ namespace Violoncello.Harlow.Gameplay {
             set => _nameDisplay.text = value;
         }
 
-        public void Initialize() {
-            
+        public void Initialize(Skill skill) {
+            TP = skill.TensionPointsCost;
+            Mana = skill.ManaCost;
+            Name = skill.SpacelessName;
         }
     }
 }

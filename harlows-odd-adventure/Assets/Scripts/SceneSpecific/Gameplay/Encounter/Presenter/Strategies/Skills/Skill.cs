@@ -8,10 +8,13 @@ namespace Violoncello.Harlow.Gameplay {
         public string Name { get; private set; }
 
         [field: SerializeField]
-        public string ShortName { get; private set; }
+        public string SpacelessName { get; private set; }
 
         [field: SerializeField, TextArea]
         public string Description { get; private set; }
+
+        [field: SerializeField, TextArea]
+        public string StatMenuDescription { get; private set; }
 
         [field: SerializeField, TextArea(2, 2)]
         public string UsageText { get; private set; }

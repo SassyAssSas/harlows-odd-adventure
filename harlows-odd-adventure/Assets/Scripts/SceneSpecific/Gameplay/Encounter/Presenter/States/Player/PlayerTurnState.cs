@@ -243,7 +243,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var lines = new List<string>() {
                 "* YOU WON!\n",
-                $"* You got {experience} EXP and {gold}G.\n",
+                $"* You got {experience} EXP and {gold} GRM.\n",
             };
 
             if (leveledUp) {

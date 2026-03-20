@@ -23,7 +23,8 @@ namespace Violoncello.Harlow.Global.UI {
             bool hideMarkerAfterConfirm = true,
             bool hideSelfAfterSelection = false,
             bool keepButtonSelectedOnConfirm = false,
-            bool hideSelftAfterSelection = false
+            bool hideSelftAfterSelection = false,
+            bool canConfirm = true
         );
     }
 }

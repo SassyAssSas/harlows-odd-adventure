@@ -134,7 +134,8 @@ namespace Violoncello.Harlow.Global.UI {
             bool hideMarkerAfterConfirm = true, 
             bool hideSelfAfterConfirm = false, 
             bool keepButtonSelectedOnConfirm = false, 
-            bool hideSelfAfterSelection = false
+            bool hideSelfAfterSelection = false,
+            bool canConfirm = true
         ) {
             Show();
 
@@ -192,7 +193,7 @@ namespace Violoncello.Harlow.Global.UI {
                 }
 
                 // Select
-                if (input.Player.Z.WasPressedThisFrame()) {
+                if (input.Player.Z.WasPressedThisFrame() && canConfirm) {
                     if (blockSelectionCondition?.Invoke(currentContentId) ?? false) {
                         _audioPlayer.PlayOneShot(BlockSound.Name);
                     }

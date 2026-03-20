@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: precise-cut
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.PreciseCutSkill
   <Name>k__BackingField: Precise Cut
-  <ShortName>k__BackingField: Precise Cut
-  <Description>k__BackingField: Chara focuses to try to hit an enemy's vital spot
+  <SpacelessName>k__BackingField: PreciseCut
+  <Description>k__BackingField: Chara focuses to try to hit the enemy's vital spot
     and cause BLEEDING. Has a high chance of missing.
+  <StatMenuDescription>k__BackingField: Has a 10% chance to give the enemy BLEEDING
+    effect.
   <UsageText>k__BackingField: '* Chara aims for a vital spot!'
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20
