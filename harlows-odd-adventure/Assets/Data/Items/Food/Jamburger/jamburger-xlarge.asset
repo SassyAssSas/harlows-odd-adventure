@@ -30,7 +30,9 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: "    Heals all HP\n* Weird but\n    not too bad."
+  <ShopDescription>k__BackingField: 'Heals all HP
+
+    Weird but not too bad.'
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Been in\n  trash\n  for just\n  40 mins!"
     <CharactersPerSecond>k__BackingField: 25

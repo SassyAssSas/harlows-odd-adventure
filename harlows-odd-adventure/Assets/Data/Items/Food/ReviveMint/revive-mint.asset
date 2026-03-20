@@ -30,8 +30,10 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: "* Heals 20% HP\n* Revives a\n    fallen ally\n   
-    with 50% HP"
+  <ShopDescription>k__BackingField: 'Heals 20% HP
+
+    Revives fallen ally with 50%
+    HP'
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Found it\n  in a\n  dark\n  closet!"
     <CharactersPerSecond>k__BackingField: 25

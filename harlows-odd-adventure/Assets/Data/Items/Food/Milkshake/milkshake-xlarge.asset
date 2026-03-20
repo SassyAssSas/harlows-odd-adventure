@@ -28,15 +28,24 @@ MonoBehaviour:
         * It''s chocolate
         flavored.'
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
-  <ShopDescription>k__BackingField: "* Restores\n    100% MANA\n* Chocolate\n   
-    flavored."
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: 'Restores
+
+    100% MN
+
+    Chocolate flavored.'
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Best\n  thing\n  they got\n  here!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: 
+  <OverrideEncounterDescription>k__BackingField: 0
   <RestoreMana>k__BackingField: 100
   <RestoreManaInPercents>k__BackingField: 1
   <RestoreHealth>k__BackingField: 0

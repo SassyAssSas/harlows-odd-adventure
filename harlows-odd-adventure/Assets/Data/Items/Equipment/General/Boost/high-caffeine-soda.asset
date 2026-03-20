@@ -29,8 +29,8 @@ MonoBehaviour:
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: "* Press\n    [Space] to\n    dash in\n    the
-    battle."
+  <ShopDescription>k__BackingField: Press <color=#FFFF00>[SPACE]</color> to dash
+    for 10% TP in battle.
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Almost \n  feels\n  like\n  cheats!"
     <CharactersPerSecond>k__BackingField: 25
@@ -38,6 +38,8 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: 
+  <OverrideEncounterDescription>k__BackingField: 0
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Type>k__BackingField: 3
@@ -45,7 +47,6 @@ MonoBehaviour:
   <EquipWhilelist>k__BackingField: []
   <StartTensionPointsAddition>k__BackingField: 0
   <GiveManaPercentageEachTurn>k__BackingField: 0
-  <HealHealthPercentageEachTurn>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 2
   <IncreaseGrazeArea>k__BackingField: 0
   <EnableDashAbility>k__BackingField: 0
