@@ -123,7 +123,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 });
             }
 
-            yield return Routine.WaitWhile(IsTouchingBullets, cancellationToken);
+            yield return Routine.WaitWhile(() => IsEnabled && IsTouchingBullets(), cancellationToken);
 
             for (int i = 3; i < Colors.Length && !cancellationToken.IsCancellationRequested; i++) {
                 var startColor = _spriteRenderer.color;

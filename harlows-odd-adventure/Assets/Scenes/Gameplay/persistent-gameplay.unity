@@ -40649,7 +40649,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 1125457700}
   _collider: {fileID: 1449856608}
   _grazeMinDelaySeconds: 0.134
-  _whiteColorTimeSeconds: 0.134
+  _whiteColorTimeSeconds: 0.167
   _nextColorDelaySeconds: 0.067
   TensionPointsGainedSound: {fileID: 11400000, guid: 3b56ae1cb3bc3f2479f97984b5531754, type: 2}
   _extraSizePercentage: 0.15
