@@ -24,10 +24,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return _sessionModel.PartyMembers.Any(c => c.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.EnableDashAbility); ;
         }
 
-        protected override bool GetIncreaseGrazeArea() {
-            return _sessionModel.PartyMembers.Any(c => c.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.IncreaseGrazeArea);
-        }
-
         protected override int GetExtraInvincibilityFrames() {
             return _sessionModel.PartyMembers.Sum(c => c.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.ExtraInvincibilityFrames : 0); ;
         }

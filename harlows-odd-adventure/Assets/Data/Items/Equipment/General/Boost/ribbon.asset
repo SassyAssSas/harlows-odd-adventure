@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
+  m_Name: ribbon
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
+  <Id>k__BackingField: 44
+  <Name>k__BackingField: Ribbon
+  <ShortName>k__BackingField: Ribbon
+  <ShortestName>k__BackingField: Ribbon
+  <PluralName>k__BackingField: Ribbons
+  <BuyPrice>k__BackingField: 80
+  <SellPrice>k__BackingField: 40
+  _autoSellPrice: 1
+  <Description>k__BackingField:
+    <Avatar>k__BackingField: {fileID: 0}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: 
+      <CharactersPerSecond>k__BackingField: 0
+      <TextSfxMinDelaySeconds>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: Increases the graze area by 15%.
+  <CattyDescription>k__BackingField:
+    <Text>k__BackingField: "* It's\n  super\n  pretty!"
+    <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <Attack>k__BackingField: 0
+  <Defense>k__BackingField: 0
+  <Type>k__BackingField: 3
+  <UseWhitelist>k__BackingField: 0
+  <EquipWhilelist>k__BackingField: []
+  <StartTensionPointsAddition>k__BackingField: 0
+  <GiveManaPercentageEachTurn>k__BackingField: 0
+  <ExtraInvincibilityFrames>k__BackingField: 0
+  <IncreaseGrazeArea>k__BackingField: 1
+  <EnableDashAbility>k__BackingField: 0

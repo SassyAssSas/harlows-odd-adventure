@@ -83,12 +83,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Vector2 previousCallPosition;
 
         private bool canDash;
-        private bool increaseGrazeArea;
         private int extraInvincibilityFrames;
 
         protected abstract bool TryPayForDash();
         protected abstract bool GetCanDash();
-        protected abstract bool GetIncreaseGrazeArea();
         protected abstract int GetExtraInvincibilityFrames();
 
         public void Initialize() {
@@ -98,7 +96,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             previousDashEndTime = float.NegativeInfinity;
 
             canDash = GetCanDash();
-            increaseGrazeArea = GetIncreaseGrazeArea();
             extraInvincibilityFrames = GetExtraInvincibilityFrames();
         }
 

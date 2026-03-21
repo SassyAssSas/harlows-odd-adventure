@@ -9,9 +9,6 @@ namespace Violoncello.Harlow.Gameplay {
         private bool _canDash;
 
         [SerializeField]
-        private bool _increaseGrazeArea;
-
-        [SerializeField]
         private int _extraInvincibilityFrames;
 
         protected override bool GetCanDash() {
@@ -20,10 +17,6 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected override int GetExtraInvincibilityFrames() {
             return _extraInvincibilityFrames;
-        }
-
-        protected override bool GetIncreaseGrazeArea() {
-            return _increaseGrazeArea;
         }
 
         protected override bool TryPayForDash() {

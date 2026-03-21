@@ -23,7 +23,7 @@ MonoBehaviour:
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: '"Pointy Hat" - '
+      <Text>k__BackingField: 
       <CharactersPerSecond>k__BackingField: 0
       <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}

@@ -153,7 +153,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _soul.RawPosition = RawPosition;
             _soul.Initialize();
-            
+
+            _graze.Initialize();
+
             attack.Initialize(_audioPlayer, this, _soul);
 
             var awaiter = Routine.Run(attack.PerformAttackRoutine(cancellationToken));

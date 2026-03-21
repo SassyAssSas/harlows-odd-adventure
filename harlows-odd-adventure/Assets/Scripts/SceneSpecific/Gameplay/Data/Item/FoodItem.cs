@@ -3,6 +3,13 @@ using UnityEngine;
 namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Food Item", menuName = "Project/Items/Food")]
     public class FoodItem : Item {
+        [field: Header("Encounter Description")]
+        [field: SerializeField]
+        public string EncounterDescription { get; private set; }
+
+        [field: SerializeField]
+        public bool OverrideEncounterDescription { get; private set; }
+
         [field: Header("Alive")]
         [field: SerializeField]
         public int RestoreMana { get; private set; }
