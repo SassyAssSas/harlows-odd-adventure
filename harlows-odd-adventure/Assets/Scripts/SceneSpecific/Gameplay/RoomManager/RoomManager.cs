@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 using Zenject;
 
@@ -20,6 +21,7 @@ namespace Violoncello.Harlow.Gameplay {
         private RoomNameView _roomNameView;
         private DifficultyView _difficultyView;
         private AudioPlayer _audioPlayer;
+        private EncounterStarter _encounterStarter;
 
         [Inject]
         private void Construct(
@@ -27,13 +29,15 @@ namespace Violoncello.Harlow.Gameplay {
             MapView mapView,
             RoomNameView roomNameView,
             DifficultyView difficultyView,
-            AudioPlayer audioPlayer
+            AudioPlayer audioPlayer,
+            EncounterStarter encounterStarter
         ) {
             _sessionModel = sessionModel;
             _mapView = mapView;
             _roomNameView = roomNameView;
             _difficultyView = difficultyView;
             _audioPlayer = audioPlayer;
+            _encounterStarter = encounterStarter;
         }
 
         private void Awake() {
@@ -57,6 +61,9 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.CurrentRoom = room;
 
             _cameraStatic.SetActive(room.EnableCameraStaticOverlay);
+
+            _encounterStarter.ResetWalkedDistanceCounter();
+            _encounterStarter.RegenerateDistanceThreshold();
 
             if (room.EnableMinimapOverlay) {
                 _mapView.gameObject.SetActive(true);

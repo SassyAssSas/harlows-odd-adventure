@@ -91,7 +91,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             if (playerMovedDistance >= encounterDistanceThreshold) {
                 ResetWalkedDistanceCounter();
-                RegenerateDistanceThreshold();
 
                 var encounters = _sessionModel.CurrentRoom.GetFilteredEncounters(_sessionModel);
 
