@@ -153,7 +153,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public bool TryDash() {
-            if (!canDash || previousDashEndTime + _dashCooldownTimeSeconds > Time.timeAsDouble) {
+            if (isDashing || !canDash || previousDashEndTime + _dashCooldownTimeSeconds > Time.timeAsDouble) {
                 return false;
             }
 

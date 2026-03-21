@@ -26191,7 +26191,7 @@ MonoBehaviour:
   _movementSpeed: 3
   _preciseMovementSpeed: 1.5
   _dashMovementSpeed: 10
-  _dashCooldownTimeSeconds: 0.10000000149011612
+  _dashCooldownTimeSeconds: 0.02
   _dashMaxDistance: 2
   _afterimagesMinMovementTimeSeconds: 0.05
   _afterimagesMaxMovementTimeSeconds: 0.25
