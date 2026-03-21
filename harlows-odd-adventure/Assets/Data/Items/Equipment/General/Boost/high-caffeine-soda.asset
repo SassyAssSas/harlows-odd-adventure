@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
   m_Name: high-caffeine-soda
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
-  <Id>k__BackingField: 33
+  <Id>k__BackingField: 45
   <Name>k__BackingField: High Caffeine Soda
   <ShortName>k__BackingField: HighCaffeineSoda
-  <ShortestName>k__BackingField: CaffeineSoda
-  <PluralName>k__BackingField: High Caffeine Soda
+  <ShortestName>k__BackingField: HighCaffSoda
+  <PluralName>k__BackingField: High Caffeine Sodas
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
@@ -38,8 +38,6 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <EncounterDescription>k__BackingField: 
-  <OverrideEncounterDescription>k__BackingField: 0
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Type>k__BackingField: 3

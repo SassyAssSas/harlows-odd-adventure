@@ -82,7 +82,10 @@ namespace Violoncello.Harlow.Global.UI {
 
         public void ResetSelector() {
             currentPage = 0;
-            
+
+            if (_pageDisplay != null && _contentSourceLength > 0) {
+                _pageDisplay.SelectDot(currentPage);
+            }
         }
 
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {

@@ -146,8 +146,8 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> SelectEquipmentSlotRoutine(CharacterModel characterModel, CancellationToken cancellationToken) {
-            _itemsLabeledSeparator.ShowLabel();
             _itemSelector.ShowPreview();
+            _itemsLabeledSeparator.ShowLabel();
 
             var confirmedEquipmentSlotSelection = new HeapContainer<bool>();
             var selectedEquipmentSlotId = new HeapContainer<int>();
@@ -198,8 +198,11 @@ namespace Violoncello.Harlow.Gameplay {
                 var selectedItemId = new HeapContainer<int>();
 
                 onItemButtonSwitch.Invoke(0, 0);
-
+                
                 yield return Routine.WaitForSubroutine(_itemSelector.SelectButtonRoutine(confirmedItemSelection, selectedItemId, cancellationToken, onItemButtonSwitch));
+
+                _itemSelector.ShowPreview();
+                _itemSelector.ResetSelector();
 
                 _attackDisplay.Delta = 0;
                 _defenseDisplay.Delta = 0;
@@ -246,19 +249,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var textButton = (TextButton)button;
 
                 if (characterModel.EquipmentSlots[id].TryGetEquipment(out Equipment equipment)) {
-                    if (equipment.Name.Length <= 13) {
-                        textButton.Text = equipment.Name;
-                    }
-                    else if (equipment.ShortName.Length <= 13) {
-                        textButton.Text = equipment.ShortName;
-                    }
-                    else if (equipment.ShortestName.Length <= 13) {
-                        textButton.Text = equipment.ShortestName;
-                    }
-                    else {
-                        textButton.Text = equipment.Name;
-                        Debug.LogWarning("All item names are too long!");
-                    }
+                    textButton.Text = equipment.GetNameForWithMaxLength(13);
 
                     textButton.Faded = false;
                 }
@@ -291,7 +282,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? $"(x{pair.Amount})"
                     : string.Empty;
 
-                textButton.SetTextAndValue(pair.Item.Name, amountText);
+                textButton.SetTextAndValue(pair.Item.GetNameForWithMaxLength(13), amountText);
             });
         }
     }

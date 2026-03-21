@@ -42,5 +42,21 @@ namespace Violoncello.Harlow.Gameplay {
                 SellPrice = BuyPrice / 2;
             }
         }
+
+        public string GetNameForWithMaxLength(int length) {
+            if (Name.Length <= length) {
+                return Name;
+            }
+            else if (ShortName.Length <= length) {
+                return ShortName;
+            }
+            else if (ShortestName.Length <= length) {
+                return ShortestName;
+            }
+            else {
+                Debug.LogError("All item names are too long!");
+                return Name;
+            }
+        }
     }
 }
