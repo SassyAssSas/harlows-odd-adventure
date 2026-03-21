@@ -246,7 +246,20 @@ namespace Violoncello.Harlow.Gameplay {
                 var textButton = (TextButton)button;
 
                 if (characterModel.EquipmentSlots[id].TryGetEquipment(out Equipment equipment)) {
-                    textButton.Text = equipment.Name;
+                    if (equipment.Name.Length <= 13) {
+                        textButton.Text = equipment.Name;
+                    }
+                    else if (equipment.ShortName.Length <= 13) {
+                        textButton.Text = equipment.ShortName;
+                    }
+                    else if (equipment.ShortestName.Length <= 13) {
+                        textButton.Text = equipment.ShortestName;
+                    }
+                    else {
+                        textButton.Text = equipment.Name;
+                        Debug.LogWarning("All item names are too long!");
+                    }
+
                     textButton.Faded = false;
                 }
                 else {

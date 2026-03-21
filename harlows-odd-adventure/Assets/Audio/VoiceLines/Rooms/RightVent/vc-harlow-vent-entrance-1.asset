@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
   _name: vc-harlow-vent-entrance-1
-  _auidoClip: {fileID: 8300000, guid: 23c62934338fcac42ad9eb4072c8deb6, type: 3}
+  _auidoClip: {fileID: 8300000, guid: 329ffb981012d22408a4cb694a155930, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 2
