@@ -110,7 +110,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     characterInfoView.gameObject.SetActive(true);
                     characterInfoView.Initialize(characterModelWrapper.CharacterModel, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);
                     characterInfoView.IsTargeted = characterModelWrapper.IsTargeted;
-                    characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0
+                    characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0 || characterModelWrapper.StatusEffects.HasEffect(Effect.SkipTurn)
                         ? _deadColor
                         : characterModelWrapper.CharacterModel.AssociatedColor;
                     characterInfoView.StatusEffectsView.SetEffects(characterModelWrapper.StatusEffects);

@@ -46,9 +46,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
                                                               .ToArray();
 
-            var alivePartyMembersIds = _sessionModel.PartyMembers.Select((item, index) => index)
-                                                                 .Where(i => _sessionModel.PartyMembers[i].Health > 0)
-                                                                 .ToArray();
+            var alivePartyMembersIds = _model.GetActivePartyMembersIds();
 
             var aliveCharacterId = 0;
             var characterOrderId = alivePartyMembersIds[aliveCharacterId];
@@ -73,7 +71,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var typeTextboxText = true;
 
-            while (aliveCharacterId < alivePartyMembersIds.Length && !cancellationToken.IsCancellationRequested) {
+            while (aliveCharacterId < alivePartyMembersIds.Count && !cancellationToken.IsCancellationRequested) {
                 characterOrderId = alivePartyMembersIds[aliveCharacterId];
 
                 _view.BottomInfoPanel.SetSelectedCharacter(characterOrderId);

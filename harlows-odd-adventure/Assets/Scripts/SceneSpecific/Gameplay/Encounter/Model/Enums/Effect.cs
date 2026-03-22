@@ -15,7 +15,6 @@ namespace Violoncello.Harlow.Gameplay {
         HarlowCover = 256,
         Bleeding = 512,
         HealAura = 1024,
-        Poisoned = 2048,
-        Paralyzed = 4096
+        Poisoned = 2048
     }
 }

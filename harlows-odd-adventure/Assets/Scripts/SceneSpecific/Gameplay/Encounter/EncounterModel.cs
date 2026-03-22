@@ -46,6 +46,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                           .ToList();
         }
 
+        public List<int> GetActivePartyMembersIds() {
+            var ids = new List<int>();
+
+            for (int i = 0; i < PartyMembers.Count; i++) {
+                if (PartyMembers[i].CharacterModel.Health > 0 && !PartyMembers[i].StatusEffects.HasEffect(Effect.SkipTurn)) {
+                    ids.Add(i);
+                }
+            }
+
+            return ids;
+        }
+
         public List<int> GetAlivePartyMembersIds() {
             var ids = new List<int>();
 

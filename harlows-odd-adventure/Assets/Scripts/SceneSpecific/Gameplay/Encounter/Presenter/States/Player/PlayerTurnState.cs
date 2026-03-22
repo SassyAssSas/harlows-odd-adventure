@@ -128,14 +128,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var healed = false;
             var damaged = false;
             var restoredMana = false;
-
+            
             foreach (var wrapper in _model.PartyMembers) {
                 var characterModel = wrapper.CharacterModel;
 
                 wrapper.IsDefending = false;
-                wrapper.StatusEffects.SkipTurn();
-
+                
                 if (characterModel.Health != 0) {
+                    wrapper.StatusEffects.SkipTurn();
+
                     // HEALTH
                     var health = characterModel.Health;
 
@@ -155,6 +156,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         characterModel.RestoreMana(boost.GiveManaPercentageEachTurn);
                         restoredMana = true;
                     }
+                }
+                else {
+                    wrapper.StatusEffects.Clear();
                 }
             }
 

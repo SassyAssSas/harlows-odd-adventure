@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: electroshocked
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.StatusEffectConfig
   <Icon>k__BackingField: {fileID: -2072514400, guid: 2be712bb8fc58f64f84a3f0abf9df615, type: 3}
-  <Effects>k__BackingField: 4096
+  <Effects>k__BackingField: 1
   <Type>k__BackingField: 1
   <MinLastsTurns>k__BackingField: 3
   <MaxLastsTurns>k__BackingField: 3

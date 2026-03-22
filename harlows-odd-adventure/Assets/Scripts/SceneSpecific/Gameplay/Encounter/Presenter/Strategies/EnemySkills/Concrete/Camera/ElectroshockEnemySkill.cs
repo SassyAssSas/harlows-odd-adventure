@@ -41,7 +41,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             protected override void SelectTargets() {
                 var alivePartyMembersIds = Model.GetAlivePartyMembersIds();
-                var alivePartyMembersWithoutPosionEffectIds = alivePartyMembersIds.Where(i => !Model.PartyMembers[i].StatusEffects.HasEffect(Effect.Paralyzed))
+                var alivePartyMembersWithoutPosionEffectIds = alivePartyMembersIds.Where(i => !Model.PartyMembers[i].StatusEffects.HasEffect(Effect.SkipTurn))
                                                                                   .ToArray();
                 targetId = alivePartyMembersWithoutPosionEffectIds.Length > 0
                     ? alivePartyMembersWithoutPosionEffectIds[Random.Range(0, alivePartyMembersWithoutPosionEffectIds.Length)]
