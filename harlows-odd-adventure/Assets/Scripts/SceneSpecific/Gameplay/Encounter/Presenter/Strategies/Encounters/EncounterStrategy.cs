@@ -27,9 +27,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public bool OverrideRoomBackground { get; private set; }
 
-        [field: Header("Values")]
+        [field: Header("Enemy Skill Points")]
         [field: SerializeField]
-        public int StartEnemySkillPoints { get; private set; }
+        public int MinStartEnemySkillPoints { get; private set; }
+
+        [field: SerializeField]
+        public int MaxStartEnemySkillPoints { get; private set; }
 
         [field: Header("Drops")]
         [field: SerializeField]
@@ -138,7 +141,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void InitializeModel() {
             Model.Encounter = this;
-            Model.EnemySkillPoints = StartEnemySkillPoints;
+            Model.EnemySkillPoints = UnityEngine.Random.Range(MinStartEnemySkillPoints, MaxStartEnemySkillPoints + 1);
             Model.TensionPoints = 0;
 
             for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {

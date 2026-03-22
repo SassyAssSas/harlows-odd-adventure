@@ -53,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> ShowAndDestroyInternalRoutine(Vector2 position, float width, float length, float angle, float timeSeconds, CancellationToken cancellationToken) {
-            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, length, angle, timeSeconds, cts.Token));
+            yield return Routine.WaitForSubroutine(ShowInternalRoutine(position, width, length, angle, timeSeconds, cancellationToken));
             
             Destroy(gameObject);
         }

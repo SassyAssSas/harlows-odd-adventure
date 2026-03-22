@@ -74,6 +74,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private float _lightningFadeInTimeSeconds;
 
+        [Header("Fairness")]
+        [SerializeField, Min(1)]
+        private int _tensionPointsPerBox = 1;
+
         private List<Bullet> boxes;
         private List<LightningsLayer> lightningLayers;
 
@@ -157,6 +161,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 var box = Instantiate(_boxBulletPrefab, position, new());
                 box.SetLocalScale(_boxDefaultScale);
+                box.TensionPoints = _tensionPointsPerBox;
+
                 boxes.Add(box);
 
                 Routine.Run(HandleBoxRoutine(box, cancellationToken));

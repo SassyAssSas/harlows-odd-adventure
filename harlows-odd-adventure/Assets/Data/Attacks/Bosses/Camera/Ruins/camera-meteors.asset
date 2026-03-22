@@ -40,3 +40,4 @@ MonoBehaviour:
   _lightningsMovementAcceleration: 1
   _lightningsMaxMovementSpeed: 4
   _lightningFadeInTimeSeconds: 0.1
+  _tensionPointsPerBox: 5

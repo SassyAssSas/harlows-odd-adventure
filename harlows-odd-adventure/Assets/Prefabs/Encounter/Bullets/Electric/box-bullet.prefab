@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -774477593
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0ff8bb8d038925b448dfc7cfa2f22830, type: 3}
@@ -108,7 +108,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 942502340994381479}
   _collider: {fileID: 7580756141623187076}
-  <TensionPoints>k__BackingField: 0
+  <TensionPoints>k__BackingField: 1
 --- !u!61 &7580756141623187076
 BoxCollider2D:
   m_ObjectHideFlags: 0
