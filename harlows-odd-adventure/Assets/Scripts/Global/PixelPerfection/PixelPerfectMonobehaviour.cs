@@ -184,6 +184,10 @@ namespace Violoncello.Harlow {
             transform.localScale = new Vector3(scale, scale, 1f);
         }
 
+        public void SetLocalScale(float x, float y) {
+            transform.localScale = new Vector3(x, y, 1f);
+        }
+
         public void SetRotationAngle(float zEuler) {
             transform.eulerAngles = new Vector3(0f, 0f, zEuler);
         }

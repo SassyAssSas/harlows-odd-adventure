@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eb26c2381ae4d34585e01a90edce4a0, type: 3}
+  m_Name: gaster-vertical-lines-and-blasters
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterVerticalLinesAndBlastersAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
+  <BoxSize>k__BackingField: {x: 2.5, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _bulletPrefab: {fileID: 4066062091373038858, guid: 7a3cfabe9a4129d42a508a083f1e4c5d, type: 3}
+  _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
+  _bulletVerticalSpawnPointDistance: 2.75
+  _bulletHorizontalSpawnPointDistance: 0.65
+  _firstBulletSpawnDelaySeconds: 0.1
+  _bulletSpawnDelaySeconds: 0.8
+  _firstGasterBlasterSpawnDelaySeconds: 0.25
+  _gasterBlasterSpawnDelaySeconds: 1.5
+  _bulletMovementSpeed: 3
+  _bulletFullAlphaDistance: 0.3
+  _gasterBlasterShootDelaySeconds: 1
+  _gasterBlasterConfigs:
+  - <SpawnPosition>k__BackingField: {x: -3, y: 11}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: -1.25, y: 4.5}
+    <ShootRotation>k__BackingField: 0
+  - <SpawnPosition>k__BackingField: {x: 3, y: 11}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: 1.25, y: 4.5}
+    <ShootRotation>k__BackingField: 0
