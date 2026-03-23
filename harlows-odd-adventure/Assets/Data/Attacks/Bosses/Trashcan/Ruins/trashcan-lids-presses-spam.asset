@@ -18,9 +18,9 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
   _trashcanLidPressPrefab: {fileID: 6792441618457323400, guid: fc266127b785ba84694ef8a8e93b4e7a, type: 3}
   _firstSpawnDelaySeconds: 0.15
-  _spawnDelaySeconds: 1
+  _spawnDelaySeconds: 0.9
   _lidsDistance: 5
-  _warningTimeSeconds: 0.8
+  _warningTimeSeconds: 0.75
   _lidsStayCompressedTimeSeconds: 0.2
   _lidsFadeInTimeSeconds: 0.35
   _lidsFadeOutTimeSeconds: 0.35
