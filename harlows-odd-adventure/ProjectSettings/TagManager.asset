@@ -52,6 +52,9 @@ TagManager:
   - name: Bullets
     uniqueID: 3520489703
     locked: 0
+  - name: BulletSpawnMarkers
+    uniqueID: 650449525
+    locked: 0
   - name: Characters
     uniqueID: 2034228587
     locked: 0
