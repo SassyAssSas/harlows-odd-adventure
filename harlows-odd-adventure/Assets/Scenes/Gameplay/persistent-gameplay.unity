@@ -1231,7 +1231,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6007857137893288414, guid: 8c5ef539b9128f64fb2df3e7adec9e4f, type: 3}
@@ -6477,7 +6477,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 282, y: 18}
+  m_SizeDelta: {x: 288, y: 18}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &166436675
 MonoBehaviour:
@@ -18209,7 +18209,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
@@ -28050,7 +28050,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6403259634049426326, guid: ef0beabc7a25ac24682c0b85e2e41064, type: 3}
@@ -61543,6 +61543,7 @@ MonoBehaviour:
   _itemButtonSelector: {fileID: 578326947}
   _actionSelector: {fileID: 341686242}
   _feedCharacterSelector: {fileID: 1178673866}
+  _maxNameWidth: 213
 --- !u!225 &1811195689
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -61715,7 +61716,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}

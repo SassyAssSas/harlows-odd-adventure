@@ -94,6 +94,12 @@ namespace Violoncello.Harlow.Global.UI {
             CanvasGroup.alpha = 1f;
         }
 
+        public void DeselectAllButtons() {
+            foreach (var button in _buttons) {
+                button.Selected = false;
+            }
+        }
+
         public virtual void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {
             setButtonContent = true;
 

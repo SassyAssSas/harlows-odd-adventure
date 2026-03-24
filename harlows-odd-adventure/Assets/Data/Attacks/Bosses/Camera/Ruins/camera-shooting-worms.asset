@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: camera-shooting-worms
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraShootingWormsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 12
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}

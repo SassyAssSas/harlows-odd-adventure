@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 31
   <Name>k__BackingField: Trash Can Lid S
-  <ShortName>k__BackingField: Trash Can Lid S
-  <ShortestName>k__BackingField: Can Lid S
+  <ShortName>k__BackingField: TrashCanLid S
+  <ShortestName>k__BackingField: TCanLid S
   <PluralName>k__BackingField: Trash Can Lids S
   <BuyPrice>k__BackingField: 160
   <SellPrice>k__BackingField: 80
@@ -25,14 +25,18 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: 
       <CharactersPerSecond>k__BackingField: 0
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: 
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* We stole\n  all of\n  them!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 6
   <Type>k__BackingField: 2

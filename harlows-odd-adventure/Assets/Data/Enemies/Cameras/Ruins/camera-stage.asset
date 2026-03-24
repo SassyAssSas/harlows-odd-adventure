@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Camera
   <ShortName>k__BackingField: Camera
-  <MaxHealth>k__BackingField: 100
+  <MaxHealth>k__BackingField: 350
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 11
-  <MaxAttack>k__BackingField: 12
+  <MinAttack>k__BackingField: 13
+  <MaxAttack>k__BackingField: 16
   <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}

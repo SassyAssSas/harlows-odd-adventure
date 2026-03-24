@@ -249,7 +249,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var textButton = (TextButton)button;
 
                 if (characterModel.EquipmentSlots[id].TryGetEquipment(out Equipment equipment)) {
-                    textButton.Text = equipment.GetNameForWithMaxLength(13);
+                    textButton.Text = equipment.GetNameForWithMaxMonoCharactersAmount(13);
 
                     textButton.Faded = false;
                 }
@@ -282,7 +282,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? $"(x{pair.Amount})"
                     : string.Empty;
 
-                textButton.SetTextAndValue(pair.Item.GetNameForWithMaxLength(13), amountText);
+                textButton.SetTextAndValue(pair.Item.GetNameForWithMaxMonoCharactersAmount(13), amountText);
             });
         }
     }

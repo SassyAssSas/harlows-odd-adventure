@@ -190,9 +190,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 damageView.StackDamageValue(damage, color, targetFilling);
             }
 
-            Model.TensionPoints += Mathf.RoundToInt(accuracy * MaxTensionPointsForHit);
+            Model.TensionPoints += accuracy * MaxTensionPointsForHit;
 
-            View.TensionPointsBar.SetValue(Model.TensionPoints);
+            View.TensionPointsBar.SetValue(Model.RoundTensionPoints);
         }
 
         private void ApplyBleedingDamage(int enemyOrderId, CancellationToken cancellationToken) {

@@ -26,9 +26,10 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private ListButtonSelector _feedCharacterSelector;
 
-        private bool inPreviewMode;
+        [SerializeField]
+        private int _maxNameWidth = 186;
 
-        private const int MaxNameWidth = 186;
+        private bool inPreviewMode;
 
         private void Start() {
             _feedCharacterSelector.gameObject.SetActive(false);
@@ -48,6 +49,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             UpdateFoodItemsButtonsContent();
 
+            _itemButtonSelector.DeselectAllButtons();
             _itemButtonSelector.ShowPreview();
             _itemButtonSelector.gameObject.SetActive(true);
         }
@@ -59,6 +61,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             inPreviewMode = false;
 
+            _itemButtonSelector.DeselectAllButtons();
             _itemButtonSelector.Show();
             _itemButtonSelector.gameObject.SetActive(false);
         }
@@ -191,11 +194,21 @@ namespace Violoncello.Harlow.Gameplay {
                     var pair = _sessionModel.FoodItems[id];
                     var labelValueButton = (LabelValueButton)button;
 
-                    var name = labelValueButton.GetTextDisplayPreferredSize(pair.Item.Name).x <= MaxNameWidth
-                        ? pair.Item.Name
-                        : labelValueButton.GetTextDisplayPreferredSize(pair.Item.ShortName).x <= MaxNameWidth
-                            ? pair.Item.ShortName
-                            : pair.Item.ShortestName;
+                    string name;
+                    
+                    if (labelValueButton.GetTextDisplayPreferredSize($"* {pair.Item.Name}").x <= _maxNameWidth) {
+                        name = pair.Item.Name;
+                    }
+                    else if (labelValueButton.GetTextDisplayPreferredSize($"* {pair.Item.ShortName}").x <= _maxNameWidth) {
+                        name = pair.Item.ShortName;
+                    }
+                    else if (labelValueButton.GetTextDisplayPreferredSize($"* {pair.Item.ShortestName}").x <= _maxNameWidth) {
+                        name = pair.Item.ShortestName;
+                    }
+                    else {
+                        name = pair.Item.ShortestName;
+                        Debug.Log($"\"{pair.Item.Name}\" - all item names are too long to fit in the items list. ");
+                    }
 
                     var amount = pair.Amount > 1
                         ? $"(x{pair.Amount})"

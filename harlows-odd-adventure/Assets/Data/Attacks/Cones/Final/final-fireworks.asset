@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b429846a9872b04d8f6854bd7d61cf1, type: 3}
   m_Name: final-fireworks
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.FireworksAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
+  _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _spawnBias: 0.5
   _bulletsPerRow: 3

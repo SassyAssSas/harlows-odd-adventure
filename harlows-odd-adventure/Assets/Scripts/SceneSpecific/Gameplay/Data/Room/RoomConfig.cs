@@ -90,17 +90,23 @@ namespace Violoncello.Harlow.Gameplay {
 
             [field: Header("Blocks")]
             [field: SerializeField]
-            [field: Tooltip("The last level after which this encounter won't happen anymore.")]
+            [field: Tooltip("If at least one party member has a level higher than this - encounter won't happen.")]
             public int MaxLevel { get; private set; }
+
+            [field: SerializeField]
+            [field: Tooltip("If the player party has more members than this value - encounter won't happen.")]
+            public int MaxPartyMembersAmount { get; private set; }
 
             public bool FitsCondition(SessionModel sessionModel) {
                 var minPartyMembersFulfilled = sessionModel.PartyMembers.Count >= MinPartyMembersAmount;
                 var minLevelFulfilled = sessionModel.PartyMembers.Any(m => m.Level >= MinLevel);
+
                 var maxLevelFulfilled = sessionModel.PartyMembers.Any(m => m.Level <= MaxLevel);
+                var maxPartyMembersFulfilled = sessionModel.PartyMembers.Count <= MaxPartyMembersAmount;
 
                 return Fulfillment switch {
-                    ConditionsFulfillment.All => minPartyMembersFulfilled && minLevelFulfilled && maxLevelFulfilled,
-                    ConditionsFulfillment.Any => (minPartyMembersFulfilled || minLevelFulfilled) && maxLevelFulfilled,
+                    ConditionsFulfillment.All => minPartyMembersFulfilled && minLevelFulfilled && maxLevelFulfilled && maxPartyMembersFulfilled,
+                    ConditionsFulfillment.Any => (minPartyMembersFulfilled || minLevelFulfilled) && maxLevelFulfilled && maxPartyMembersFulfilled,
                     _ => throw new NotImplementedException($"Unhandled case: {Fulfillment}"),
                 };
             }

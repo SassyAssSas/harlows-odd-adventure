@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: camera-meteors
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraMeteorsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 11
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules: []
   <BoxSize>k__BackingField: {x: 4.6, y: 4.6}
   <BoxPosition>k__BackingField: {x: 0, y: -1.3}

@@ -9,11 +9,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public DoubleIdCollection<EnemyModel> Enemies { get; set; }
         public List<CharacterModelWrapper> PartyMembers { get; set; }
 
-        private int _tensionPoints;
-        public int TensionPoints { 
+        private float _tensionPoints;
+        public float TensionPoints { 
             get => _tensionPoints;
-            set => _tensionPoints = Mathf.Clamp(value, 0, 100);
+            set {
+                _tensionPoints = Mathf.Clamp(value, 0, 100);
+                RoundTensionPoints = Mathf.FloorToInt(_tensionPoints);
+            }
         }
+
+        public int RoundTensionPoints { get; private set; } 
 
         private int _enemyTensionPoints;
         public int EnemySkillPoints {

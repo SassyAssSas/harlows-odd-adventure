@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Id>k__BackingField: 38
   <Name>k__BackingField: Heart Locket B
-  <ShortName>k__BackingField: H.Locket B
+  <ShortName>k__BackingField: HeartLocket B
   <ShortestName>k__BackingField: H.Locket B
   <PluralName>k__BackingField: Heart Lockets B
   <BuyPrice>k__BackingField: 80
@@ -25,14 +25,18 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: 
       <CharactersPerSecond>k__BackingField: 0
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: 
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* It's\n  super\n  pretty!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 3
   <Type>k__BackingField: 1

@@ -29,9 +29,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         protected override bool TryPayForDash() {
-            if (_encounterModel.TensionPoints >= _dashTensionPointsCost) {
+            if (_encounterModel.RoundTensionPoints >= _dashTensionPointsCost) {
                 _encounterModel.TensionPoints -= _dashTensionPointsCost;
-                _encounterView.TensionPointsBar.SetValue(_encounterModel.TensionPoints);
+                _encounterView.TensionPointsBar.SetValue(_encounterModel.RoundTensionPoints);
                 return true;
             }
 

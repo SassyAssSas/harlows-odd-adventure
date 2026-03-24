@@ -117,7 +117,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ? Background
                 : SessionModel.CurrentRoom.EncounterBackground;
 
-            View.TensionPointsBar.SetValue(Model.TensionPoints, false);
+            View.TensionPointsBar.SetValue(Model.RoundTensionPoints, false);
 
             View.FleeButton.ButtonEnabled = Fleeable;
 

@@ -11,7 +11,11 @@ namespace Violoncello.Harlow.Gameplay {
             return _grazeAreaScale;
         }
 
-        protected override void OnGraze() {
+        protected override void OnMainGraze() {
+            
+        }
+
+        protected override void OnSecondaryGraze() {
             
         }
     }

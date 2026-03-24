@@ -34,15 +34,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField]
         private Sprite[] _sprites;
         
+        public float SecondaryTensionPointsAmount { get; set; }
         public bool IsEnabled { get; set; } = true;
 
         private CancellationTokenSource cts;
 
         protected static readonly Color[] Colors = new Color[] {
             Color.white,
-            new Color32(255, 154, 213, 192),
-            new Color32(255, 128, 128, 128),
-            new Color32(128, 0, 0, 64),
+            new Color32(255, 154, 213, 160),
+            new Color32(255, 128, 128, 80),
+            new Color32(128, 0, 0, 40),
             new Color(0, 0, 0, 0)
         };
 
@@ -51,7 +52,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private AudioPlayer _audioPlayer;
         protected AudioPlayer AudioPlayer;
 
-        protected abstract void OnGraze();
+        protected abstract void OnMainGraze();
+        protected abstract void OnSecondaryGraze();
         protected abstract int GetGrazeAreaScale();
 
         [Inject]
@@ -59,7 +61,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer = audioPlayer;
         }
 
-        public void Initialize() {
+        public void Initialize(float secondaryTensionPoints) {
             var scale = GetGrazeAreaScale();
 
             if (scale < 1 || scale > _sprites.Length) {
@@ -72,6 +74,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
            
             _spriteRenderer.sprite = _sprites[scale - 1];
             lastFlickerTime = double.NegativeInfinity;
+
+            SecondaryTensionPointsAmount = secondaryTensionPoints;
         }
 
         public void TryGraze() {
@@ -81,22 +85,33 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var colliders = new List<Collider2D>();
             _collider.Overlap(new ContactFilter2D() { layerMask = Layers.BulletLayerMask, useLayerMask = true }, colliders);
-            
+
+            var isCollidingBullet = false;
+
             foreach (var collider in colliders) {
                 if (collider.gameObject.TryGetComponent(out Bullet bullet)) {
+                    isCollidingBullet = true;
+
                     if (bullet.TensionPoints > 0) {
+                        lastFlickerTime = Time.time;
                         bullet.TensionPoints--;
 
                         Flicker();
+                        OnMainGraze();
 
-                        lastFlickerTime = Time.time;
-
-                        OnGraze();
+                        return;
                     }
                 }
                 else {
                     Debug.LogError($"GameObject on Bullet layer is missing the {nameof(Bullet)} component.", collider.gameObject);
                 }
+            }
+
+            if (isCollidingBullet && Time.timeAsDouble - _whiteColorTimeSeconds < lastFlickerTime) {
+                lastFlickerTime = Time.time;
+
+                ShowPinkGraze();
+                OnSecondaryGraze();
             }
         }
 
@@ -106,6 +121,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts = new();
 
             Routine.Run(FlickerRoutine(cts.Token));
+        }
+
+        private void ShowPinkGraze() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = new();
+
+            Routine.Run(ShowPinkRoutine(cts.Token));
         }
 
         private IEnumerator<Routine> FlickerRoutine(CancellationToken cancellationToken) {
@@ -127,6 +150,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             for (int i = 3; i < Colors.Length && !cancellationToken.IsCancellationRequested; i++) {
                 var startColor = _spriteRenderer.color;
+
+                yield return Routine.DoOverTime(_nextColorDelaySeconds, cancellationToken, (t) => {
+                    _spriteRenderer.color = Color.Lerp(startColor, Colors[i], t);
+                });
+            }
+        }
+
+        private IEnumerator<Routine> ShowPinkRoutine(CancellationToken cancellationToken) {
+            var startColor = _spriteRenderer.color;
+
+            yield return Routine.DoOverTime(_nextColorDelaySeconds, cancellationToken, (t) => {
+                _spriteRenderer.color = Color.Lerp(startColor, Colors[2], t);
+            });
+
+            yield return Routine.WaitWhile(() => IsEnabled && IsTouchingBullets(), cancellationToken);
+
+            for (int i = 3; i < Colors.Length && !cancellationToken.IsCancellationRequested; i++) {
+                startColor = _spriteRenderer.color;
 
                 yield return Routine.DoOverTime(_nextColorDelaySeconds, cancellationToken, (t) => {
                     _spriteRenderer.color = Color.Lerp(startColor, Colors[i], t);

@@ -80,6 +80,12 @@ namespace Violoncello.Harlow.Global.UI {
             CanvasGroup.alpha = 0.25f;
         }
 
+        public void DeselectAllButtons() {
+            foreach (var button in _buttons) {
+                button.Selected = false;
+            }
+        }
+
         public void ResetSelector() {
             currentPage = 0;
 

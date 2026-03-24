@@ -11,6 +11,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField, Min(0f)]
         protected float AttackTimeSeconds { get; private set; } = 8f;
 
+        [field: SerializeField, Min(0f)]
+        public float SecondaryTensionPoints { get; protected set; }
+
         [field: SerializeField]
         private AttackModule[] _modules = Array.Empty<AttackModule>();
         public IReadOnlyCollection<AttackModule> Modules => _modules;
@@ -20,7 +23,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [field: SerializeField]
         public Vector2 BoxPosition { get; protected set; }
-
+        
         public bool IsInitialized { get; private set; }
 
         protected AudioPlayer AudioPlayer { get; private set; }

@@ -26,13 +26,14 @@ MonoBehaviour:
   <MaxGoldReward>k__BackingField: 104
   <MinReducedGoldReward>k__BackingField: 94
   <MaxReducedGoldReward>k__BackingField: 104
-  <MinExperienceReward>k__BackingField: 3450
-  <MaxExperienceReward>k__BackingField: 3600
-  <MinReducedExperienceReward>k__BackingField: 3450
-  <MaxReducedExperienceReward>k__BackingField: 3600
+  <MinExperienceReward>k__BackingField: 2950
+  <MaxExperienceReward>k__BackingField: 3250
+  <MinReducedExperienceReward>k__BackingField: 1950
+  <MaxReducedExperienceReward>k__BackingField: 2050
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 724d78e1956bcce479ab91f2ce16ac18, type: 2}
   - {fileID: 11400000, guid: d25e43ffcfbdf37429c2b2df590bd40c, type: 2}
   - {fileID: 11400000, guid: 08e71df43dbb2e64f9730ddf92f17c9d, type: 2}
   - {fileID: 11400000, guid: 260a1eba937170c41827dde26815e348, type: 2}
+  <Skills>k__BackingField: []
   <ImmuneToSkills>k__BackingField: []

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: gaster-lines-and-blasters
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterLinesAndBlastersAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules: []
   <BoxSize>k__BackingField: {x: 3, y: 6}
   <BoxPosition>k__BackingField: {x: 0, y: -0.5999999}

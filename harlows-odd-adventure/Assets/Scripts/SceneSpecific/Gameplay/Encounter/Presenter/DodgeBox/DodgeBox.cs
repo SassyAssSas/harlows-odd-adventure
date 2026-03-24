@@ -154,7 +154,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _soul.RawPosition = RawPosition;
             _soul.Initialize();
 
-            _graze.Initialize();
+            _graze.Initialize(attack.SecondaryTensionPoints);
 
             attack.Initialize(_audioPlayer, this, _soul);
 

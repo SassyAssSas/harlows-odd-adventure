@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d9a25de01f8e14b876ec5041679bad, type: 3}
   m_Name: trashcan-pour-trash
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanPourTrashAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
+  _modules: []
   <BoxSize>k__BackingField: {x: 3.75, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 8
   _bulletPrefab: {fileID: 4453647591926017888, guid: c137bf5d878ab174790b7282c3c850a4, type: 3}
   _trashcanPrefab: {fileID: 8190112336373490906, guid: d2925fcbd5874454b9c78882ea1a1bff, type: 3}
   _bulletSpawnLineVerticalDistance: 3

@@ -6,12 +6,10 @@ using Violoncello.Routines;
 namespace Violoncello.Harlow.Global.UI {
     public interface IButtonSelector {
         public void Hide();
-
         public void ShowPreview();
-
         public void Show();
-
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null);
+        public void DeselectAllButtons();
 
         public IEnumerator<Routine> SelectButtonRoutine(
             HeapContainer<bool> confirmedSelection,

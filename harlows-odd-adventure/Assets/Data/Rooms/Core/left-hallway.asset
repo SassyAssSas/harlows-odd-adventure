@@ -22,6 +22,7 @@ MonoBehaviour:
     m_Extent: {x: 8, y: 6, z: 0}
   <EnableCameraStaticOverlay>k__BackingField: 1
   <EnableMinimapOverlay>k__BackingField: 1
+  <EnableSaving>k__BackingField: 1
   <Difficulty>k__BackingField: 5
   <Encounters>k__BackingField:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 2d0b684d465d41643ac543b9080ee9c1, type: 2}
@@ -29,16 +30,19 @@ MonoBehaviour:
     <MinPartyMembersAmount>k__BackingField: 0
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 19
+    <MaxPartyMembersAmount>k__BackingField: 3
   - <Encounter>k__BackingField: {fileID: 11400000, guid: d53f83fa9adbc194291d29c4b6af09f3, type: 2}
     <MinLevel>k__BackingField: 18
     <MinPartyMembersAmount>k__BackingField: 0
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 999
+    <MaxPartyMembersAmount>k__BackingField: 3
   - <Encounter>k__BackingField: {fileID: 11400000, guid: 08e060e7fd4b3a543ae0c6880d6cdcb8, type: 2}
     <MinLevel>k__BackingField: 19
     <MinPartyMembersAmount>k__BackingField: 3
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 999
+    <MaxPartyMembersAmount>k__BackingField: 3
   <EncounterBackground>k__BackingField: {fileID: 21300000, guid: d912262d7a0da944e920940d3636f995, type: 3}
   <AverageWalkDistanceForEncounter>k__BackingField: 30
   <WalkDistanceForEncounterMargin>k__BackingField: 2

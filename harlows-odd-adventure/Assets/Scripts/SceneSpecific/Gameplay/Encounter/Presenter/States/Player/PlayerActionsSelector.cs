@@ -15,7 +15,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private AudioPlayer _audioPlayer;
         private EncounterAudioConfig _audioConfig;
 
-        private int initialTensionPoints;
+        private float initialTensionPoints;
         private int[] initialCharactersMana;
 
         private const int FightMainActionId = 0;
@@ -321,8 +321,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             confirmedSelection.Value = true;
             playerActions.Add(new DefendPlayerAction(characterId));
 
-            _model.TensionPoints = Mathf.Clamp(_model.TensionPoints + 16, 0, 100);
-            _view.TensionPointsBar.SetValue(_model.TensionPoints);
+            _model.TensionPoints += 16;
+            _view.TensionPointsBar.SetValue(_model.RoundTensionPoints);
 
             yield break;
         }
@@ -396,7 +396,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 characterModel.Mana = initialCharactersMana[i] - usedMana;
             }
 
-            _view.TensionPointsBar.SetValue(_model.TensionPoints);
+            _view.TensionPointsBar.SetValue(_model.RoundTensionPoints);
             _view.BottomInfoPanel.UpdateContent();
         }
     }

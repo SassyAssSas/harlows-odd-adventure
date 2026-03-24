@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: omega-triplets
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TripletsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _spawnMarkerPrefab: {fileID: 1984060075482042119, guid: 5f6d1d226c335e940911fa0ba0fe57ff, type: 3}
   _spawnAreasHorizontalDistance: 4
   _spawnAreasSize: {x: 1.5, y: 4.5}
   _firstBatchSpawnDelaySeconds: 0.15
@@ -29,11 +29,4 @@ MonoBehaviour:
   _layersPerBatch: 3
   _bulletAngleOffset: 25
   _bulletMovementSpeed: 3
-  _spawnMarkerConfig:
-    <MiddleSize>k__BackingField: 1.5
-    <SizeOffset>k__BackingField: 0.2
-    <ExpandTimeSeconds>k__BackingField: 0.25
-    <WobbleTimeSeconds>k__BackingField: 0.1
-    <DisappearTimeSeconds>k__BackingField: 0.5
-    <WobbleCyclesAmount>k__BackingField: 3
   _bulletFadeInTimeSeconds: 0.5

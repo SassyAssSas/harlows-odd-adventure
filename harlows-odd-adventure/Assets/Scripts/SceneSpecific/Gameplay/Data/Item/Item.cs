@@ -43,14 +43,14 @@ namespace Violoncello.Harlow.Gameplay {
             }
         }
 
-        public string GetNameForWithMaxLength(int length) {
-            if (Name.Length <= length) {
+        public string GetNameForWithMaxMonoCharactersAmount(int amount) {
+            if (Name.Length <= amount) {
                 return Name;
             }
-            else if (ShortName.Length <= length) {
+            else if (ShortName.Length <= amount) {
                 return ShortName;
             }
-            else if (ShortestName.Length <= length) {
+            else if (ShortestName.Length <= amount) {
                 return ShortestName;
             }
             else {

@@ -286,7 +286,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var deadPartyMemberWrapper = _model.PartyMembers[id];
 
                 _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;
-                _view.TensionPointsBar.SetValue(_model.TensionPoints);
+                _view.TensionPointsBar.SetValue(_model.RoundTensionPoints);
 
                 deadPartyMemberWrapper.IsTargeted = false;
                 deadPartyMemberWrapper.StatusEffects.Clear();

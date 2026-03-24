@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone BETA
   <ShortName>k__BackingField: Cone BETA
-  <MaxHealth>k__BackingField: 60
+  <MaxHealth>k__BackingField: 64
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 11
   <MaxAttack>k__BackingField: 12
@@ -22,12 +22,12 @@ MonoBehaviour:
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 9
-  <MinGoldReward>k__BackingField: 18
-  <MaxGoldReward>k__BackingField: 28
-  <MinReducedGoldReward>k__BackingField: 14
-  <MaxReducedGoldReward>k__BackingField: 18
-  <MinExperienceReward>k__BackingField: 22
-  <MaxExperienceReward>k__BackingField: 24
+  <MinGoldReward>k__BackingField: 14
+  <MaxGoldReward>k__BackingField: 20
+  <MinReducedGoldReward>k__BackingField: 9
+  <MaxReducedGoldReward>k__BackingField: 12
+  <MinExperienceReward>k__BackingField: 26
+  <MaxExperienceReward>k__BackingField: 30
   <MinReducedExperienceReward>k__BackingField: 4
   <MaxReducedExperienceReward>k__BackingField: 7
   <Attacks>k__BackingField:
@@ -35,4 +35,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6106ae7a150696b428d149a360252b38, type: 2}
   - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
   - {fileID: 11400000, guid: 697165c226848d14a8e82932d00de924, type: 2}
+  <Skills>k__BackingField: []
   <ImmuneToSkills>k__BackingField: []

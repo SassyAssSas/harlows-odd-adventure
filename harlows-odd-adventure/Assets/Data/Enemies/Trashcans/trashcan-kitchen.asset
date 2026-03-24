@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Trash Can
   <ShortName>k__BackingField: Trash Can
-  <MaxHealth>k__BackingField: 80
+  <MaxHealth>k__BackingField: 100
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 12
   <MaxAttack>k__BackingField: 13

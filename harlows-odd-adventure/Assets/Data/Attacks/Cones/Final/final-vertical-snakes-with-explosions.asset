@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b677096682db5649a393e66e8ffdfec, type: 3}
   m_Name: final-vertical-snakes-with-explosions
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.VerticalSnakesWithExplosionsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 12
+  <SecondaryTensionPoints>k__BackingField: 0.2
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.5, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 12
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _boxPrefab: {fileID: 8805159541838214336, guid: 215787dbe5f695243979f4db37948635, type: 3}
   _boxSpawnAreaHorizontalDistance: 5

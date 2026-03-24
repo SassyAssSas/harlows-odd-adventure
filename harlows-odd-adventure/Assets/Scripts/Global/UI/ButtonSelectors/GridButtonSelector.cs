@@ -122,6 +122,12 @@ namespace Violoncello.Harlow.Global.UI {
             _floatDirection = floatDirection;
         }
 
+        public void DeselectAllButtons() {
+            foreach (var button in _buttons) {
+                button.Selected = false;
+            }
+        }
+
         public void SetButtonsContent(int sourceLength, Action<int, MenuButton> bindItem, Func<int, CustomSound> customSounds = null) {
             _contentSourceLength = sourceLength;
             _bindItem = bindItem;

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: gamma-encased-spinning-triangles
   m_EditorClassIdentifier: 
   <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules:
   - {fileID: 11400000, guid: 4823dfd25cdf3aa4bbacf342caa84686, type: 2}
   <BoxSize>k__BackingField: {x: 3.75, y: 3.75}

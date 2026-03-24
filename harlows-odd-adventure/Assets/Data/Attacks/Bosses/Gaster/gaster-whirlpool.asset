@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92be0544e3b8bc94dbef6b253080b8f0, type: 3}
   m_Name: gaster-whirlpool
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CirclesToCenterAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 10.75
+  <SecondaryTensionPoints>k__BackingField: 0.2
+  _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
-  <Modules>k__BackingField: []
-  <AttackTimeSeconds>k__BackingField: 10.75
   _gasterBlaster: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _spawnRadius: 6

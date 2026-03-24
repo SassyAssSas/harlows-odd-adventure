@@ -32,7 +32,7 @@ MonoBehaviour:
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: Clears all status effects.
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: "* Funniest\n  shit\n  ever!"
+    <Text>k__BackingField: "* I wonder\n  how he\n  makes\n  it!"
     <CharactersPerSecond>k__BackingField: 25
     <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}

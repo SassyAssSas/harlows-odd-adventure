@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: camera-lines-and-bombs
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraBoxLinesWithBombsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.2
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
@@ -34,7 +35,6 @@ MonoBehaviour:
   _lineVerticalMovementSpeed: 2
   _bulletRotationRadius: 0.04
   _bulletRotationSpeed: 500
-  _tensionPointsPerBullet: 1
   _bombsColumnsAmount: 6
   _bombFadeInTimeSeconds: 0.5
   _bulletBeginFadeOutDistance: 4.5

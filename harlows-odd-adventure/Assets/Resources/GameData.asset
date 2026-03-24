@@ -28,6 +28,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4931dc8756662b04184ff0695fae9fae, type: 2}
   - {fileID: 11400000, guid: 615ee4ea96c73cc4d8ff30b773c2c38c, type: 2}
   - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
+  - {fileID: 11400000, guid: fa5e54c952a2e134b8bef6c1c7f2b2e5, type: 2}
   equipment:
   - {fileID: 11400000, guid: 14690705a5a8e6c4a82afa80d79e0a83, type: 2}
   - {fileID: 11400000, guid: 53187d9246886524bb9aa87f07cfdf39, type: 2}

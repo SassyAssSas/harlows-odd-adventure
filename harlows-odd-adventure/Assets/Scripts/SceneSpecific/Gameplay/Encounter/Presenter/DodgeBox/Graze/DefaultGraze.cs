@@ -16,13 +16,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _encounterView = encounterView;
         }
 
-        protected override void OnGraze() {
-            _encounterModel.TensionPoints = Mathf.Clamp(_encounterModel.TensionPoints + 1, 0, 100);
-            _encounterView.TensionPointsBar.SetValue(_encounterModel.TensionPoints, false);
+        protected override void OnMainGraze() {
+            _encounterModel.TensionPoints += 1;
+            _encounterView.TensionPointsBar.SetValue(_encounterModel.RoundTensionPoints, false);
         }
 
         protected override int GetGrazeAreaScale() {
             return 1 + _sessionModel.PartyMembers.Sum(c => c.BoostSlot.TryGetEquipment(out BoostItem boost) && boost.IncreaseGrazeArea ? 1 : 0);
+        }
+
+        protected override void OnSecondaryGraze() {
+            _encounterModel.TensionPoints += SecondaryTensionPointsAmount;
+            _encounterView.TensionPointsBar.SetValue(_encounterModel.RoundTensionPoints, false);
         }
     }
 }
