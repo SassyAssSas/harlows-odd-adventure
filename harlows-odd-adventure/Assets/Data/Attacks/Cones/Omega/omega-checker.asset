@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: omega-checker
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CheckerRainAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.1
   _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 4.75}
   <BoxPosition>k__BackingField: {x: 0, y: -1.2249999}

@@ -125,7 +125,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             spawnedSlashViews.Add(fixedId, view);
         }
 
-        public void SpawnSlashOnEnemyId(int fixedId, int enemyFixedId, Color color) {
+        public void SpawnSlashOnEnemyFixedId(int fixedId, int enemyFixedId, Color color) {
             var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
             var slashView = _slashViewPool.Spawn(enemyView.RectTransform.anchoredPosition, color);
 
@@ -174,8 +174,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return damageView;
         }
 
-        public void SpawnEffectIconGroupOnEnemyOrderId(int id, int enemyOrderId) {
-            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+        public void SpawnEffectIconGroupOnEnemyFixedId(int id, int enemyFixedId) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
             var iconGroupView = _effectIconViewPool.Spawn(enemyView.GetEffectsIconsPosition());
 
             spawnedEffectIconViews.Add(id, iconGroupView);
@@ -214,7 +214,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _damageViewPool.Despawn(spawnedDamageViews.GetAtOrderId(orderId));
             spawnedDamageViews.RemoveAtFixedId(orderId);
         }
-        
+
+        public EffectPopupGroupView SpawnEffectPopupOnEnemyFixedId(int id, int enemyFixedId) {
+            var offset = new Vector2(0f, -25);
+
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
+            var effectView = _effectPopupViewPool.Spawn(enemyView.RectTransform.anchoredPosition + offset);
+
+            spawnedEffectPopupViews.Add(id, effectView);
+
+            return effectView;
+        }
+
         public EffectPopupGroupView SpawnEffectPopupOnEnemyOrderId(int id, int enemyOrderId) {
             var offset = new Vector2(0f, -25);
 
@@ -252,9 +263,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             spawnedEffectPopupViews.Clear();
         }
-
-        public IEnumerator<Routine> SkillAnimateAndDespawnOnEnemyOrderIdRoutine(int enemyOrderId, string animationName, CancellationToken cancellationToken) {
-            var enemyView = spawnedEnemyViews.GetAtOrderId(enemyOrderId);
+        
+        public IEnumerator<Routine> SkillAnimateAndDespawnOnEnemyFixedIdRoutine(int enemyFixedId, string animationName, CancellationToken cancellationToken) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
             var skillView = _skillViewPool.Spawn(enemyView.transform.position, animationName);
 
             yield return Routine.WaitForSubroutine(skillView.PlayRoutine(cancellationToken));

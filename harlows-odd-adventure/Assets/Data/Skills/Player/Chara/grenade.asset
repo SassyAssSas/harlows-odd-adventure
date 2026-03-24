@@ -17,7 +17,10 @@ MonoBehaviour:
   <Description>k__BackingField: Chara throws a grenade that deals damage to all the
     enemies.
   <StatMenuDescription>k__BackingField: Deals damage to all the enemies.
-  <UsageText>k__BackingField: '* Chara throws a grenade!'
+  <ActionText>k__BackingField: '* Chara uses GRENADE!'
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 20
   <ManaCost>k__BackingField: 20
   <EffectSound>k__BackingField: {fileID: 11400000, guid: abe59b382c9e8034ca6a235aa3c8d975, type: 2}

@@ -241,13 +241,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     if (item.RestoreMana != 0) {
                         var text = item.RestoreManaInPercents
-                            ? $"{item.RestoreMana}% MANA"
-                            : $"{item.RestoreMana} MANA";
+                            ? $"{item.RestoreMana}% MN"
+                            : $"{item.RestoreMana} MN";
 
                         textPieces.Add(text);
                     }
 
-                    _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textPieces)}.";
+                    _view.Textbox.BottomDescription.text = $"Restores {string.Join(" and ", textPieces)}";
                 } 
             });
 

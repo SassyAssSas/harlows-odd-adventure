@@ -10,15 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c86bee0aa8f5207468e4d2400826ebb5, type: 3}
-  m_Name: heal-prayer
+  m_Name: invocation
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Heal Prayer
+  <Name>k__BackingField: Invocation
   <SpacelessName>k__BackingField: HealPrayer
-  <Description>k__BackingField: Asriel uses dark magic to heal all your party members
-    by 50% of their max HP.
+  <Description>k__BackingField: Asriel invokes the lord Satan to heal all your party
+    members by 50% of their max health.
   <StatMenuDescription>k__BackingField: Heals all your party member's 50% HP.
-  <UsageText>k__BackingField: '* Asriel uses Heal Prayer!'
-  <TensionPointsCost>k__BackingField: 100
+  <ActionText>k__BackingField: '* Asriel invokes the lord Satan!
+
+    * Your party
+    got healed!'
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
+  <TensionPointsCost>k__BackingField: 80
   <ManaCost>k__BackingField: 50
   _healPercentage: 0.5
   _healSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

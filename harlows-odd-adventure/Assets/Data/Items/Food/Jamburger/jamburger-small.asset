@@ -40,8 +40,8 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <EncounterDescription>k__BackingField: 
-  <OverrideEncounterDescription>k__BackingField: 0
+  <EncounterDescription>k__BackingField: Heals 15 HP
+  <OverrideEncounterDescription>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0
   <RestoreHealth>k__BackingField: 15

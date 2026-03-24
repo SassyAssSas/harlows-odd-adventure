@@ -10,15 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7c928b033c17d84eb5f1319665bdbf9, type: 3}
-  m_Name: empower
+  m_Name: enhancement
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.AttackUpSkill
-  <Name>k__BackingField: Empower
-  <SpacelessName>k__BackingField: Empower
-  <Description>k__BackingField: Asriel creates a power aura around your party member
-    that increases their ATK by 30% for three turns.
+  <Name>k__BackingField: Enhancement
+  <SpacelessName>k__BackingField: Enhancement
+  <Description>k__BackingField: Asriel pours pre-workout down one of your party member's
+    throat that inreases their ATK by 30% for 3 turns.
   <StatMenuDescription>k__BackingField: Increases one of your party member's ATK
     stat by 30% for three turns.
-  <UsageText>k__BackingField: '* Asriel creates a power aura around {target}!'
+  <ActionText>k__BackingField: '* Asriel pours pre-workout down {target}''s throat!'
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20
   _sound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}

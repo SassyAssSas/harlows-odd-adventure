@@ -50,7 +50,7 @@ namespace Violoncello.Harlow.Gameplay {
                     ? "himself"
                     : targetCharacterModel.Name;
 
-                var text = Skill.UsageText.Replace("{target}", name);
+                var text = Skill.ActionText.Replace("{target}", name);
 
                 return text;
             }

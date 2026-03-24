@@ -3,21 +3,33 @@ using Violoncello.Harlow.Gameplay.Encounters;
 
 namespace Violoncello.Harlow.Gameplay {
     public abstract class Skill : ScriptableObject {
-        [field: Header("Info")]
+        [field: Header("Names")]
         [field: SerializeField]
         public string Name { get; private set; }
 
         [field: SerializeField]
         public string SpacelessName { get; private set; }
 
+        [field: Header("Descriptions")]
         [field: SerializeField, TextArea]
         public string Description { get; private set; }
 
         [field: SerializeField, TextArea]
         public string StatMenuDescription { get; private set; }
 
+        [field: Header("Action Text")]
         [field: SerializeField, TextArea(2, 2)]
-        public string UsageText { get; private set; }
+        public string ActionText { get; private set; }
+
+        [field: Header("Result Text")]
+        [field: SerializeField]
+        public bool AppendResultText { get; private set; }
+
+        [field: SerializeField]
+        public string SuccessText { get; private set; }
+
+        [field: SerializeField]
+        public string FailureText { get; private set; }
 
         [field: Header("Cost")]
         [field: SerializeField]

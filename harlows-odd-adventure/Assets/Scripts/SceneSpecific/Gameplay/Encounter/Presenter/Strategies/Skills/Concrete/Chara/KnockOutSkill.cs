@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public class Strategy : SkillStrategy<KnockOutSkill> {
-            private int targetId = 0;
+            private int targetFixedId = 0;
 
             public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, KnockOutSkill skill)
                 : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
@@ -40,35 +40,35 @@ namespace Violoncello.Harlow.Gameplay {
             public override IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken) {
                 var selectedId = new HeapContainer<int>();
 
-                yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, selectedId, cancellationToken));
+                yield return Routine.WaitForSubroutine(SelectEnemyFixedIdRoutine(confirmedSelection, selectedId, cancellationToken));
 
                 if (confirmedSelection) {
-                    targetId = selectedId.Value;
+                    targetFixedId = selectedId.Value;
                 }
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 
-                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyOrderIdRoutine(targetId, "knock-out", cancellationToken));
+                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyFixedIdRoutine(targetFixedId, "knock-out", cancellationToken));
 
                 var success = Random.value <= Skill._statusEffectChance;
-                var popup = View.SpawnEffectPopupOnEnemyOrderId(0, targetId);
+                var popup = View.SpawnEffectPopupOnEnemyFixedId(0, targetFixedId);
 
                 var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
 
-                DamageEnemy(targetId, damage, CharacterModel, cancellationToken: cancellationToken);
+                DamageEnemyAtFixedId(targetFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
 
                 if (success) {
                     yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
 
                     var turns = Random.Range(Skill._statusEffect.MinLastsTurns, Skill._statusEffect.MaxLastsTurns + 1);
 
-                    var enemyModel = Model.Enemies.GetAtOrderId(targetId);
+                    var enemyModel = Model.Enemies.GetAtOrderId(targetFixedId);
                     
                     enemyModel.StatusEffects.Add(Skill._statusEffect, turns);
 
-                    View.EffectIconViews.GetAtOrderId(targetId)
+                    View.EffectIconViews.GetAtOrderId(targetFixedId)
                                         .Reinitialize(enemyModel.StatusEffects);
                 }
                 else {

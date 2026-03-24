@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ff8ea8ef1ef9014ea48ab3b42aa5041, type: 3}
   m_Name: ricky-milk
   m_EditorClassIdentifier: 
-  <Id>k__BackingField: 3
+  <Id>k__BackingField: 9
   <Name>k__BackingField: Ricky Milk
   <ShortName>k__BackingField: RickyMilk
   <ShortestName>k__BackingField: RickMilk
@@ -38,7 +38,7 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <EncounterDescription>k__BackingField: Clears all status effects.
+  <EncounterDescription>k__BackingField: Clears all status effects
   <OverrideEncounterDescription>k__BackingField: 1
   <RestoreMana>k__BackingField: 0
   <RestoreManaInPercents>k__BackingField: 0

@@ -18,7 +18,10 @@ MonoBehaviour:
     damage and might KNOCK OUT the enemy for a few turns.
   <StatMenuDescription>k__BackingField: Deals some damage and has a 30% chance to
     give KNOCKED OUT effect.
-  <UsageText>k__BackingField: "* Chara attempts to knock out\n  the enemy!"
+  <ActionText>k__BackingField: '* Chara performs a punch combo!'
+  <AppendResultText>k__BackingField: 1
+  <SuccessText>k__BackingField: '* {target} is KNOCKED OUT!'
+  <FailureText>k__BackingField: '* {target} is unaffected! '
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 50
   _statusEffect: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}

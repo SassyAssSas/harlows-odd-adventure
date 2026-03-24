@@ -86,7 +86,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        protected IEnumerator<Routine> SelectEnemyRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken) {
+        protected IEnumerator<Routine> SelectEnemyFixedIdRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedFixedId, CancellationToken cancellationToken) {
+            var fixedIds = Model.Enemies.Select(p => p.FixedId);
+
             View.Textbox.EnemyButtonSelector.SetButtonsContent(Model.Enemies.Count, (id, button) => {
                 var enemyModel = Model.Enemies.GetAtOrderId(id);
 
@@ -97,16 +99,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ((EncounterEnemyButton)button).Initialize(name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > CharacterModel.Level);
             });
 
+            var selectedButtonId = new HeapContainer<int>();
+
             yield return Routine.WaitForSubroutine(View.Textbox.EnemyButtonSelector.SelectButtonRoutine(
                 confirmedSelection: confirmedSelection,
-                selectedContentId: selectedId,
+                selectedContentId: selectedButtonId,
                 cancellationToken: cancellationToken,
                 hideSelfAfterSelection: true
             ));
+
+            selectedFixedId.Value = fixedIds.ElementAt(selectedButtonId);
         }
 
-        protected void DamageEnemy(int enemyOrderId, int damage, CharacterModel attacker, bool accountEnemyDefense = true, CancellationToken cancellationToken = default) {
-            var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
+        protected void DamageEnemyAtFixedId(int enemyFixedId, int damage, CharacterModel attacker, bool accountEnemyDefense = true, CancellationToken cancellationToken = default) {
+            var enemyModel = Model.Enemies.GetAtOrderId(enemyFixedId);
 
             if (accountEnemyDefense) {
                 damage -= enemyModel.Defense;
@@ -122,15 +128,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 
-            if (!View.DamageViews.ContainsFixedId(enemyOrderId)) {
-                View.SpawnDamageDisplayOnEnemyOrderId(enemyOrderId, startFilling, enemyOrderId);
+            if (!View.DamageViews.ContainsFixedId(enemyFixedId)) {
+                View.SpawnDamageDisplayOnEnemyOrderId(enemyFixedId, startFilling, enemyFixedId);
             }
 
             if (damage == 0) {
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackBlockedValue(attacker.AssociatedColor, targetFilling);
+                View.DamageViews.GetAtFixedId(enemyFixedId).StackBlockedValue(attacker.AssociatedColor, targetFilling);
             }
             else {
-                View.DamageViews.GetAtFixedId(enemyOrderId).StackDamageValue(damage, attacker.AssociatedColor, targetFilling);
+                View.DamageViews.GetAtFixedId(enemyFixedId).StackDamageValue(damage, attacker.AssociatedColor, targetFilling);
             }
         }
 
@@ -181,7 +187,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public override string GetUsageText() {
-            return Skill.UsageText;
+            return Skill.ActionText;
         }
     }
 }

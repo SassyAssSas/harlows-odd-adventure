@@ -18,7 +18,10 @@ MonoBehaviour:
     and cause BLEEDING. Has a high chance of missing.
   <StatMenuDescription>k__BackingField: Has a 10% chance to give the enemy BLEEDING
     effect.
-  <UsageText>k__BackingField: '* Chara aims for a vital spot!'
+  <ActionText>k__BackingField: Chara aims for a vital spot!
+  <AppendResultText>k__BackingField: 1
+  <SuccessText>k__BackingField: '* {target} is BLEEDING!'
+  <FailureText>k__BackingField: '* And misses!'
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 20
   _statusEffect: {fileID: 11400000, guid: 27b69db57bdd525498e32066d67a5b92, type: 2}

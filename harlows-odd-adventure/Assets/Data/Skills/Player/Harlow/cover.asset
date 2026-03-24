@@ -18,7 +18,10 @@ MonoBehaviour:
     attack by taking the hit instead of them.
   <StatMenuDescription>k__BackingField: Harlow will take the damage instead of the
     covered party member.
-  <UsageText>k__BackingField: '* Harlow stands in front of {target}. '
+  <ActionText>k__BackingField: '* Harlow stands in front of {target}!'
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 25
   <ManaCost>k__BackingField: 10
   _statusEffect: {fileID: 11400000, guid: c591a3dee5b7efd41bba1539111f6b98, type: 2}

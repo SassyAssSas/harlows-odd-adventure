@@ -128,12 +128,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var enemy = enemies[i];
 
                 View.SpawnEnemy(i, enemy.Position, enemy.Config);
-                Model.Enemies.Add(i, new EnemyModel(enemy.Config, enemy.Priority, enemy.Level));
-            }
+                View.SpawnEffectIconGroupOnEnemyFixedId(i, i);
 
-            // Spawning status effect icons
-            for (int i = 0; i < View.EnemyViews.Count; i++) {
-                View.SpawnEffectIconGroupOnEnemyOrderId(i, i);
+                Model.Enemies.Add(i, new EnemyModel(enemy.Config, enemy.Priority, enemy.Level));
             }
             
             View.BottomInfoPanel.UpdateContent();
