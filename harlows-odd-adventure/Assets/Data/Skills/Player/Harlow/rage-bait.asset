@@ -18,9 +18,12 @@ MonoBehaviour:
     other party members for a few turns or until Harlow is down.
   <StatMenuDescription>k__BackingField: Makes enemies attack Harlow instead of your
     other party members.
-  <UsageText>k__BackingField: 
-  <TensionPointsCost>k__BackingField: 80
-  <ManaCost>k__BackingField: 40
+  <ActionText>k__BackingField: 
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
+  <TensionPointsCost>k__BackingField: 75
+  <ManaCost>k__BackingField: 50
   _insults:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:

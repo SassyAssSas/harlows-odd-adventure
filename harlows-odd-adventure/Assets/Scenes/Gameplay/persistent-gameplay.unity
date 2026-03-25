@@ -4164,6 +4164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _canvasGroup: {fileID: 121708732}
+  _buttonSelector: {fileID: 121708731}
   _miniStatsDisplay: {fileID: 960621620}
   submenus:
   - {fileID: 197959002}

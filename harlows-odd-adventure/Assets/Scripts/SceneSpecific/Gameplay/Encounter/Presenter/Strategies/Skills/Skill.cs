@@ -51,5 +51,9 @@ namespace Violoncello.Harlow.Gameplay {
             AudioPlayer audioPlayer, 
             EncounterAudioConfig audioConfig
         );
+
+        public virtual bool BlockSelection(SessionModel sessionModel, EncounterModel encounterModel) {
+            return false;
+        }
     }
 }

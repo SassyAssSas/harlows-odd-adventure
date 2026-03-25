@@ -19,10 +19,11 @@ MonoBehaviour:
   <StatMenuDescription>k__BackingField: Deals twice as much damage than Chara normally
     would.
   <ActionText>k__BackingField: '* Chara uses BITCH BUSTER!'
+  <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
   <FailureText>k__BackingField: 
   <TensionPointsCost>k__BackingField: 50
   <ManaCost>k__BackingField: 5
   _damageMultiplier: 2
-  _slashSound: {fileID: 0}
-  _hitSound: {fileID: 0}
+  _slashSound: {fileID: 11400000, guid: 85ee980c34dfe844ea8115bc090821b6, type: 2}
+  _hitSound: {fileID: 11400000, guid: 185d5cc340e6c5748bdfca6dd049a621, type: 2}

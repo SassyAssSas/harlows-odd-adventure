@@ -16,7 +16,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             foreach (var action in actions) {
-                View.Textbox.Text.SetNarrationText(action.SkillStrategy.GetUsageText(), true);
+                View.Textbox.Text.SetNarrationText(action.SkillStrategy.GetActionText(), true);
 
                 yield return Routine.WaitForSubroutine(action.SkillStrategy.PerformSkillRoutine(cancellationToken));
 

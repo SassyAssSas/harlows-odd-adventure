@@ -44,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay {
                 targetId = selectedId;
             }
 
-            public override string GetUsageText() {
+            public override string GetActionText() {
                 var targetCharacterModel = Model.PartyMembers[targetId].CharacterModel;
 
                 var name = targetCharacterModel.Config == CharacterModel.Config

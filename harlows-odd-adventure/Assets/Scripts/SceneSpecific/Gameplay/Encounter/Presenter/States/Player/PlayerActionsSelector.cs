@@ -154,7 +154,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var blockSelectionCondition = new Func<int, bool>((id) => {
                 var skill = character.Skills[id];
 
-                return skill.ManaCost > character.Mana || skill.TensionPointsCost > _model.TensionPoints;
+                return skill.BlockSelection(_sessionModel, _model) ||
+                       skill.ManaCost > character.Mana ||
+                       skill.TensionPointsCost > _model.TensionPoints;
             });
 
             var onButtonSwitch = new Action<int, int>((previousId, currentId) => {

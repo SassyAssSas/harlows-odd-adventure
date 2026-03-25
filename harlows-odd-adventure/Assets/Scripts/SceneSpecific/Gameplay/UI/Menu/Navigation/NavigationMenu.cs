@@ -8,19 +8,19 @@ using Zenject;
 namespace Violoncello.Harlow.Gameplay {
     [RequireComponent(typeof(ListButtonSelector))]
     public class NavigationMenu : Menu {
-        [Header("Menus")]
-        [SerializeField]
+        [SerializeField, GetComponent]
+        private ListButtonSelector _buttonSelector;
+
+        [SerializeField, GetComponentInChildren]
         private MiniatureStatsDisplay _miniStatsDisplay;
 
         [SerializeField]
         private Menu[] submenus;
 
-        private ListButtonSelector _buttonSelector;
-
-        private AudioPlayer _audioPlayer;
-
         private InputService input;
         private CancellationTokenSource cts;
+
+        private AudioPlayer _audioPlayer;
 
         public bool CanBeOpened { get; set; } = true;
 
@@ -32,8 +32,6 @@ namespace Violoncello.Harlow.Gameplay {
         private void Awake() {
             input = new();
             input.Enable();
-        
-            _buttonSelector = GetComponent<ListButtonSelector>();
 
             cts = new();
         }
@@ -43,8 +41,9 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private void OnDestroy() {
-            cts.Cancel();
-            cts.Dispose();
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
 
             input.Disable();
             input.Dispose();
@@ -77,6 +76,10 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             gameObject.SetActive(false);
+        }
+
+        public void UpdateMinuatureStatsDisplay() {
+            _miniStatsDisplay.UpdateStats();
         }
     }
 }

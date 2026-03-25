@@ -14,6 +14,10 @@ namespace Violoncello.Harlow.Gameplay {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
 
+        public override bool BlockSelection(SessionModel sessionModel, EncounterModel encounterModel) {
+            return encounterModel.PartyMembers.Count == 1;
+        }
+
         public class Strategy : SkillStrategy<CoverSkill> {
             private int targetId;
 
@@ -40,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay {
                 targetId = selectedId;
             }
 
-            public override string GetUsageText() {
+            public override string GetActionText() {
                 var targetCharacterModel = Model.PartyMembers[targetId].CharacterModel;
 
                 var name = targetCharacterModel.Config == CharacterModel.Config

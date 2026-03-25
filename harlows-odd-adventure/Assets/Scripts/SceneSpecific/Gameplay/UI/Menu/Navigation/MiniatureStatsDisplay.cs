@@ -5,8 +5,12 @@ using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class MiniatureStatsDisplay : MonoBehaviour {
+        private SessionModel _sessionModel;
+
         [Inject]
-        private SessionModel _playerData;
+        private void Construct(SessionModel sessionModel) {
+            _sessionModel = sessionModel;
+        }
 
         [SerializeField]
         private TextMeshProUGUI _nameDisplay;
@@ -56,11 +60,11 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public void UpdateStats() {
-            Name = _playerData.PartyMembers[0].Config.Name;
-            Level = _playerData.PartyMembers[0].Level;
-            MaxHealth = _playerData.PartyMembers[0].MaxHealth;
-            Health = _playerData.PartyMembers[0].Health;
-            Gold = _playerData.Gold;
+            Name = _sessionModel.PartyMembers[0].Config.Name;
+            Level = _sessionModel.PartyMembers[0].Level;
+            MaxHealth = _sessionModel.PartyMembers[0].MaxHealth;
+            Health = _sessionModel.PartyMembers[0].Health;
+            Gold = _sessionModel.Gold;
         }
     }
 }

@@ -23,11 +23,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             AudioConfig = audioConfig;
         }
 
+        public abstract Skill GetSkill();
+
         public abstract IEnumerator<Routine> SelectTargetRoutine(HeapContainer<bool> confirmedSelection, CancellationToken cancellationToken);
         public abstract IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken);
-        public abstract Skill GetSkill();
-        public abstract string GetUsageText();
+        
+        public abstract string GetActionText();
+       // public abstract string GetResultText();
 
+        public abstract bool AppendResultText { get; }
+        
         protected IEnumerator<Routine> SelectPartyMemberRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, CancellationToken cancellationToken, bool canSelectFallen = false) {
             View.Textbox.PartyMemberButtonSelector.SetButtonsContent(SessionModel.PartyMembers.Count, (id, button) => {
                 ((TextButton)button).Text = SessionModel.PartyMembers[id].Name;
@@ -170,6 +175,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
     public abstract class SkillStrategy<T> : SkillStrategy where T : Skill {
         protected T Skill { get; private set; }
 
+        public override bool AppendResultText => Skill.AppendResultText;
+
         public SkillStrategy(
             EncounterView view,
             EncounterModel model,
@@ -186,7 +193,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return Skill;
         }
 
-        public override string GetUsageText() {
+        public override string GetActionText() {
             return Skill.ActionText;
         }
     }

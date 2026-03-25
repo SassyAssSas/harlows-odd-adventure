@@ -22,7 +22,7 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 1
   <SuccessText>k__BackingField: '* {target} is KNOCKED OUT!'
   <FailureText>k__BackingField: '* {target} is unaffected! '
-  <TensionPointsCost>k__BackingField: 25
+  <TensionPointsCost>k__BackingField: 20
   <ManaCost>k__BackingField: 50
   _statusEffect: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}
   _statusEffectChance: 0.3

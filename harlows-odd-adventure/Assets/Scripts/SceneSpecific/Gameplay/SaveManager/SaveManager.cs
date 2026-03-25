@@ -18,6 +18,7 @@ namespace Violoncello.Harlow.Gameplay {
         private RoomManager _roomManager;
         private EncounterStarter _encounterStarter;
         private CameraBehaviour _camera;
+        private NavigationMenu _navigationMenu;
 
         public int LastLoadedSaveFile { get; private set; } = -1;
 
@@ -31,7 +32,8 @@ namespace Violoncello.Harlow.Gameplay {
             PartyManager partyManager,
             RoomManager roomManager,
             EncounterStarter encounterStarter,
-            CameraBehaviour camera
+            CameraBehaviour camera,
+            NavigationMenu navigationMenu
         ) {
             _player = player;
             _audioPlayer = audioPlayer;
@@ -42,6 +44,7 @@ namespace Violoncello.Harlow.Gameplay {
             _roomManager = roomManager;
             _encounterStarter = encounterStarter;
             _camera = camera;
+            _navigationMenu = navigationMenu;
         }
 
         public IEnumerator<Routine> AddCompletedMainStoryAchievement() {
@@ -183,6 +186,7 @@ namespace Violoncello.Harlow.Gameplay {
             InitializePartyManager(save);
             InitializeAudioPlayer(settings);
 
+            _navigationMenu.UpdateMinuatureStatsDisplay();
             _encounterStarter.ResetWalkedDistanceCounter();
 
             yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
