@@ -29,14 +29,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8de7233bbfdd15e4390a94777007ae0d, type: 2}
   - {fileID: 11400000, guid: 9d2c0e4fcbd104140a6e50026eec77cb, type: 2}
   - {fileID: 11400000, guid: b75fab244edebbb4f866fb8611d40e83, type: 2}
+  - {fileID: 11400000, guid: c20a21273e96e6241a52af7c198c3eef, type: 2}
   <Skills>k__BackingField: []
   <BrattyGreetingTextLine>k__BackingField:
     <Text>k__BackingField: "* Harlow!\n* Buy our\n  shit!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <CattyGreetingTextLine>k__BackingField:
     <Text>k__BackingField: "* Yeah!\n* Buy our\n  shit!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []

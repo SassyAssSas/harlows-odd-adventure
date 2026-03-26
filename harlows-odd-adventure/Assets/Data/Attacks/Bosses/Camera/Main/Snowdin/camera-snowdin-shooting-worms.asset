@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d59eaea958a83049aeee1ae0e87afe8, type: 3}
-  m_Name: camera-shooting-worms
+  m_Name: camera-snowdin-shooting-worms
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraShootingWormsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 12
   <SecondaryTensionPoints>k__BackingField: 0.2
@@ -39,8 +39,8 @@ MonoBehaviour:
   _boxRestRotationSpeed: 120
   _boxChargeRotationSpeed: 360
   _lightningLayersPerBurst: 3
-  _lightningsPerLayer: 4
-  _lightningsAngleDistance: 30
+  _lightningsPerLayer: 5
+  _lightningsAngleDistance: 25
   _lightningMinInitialMovementSpeed: 0.25
   _lightningMaxInitialMovementSpeed: 2
   _lightningMaxMovementSpeed: 4

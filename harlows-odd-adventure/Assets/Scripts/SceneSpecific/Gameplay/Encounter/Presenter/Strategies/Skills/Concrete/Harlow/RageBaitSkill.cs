@@ -48,7 +48,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var turns = Random.Range(Skill._statusEffect.MinLastsTurns, Skill._statusEffect.MaxLastsTurns + 1);
 
                 foreach (var enemy in Model.Enemies) {
-                    var popup = View.SpawnEffectPopupOnEnemyOrderId(enemy.FixedId, enemy.OrderId);
+                    var popup = View.SpawnEffectPopupOnEnemyFixedId(enemy.FixedId, enemy.FixedId);
 
                     if (enemy.Item.IsImmuneToSkill(Skill)) {
                         awaiters.Add(Routine.Run(popup.StackImmuneRoutine(cancellationToken)));
@@ -56,11 +56,11 @@ namespace Violoncello.Harlow.Gameplay {
                     else if (success) {
                         awaiters.Add(Routine.Run(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken)));
 
-                        Model.Enemies.GetAtOrderId(enemy.OrderId)
+                        Model.Enemies.GetAtFixedId(enemy.FixedId)
                                      .StatusEffects
                                      .Add(Skill._statusEffect, turns);
 
-                        View.EffectIconViews.GetAtOrderId(enemy.OrderId)
+                        View.EffectIconViews.GetAtFixedId(enemy.FixedId)
                                             .Reinitialize(enemy.Item.StatusEffects);
                     }
                     else {

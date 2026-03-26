@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0236a57c00cc75e4a8145f91eba8f6fa, type: 3}
-  m_Name: camera-meteors
+  m_Name: camera-ruins-meteors
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraMeteorsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 11
   <SecondaryTensionPoints>k__BackingField: 0.2

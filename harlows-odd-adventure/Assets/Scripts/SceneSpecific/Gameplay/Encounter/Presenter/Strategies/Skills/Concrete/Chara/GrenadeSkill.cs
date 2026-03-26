@@ -34,7 +34,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                     var damage = Mathf.RoundToInt((CharacterModel.GetTotalAttack() + 10f) * Skill.TotalAttackMultiplier);
 
-                    DamageEnemyAtFixedId(enemy.OrderId, damage, CharacterModel, cancellationToken: cancellationToken);
+                    DamageEnemyAtFixedId(enemy.FixedId, damage, CharacterModel, cancellationToken: cancellationToken);
 
                     yield return Routine.WaitForSeconds(0.3f);
                 }

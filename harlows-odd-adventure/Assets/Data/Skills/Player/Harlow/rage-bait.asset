@@ -22,7 +22,7 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
   <FailureText>k__BackingField: 
-  <TensionPointsCost>k__BackingField: 75
+  <TensionPointsCost>k__BackingField: 50
   <ManaCost>k__BackingField: 50
   _insults:
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}

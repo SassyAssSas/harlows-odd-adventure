@@ -14,18 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Trash Can
   <ShortName>k__BackingField: Trash Can
-  <MaxHealth>k__BackingField: 1200
+  <MaxHealth>k__BackingField: 1000
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 40
-  <MaxAttack>k__BackingField: 42
-  <ProjectileDamage>k__BackingField: 6
+  <MinAttack>k__BackingField: 33
+  <MaxAttack>k__BackingField: 36
+  <ProjectileDamage>k__BackingField: 7
   <Sprite>k__BackingField: {fileID: 21300000, guid: 4191081a22b4bcd44910138d77601457, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 200
-  <MaxGoldReward>k__BackingField: 250
-  <MinReducedGoldReward>k__BackingField: 200
-  <MaxReducedGoldReward>k__BackingField: 250
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 150
+  <MaxGoldReward>k__BackingField: 180
+  <MinReducedGoldReward>k__BackingField: 50
+  <MaxReducedGoldReward>k__BackingField: 100
   <MinExperienceReward>k__BackingField: 500
   <MaxExperienceReward>k__BackingField: 520
   <MinReducedExperienceReward>k__BackingField: 500
@@ -36,5 +37,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 314a792123ab0aa498f7839da83800b5, type: 2}
   - {fileID: 11400000, guid: 88ecad0c4b3fd004189af88921d377db, type: 2}
   <Skills>k__BackingField:
-  - {fileID: 11400000, guid: e1261a73fce93f44f87353a60c572fff, type: 2}
+  - {fileID: 11400000, guid: 4f8fdf3e24cd9f64a8ced2c603c07192, type: 2}
   <ImmuneToSkills>k__BackingField: []

@@ -17,6 +17,6 @@ MonoBehaviour:
 
     *
     {target} is POISONED!'
-  <Cost>k__BackingField: 60
+  <Cost>k__BackingField: 50
   _effect: {fileID: 11400000, guid: a5fe2aa1a22a4f04a845840f95434e11, type: 2}
   _sound: {fileID: 11400000, guid: b3200c43a13f6774abf4d8b622a0dbdc, type: 2}

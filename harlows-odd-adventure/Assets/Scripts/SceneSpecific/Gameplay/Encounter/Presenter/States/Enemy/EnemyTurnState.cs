@@ -22,7 +22,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Vector2 lastHitSoulPosition;
 
-        private const int TensionPointsForKilledPlayerPartyMember = 50;
+        private const int TensionPointsForKilledPlayerPartyMember = 25;
 
         private List<int> PreActionAlivePartyMembersIds;
 
@@ -347,24 +347,24 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var defense = characterModelWrapper.CharacterModel.GetTotalDefense();
 
             if (characterModelWrapper.IsDefending) {
-                defense += Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+                defense += Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
             }
 
             if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseUp)) {
-                defense += Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+                defense += Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
             }
 
             if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseDown)) {
-                defense -= Mathf.CeilToInt(Mathf.Min(1, characterModelWrapper.CharacterModel.Defense) * 1.3f);
+                defense -= Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
             }
 
             if (characterModelWrapper.CharacterModel.Level < attackingEnemy.Level) {
-                defense = Mathf.RoundToInt(defense * 0.33f);
+                defense = Mathf.RoundToInt(defense * 0.15f);
             }
 
             var isBlind = attackingEnemy.StatusEffects.HasEffect(Effect.Blind);
             var accuracy = isBlind
-                ? Random.Range(0f, 0.7f)
+                ? Random.Range(0.5f, 0.75f)
                 : 1f;
 
             var damage = Mathf.RoundToInt(Random.Range(attackingEnemy.MinAttack, attackingEnemy.MaxAttack + 1) * accuracy);

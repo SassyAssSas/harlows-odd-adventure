@@ -14,26 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone FINAL
   <ShortName>k__BackingField: Cone FINAL
-  <MaxHealth>k__BackingField: 600
+  <MaxHealth>k__BackingField: 640
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 62
-  <MaxAttack>k__BackingField: 64
-  <ProjectileDamage>k__BackingField: 7
+  <MinAttack>k__BackingField: 52
+  <MaxAttack>k__BackingField: 56
+  <ProjectileDamage>k__BackingField: 9
   <Sprite>k__BackingField: {fileID: 21300000, guid: edb1c8f693e088642addea89ae8f6a84, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 94
-  <MaxGoldReward>k__BackingField: 104
-  <MinReducedGoldReward>k__BackingField: 94
-  <MaxReducedGoldReward>k__BackingField: 104
-  <MinExperienceReward>k__BackingField: 2950
-  <MaxExperienceReward>k__BackingField: 3250
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 160
+  <MaxGoldReward>k__BackingField: 180
+  <MinReducedGoldReward>k__BackingField: 118
+  <MaxReducedGoldReward>k__BackingField: 124
+  <MinExperienceReward>k__BackingField: 3600
+  <MaxExperienceReward>k__BackingField: 3800
   <MinReducedExperienceReward>k__BackingField: 1950
   <MaxReducedExperienceReward>k__BackingField: 2050
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 724d78e1956bcce479ab91f2ce16ac18, type: 2}
   - {fileID: 11400000, guid: d25e43ffcfbdf37429c2b2df590bd40c, type: 2}
-  - {fileID: 11400000, guid: 08e71df43dbb2e64f9730ddf92f17c9d, type: 2}
   - {fileID: 11400000, guid: 260a1eba937170c41827dde26815e348, type: 2}
+  - {fileID: 11400000, guid: 796a8294db721c34d98ea5fd3b69e0fc, type: 2}
   <Skills>k__BackingField: []
   <ImmuneToSkills>k__BackingField: []

@@ -46,10 +46,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             initialCharactersMana = _sessionModel.PartyMembers.Select(c => c.Mana)
                                                               .ToArray();
 
-            var alivePartyMembersIds = _model.GetActivePartyMembersIds();
+            var activePartyMembersIds = _model.GetActivePartyMembersIds();
+
+            if (activePartyMembersIds.Count == 0) { // if all the alive party members are paralyzed - player turn is skipped
+                selectedActions.Value = playerActions;
+                yield break;
+            }
 
             var aliveCharacterId = 0;
-            var characterOrderId = alivePartyMembersIds[aliveCharacterId];
+            var characterOrderId = activePartyMembersIds[aliveCharacterId];
 
             var mainConfirmedSelection = new HeapContainer<bool>();
             var mainSelectedId = new HeapContainer<int>();
@@ -71,8 +76,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var typeTextboxText = true;
 
-            while (aliveCharacterId < alivePartyMembersIds.Count && !cancellationToken.IsCancellationRequested) {
-                characterOrderId = alivePartyMembersIds[aliveCharacterId];
+            while (aliveCharacterId < activePartyMembersIds.Count && !cancellationToken.IsCancellationRequested) {
+                characterOrderId = activePartyMembersIds[aliveCharacterId];
 
                 _view.BottomInfoPanel.SetSelectedCharacter(characterOrderId);
 

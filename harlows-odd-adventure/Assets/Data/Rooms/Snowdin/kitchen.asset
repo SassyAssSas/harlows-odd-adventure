@@ -28,7 +28,7 @@ MonoBehaviour:
   - <Encounter>k__BackingField: {fileID: 11400000, guid: ff7cd89c7681deb45890318a65fbfaec, type: 2}
     <MinLevel>k__BackingField: 0
     <MinPartyMembersAmount>k__BackingField: 0
-    <Fulfillment>k__BackingField: 0
+    <Fulfillment>k__BackingField: 1
     <MaxLevel>k__BackingField: 7
     <MaxPartyMembersAmount>k__BackingField: 1
   - <Encounter>k__BackingField: {fileID: 11400000, guid: c4d43140547676e45967850eb9386e9c, type: 2}
@@ -42,7 +42,7 @@ MonoBehaviour:
     <MinPartyMembersAmount>k__BackingField: 2
     <Fulfillment>k__BackingField: 1
     <MaxLevel>k__BackingField: 999
-    <MaxPartyMembersAmount>k__BackingField: 3
+    <MaxPartyMembersAmount>k__BackingField: 999
   <EncounterBackground>k__BackingField: {fileID: 21300000, guid: c5a5577652514114780920fc7dab15f3, type: 3}
   <AverageWalkDistanceForEncounter>k__BackingField: 30
   <WalkDistanceForEncounterMargin>k__BackingField: 2

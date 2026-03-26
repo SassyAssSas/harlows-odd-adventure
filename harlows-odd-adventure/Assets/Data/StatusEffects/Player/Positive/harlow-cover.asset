@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.StatusEffectConfig
   <Icon>k__BackingField: {fileID: -584782265, guid: 2be712bb8fc58f64f84a3f0abf9df615, type: 3}
   <Effects>k__BackingField: 256
-  <MinLastsTurns>k__BackingField: 1
-  <MaxLastsTurns>k__BackingField: 1
+  <Type>k__BackingField: 0
+  <MinLastsTurns>k__BackingField: 2
+  <MaxLastsTurns>k__BackingField: 2

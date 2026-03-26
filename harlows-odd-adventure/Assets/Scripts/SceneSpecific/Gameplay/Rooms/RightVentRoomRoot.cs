@@ -14,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private Trigger _officeDoorTrigger;
 
+        [SerializeField]
+        private GameObject _officeDoor;
+
         private void Awake() {
             _camera.OnVictory += OnDefeatedCamera;
             _susTrigger.OnPerformComplete += OnSusPerformed;
@@ -32,13 +35,19 @@ namespace Violoncello.Harlow.Gameplay {
             _susTrigger.gameObject.SetActive(!SessionModel.HitRightVentSusTrigger);
             _regretTriggers.gameObject.SetActive(SessionModel.HitRightVentSusTrigger && !SessionModel.HitRightVentRegretTrigger);
 
-            _officeDoorTrigger.gameObject.SetActive(!SessionModel.AreAllCamerasDead());
+            var allCamerasDead = SessionModel.AreAllCamerasDead();
+
+            _officeDoorTrigger.gameObject.SetActive(!allCamerasDead);
+            _officeDoor.SetActive(!allCamerasDead);
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {
             SessionModel.KilledRightVentCamera = true;
 
-            _officeDoorTrigger.gameObject.SetActive(!SessionModel.AreAllCamerasDead());
+            var allCamerasDead = SessionModel.AreAllCamerasDead();
+
+            _officeDoorTrigger.gameObject.SetActive(!allCamerasDead);
+            _officeDoor.SetActive(!allCamerasDead);
         }
 
         private void OnSusPerformed(Trigger sender) {

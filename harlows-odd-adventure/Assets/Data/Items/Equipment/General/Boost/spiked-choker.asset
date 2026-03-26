@@ -23,14 +23,14 @@ MonoBehaviour:
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* \"Spiked Choker\" - starts the\n  battle with 10%
+      <Text>k__BackingField: "* \"Spiked Choker\" - starts the\n  battle with 25%
         extra TP.\n* It's a little too tight."
       <CharactersPerSecond>k__BackingField: 25
       <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: Starts the battle with extra 10% TP.
+  <ShopDescription>k__BackingField: Starts the battle with extra 25% TP.
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* You look\n  like you\n  might be \n  into it!"
     <CharactersPerSecond>k__BackingField: 25
@@ -38,14 +38,12 @@ MonoBehaviour:
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
     <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <EncounterDescription>k__BackingField: 
-  <OverrideEncounterDescription>k__BackingField: 0
   <Attack>k__BackingField: 0
   <Defense>k__BackingField: 0
   <Type>k__BackingField: 3
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
-  <StartTensionPointsAddition>k__BackingField: 10
+  <StartTensionPointsAddition>k__BackingField: 25
   <GiveManaPercentageEachTurn>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 0
   <IncreaseGrazeArea>k__BackingField: 0

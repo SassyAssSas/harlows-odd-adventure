@@ -28,6 +28,10 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
+                foreach (var partyMember in Model.PartyMembers) {
+                    partyMember.StatusEffects.Remove(Effect.HarlowCover);
+                }
+
                 var target = Model.PartyMembers[targetId];
                 target.StatusEffects.Add(Skill._statusEffect);
 

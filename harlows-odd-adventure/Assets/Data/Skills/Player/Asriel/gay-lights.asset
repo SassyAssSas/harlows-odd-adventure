@@ -21,8 +21,8 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 1
   <SuccessText>k__BackingField: '* {target} is BLIND!'
   <FailureText>k__BackingField: '* It didn''t work!'
-  <TensionPointsCost>k__BackingField: 50
-  <ManaCost>k__BackingField: 20
+  <TensionPointsCost>k__BackingField: 20
+  <ManaCost>k__BackingField: 50
   _statusEffect: {fileID: 11400000, guid: 081414ca291c66f489da63303388eb41, type: 2}
   _statusEffectChance: 0.75
   _skillView: {fileID: 8147942635605883210, guid: 0b390177be7cf444399f9b2a4abcbeb9, type: 3}

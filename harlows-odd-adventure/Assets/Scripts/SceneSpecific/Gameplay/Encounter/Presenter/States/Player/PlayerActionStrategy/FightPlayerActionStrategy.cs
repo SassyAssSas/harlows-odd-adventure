@@ -220,7 +220,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var damage = (characterModel.GetTotalAttack() + 10) * accuracy;
 
             if (characterModel.Level >= enemyModel.Level) {
-                damage *= Mathf.Clamp01(1f - 0.4f * (enemyModel.Level - characterModel.Level));
+                damage *= Mathf.Clamp01(1f - 0.75f * (enemyModel.Level - characterModel.Level));
             }
 
             if (wrapper.StatusEffects.HasEffect(Effect.AttackUp)) {

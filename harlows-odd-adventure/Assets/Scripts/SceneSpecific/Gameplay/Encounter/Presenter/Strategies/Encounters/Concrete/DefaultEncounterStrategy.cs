@@ -15,7 +15,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         protected override void Initialize() {
             nextSkillUserFixedId = -1;
             nextSkillId = -1;
-            weights = new(2, 0.15f);
+            ResetSkillWeights();
         }
 
         public override EnemyActions GetEnemyActions() {
@@ -39,6 +39,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var enemyModel = Model.Enemies.GetAtFixedId(enemyFixedId);
 
                 if (enemyFixedId == nextSkillUserFixedId && enemyModel.Skills[nextSkillId].Cost <= Model.EnemySkillPoints && weights.GetRandomIdAndRecalculateWeights() == 0) {
+                    ResetSkillWeights();
+
                     Model.EnemySkillPoints -= enemyModel.Skills[nextSkillId].Cost;
 
                     var strategy = enemyModel.Skills[nextSkillId].CreateEnemySkillStrategy();
@@ -64,6 +66,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override IReadOnlyList<Enemy> GetEnemies() {
             return _enemies;
+        }
+
+        private void ResetSkillWeights() {
+            weights = new(2, 0.4f);
         }
     }
 }

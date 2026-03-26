@@ -14,20 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone GAMMA
   <ShortName>k__BackingField: Cone GAMMA
-  <MaxHealth>k__BackingField: 200
+  <MaxHealth>k__BackingField: 280
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 20
-  <MaxAttack>k__BackingField: 22
-  <ProjectileDamage>k__BackingField: 5
+  <MinAttack>k__BackingField: 22
+  <MaxAttack>k__BackingField: 24
+  <ProjectileDamage>k__BackingField: 6
   <Sprite>k__BackingField: {fileID: 21300000, guid: c81709ee205ef2349bcd6025081c4097, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 13
-  <MinGoldReward>k__BackingField: 48
-  <MaxGoldReward>k__BackingField: 54
-  <MinReducedGoldReward>k__BackingField: 25
-  <MaxReducedGoldReward>k__BackingField: 35
-  <MinExperienceReward>k__BackingField: 100
-  <MaxExperienceReward>k__BackingField: 115
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 72
+  <MaxGoldReward>k__BackingField: 76
+  <MinReducedGoldReward>k__BackingField: 4
+  <MaxReducedGoldReward>k__BackingField: 8
+  <MinExperienceReward>k__BackingField: 140
+  <MaxExperienceReward>k__BackingField: 150
   <MinReducedExperienceReward>k__BackingField: 12
   <MaxReducedExperienceReward>k__BackingField: 17
   <Attacks>k__BackingField:

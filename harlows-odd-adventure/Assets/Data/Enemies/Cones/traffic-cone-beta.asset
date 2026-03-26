@@ -22,6 +22,7 @@ MonoBehaviour:
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 9
+  <ReduceRewardsConditionRange>k__BackingField: 0
   <MinGoldReward>k__BackingField: 14
   <MaxGoldReward>k__BackingField: 20
   <MinReducedGoldReward>k__BackingField: 9
@@ -29,7 +30,7 @@ MonoBehaviour:
   <MinExperienceReward>k__BackingField: 26
   <MaxExperienceReward>k__BackingField: 30
   <MinReducedExperienceReward>k__BackingField: 4
-  <MaxReducedExperienceReward>k__BackingField: 7
+  <MaxReducedExperienceReward>k__BackingField: 6
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
   - {fileID: 11400000, guid: 6106ae7a150696b428d149a360252b38, type: 2}

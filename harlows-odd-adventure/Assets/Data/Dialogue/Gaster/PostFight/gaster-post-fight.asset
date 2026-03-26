@@ -84,7 +84,7 @@ MonoBehaviour:
       <Text>k__BackingField: "* But now we need to\n  talk about all that\n  swearing."
       <CharactersPerSecond>k__BackingField: 25
       <TextSfxMinDelaySeconds>k__BackingField: 0.065
-      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 47b1fb75310a9d249a861249891f5dc1, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 29122bec4036a4643ab279721f81f006, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField:
       - {fileID: 11400000, guid: 7833970f8db7db64e893cc9f040278f2, type: 2}

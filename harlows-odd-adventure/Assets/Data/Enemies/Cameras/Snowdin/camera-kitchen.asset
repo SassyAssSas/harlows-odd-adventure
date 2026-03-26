@@ -16,15 +16,15 @@ MonoBehaviour:
   <ShortName>k__BackingField: Camera
   <MaxHealth>k__BackingField: 1000
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 22
-  <MaxAttack>k__BackingField: 24
-  <ProjectileDamage>k__BackingField: 4
+  <MinAttack>k__BackingField: 28
+  <MaxAttack>k__BackingField: 32
+  <ProjectileDamage>k__BackingField: 7
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 13
   <ReduceRewardsConditionRange>k__BackingField: 1
-  <MinGoldReward>k__BackingField: 200
-  <MaxGoldReward>k__BackingField: 230
+  <MinGoldReward>k__BackingField: 250
+  <MaxGoldReward>k__BackingField: 280
   <MinReducedGoldReward>k__BackingField: 20
   <MaxReducedGoldReward>k__BackingField: 30
   <MinExperienceReward>k__BackingField: 80
@@ -32,11 +32,11 @@ MonoBehaviour:
   <MinReducedExperienceReward>k__BackingField: 20
   <MaxReducedExperienceReward>k__BackingField: 40
   <Attacks>k__BackingField:
-  - {fileID: 11400000, guid: f7214081770480b44af979391f4d8355, type: 2}
-  - {fileID: 11400000, guid: 3d6590539f337dd418b12bb65debba33, type: 2}
-  - {fileID: 11400000, guid: 6f3344cb30e2ab34382f6de7ebe04810, type: 2}
-  - {fileID: 11400000, guid: c443c5d03a8575d40b130e82a3b7f592, type: 2}
-  - {fileID: 11400000, guid: a02823210d8699f4da3fc1777e9972a5, type: 2}
+  - {fileID: 11400000, guid: 83429f4fff74b4f44bc7fdaa11bac046, type: 2}
+  - {fileID: 11400000, guid: 0d28707afe44f644286bad35a44a605d, type: 2}
+  - {fileID: 11400000, guid: eb79d5f7893382a4cbb0d4d776f4d7d8, type: 2}
+  - {fileID: 11400000, guid: ec853beeba321cf4085ab4d49cf3acc0, type: 2}
+  - {fileID: 11400000, guid: 4af9b5aec5c2f0e40b44133e8f963f2a, type: 2}
   <Skills>k__BackingField:
   - {fileID: 11400000, guid: 3edd08693fd45ba44993b1d60e6c194b, type: 2}
   <ImmuneToSkills>k__BackingField: []

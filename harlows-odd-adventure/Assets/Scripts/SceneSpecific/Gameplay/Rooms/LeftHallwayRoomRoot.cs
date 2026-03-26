@@ -14,6 +14,9 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private OfficeDoorTrigger _officeDoorTrigger;
 
+        [SerializeField]
+        private GameObject _officeDoor;
+
         private void Awake() {
             _camera.OnVictory += OnDefeatedCamera;
             _trashcan.OnVictory += OnDefeatedTrashcan;
@@ -30,14 +33,20 @@ namespace Violoncello.Harlow.Gameplay {
             _trashcan.gameObject.SetActive(!SessionModel.KilledLeftHallwayTrashcan);
             _shop.SetActive(SessionModel.KilledLeftHallwayTrashcan);
 
-            _officeDoorTrigger.gameObject.SetActive(!SessionModel.AreAllCamerasDead());
+            var allCamerasDead = SessionModel.AreAllCamerasDead();
+
+            _officeDoorTrigger.gameObject.SetActive(!allCamerasDead);
+            _officeDoor.SetActive(!allCamerasDead);
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {
             SessionModel.KilledLeftHallwayCamera = true;
             sender.gameObject.SetActive(false);
 
-            _officeDoorTrigger.gameObject.SetActive(!SessionModel.AreAllCamerasDead());
+            var allCamerasDead = SessionModel.AreAllCamerasDead();
+
+            _officeDoorTrigger.gameObject.SetActive(!allCamerasDead);
+            _officeDoor.SetActive(!allCamerasDead);
         }
 
         private void OnDefeatedTrashcan(OpenShopEncounterInteraction sender) {
