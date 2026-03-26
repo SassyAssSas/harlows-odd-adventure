@@ -22,8 +22,9 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
   <FailureText>k__BackingField: 
-  <TensionPointsCost>k__BackingField: 50
-  <ManaCost>k__BackingField: 5
+  <TensionPointsCost>k__BackingField: 0
+  <ManaCost>k__BackingField: 0
   _damageMultiplier: 2
+  _skillViewPrefab: {fileID: 1539637286752530306, guid: 506426dd6f3f6d3449f53da8e8a214f3, type: 3}
   _slashSound: {fileID: 11400000, guid: 85ee980c34dfe844ea8115bc090821b6, type: 2}
   _hitSound: {fileID: 11400000, guid: 185d5cc340e6c5748bdfca6dd049a621, type: 2}

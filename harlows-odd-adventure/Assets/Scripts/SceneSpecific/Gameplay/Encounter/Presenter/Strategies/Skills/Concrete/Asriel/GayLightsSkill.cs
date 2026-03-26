@@ -5,7 +5,7 @@ using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "gay-lights", menuName = "Project/Skills/Asriel/Gay Lights")]
-    public class ThrowBloodSkill : Skill {
+    public class GayLightsSkill : Skill {
         [Header("Effect")]
         [SerializeField]
         private StatusEffectConfig _statusEffect;
@@ -14,27 +14,30 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _statusEffectChance;
 
         [SerializeField]
+        private GayLightsSkillView _skillView;
+
+        [SerializeField]
         private Sprite _effectPopup;
 
         [Header("Sounds")]
         [SerializeField]
-        private SoundConfig sound;
+        private SoundConfig _sound;
         
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
 
-        public class Strategy : SkillStrategy<ThrowBloodSkill> {
+        public class Strategy : SkillStrategy<GayLightsSkill> {
             private int targetEnemyFixedId = 0;
 
-            public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, ThrowBloodSkill skill) : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
+            public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, GayLightsSkill skill) : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
                 
             }
             
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                AudioPlayer.PlayOneShot(Skill.sound.Name);
+                AudioPlayer.PlayOneShot(Skill._sound.Name);
 
-                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyFixedIdRoutine(targetEnemyFixedId, "throw-blood", cancellationToken));
+                yield return Routine.WaitForSubroutine(View.SkillViewInstantiateAnimateAndDestroyOnEnemyFixedIdRoutine(Skill._skillView, targetEnemyFixedId, cancellationToken));
 
                 var popup = View.SpawnEffectPopupOnEnemyFixedId(0, targetEnemyFixedId);
 

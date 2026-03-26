@@ -10,17 +10,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _damageMultiplier;
 
         [SerializeField]
-        private SoundConfig _slashSound;
-
-        [SerializeField]
-        private SoundConfig _hitSound;
+        private BitchBusterSkillView _skillViewPrefab;
 
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel,characterModel, audioPlayer, audioConfig, this);
         }
 
         public class Strategy : SkillStrategy<RedBusterSkill> {
-            private int targetFixedId;
+            private int targetEnemyFixedId;
             
             public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, RedBusterSkill skill) 
                 : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
@@ -28,17 +25,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
-                AudioPlayer.PlayOneShot(Skill._hitSound.Name);
-
                 var damage = Mathf.RoundToInt((CharacterModel.GetTotalAttack() + 10f) * Skill._damageMultiplier);
 
-                DamageEnemyAtFixedId(targetFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
+                yield return Routine.WaitForAll(View.SkillViewInstantiateAnimateAndDestroyOnEnemyFixedIdRoutine(Skill._skillViewPrefab, targetEnemyFixedId, cancellationToken));
 
-                yield return Routine.WaitForSeconds(0.3f);
+                DamageEnemyAtFixedId(targetEnemyFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
 
-              //  yield return Routine.WaitForAll(View.SkillAnimateAndDespawnOnEnemyFixedIdRoutine(targetFixedId, "grenade", cancellationToken));
-
-              //  yield return Routine.WaitForSeconds(0.5f);
+                yield return Routine.WaitForSeconds(1f);
 
                 yield return Routine.WaitForSubroutine(DisappearDeadEnemiesRoutine());
 
@@ -51,7 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.WaitForSubroutine(SelectEnemyFixedIdRoutine(confirmedSelection, selectedId, cancellationToken));
 
                 if (confirmedSelection) {
-                    targetFixedId = selectedId.Value;
+                    targetEnemyFixedId = selectedId.Value;
                 }
             }
         }

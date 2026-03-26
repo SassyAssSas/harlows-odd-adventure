@@ -53,6 +53,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public TensionPointsBarView TensionPointsBar { get; private set; }
 
+        [Header("Parent Transforms")]
+        [SerializeField]
+        private Transform _skillViewsParent;
+
+
         private readonly DoubleIdCollection<EnemyView> spawnedEnemyViews = new();
         public IReadOnlyDoubleIdCollection<EnemyView> EnemyViews => spawnedEnemyViews;
 
@@ -74,6 +79,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private EffectPopupGroupView.Pool _effectPopupViewPool;
         private SkillView.Pool _skillViewPool;
         private EffectIconGroupView.Pool _effectIconViewPool;
+        private AudioPlayer _audioPlayer;
 
         [Inject]
         public void Construct(
@@ -82,7 +88,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             DamageView.Pool damageViewPool, 
             EffectPopupGroupView.Pool effectPopupView,
             SkillView.Pool skillViewPool,
-            EffectIconGroupView.Pool effectIconView
+            EffectIconGroupView.Pool effectIconView,
+            AudioPlayer audioPlayer
         ) {
             _enemyViewPool = enemyViewPool;
             _slashViewPool = slashViewPool;
@@ -90,6 +97,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _effectPopupViewPool = effectPopupView;
             _skillViewPool = skillViewPool;
             _effectIconViewPool = effectIconView;
+            _audioPlayer = audioPlayer;
         }
 
         public EnemyView SpawnEnemy(int fixedId, Vector2 position, EnemyConfig enemyModel) {
@@ -271,6 +279,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             yield return Routine.WaitForSubroutine(skillView.PlayRoutine(cancellationToken));
 
             _skillViewPool.Despawn(skillView);
+        }
+
+        public IEnumerator<Routine> SkillViewInstantiateAnimateAndDestroyOnEnemyFixedIdRoutine(SkillViewStrategy prefab, int enemyFixedId, CancellationToken cancellationToken) {
+            var enemyView = spawnedEnemyViews.GetAtFixedId(enemyFixedId);
+            var skillView = Instantiate(prefab, enemyView.transform.position, new(), _skillViewsParent);
+            skillView.Initialize(_audioPlayer);
+
+            yield return Routine.WaitForSubroutine(skillView.PerformRoutine(cancellationToken));
+
+            Destroy(skillView.gameObject);
         }
     }
 }

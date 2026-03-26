@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364c36924618b004cb29428fe6ba51d8, type: 3}
-  m_Name: sfx-bitchbuster-slash
+  m_Name: sfx-gay-lights
   m_EditorClassIdentifier: 
   _matchNameAndAudioFileName: 1
-  _name: sfx-bitchbuster-slash
-  _auidoClip: {fileID: 8300000, guid: c9d12f3493e944d41915de1a3cdf0c54, type: 3}
+  _name: sfx-gay-lights
+  _auidoClip: {fileID: 8300000, guid: b1af775d41c307343a4f5ca3001e26cd, type: 3}
   _volume: 1
   <SoundType>k__BackingField: 1
