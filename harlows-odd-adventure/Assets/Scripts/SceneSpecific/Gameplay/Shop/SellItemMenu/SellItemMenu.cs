@@ -25,6 +25,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> SellFoodRoutine(CancellationToken cancellationToken = default) {
+            _itemSelector.ResetSelector();
+
             var sellCallback = new Action<int>((id) => {
                 _sessionModel.Gold.Value += _sessionModel.FoodItems[id].Item.SellPrice;
                 _sessionModel.FoodItems.RemoveAt(id, 1);
@@ -46,6 +48,8 @@ namespace Violoncello.Harlow.Gameplay.Shop {
         }
 
         public IEnumerator<Routine> SellEquipmentRoutine(CancellationToken cancellationToken = default) {
+            _itemSelector.ResetSelector();
+
             var sellCallback = new Action<int>((id) => {
                 _sessionModel.Gold.Value += _sessionModel.EquipmentItems[id].Item.SellPrice;
                 _sessionModel.EquipmentItems.RemoveAt(id, 1);
@@ -66,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay.Shop {
             yield return Routine.WaitForSubroutine(SellRoutine(sellCallback, setButtonsContent, cancellationToken));
         }
 
-        public IEnumerator<Routine> SellRoutine(Action<int> sellCallback, Action setButtonsContent, CancellationToken cancellationToken = default) {
+        private IEnumerator<Routine> SellRoutine(Action<int> sellCallback, Action setButtonsContent, CancellationToken cancellationToken = default) {
             _itemSelector.gameObject.SetActive(true);
 
             Routine.Run(_cattyItemDescriptionText.TypeTextRoutine(_cattyComment, false, cancellationToken));
