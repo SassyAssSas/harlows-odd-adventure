@@ -220,7 +220,7 @@ namespace Violoncello.Harlow.Gameplay {
                 var customSounds = new Func<int, CustomSound>((id) => id == 0 ? new(_saveSoundConfig) : CustomSound.DefaultSound);
 
                 var selectedId = new HeapContainer<int>();
-                var question = new DialogueQuestion("* Save file will be overwritten.\n* Save in this slot? (Wait 3...)", 2, "Yes", "No");
+                var question = new DialogueQuestion("* Save file will be overwritten.\n* Save in this slot?", 2, "Yes", "No");
 
                 yield return Routine.WaitForSubroutine(DisplayQuestionRoutine(question, selectedId, cancellationToken, customSounds));
 
@@ -235,7 +235,7 @@ namespace Violoncello.Harlow.Gameplay {
 
                 saveFiles[slotId] = saveFile;
                 _projectModel.CurrentSaveFileID = slotId;
-
+                
                 yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(saveFile, slotId));
             }
         }

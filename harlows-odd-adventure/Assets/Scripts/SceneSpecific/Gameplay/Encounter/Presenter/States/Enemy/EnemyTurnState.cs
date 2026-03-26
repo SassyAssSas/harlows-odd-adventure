@@ -9,6 +9,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
     public class EnemyTurnState {
         private AudioPlayer _audioPlayer;
         private SessionModel _sessionModel;
+        private ProjectModel _projectModel;
         private GameOver _gameOver;
         private SaveManager _saveManager;
 
@@ -31,6 +32,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             EncounterAudioConfig audioConfig,
             AudioPlayer audioPlayer,
             SessionModel sessionModel,
+            ProjectModel projectModel,
             GameOver gameOver,
             SaveManager saveManager,
             DevelopmentSettings settings
@@ -42,6 +44,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _audioPlayer = audioPlayer;
             _sessionModel = sessionModel;
+            _projectModel = projectModel;
             _gameOver = gameOver;
             _saveManager = saveManager;
             _developmentSettings = settings;
@@ -239,7 +242,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.DespawnAllEnemies();
 
-            yield return Routine.WaitForSubroutine(_saveManager.ReinitializeSession());
+            yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID));
         }
 
         private List<DoubleIdCollectionItem<EnemyModel>> GetActiveEnemies() {

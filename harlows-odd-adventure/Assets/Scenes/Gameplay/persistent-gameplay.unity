@@ -3513,7 +3513,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -359, y: -50}
+  m_AnchoredPosition: {x: -359, y: -45}
   m_SizeDelta: {x: 18, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &109964228
@@ -3585,8 +3585,8 @@ CanvasGroup:
   m_GameObject: {fileID: 109964226}
   m_Enabled: 1
   m_Alpha: 0
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!114 &109964232
 MonoBehaviour:
@@ -47187,8 +47187,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1194816460}
   - {fileID: 462867897}
+  - {fileID: 1194816460}
   - {fileID: 1136444747}
   - {fileID: 1596331334}
   - {fileID: 1599612795}

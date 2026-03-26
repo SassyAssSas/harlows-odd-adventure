@@ -155,6 +155,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private void ResetView() {
             View.DespawnAllEffectIconGroups();
             View.DespawnAllEnemies();
+            View.BottomInfoPanel.ClearEffects();
+            View.BottomInfoPanel.DisableTargets();
         }
         
         protected virtual IEnumerator<Routine> OnPerformRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
@@ -185,11 +187,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             
         }
 
-        public abstract EnemyActions GetEnemyActions();
+        public virtual bool AllowFlee() {
+            var result = RandomEx.Roll(Mathf.Clamp01(0.5f + (Model.FleeAttempts * 0.1f)));
 
+            Model.FleeAttempts++;
+
+            return result;
+        }
+
+        public abstract EnemyActions GetEnemyActions();
         public abstract IReadOnlyList<Enemy> GetEnemies();
         
-
         [Serializable]
         public class Enemy {
             [field: SerializeField]

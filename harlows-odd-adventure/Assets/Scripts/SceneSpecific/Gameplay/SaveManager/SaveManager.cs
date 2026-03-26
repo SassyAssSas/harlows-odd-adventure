@@ -20,8 +20,6 @@ namespace Violoncello.Harlow.Gameplay {
         private CameraBehaviour _camera;
         private NavigationMenu _navigationMenu;
 
-        public int LastLoadedSaveFile { get; private set; } = -1;
-
         [Inject]
         private void Construct(
             Player player,
@@ -156,10 +154,6 @@ namespace Violoncello.Harlow.Gameplay {
             };
         }
 
-        public IEnumerator<Routine> ReinitializeSession() {
-            yield return Routine.WaitForSubroutine(InitializeSessionRoutine(LastLoadedSaveFile));
-        }
-
         public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId) {
             var settings = new HeapContainer<SettingsFile>();
 
@@ -175,8 +169,6 @@ namespace Violoncello.Harlow.Gameplay {
                     ? GetLostWorldSaveFile()
                     : loadedSave;
             }
-
-            LastLoadedSaveFile = saveFileId;
 
             ValidateSettingsFile(settings);
 

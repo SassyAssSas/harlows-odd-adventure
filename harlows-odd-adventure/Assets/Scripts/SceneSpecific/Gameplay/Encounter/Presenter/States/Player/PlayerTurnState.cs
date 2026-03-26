@@ -176,21 +176,16 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
-            var chance = Mathf.Clamp01(0.5f + (_model.FleeAttempts * 0.1f));
-
-            fleeSuccessed.Value = UnityEngine.Random.value <= chance;
+            fleeSuccessed.Value = _encounter.AllowFlee();
 
             if (fleeSuccessed.Value) {
                 _audioPlayer.StopBackgroundMusic();
 
-                _view.NarrationTextTyper.SetTextImmediately($"\n* {FleePhrases[UnityEngine.Random.Range(0, FleePhrases.Length)]}");
+                _view.NarrationTextTyper.SetTextImmediately($"\n* {FleePhrases[Random.Range(0, FleePhrases.Length)]}");
 
                 _audioPlayer.PlayOneShot(_audioConfig.FleeSfx.Name);
 
-                yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine());
-            }
-            else {
-                _model.FleeAttempts++;
+                yield return Routine.WaitForSubroutine(_view.SoulFlee.AnimateRoutine(cancellationToken));
             }
         }
 

@@ -56,8 +56,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [Header("Parent Transforms")]
         [SerializeField]
         private Transform _skillViewsParent;
-
-
+        
         private readonly DoubleIdCollection<EnemyView> spawnedEnemyViews = new();
         public IReadOnlyDoubleIdCollection<EnemyView> EnemyViews => spawnedEnemyViews;
 
@@ -112,7 +111,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _enemyViewPool.Despawn(spawnedEnemyViews.GetAtFixedId(fixedId));
             spawnedEnemyViews.RemoveAtFixedId(fixedId);
         }
-
+        
         public void DespawnAllEnemies() {
             foreach (var view in spawnedEnemyViews) {
                 _enemyViewPool.Despawn(view.Item);

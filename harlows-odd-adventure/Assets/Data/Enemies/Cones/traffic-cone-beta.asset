@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Traffic Cone BETA
   <ShortName>k__BackingField: Cone BETA
-  <MaxHealth>k__BackingField: 64
+  <MaxHealth>k__BackingField: 80
   <Defense>k__BackingField: 4
   <MinAttack>k__BackingField: 11
   <MaxAttack>k__BackingField: 12

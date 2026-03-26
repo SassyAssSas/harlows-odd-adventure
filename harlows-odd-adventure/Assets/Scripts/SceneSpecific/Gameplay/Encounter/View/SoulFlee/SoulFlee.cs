@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
 
@@ -11,13 +12,13 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField, GetComponent]
         private CanvasGroup _canvasGroup;
 
-        public IEnumerator<Routine> AnimateRoutine() {
+        public IEnumerator<Routine> AnimateRoutine(CancellationToken cancellatioToken) {
             _canvasGroup.alpha = 1f;
 
             _animator.Play("flee");
 
             yield return Routine.NextFrame();
-            yield return Routine.WaitForSeconds(_animator.GetCurrentAnimatorClipInfo(0).Length);
+            yield return Routine.WaitForSeconds(_animator.GetCurrentAnimatorClipInfo(0)[0].clip.length, cancellatioToken);
 
             _canvasGroup.alpha = 0f;
         }

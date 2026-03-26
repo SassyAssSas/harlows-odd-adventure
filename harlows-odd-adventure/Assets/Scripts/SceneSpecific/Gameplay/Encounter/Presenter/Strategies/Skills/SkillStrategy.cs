@@ -117,7 +117,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         protected void DamageEnemyAtFixedId(int enemyFixedId, int damage, CharacterModel attacker, bool accountEnemyDefense = true, CancellationToken cancellationToken = default) {
-            var enemyModel = Model.Enemies.GetAtOrderId(enemyFixedId);
+            var enemyModel = Model.Enemies.GetAtFixedId(enemyFixedId);
 
             if (accountEnemyDefense) {
                 damage -= enemyModel.Defense;
@@ -134,7 +134,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var targetFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 
             if (!View.DamageViews.ContainsFixedId(enemyFixedId)) {
-                View.SpawnDamageDisplayOnEnemyOrderId(enemyFixedId, startFilling, enemyFixedId);
+                View.SpawnDamageDisplayOnEnemyFixedId(enemyFixedId, startFilling, enemyFixedId);
             }
 
             if (damage == 0) {

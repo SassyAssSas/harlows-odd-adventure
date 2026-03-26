@@ -25,6 +25,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private bool isShowing;
 
+        private void OnDestroy() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
+        }
+
         private void Reset() {
             _sizes = Array.Empty<Vector2>();
         }
@@ -66,11 +72,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             while (!cancellationToken.IsCancellationRequested) {
-                for (int i = 0; i < _sizes.Length; i++) {
-                    if (cancellationToken.IsCancellationRequested) {
-                        break;
-                    }
-
+                for (int i = 0; i < _sizes.Length && !cancellationToken.IsCancellationRequested; i++) {
                     RectTransform.sizeDelta = _sizes[i];
 
                     yield return Routine.WaitForSeconds(_delayTimeSeconds, cancellationToken);

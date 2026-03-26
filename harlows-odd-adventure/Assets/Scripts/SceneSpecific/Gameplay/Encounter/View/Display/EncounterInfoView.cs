@@ -100,6 +100,26 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        public void DisableTargets() {
+            for (int i = 0; i < _characterInfoDisplays.Length; i++) {
+                var characterInfoView = _characterInfoDisplays[i];
+
+                if (characterInfoView.isActiveAndEnabled) {
+                    characterInfoView.IsTargeted = false;
+                }
+            }
+        }
+
+        public void ClearEffects() {
+            for (int i = 0; i < _characterInfoDisplays.Length; i++) {
+                var characterInfoView = _characterInfoDisplays[i];
+
+                if (characterInfoView.isActiveAndEnabled) {
+                    characterInfoView.StatusEffectsView.Clear();
+                }
+            }
+        }
+
         public void UpdatePartyMembersInformation() {
             for (int i = 0; i < _characterInfoDisplays.Length; i++) {
                 var characterInfoView = _characterInfoDisplays[i];
