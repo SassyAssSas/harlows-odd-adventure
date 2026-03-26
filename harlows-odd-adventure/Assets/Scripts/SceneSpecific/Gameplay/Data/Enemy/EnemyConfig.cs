@@ -34,6 +34,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public int ReduceRewardsAtLevel { get; private set; }
 
+        [field: SerializeField]
+        public ConditionRange ReduceRewardsConditionRange { get; private set; }
+
         [field: Header("Regular Gold Reward")]
         [field: SerializeField, Min(0)]
         public int MinGoldReward { get; private set; }
@@ -75,6 +78,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             ImmuneToSkills ??= Array.Empty<Skill>();
             Attacks ??= Array.Empty<AttackStrategy>();
             Skills ??= Array.Empty<EnemySkill>();
+        }
+
+        public enum ConditionRange {
+            All = 0,
+            Any
         }
     }
 }

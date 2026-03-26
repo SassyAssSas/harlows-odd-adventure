@@ -198,7 +198,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var gold = 0;
 
             foreach (var enemy in enemies) {
-                var reduceRewards = _sessionModel.PartyMembers.All(m => m.Level >= enemy.Config.ReduceRewardsAtLevel);
+                var reduceRewards = enemy.Config.ReduceRewardsConditionRange switch {
+                    EnemyConfig.ConditionRange.All => _sessionModel.PartyMembers.All(m => m.Level >= enemy.Config.ReduceRewardsAtLevel),
+                    EnemyConfig.ConditionRange.Any => _sessionModel.PartyMembers.Any(m => m.Level >= enemy.Config.ReduceRewardsAtLevel),
+                    _ => throw new System.NotImplementedException($"Unahndled case: {enemy.Config.ReduceRewardsConditionRange}"),
+                };
 
                 experience += reduceRewards
                     ? Random.Range(enemy.Config.MinReducedExperienceReward, enemy.Config.MaxReducedExperienceReward)

@@ -22,8 +22,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private Vector2 lastHitSoulPosition;
 
-
         private const int TensionPointsForKilledPlayerPartyMember = 50;
+
+        private List<int> PreActionAlivePartyMembersIds;
 
         [Inject]
         public EnemyTurnState(
@@ -52,7 +53,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public IEnumerator<Routine> PerformRoutine(EnemyActions actions, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
             _model.EnemySkillPoints += 10;
-            
+
             ShowTargettedPartyMembersMarkers(actions.FightActions);
 
             if (actions.Any() && !_developmentSettings.SkipEnemyTurns) { // Might skip turn completely depending on the status effects
@@ -91,6 +92,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private IEnumerator<Routine> PerformFightActionsRoutine(List<FightEnemyAction> actions, CancellationToken cancellationToken) {
             for (int i = 0; i < actions.Count; i++) {
+                PreActionAlivePartyMembersIds = _model.GetAlivePartyMembersIds();
+
                 var action = actions[i];
 
                 if (cancellationToken.IsCancellationRequested) {
@@ -192,6 +195,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 lastHitSoulPosition = soulPosition;
 
                 foreach (var action in actions) {
+                    PreActionAlivePartyMembersIds = _model.GetAlivePartyMembersIds();
+
                     var characterModelWrapper = _model.PartyMembers[action.PartyMemberId];
                     var enemy = _model.Enemies.GetAtFixedId(action.EnemyFixedId);
                     var damage = characterModelWrapper.IsDefending
@@ -286,6 +291,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             foreach (var id in deadPartyMembersIds) {
+                if (!PreActionAlivePartyMembersIds.Contains(id)) {
+                    continue;
+                }
+                
                 var deadPartyMemberWrapper = _model.PartyMembers[id];
 
                 _model.TensionPoints += TensionPointsForKilledPlayerPartyMember;

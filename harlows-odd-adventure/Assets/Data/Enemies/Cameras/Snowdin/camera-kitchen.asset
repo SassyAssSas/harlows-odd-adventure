@@ -21,15 +21,16 @@ MonoBehaviour:
   <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
-  <ReduceRewardsAtLevel>k__BackingField: 999
-  <MinGoldReward>k__BackingField: 235
-  <MaxGoldReward>k__BackingField: 250
-  <MinReducedGoldReward>k__BackingField: 235
-  <MaxReducedGoldReward>k__BackingField: 250
+  <ReduceRewardsAtLevel>k__BackingField: 13
+  <ReduceRewardsConditionRange>k__BackingField: 1
+  <MinGoldReward>k__BackingField: 200
+  <MaxGoldReward>k__BackingField: 230
+  <MinReducedGoldReward>k__BackingField: 20
+  <MaxReducedGoldReward>k__BackingField: 30
   <MinExperienceReward>k__BackingField: 80
   <MaxExperienceReward>k__BackingField: 100
-  <MinReducedExperienceReward>k__BackingField: 80
-  <MaxReducedExperienceReward>k__BackingField: 100
+  <MinReducedExperienceReward>k__BackingField: 20
+  <MaxReducedExperienceReward>k__BackingField: 40
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: f7214081770480b44af979391f4d8355, type: 2}
   - {fileID: 11400000, guid: 3d6590539f337dd418b12bb65debba33, type: 2}
