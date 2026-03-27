@@ -347,15 +347,15 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var defense = characterModelWrapper.CharacterModel.GetTotalDefense();
 
             if (characterModelWrapper.IsDefending) {
-                defense += Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
+                defense += Mathf.Max(Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f), 2);
             }
 
             if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseUp)) {
-                defense += Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
+                defense += Mathf.Max(Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f), 2);
             }
 
             if (characterModelWrapper.StatusEffects.HasEffect(Effect.DefenseDown)) {
-                defense -= Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f);
+                defense -= Mathf.Max(Mathf.CeilToInt(characterModelWrapper.CharacterModel.Defense * 1.3f), 2);
             }
 
             if (characterModelWrapper.CharacterModel.Level < attackingEnemy.Level) {

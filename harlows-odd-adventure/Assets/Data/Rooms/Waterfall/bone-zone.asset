@@ -36,7 +36,7 @@ MonoBehaviour:
     <MinPartyMembersAmount>k__BackingField: 2
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 999
-    <MaxPartyMembersAmount>k__BackingField: 3
+    <MaxPartyMembersAmount>k__BackingField: 999
   - <Encounter>k__BackingField: {fileID: 11400000, guid: eaadf4c5d5aa002468239321f23e879b, type: 2}
     <MinLevel>k__BackingField: 12
     <MinPartyMembersAmount>k__BackingField: 2
