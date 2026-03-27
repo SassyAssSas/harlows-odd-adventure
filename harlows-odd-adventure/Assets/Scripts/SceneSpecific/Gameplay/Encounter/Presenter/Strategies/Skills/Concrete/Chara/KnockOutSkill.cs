@@ -31,7 +31,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public class Strategy : SkillStrategy<KnockOutSkill> {
-            private int targetFixedId = 0;
+            private int targetEnemyFixedId = 0;
 
             public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, KnockOutSkill skill)
                 : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
@@ -43,36 +43,39 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSubroutine(SelectEnemyFixedIdRoutine(confirmedSelection, selectedId, cancellationToken));
 
                 if (confirmedSelection) {
-                    targetFixedId = selectedId.Value;
+                    targetEnemyFixedId = selectedId.Value;
                 }
             }
 
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 
-                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyFixedIdRoutine(targetFixedId, "knock-out", cancellationToken));
+                yield return Routine.WaitForSubroutine(View.SkillAnimateAndDespawnOnEnemyFixedIdRoutine(targetEnemyFixedId, "knock-out", cancellationToken));
 
-                var success = Random.value <= Skill._statusEffectChance;
-                var popup = View.SpawnEffectPopupOnEnemyFixedId(0, targetFixedId);
+                var enemyModel = Model.Enemies.GetAtFixedId(targetEnemyFixedId);
+                var popup = View.SpawnEffectPopupOnEnemyFixedId(targetEnemyFixedId, targetEnemyFixedId);
 
-                var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
-
-                DamageEnemyAtFixedId(targetFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
-
-                if (success) {
-                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
-
-                    var turns = Random.Range(Skill._statusEffect.MinLastsTurns, Skill._statusEffect.MaxLastsTurns + 1);
-
-                    var enemyModel = Model.Enemies.GetAtOrderId(targetFixedId);
-                    
-                    enemyModel.StatusEffects.Add(Skill._statusEffect, turns);
-
-                    View.EffectIconViews.GetAtOrderId(targetFixedId)
-                                        .Reinitialize(enemyModel.StatusEffects);
+                if (enemyModel.Level > CharacterModel.Level) {
+                    yield return Routine.WaitForSubroutine(popup.StackDeflectedRoutine(cancellationToken));
                 }
                 else {
-                    yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                    var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
+
+                    DamageEnemyAtFixedId(targetEnemyFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
+
+                    if (RandomEx.Roll(Skill._statusEffectChance)) {
+                        yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
+
+                        var turns = Random.Range(Skill._statusEffect.MinLastsTurns, Skill._statusEffect.MaxLastsTurns + 1);
+
+                        enemyModel.StatusEffects.Add(Skill._statusEffect, turns);
+
+                        View.EffectIconViews.GetAtFixedId(targetEnemyFixedId)
+                                            .Reinitialize(enemyModel.StatusEffects);
+                    }
+                    else {
+                        yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                    }
                 }
 
                 yield return Routine.WaitForSeconds(1f, cancellationToken);

@@ -121,8 +121,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             if (accountEnemyDefense) {
                 damage -= enemyModel.Defense;
-            }
 
+                if (attacker.Level >= enemyModel.Level) {
+                    damage = Mathf.CeilToInt(damage * Mathf.Clamp01(1f - 0.75f * (enemyModel.Level - attacker.Level)));
+                }
+            }
+            
             if (damage < 0) {
                 damage = 0;
             }

@@ -441,6 +441,7 @@ MonoBehaviour:
   - {fileID: 4335228577207468129}
   _noEffectIcon: {fileID: 21300000, guid: 924dc2b7ef6197b4c88a6930a32bd6eb, type: 3}
   _immuneIcon: {fileID: 21300000, guid: d1d69f5bf4a5e4d4fbdde5273a01326a, type: 3}
+  _deflectedIcon: {fileID: 21300000, guid: 04dd3cd82d6a60d4aa90300271ca4046, type: 3}
 --- !u!225 &8750763520630076262
 CanvasGroup:
   m_ObjectHideFlags: 0

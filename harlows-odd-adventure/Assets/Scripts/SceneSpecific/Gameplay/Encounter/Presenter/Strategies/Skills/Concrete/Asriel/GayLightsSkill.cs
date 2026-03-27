@@ -22,7 +22,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [Header("Sounds")]
         [SerializeField]
         private SoundConfig _sound;
-        
+
         public override SkillStrategy CreateStrategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig) {
             return new Strategy(view, model, sessionModel, characterModel, audioPlayer, audioConfig, this);
         }
@@ -31,26 +31,35 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             private int targetEnemyFixedId = 0;
 
             public Strategy(EncounterView view, EncounterModel model, SessionModel sessionModel, CharacterModel characterModel, AudioPlayer audioPlayer, EncounterAudioConfig audioConfig, GayLightsSkill skill) : base(view, model, sessionModel, characterModel, audioPlayer, audioConfig, skill) {
-                
+
             }
-            
+
             public override IEnumerator<Routine> PerformSkillRoutine(CancellationToken cancellationToken) {
                 AudioPlayer.PlayOneShot(Skill._sound.Name);
 
                 yield return Routine.WaitForSubroutine(View.SkillViewInstantiateAnimateAndDestroyOnEnemyFixedIdRoutine(Skill._skillView, targetEnemyFixedId, cancellationToken));
 
                 var popup = View.SpawnEffectPopupOnEnemyFixedId(0, targetEnemyFixedId);
+                var enemyModel = Model.Enemies.GetAtFixedId(targetEnemyFixedId);
 
-                if (RandomEx.Roll(Skill._statusEffectChance)) {
-                    var enemyModel = Model.Enemies.GetAtFixedId(targetEnemyFixedId);
-
-                    enemyModel.StatusEffects.Add(Skill._statusEffect);
-                    View.EffectIconViews.GetAtFixedId(targetEnemyFixedId).Reinitialize(enemyModel.StatusEffects);
-
-                    yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
+                if (enemyModel.Level > CharacterModel.Level) {
+                    yield return Routine.WaitForSubroutine(popup.StackDeflectedRoutine(cancellationToken));
                 }
                 else {
-                    yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                    if (enemyModel.Level > CharacterModel.Level) {
+                        yield return Routine.WaitForSubroutine(popup.StackDeflectedRoutine(cancellationToken));
+                    }
+                    else {
+                        if (RandomEx.Roll(Skill._statusEffectChance)) {
+                            enemyModel.StatusEffects.Add(Skill._statusEffect);
+                            View.EffectIconViews.GetAtFixedId(targetEnemyFixedId).Reinitialize(enemyModel.StatusEffects);
+
+                            yield return Routine.WaitForSubroutine(popup.StackEffectRoutine(Skill._effectPopup, cancellationToken));
+                        }
+                        else {
+                            yield return Routine.WaitForSubroutine(popup.StackNoEffectRoutine(cancellationToken));
+                        }
+                    }
                 }
 
                 yield return Routine.WaitForSeconds(1f, cancellationToken);

@@ -22,7 +22,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private Sprite _immuneIcon;
-        
+
+        [SerializeField]
+        private Sprite _deflectedIcon;
+
         private int nextFreeViewId = 0;
 
         public IEnumerator<Routine> StackEffectRoutine(Sprite sprite, CancellationToken cancellationToken) {
@@ -35,6 +38,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public IEnumerator<Routine> StackImmuneRoutine(CancellationToken cancellationToken) {
             yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(_immuneIcon, cancellationToken));
+        }
+
+        public IEnumerator<Routine> StackDeflectedRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSubroutine(StackEffectInternalRoutine(_deflectedIcon, cancellationToken));
         }
 
         private IEnumerator<Routine> StackEffectInternalRoutine(Sprite sprite, CancellationToken cancellationToken = default) {

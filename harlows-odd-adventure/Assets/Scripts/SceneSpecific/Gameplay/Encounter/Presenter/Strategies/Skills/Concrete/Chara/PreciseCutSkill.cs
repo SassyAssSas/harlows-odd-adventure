@@ -41,9 +41,12 @@ namespace Violoncello.Harlow.Gameplay {
                 yield return Routine.WaitForSeconds(Skill._effectPopupSpawnDelaySeconds, cancellationToken);
 
                 var popup = View.SpawnEffectPopupOnEnemyFixedId(0, targetFixedId);
+                var enemyModel = Model.Enemies.GetAtFixedId(targetFixedId);
+
+
 
                 if (RandomEx.Roll(Skill._statusEffectChance)) {
-                    var enemyModel = Model.Enemies.GetAtFixedId(targetFixedId);
+                 
 
                     enemyModel.StatusEffects.Add(Skill._statusEffect);
                     View.EffectIconViews.GetAtFixedId(targetFixedId).Reinitialize(enemyModel.StatusEffects);

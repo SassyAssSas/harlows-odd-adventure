@@ -31,5 +31,51 @@ namespace Violoncello.Harlow {
         public static void DrawMarker(Vector3 position) {
             Gizmos.DrawCube(position, new Vector2(0.25f, 0.25f));
         }
+
+        public static void DrawWireCubeWithRows(Vector2 position, Vector2 size, int rows) {
+            DrawWireCubeWithRows(position, size, rows, Color.green, new Color(1f, 1f, 0f, 0.4f));
+        }
+
+        public static void DrawWireCubeWithRows(Vector2 position, Vector2 size, int rows, Color squareColor, Color linesColor) {
+            Gizmos.color = linesColor;
+
+            var minX = position.x - size.x / 2f;
+            var maxX = position.x + size.x / 2f;
+            var minY = position.y - size.y / 2f;
+
+            var linesAmount = rows - 1;
+            var step = size.y / rows;
+
+            for (int i = 1; i <= linesAmount; i++) {
+                var y = minY + step * i;
+                Gizmos.DrawLine(new Vector2(minX, y), new Vector2(maxX, y));
+            }
+
+            Gizmos.color = squareColor;
+            Gizmos.DrawWireCube(position, size);
+        }
+
+        public static void DrawWireCubeWithColumns(Vector2 position, Vector2 size, int columns) {
+            DrawWireCubeWithColumns(position, size, columns, Color.green, new Color(1f, 1f, 0f, 0.4f));
+        }
+
+        public static void DrawWireCubeWithColumns(Vector2 position, Vector2 size, int columns, Color squareColor, Color linesColor) {
+            Gizmos.color = linesColor;
+
+            var minX = position.x - size.x / 2f;
+            var minY = position.y - size.y / 2f;
+            var maxY = position.y + size.y / 2f;
+
+            var linesAmount = columns - 1;
+            var step = size.x / columns;
+
+            for (int i = 1; i <= linesAmount; i++) {
+                var x = minX + step * i;
+                Gizmos.DrawLine(new Vector2(x, minY), new Vector2(x, maxY));
+            }
+
+            Gizmos.color = squareColor;
+            Gizmos.DrawWireCube(position, size);
+        }
     }
 }

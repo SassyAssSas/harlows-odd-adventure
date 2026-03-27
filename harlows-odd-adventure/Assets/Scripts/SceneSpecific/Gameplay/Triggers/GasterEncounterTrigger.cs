@@ -81,24 +81,33 @@ namespace Violoncello.Harlow.Gameplay {
                 resumeBackgroundMusicAfterwards: false
             ));
 
-            if (result != EncounterResult.Victory) {
-                yield break;
+            if (result == EncounterResult.Victory) {
+                yield return Routine.WaitForSeconds(_postEncounterDialogueDelaySeconds);
+
+                yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_postEncounterDialogue, cancellationToken));
+
+                yield return Routine.WaitForSubroutine(_saveManager.AddCompletedMainStoryAchievement());
+
+                var asyncOperation = SceneManager.LoadSceneAsync("credits");
+                asyncOperation.allowSceneActivation = false;
+
+                yield return Routine.WaitForSeconds(_loadCreditsDelaySeconds);
+
+                asyncOperation.allowSceneActivation = true;
+
+                yield return Routine.WaitForAsyncOperation(asyncOperation);
             }
+            else {
+                _cover.Hide(0.5f);
 
-            yield return Routine.WaitForSeconds(_postEncounterDialogueDelaySeconds);
+                _audioPlayer.SetBackgroundMusicVolume(0f);
 
-            yield return Routine.WaitForSubroutine(ShowDialogueRoutine(_postEncounterDialogue, cancellationToken));
+                yield return Routine.NextFrame();
 
-            yield return Routine.WaitForSubroutine(_saveManager.AddCompletedMainStoryAchievement());
-
-            var asyncOperation = SceneManager.LoadSceneAsync("credits");
-            asyncOperation.allowSceneActivation = false;
-
-            yield return Routine.WaitForSeconds(_loadCreditsDelaySeconds);
-
-            asyncOperation.allowSceneActivation = true;
-
-            yield return Routine.WaitForAsyncOperation(asyncOperation);
+                _audioPlayer.PlayOrResumeBackgroundMusic();
+                
+                Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
+            }
         }
 
         private IEnumerator<Routine> ShowDialogueRoutine(Dialogue dialogue, CancellationToken cancellationToken = default) {

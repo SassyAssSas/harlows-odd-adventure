@@ -16,15 +16,15 @@ MonoBehaviour:
   <SpacelessName>k__BackingField: PunchCombo
   <Description>k__BackingField: Chara performs a series of punches that deal some
     damage and might KNOCK OUT the enemy for a few turns.
-  <StatMenuDescription>k__BackingField: Deals some damage and has a 33% chance to
+  <StatMenuDescription>k__BackingField: Deals some damage and has a 50% chance to
     give KNOCKED OUT effect.
   <ActionText>k__BackingField: '* Chara performs a punch combo!'
   <AppendResultText>k__BackingField: 1
   <SuccessText>k__BackingField: '* {target} is KNOCKED OUT!'
   <FailureText>k__BackingField: '* {target} is unaffected! '
-  <TensionPointsCost>k__BackingField: 20
-  <ManaCost>k__BackingField: 50
+  <TensionPointsCost>k__BackingField: 50
+  <ManaCost>k__BackingField: 40
   _statusEffect: {fileID: 11400000, guid: d9274a20fd2341e41a227dc36595056e, type: 2}
-  _statusEffectChance: 0.34
+  _statusEffectChance: 0.5
   _effectPopup: {fileID: 21300000, guid: 45242015e7a9b33469f50a7acc051c7f, type: 3}
   _sound: {fileID: 11400000, guid: f6c254d54712ef14eb425b504acaa051, type: 2}

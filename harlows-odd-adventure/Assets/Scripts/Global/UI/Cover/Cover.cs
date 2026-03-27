@@ -17,6 +17,19 @@ namespace Violoncello.Harlow.Global.UI {
             cts = null;
         }
 
+
+        public void Show() {
+            CancelAndDisposeCancellatonTokenSource();
+
+            _canvasGroup.alpha = 1f; 
+        }
+
+        public void Hide() {
+            CancelAndDisposeCancellatonTokenSource();
+
+            _canvasGroup.alpha = 0f;
+        }
+
         public void Show(float timeSeconds, CancellationToken cancellationToken = default) {
             ResetCancellatonTokenSource(cancellationToken);
 
@@ -55,10 +68,17 @@ namespace Violoncello.Harlow.Global.UI {
             }
         }
 
-        private void ResetCancellatonTokenSource(CancellationToken linkedCancellationToken) {
+        private void ResetCancellatonTokenSource(CancellationToken linkedCancellationToken = default) {
             cts?.Cancel();
             cts?.Dispose();
             cts = CancellationTokenSource.CreateLinkedTokenSource(linkedCancellationToken);
+        }
+
+
+        private void CancelAndDisposeCancellatonTokenSource() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
         }
     }
 }
