@@ -52,6 +52,10 @@ namespace Violoncello.Harlow.Gameplay {
             _backingList.RemoveAll(e => statusEffectConfigs.Contains(e.Config));
         }
 
+        public void ClearExcept(Effect effect) {
+            _backingList.RemoveAll(e => !e.Config.Effects.HasFlag(effect));
+        }
+
         public void Clear() {
             _backingList.Clear();
         }

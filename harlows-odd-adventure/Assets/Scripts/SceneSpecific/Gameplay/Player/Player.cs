@@ -11,6 +11,7 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField, GetComponent]
         private BoxCollider2D _boxCollider;
 
+        [Header("Movement")]
         [SerializeField, Min(0)]
         private int _walkingSpeedPixelsPerSecond;
         public float WalkingSpeedUnitsPerSecond => _walkingSpeedPixelsPerSecond * PixelLength;
@@ -18,6 +19,19 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField, Min(0)]
         private int _runningSpeedPixelsPerSecond;
         public float RunningSpeedUnitsPerSecond => _runningSpeedPixelsPerSecond * PixelLength;
+
+        [Header("Interactions")]
+        [SerializeField, Min(0f)]
+        private float _interactionBoxFacingDistance;
+
+        [SerializeField, Min(0f)]
+        private float _interactionBoxFacingLength = 0.5f;
+
+        [SerializeField, Min(0f)]
+        private float _interactionBoxFacingWidth = 0.5f;
+
+        [SerializeField, Min(0f)]
+        private Vector2 _interactionBoxOffset;
 
         [SerializeField]
         private Observable<Character> _characterConfig = new();
@@ -138,8 +152,10 @@ namespace Violoncello.Harlow.Gameplay {
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
             if (input.Player.Z.WasPressedThisFrame() && CanInteract) {
-                var boxSize = new Vector2(0.5f, 0.5f);
-                var origin = RoundPosition + new Vector2(0f, 0.25f) + _facingDirection.Value * 0.25f;
+                var boxSize = _facingDirection.Value.x == 0
+                    ? new Vector2(_interactionBoxFacingWidth, _interactionBoxFacingLength)
+                    : new Vector2(_interactionBoxFacingLength, _interactionBoxFacingWidth);
+                var origin = RoundPosition + _interactionBoxOffset + _facingDirection.Value * _interactionBoxFacingDistance;
 
                 var hit = Physics2D.OverlapBox(origin, boxSize, 0f, Layers.InteractableWallLayerMask | Layers.InteractableLayerMask);
 
@@ -229,6 +245,16 @@ namespace Violoncello.Harlow.Gameplay {
                 < 0f => -1f,
                 float.NaN => throw new NotSupportedException("Can't normalize float.NaN")
             };
+        }
+
+        private void OnDrawGizmosSelected () {
+            var size = _facingDirection.Value.x == 0
+                   ? new Vector2(_interactionBoxFacingWidth, _interactionBoxFacingLength)
+                   : new Vector2(_interactionBoxFacingLength, _interactionBoxFacingWidth);
+            var position = (Vector2)transform.position + _interactionBoxOffset + _facingDirection.Value * _interactionBoxFacingDistance;
+
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireCube(position, size);
         }
     }
 }

@@ -11,6 +11,9 @@ namespace Violoncello.Harlow.Gameplay {
         private StatusEffectConfig _statusEffect;
 
         [SerializeField]
+        private float _damageMultiplier;
+
+        [SerializeField]
         private float _statusEffectChance;
 
         [SerializeField]
@@ -59,7 +62,7 @@ namespace Violoncello.Harlow.Gameplay {
                     yield return Routine.WaitForSubroutine(popup.StackDeflectedRoutine(cancellationToken));
                 }
                 else {
-                    var damage = Mathf.RoundToInt(CharacterModel.Attack + 10); // It's intentional that we only use character's own attack instead of total
+                    var damage = Mathf.RoundToInt((CharacterModel.Attack + 10) * Skill._damageMultiplier) ; // It's intentional that we only use character's own attack instead of total
 
                     DamageEnemyAtFixedId(targetEnemyFixedId, damage, CharacterModel, cancellationToken: cancellationToken);
 

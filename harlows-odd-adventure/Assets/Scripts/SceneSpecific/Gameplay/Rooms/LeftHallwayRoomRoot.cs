@@ -36,7 +36,6 @@ namespace Violoncello.Harlow.Gameplay {
             var allCamerasDead = SessionModel.AreAllCamerasDead();
 
             _officeDoorTrigger.gameObject.SetActive(!allCamerasDead);
-            _officeDoor.SetActive(!allCamerasDead);
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {

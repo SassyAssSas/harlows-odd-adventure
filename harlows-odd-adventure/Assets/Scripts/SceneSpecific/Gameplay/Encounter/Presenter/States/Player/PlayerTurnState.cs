@@ -241,6 +241,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 if (member.Level != level) {
                     leveledUp = true;
                     member.Health = member.MaxHealth;
+                    member.Mana = 100;
                 }
             }
 

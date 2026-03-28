@@ -36,12 +36,22 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0)]
         private int _conesPerStar;
 
+        [SerializeField, Min(0f)]
+        private float _starMinRotationSpeed;
+
+        [SerializeField, Min(0f)]
+        private float _starMaxRotationSpeed;
+
         [Header("Fairness")]
         [SerializeField, Min(0f)]
         private int _columnsAmount;
 
         [SerializeField, Min(0f)]
         private float _columnWeightCost;
+
+        [Header("Visuals")]
+        [SerializeField, Min(0f)]
+        private float _starFadeInTimeSeconds;
 
         private List<Star> stars;
 
@@ -58,25 +68,63 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var weights = new WeightsFairnessSystem(_columnsAmount, _columnWeightCost);
 
+            var angleStep = 360f / _conesPerStar;
+
             while (!cancellationToken.IsCancellationRequested) {
                 var bullets = new List<Bullet>();
 
+                var angleOffset = RandomEx.Angle;
                 var columnId = weights.GetRandomIdAndRecalculateWeights();
                 var starPosition = RandomEx.GetPositionWithinBoundsColumns(DodgeBox.RawPosition + _spawnAreaDistance, _spawnAreaSize, _columnsAmount, columnId);
 
                 for (int i = 0; i < _conesPerStar; i++) {
-                    
+                    var rotation = Quaternion.Euler(0f, 0f, angleOffset + angleStep * i);
+                    var position = (Vector3)starPosition + rotation * new Vector3(0f, _starRadius);
+
+                    var bullet = Instantiate(_bulletPrefab, position, rotation);
+                    bullet.SetLocalScale(2f);
+
+                    bullets.Add(bullet);
                 }
 
-                
+                var star = new Star(bullets, starPosition, _starRadius, angleOffset);
+
+                Routine.Run(HandleStarRoutine(star, cancellationToken));
+
                 yield return Routine.WaitForSeconds(_starSpawnDelay, cancellationToken);
             }
         }
 
         private IEnumerator<Routine> HandleStarRoutine(Star star, CancellationToken cancellationToken) {
-            while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.NextFrame();
-            }
+            var angleStep = 360f / _conesPerStar;
+            var rotationSpeed = Random.Range(_starMinRotationSpeed, _starMaxRotationSpeed);
+
+            var startPosition = star.Position;
+            var targetPosition = startPosition + _starsMovementDistance;
+
+            Routine.Run(StarFadeInRoutine(star, cancellationToken));
+
+            yield return Routine.DoOverTime(_starsMovementTimeSeconds, cancellationToken, (t) => {
+                for (int i = 0; i < star.Bullets.Count; i++) {
+                    var bullet = star.Bullets[i];
+
+                    star.Angle += Time.deltaTime * rotationSpeed;
+                    star.Position = Vector2.Lerp(startPosition, targetPosition, t);
+
+                    var rotation = Quaternion.Euler(0f, 0f, star.Angle + angleStep * i);
+                    var position = (Vector3)star.Position + rotation * new Vector3(0f, _starRadius);
+
+                    bullet.SetRawPositionAndRotation(position, rotation);
+                }
+            });
+        }
+
+        private IEnumerator<Routine> StarFadeInRoutine(Star star, CancellationToken cancellationToken) {
+            yield return Routine.DoOverTime(_starFadeInTimeSeconds, cancellationToken, (t) => {
+                foreach (var bullet in star.Bullets) {
+                    bullet.Alpha = Easing.InSine(t);
+                }
+            });
         }
 
         public override void DrawGizmos(DodgeBox dodgeBox, Soul soul) {
@@ -92,12 +140,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             public List<Bullet> Bullets { get; }
 
             public Vector2 Position { get; set; }
+            public float Angle { get; set; }
             public float Radius { get; set; }
 
-            public Star(List<Bullet> bullets, Vector2 position, float radius) {
+            public Star(List<Bullet> bullets, Vector2 position, float radius, float angle) {
                 Bullets = bullets;
                 Position = position;
                 Radius = radius;
+                Angle = angle;
             }
 
             public void Dispose() {

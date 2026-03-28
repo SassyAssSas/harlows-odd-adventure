@@ -197,7 +197,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void ApplyBleedingDamage(int enemyOrderId, CancellationToken cancellationToken) {
             var enemyModel = Model.Enemies.GetAtOrderId(enemyOrderId);
-            var damage = Mathf.CeilToInt(enemyModel.MaxHealth * Random.Range(0.04f, 0.06f));
+            var damage = Mathf.CeilToInt(enemyModel.MaxHealth * Random.Range(0.04f, 0.05f));
 
             var startFilling = (float)enemyModel.Health / enemyModel.MaxHealth;
 

@@ -21,7 +21,7 @@ MonoBehaviour:
   <ProjectileDamage>k__BackingField: 3
   <Sprite>k__BackingField: {fileID: 21300000, guid: 9ad04ec65b244e54ab3b98ada7534ff3, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
-  <ReduceRewardsAtLevel>k__BackingField: 9
+  <ReduceRewardsAtLevel>k__BackingField: 10
   <ReduceRewardsConditionRange>k__BackingField: 0
   <MinGoldReward>k__BackingField: 14
   <MaxGoldReward>k__BackingField: 20

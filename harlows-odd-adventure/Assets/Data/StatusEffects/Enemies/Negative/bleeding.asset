@@ -15,5 +15,5 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 21300000, guid: 36a26e1b3c96c064fab9b415d29b39cb, type: 3}
   <Effects>k__BackingField: 512
   <Type>k__BackingField: 1
-  <MinLastsTurns>k__BackingField: 6
-  <MaxLastsTurns>k__BackingField: 8
+  <MinLastsTurns>k__BackingField: 4
+  <MaxLastsTurns>k__BackingField: 5

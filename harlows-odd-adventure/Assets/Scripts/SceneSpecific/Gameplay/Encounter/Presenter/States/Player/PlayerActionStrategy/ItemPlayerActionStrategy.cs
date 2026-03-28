@@ -45,7 +45,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 targetCharacter.CharacterModel.Mana = Mathf.Clamp(targetCharacter.CharacterModel.Mana + item.RestoreMana, 0, 100);
 
                 if (item.ClearsStatusEffects) {
-                    targetCharacter.StatusEffects.Clear();
+                    targetCharacter.StatusEffects.ClearExcept(Effect.HarlowCover);
                 }
 
                 _sessionModel.FoodItems.RemoveAt(action.ItemId, 1);

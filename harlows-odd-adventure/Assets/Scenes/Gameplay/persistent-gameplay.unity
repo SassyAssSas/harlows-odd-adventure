@@ -1276,6 +1276,10 @@ MonoBehaviour:
   _boxCollider: {fileID: 30424421}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
+  _interactionBoxFacingDistance: 0.5
+  _interactionBoxFacingLength: 0.75
+  _interactionBoxFacingWidth: 0.6
+  _interactionBoxOffset: {x: 0, y: 0.5}
   _characterConfig:
     _value: {fileID: 11400000, guid: 5a2fa17b92889ca478623b2c70c608ec, type: 2}
 --- !u!95 &30424419

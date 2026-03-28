@@ -18,13 +18,16 @@ MonoBehaviour:
   <BoxSize>k__BackingField: {x: 6, y: 2.5}
   <BoxPosition>k__BackingField: {x: 0, y: -2.35}
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
-  _spawnAreaDistance: {x: 2, y: 4}
-  _spawnAreaSize: {x: 8, y: 1.5}
-  _firstStarSpawnDelay: 0
-  _starSpawnDelay: 0
+  _spawnAreaDistance: {x: 2, y: 3.5}
+  _spawnAreaSize: {x: 8, y: 2.5}
+  _firstStarSpawnDelay: 0.15
+  _starSpawnDelay: 1
   _starsMovementDistance: {x: -2, y: -3}
   _starsMovementTimeSeconds: 1
-  _starRadius: 0
-  _conesPerStar: 0
+  _starRadius: 0.35
+  _conesPerStar: 5
+  _starMinRotationSpeed: 40
+  _starMaxRotationSpeed: 60
   _columnsAmount: 6
-  _columnWeightCost: 0
+  _columnWeightCost: 1
+  _starFadeInTimeSeconds: 0.5

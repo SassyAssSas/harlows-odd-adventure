@@ -16,8 +16,7 @@ MonoBehaviour:
   <SpacelessName>k__BackingField: BitchBuster
   <Description>k__BackingField: Chara charges a strong attack that deals twice as
     much damage than they normally would.
-  <StatMenuDescription>k__BackingField: Deals twice as much damage than Chara normally
-    would.
+  <StatMenuDescription>k__BackingField: Deals twice as much of Chara's maximum damage.
   <ActionText>k__BackingField: '* Chara uses BITCH BUSTER!'
   <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
