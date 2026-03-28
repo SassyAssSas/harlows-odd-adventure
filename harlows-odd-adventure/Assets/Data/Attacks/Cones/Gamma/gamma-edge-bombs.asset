@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: gamma-edge-bombs
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.EdgeBombsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8.5
-  <SecondaryTensionPoints>k__BackingField: 0.75
+  <SecondaryTensionPoints>k__BackingField: 1
   _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}

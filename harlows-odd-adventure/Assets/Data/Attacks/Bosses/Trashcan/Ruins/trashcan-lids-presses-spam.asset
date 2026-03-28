@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: trashcan-lids-presses-spam
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanPressSpamAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.75
+  <SecondaryTensionPoints>k__BackingField: 0.85
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 4}
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}

@@ -104,6 +104,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         ? (_leftLid, _rightLid)
                         : (_rightLid, _leftLid);
 
+                    bullet.ResetTensionPoints();
+
                     Routine.Run(LidHitRoutine(currentLid, true, cancellationToken));
                     Routine.Run(LidPrepareForBulletRoutine(nextLid, offset.y + Mathf.PingPong(travelledDistance.y + areaSize.x * movementSpeed.y / movementSpeed.x, areaSize.y), cancellationToken));
                 }

@@ -15,8 +15,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private Collider2D _collider;
 
         [field: SerializeField]
-        public int TensionPoints { get; set; } = 1;
-        
+        public float TensionPoints { get; set; } = 1f;
+
         private BulletType _bulletType;
         public BulletType Type {
             get => _bulletType;
@@ -58,6 +58,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public bool IsFadingOut { get; private set; }
 
+        private bool takenTensionPoints;
+
         private CancellationTokenSource cts;
 
         private void OnDestroy() {
@@ -65,7 +67,23 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             cts?.Dispose();
             cts = null;           
         }
-        
+
+        public void ResetTensionPoints() {
+            takenTensionPoints = false;
+        }
+
+        public bool TryTakeTensionPoints(out float tensionPoints) {
+            if (takenTensionPoints) {
+                tensionPoints = 0;
+                return false;
+            }
+
+            takenTensionPoints = true;
+            tensionPoints = TensionPoints;
+
+            return true;
+        }
+
         public void FadeIn(float timeSeconds, CancellationToken cancellationToken = default, float delay = 0f) {
             ResetCancellationTokenSource(cancellationToken);
 

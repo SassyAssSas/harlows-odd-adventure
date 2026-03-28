@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: alpha-walls
   m_EditorClassIdentifier: 
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.15
   _modules: []
   <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
@@ -25,6 +25,6 @@ MonoBehaviour:
   _bulletsPerWall: 5
   _holeSizeBulletAmount: 1
   _holeMarginBulletsAmount: 1
-  _tensionPointsPerBullet: 3
+  _tensionPointsPerBullet: 1
   _bulletsFadeInTimeSeconds: 0.35
   _bulletsFadeOutTimeSeconds: 0.15

@@ -141,7 +141,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             public void Dispose() {
-                Bullets.ClearAndDestroy();
+                Bullets.ClearAndDestroyMonoBehaviourGameObjects();
             }
         }
     }

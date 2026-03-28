@@ -21,7 +21,7 @@ MonoBehaviour:
   _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _circlesAmount: 8
   _initialSpawnDelay: 0.4
-  _spawnDelay: 0.85
+  _spawnDelay: 1
   _spawnRadius: 4.75
   _conesPerCircle: 3
   _circleRadius: 1.15

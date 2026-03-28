@@ -52,7 +52,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private AudioPlayer _audioPlayer;
         protected AudioPlayer AudioPlayer;
 
-        protected abstract void OnMainGraze();
+        protected abstract void OnMainGraze(float tensionPoints);
         protected abstract void OnSecondaryGraze();
         protected abstract int GetGrazeAreaScale();
 
@@ -92,12 +92,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 if (collider.gameObject.TryGetComponent(out Bullet bullet)) {
                     isCollidingBullet = true;
 
-                    if (bullet.TensionPoints > 0) {
+                    if (bullet.TryTakeTensionPoints(out float tensionPoints)) {
                         lastFlickerTime = Time.time;
-                        bullet.TensionPoints--;
-
+                        
                         Flicker();
-                        OnMainGraze();
+                        OnMainGraze(tensionPoints);
 
                         return;
                     }

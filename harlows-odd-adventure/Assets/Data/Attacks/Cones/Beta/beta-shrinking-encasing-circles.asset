@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: beta-shrinking-encasing-circles
   m_EditorClassIdentifier: 
   <AttackTimeSeconds>k__BackingField: 8.5
-  <SecondaryTensionPoints>k__BackingField: 0.05
+  <SecondaryTensionPoints>k__BackingField: 0
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
@@ -29,7 +29,7 @@ MonoBehaviour:
   _circleMaxDefaultShrinkTimeDistance: 1
   _circleAdditionalShrinkTimeSecondsPerUnitDistance: 0.15
   _circleGrowTimeSeconds: 0.75
-  _tensionPointsPerBullet: 3
+  _tensionPointsPerBullet: 0.8
   _fairnessGrid:
     <Size>k__BackingField: {x: 4, y: 4}
     <Shape>k__BackingField: 0

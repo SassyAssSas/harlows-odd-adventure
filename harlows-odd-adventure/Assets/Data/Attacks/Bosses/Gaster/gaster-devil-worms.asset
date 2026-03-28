@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: gaster-devil-worms
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterDevilWormsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 9.5
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 1
   _modules: []
   <BoxSize>k__BackingField: {x: 3.8, y: 3.8}
   <BoxPosition>k__BackingField: {x: 0, y: -1.6999999}
   _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
   _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
   _gasterBlastersWeightsCost: 0.6
-  _tensionPointsPerWormBullet: 1
+  _tensionPointsPerWormBullet: 2.5
   _maxCenterDistance: 3.5
   _wormsAmount: 4
   _wormBulletsSpawnDelay: 0.2

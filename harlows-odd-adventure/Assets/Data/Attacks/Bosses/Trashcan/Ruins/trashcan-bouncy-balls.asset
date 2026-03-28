@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: trashcan-bouncy-balls
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanBouncyBallsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.85
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
@@ -33,7 +33,7 @@ MonoBehaviour:
   _ballsRotationSpeed: 120
   _wallsHorizontalMargin: 0.5
   _floorVerticalMargin: 0.5
-  _tensionPointsPerBullet: 15
+  _tensionPointsPerBullet: 2
   _columnsAmount: 3
   _weightCost: 1
   _ballFadeInTimeSeconds: 0.5

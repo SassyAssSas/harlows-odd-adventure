@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: beta-rain
   m_EditorClassIdentifier: 
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.15
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 4.25}
   <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}

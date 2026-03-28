@@ -61,6 +61,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _bulletSpawnAnimationTimeSeconds;
 
+        [Header("Fairness")]
+        [SerializeField]
+        private float _bulletMainTensionPoints;
+
         private List<Wall> walls;
         private Stack<WallState[]> states;
         
@@ -137,6 +141,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             for (int i = 0; i < length; i++) {
                 var bullet = Instantiate(_bulletPrefab, position + step * i, new());
                 bullet.Alpha = 0f;
+                bullet.TensionPoints = _bulletMainTensionPoints;
 
                 bullets.Add(bullet);
             }

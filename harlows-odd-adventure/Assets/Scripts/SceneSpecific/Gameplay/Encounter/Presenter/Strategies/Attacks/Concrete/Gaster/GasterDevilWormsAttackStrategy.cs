@@ -16,8 +16,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _gasterBlastersWeightsCost;
 
-        [SerializeField, Min(1)]
-        private int _tensionPointsPerWormBullet;
+        [SerializeField, Min(0f)]
+        private float _tensionPointsPerWormBullet;
 
         [Header("Spawning")]
         [SerializeField, Min(0f)]
@@ -256,7 +256,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
 
             public void Dispose() {
-                Bullets.ClearAndDestroy();
+                Bullets.ClearAndDestroyMonoBehaviourGameObjects();
             }
         }
     }

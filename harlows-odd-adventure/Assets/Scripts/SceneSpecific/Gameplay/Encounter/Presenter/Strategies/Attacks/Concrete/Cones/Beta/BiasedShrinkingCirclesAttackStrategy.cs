@@ -48,8 +48,8 @@ namespace Violoncello.Harlow.Gameplay {
         private float _circleGrowTimeSeconds;
 
         [Header("Fairness")]
-        [SerializeField, Min(1)]
-        private int _tensionPointsPerBullet = 1;
+        [SerializeField]
+        private float _tensionPointsPerBullet = 0.5f;
 
         [SerializeField]
         private TimedFairnessGrid _fairnessGrid;

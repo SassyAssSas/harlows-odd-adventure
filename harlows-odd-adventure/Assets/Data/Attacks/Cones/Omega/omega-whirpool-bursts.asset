@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: omega-whirpool-bursts
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.WhirpoolBurstsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.5
+  <SecondaryTensionPoints>k__BackingField: 0.8
   _modules: []
   <BoxSize>k__BackingField: {x: 4.25, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}

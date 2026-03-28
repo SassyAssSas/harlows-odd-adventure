@@ -1,166 +1,193 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using Violoncello.Extensions;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Routines;
 
 namespace Violoncello.Harlow.Gameplay {
-    [CreateAssetMenu(fileName = "beta-crosses", menuName = "Project/Encounters/Attack/Traffic Cones/BETA/Crosses", order = 1)]
+    [CreateAssetMenu(fileName = "gamma-crosses", menuName = "Project/Encounters/Attack/Traffic Cones/Gamma/Crosses", order = 1)]
     public class CrossesAttackStrategy : AttackStrategy {
-        [SerializeField, Min(0)]
-        private float _delaySeconds;
+        [SerializeField]
+        private Bullet _bulletPrefab;
 
+        [SerializeField]
+        private LineRenderer _warningLinePrefab;
+
+        [SerializeField, Min(0f)]
+        private float _crossesAmount;
+
+        [Header("Spawn Delays")]
+        [SerializeField, Min(0)]
+        private float _firstSpawnDelaySeconds;
+
+        [SerializeField, Min(0)]
+        private float _spawnDelaySeconds;
+
+        [Header("Crosses Properties")]
         [SerializeField, Min(1)]
-        private int _bulletsPerBatch;
+        private int _bulletsPerCross;
 
         [SerializeField, Min(0)]
-        private float _spawnDistance;
+        private float _startRadius;
 
         [SerializeField, Min(0)]
-        private float _bulletFadeTimeSeconds;
+        private float _chargeRadius;
 
+        [Header("Bullets Properties")]
+        [SerializeField, Min(0)]
+        private float _bulletInitialMovementSpeed;
+
+        [SerializeField, Min(0)]
+        private float _bulletMaxMovementSpeed;
+
+        [SerializeField, Min(0)]
+        private float _bulletMovementSpeedAcceleration;
+
+        [Header("Timings")]
         [SerializeField, Min(0)]
         private float _bulletChargeTimeSeconds;
 
-        [SerializeField, Min(0)]
-        private float _bulletChargeDistance;
-
-        [SerializeField, Min(0)]
-        private float _bulletLifetime;
-
-        [SerializeField, Min(0)]
-        private float _maxMovementSpeed;
-
-        [SerializeField, Min(0)]
-        private float _maxSpeedAccelerationTimeSeconds;
+        [Header("Warnings")]
+        [SerializeField]
+        private float _warningLinesFadeInTimeSeconds;
 
         [SerializeField]
-        private Bullet _prefab;
+        private Color _warningLinesColor;
+
+        [SerializeField, Min(0f)]
+        private float _warningLinesWidth;
+
+        [SerializeField, Min(0f)]
+        private float _warningLinesLength;
 
         protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken = default) {
             yield return Routine.WaitForAll(
-                Routine.Run(SpawnBulletsRoutine(cancellationToken))
+                Routine.Run(SpawnCrossesRoutine(cancellationToken))
             );
         }
 
-        private IEnumerator<Routine> SpawnBulletsRoutine(CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SpawnCrossesRoutine(CancellationToken cancellationToken) {
+            yield return Routine.WaitForSeconds(_firstSpawnDelaySeconds, cancellationToken);
+
+            var angleStep = 360f / _bulletsPerCross;
+            var weights = new WeightsFairnessSystem(3, 1f);
+
+            for (int i = 0; i < _crossesAmount && !cancellationToken.IsCancellationRequested; i++) {
+                var angleOffset = weights.GetRandomIdAndRecalculateWeights() * 30f;
+
+                var bullets = new List<Bullet>(_bulletsPerCross);
+                var warningLines = new List<LineRenderer>(_bulletsPerCross);
+
+                for (int j = 0; j < _bulletsPerCross; j++) {
+                    var angle = angleOffset + angleStep * j;
+
+                    var position = Soul.RawPosition3D + Quaternion.Euler(0f, 0f, angle) * new Vector3(0f, _startRadius);
+                    var rotation = Quaternion.Euler(0f, 0f, angle + 180f);
+
+                    var bullet = Instantiate(_bulletPrefab, position, rotation);
+                    bullet.SetLocalScale(2f);
+                    bullet.Alpha = 0f;
+
+                    var line = Instantiate(_warningLinePrefab);
+                    line.startWidth = _warningLinesWidth;
+                    line.endWidth = _warningLinesWidth;
+
+                    line.startColor = _warningLinesColor.But(a: 0f);
+                    line.endColor = _warningLinesColor.But(a: 0f);
+
+                    bullets.Add(bullet);
+                    warningLines.Add(line);
+                }
+
+                var cross = new Cross(bullets, warningLines, Soul.RawPosition, angleOffset);
+
+                Routine.Run(HandleCrossRoutine(cross, cancellationToken));
+
+                yield return Routine.WaitForSeconds(_spawnDelaySeconds, cancellationToken);
+            }
+        }
+
+        private IEnumerator<Routine> HandleCrossRoutine(Cross cross, CancellationToken cancellationToken) {
+            var angleStep = 360f / cross.Bullets.Count;
+
+            yield return Routine.DoOverTime(_bulletChargeTimeSeconds, cancellationToken, (t) => {
+                var radius = Mathf.Lerp(_startRadius, _chargeRadius, Easing.InOutSine(t));
+
+                for (int i = 0; i < cross.Bullets.Count; i++) {
+                    var bullet = cross.Bullets[i];
+                    var line = cross.WarningLines[i];
+
+                    bullet.RawPosition3D = cross.Position + Quaternion.Euler(0f, 0f, cross.Angle + angleStep * i) * new Vector3(0f, radius);
+                    bullet.Alpha = Easing.InSine(t);
+
+                    line.SetPosition(0, bullet.RawPosition3D);
+                    line.SetPosition(1, bullet.RawPosition3D + bullet.transform.up * _warningLinesLength);
+                    SetLineRendererAlpha(line, Easing.InSine(t));
+                }
+            });
+
+            Routine.Run(CrossWarningLinesFadeOutRoutine(cross, _warningLinesFadeInTimeSeconds, cancellationToken));
+
+            var cameraBounds = Camera.main.GetBounds(Vector2.one);
+            var movementSpeed = _bulletInitialMovementSpeed;
+
             while (!cancellationToken.IsCancellationRequested) {
-                Routine.Run(SpawnBatchRoutine(cancellationToken));
+                movementSpeed += Time.deltaTime * _bulletMovementSpeedAcceleration;
+                if (movementSpeed > _bulletMaxMovementSpeed) {
+                    movementSpeed = _bulletMaxMovementSpeed;
+                }
 
-                yield return Routine.WaitForSeconds(_delaySeconds);
-            }
-        }
+                for (int i = cross.Bullets.Count - 1; i >= 0; i--) {
+                    var bullet = cross.Bullets[i];
+                    var line = cross.WarningLines[i];
 
-        private IEnumerator<Routine> SpawnBatchRoutine(CancellationToken cancellationToken) {
-            var step = 360f / _bulletsPerBatch;
-            var angle = Random.Range(0f, step); // Adding bias
+                    bullet.RawPosition3D += Time.deltaTime * movementSpeed * bullet.transform.up;
 
-            var bullets = new BulletMetadata[_bulletsPerBatch];
+                    line.SetPosition(0, bullet.RawPosition3D);
+                    line.SetPosition(1, bullet.RawPosition3D + bullet.transform.up * _warningLinesLength);
 
-            for (int i = 0; i < _bulletsPerBatch; i++) {
-                var position = Soul.RawPosition + (Vector2)(Quaternion.Euler(0f, 0f, angle) * new Vector2(0f, _spawnDistance));
-                var rotation = Quaternion.Euler(0f, 0f, angle + 180f);
-
-                var bullet = Instantiate(_prefab, position, rotation);
-                bullet.Alpha = 0f;
-                bullet.transform.localScale = new Vector3(2f, 2f, 1f);
-
-                var direction = (Soul.RawPosition - position).normalized;
-                var chargePosition = position - direction * _bulletChargeDistance;
-
-                bullets[i] = new BulletMetadata(bullet, direction, position, chargePosition);
-
-                angle += step;
-            }
-
-            Routine.Run(BulletsFadeIn(cancellationToken, bullets));
-
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1 && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _bulletFadeTimeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletChargeTimeSeconds)
-                    : 1f;
-
-                var t = Easing.OutCubic(elapsedTime);
-
-                foreach (var meta in bullets) {
-                    meta.Bullet.RawPosition = Vector2.Lerp(meta.SpawnPosition, meta.ChargePosition, t);
+                    if (!cameraBounds.Contains(bullet.RawPosition3D)) {
+                        cross.Bullets.RemoveAt(i);
+                        Destroy(bullet.gameObject);
+                    }
                 }
 
                 yield return Routine.NextFrame();
             }
 
-            elapsedTime = 0f;
+            cross.Dispose();
+        }
 
-            while (elapsedTime != 1 && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _bulletLifetime > 0f
-                   ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletLifetime)
-                   : 1f;
-
-                var speedT = _maxSpeedAccelerationTimeSeconds > 0
-                    ? elapsedTime / _maxSpeedAccelerationTimeSeconds
-                    : 1f;
-
-                var speed = Mathf.Lerp(0f, _maxMovementSpeed, speedT);
-
-                foreach (var meta in bullets) {
-                    meta.Bullet.RawPosition += speed * Time.deltaTime * meta.Direction;
+        private IEnumerator<Routine> CrossWarningLinesFadeOutRoutine(Cross cross, float timeSeconds, CancellationToken cancellationToken) {
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
+                foreach (var line in cross.WarningLines) {
+                    SetLineRendererAlpha(line, Easing.OutSine(1f - t));
                 }
-
-                yield return Routine.NextFrame();
-            }
-
-            yield return Routine.WaitForSubroutine(BulletsFadeOut(cancellationToken, bullets));
-
-            foreach (var meta in bullets) {
-                Destroy(meta.Bullet.gameObject);
-            }
+            });
         }
 
-        private IEnumerator<Routine> BulletsFadeIn(CancellationToken cancellationToken, params BulletMetadata[] bullets) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _bulletFadeTimeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletFadeTimeSeconds)
-                    : 1f;
-
-                foreach (var meta in bullets) {
-                    meta.Bullet.Alpha = elapsedTime;
-                }
-
-                yield return Routine.NextFrame();
-            }
+        private void SetLineRendererAlpha(LineRenderer lineRenderer, float alpha) {
+            lineRenderer.startColor = lineRenderer.startColor.But(a: alpha);
+            lineRenderer.endColor = lineRenderer.endColor.But(a: 0f);
         }
 
-        private IEnumerator<Routine> BulletsFadeOut(CancellationToken cancellationToken, params BulletMetadata[] bullets) {
-            var elapsedTime = 0f;
+        private class Cross : System.IDisposable {
+            public List<Bullet> Bullets { get; }
+            public List<LineRenderer> WarningLines { get; }
+            public Vector3 Position { get; }
+            public float Angle { get; }
 
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _bulletFadeTimeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _bulletFadeTimeSeconds)
-                    : 1f;
-
-                foreach (var meta in bullets) {
-                    meta.Bullet.Alpha = 1f - elapsedTime;
-                } 
-
-                yield return Routine.NextFrame();
+            public Cross(List<Bullet> bullets, List<LineRenderer> warningLines, Vector2 position, float angle) {
+                Bullets = bullets;
+                WarningLines = warningLines;
+                Position = position;
+                Angle = angle;
             }
-        }
 
-        private class BulletMetadata {
-            public Bullet Bullet { get; private set; }
-            public Vector2 Direction { get; set; }
-            public Vector2 SpawnPosition { get; set; }
-            public Vector2 ChargePosition { get; set; }
-
-            public BulletMetadata(Bullet bullet, Vector2 direction, Vector2 spawnPosition, Vector2 chargePosition) {
-                Bullet = bullet;
-                Direction = direction;
-                SpawnPosition = spawnPosition;
-                ChargePosition = chargePosition;
+            public void Dispose() {
+                Bullets.ClearAndDestroyMonoBehaviourGameObjects();
+                WarningLines.ClearAndDestroyComponentGameObjects();
             }
         }
     }

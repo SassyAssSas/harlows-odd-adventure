@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: trashcan-pour-trash
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanPourTrashAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.25
   _modules: []
   <BoxSize>k__BackingField: {x: 3.75, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}

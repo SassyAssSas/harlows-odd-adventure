@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2bac016deecf5d49bf57b3af83b033d, type: 3}
+  m_Name: gamma-3-bullets-crosses
+  m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.675
+  _modules: []
+  <BoxSize>k__BackingField: {x: 3.75, y: 3.75}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.7249999}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _warningLinePrefab: {fileID: 9202342005546664744, guid: 64efeedc19cc6294fba90afdaf380447, type: 3}
+  _crossesAmount: 8
+  _firstSpawnDelaySeconds: 0.15
+  _spawnDelaySeconds: 0.9
+  _bulletsPerCross: 3
+  _startRadius: 2
+  _chargeRadius: 2.2
+  _bulletInitialMovementSpeed: 2
+  _bulletMaxMovementSpeed: 4.5
+  _bulletMovementSpeedAcceleration: 8
+  _bulletChargeTimeSeconds: 0.25
+  _warningLinesFadeInTimeSeconds: 0.8
+  _warningLinesColor: {r: 1, g: 0, b: 0, a: 1}
+  _warningLinesWidth: 0.025
+  _warningLinesLength: 5

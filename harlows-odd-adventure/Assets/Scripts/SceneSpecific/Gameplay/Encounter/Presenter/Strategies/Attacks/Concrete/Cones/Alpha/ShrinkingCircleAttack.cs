@@ -33,8 +33,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private float _shrinkTimeSeconds;
         
         [Header("Fairness")]
-        [SerializeField, Min(1)]
-        private int _tensionPointsPerBullet = 1;
+        [SerializeField]
+        private float _tensionPointsPerBullet = 0.5f;
 
         [Header("Visuals")]
         [SerializeField, Min(0)]

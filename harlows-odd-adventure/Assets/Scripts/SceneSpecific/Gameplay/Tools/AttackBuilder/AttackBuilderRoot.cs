@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
+using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
 
@@ -13,6 +14,13 @@ namespace Violoncello.Harlow.Gameplay.Tools {
         [SerializeField]
         private Soul _soul;
 
+        [SerializeField]
+        private AttackBuilderGraze _graze;
+
+        [SerializeField]
+        private PercentageValueDisplay _tensionPointsDisplay;
+
+        [Header("Attack")]
         [SerializeField]
         private AttackStrategy _attackStrategy;
 
@@ -58,6 +66,8 @@ namespace Violoncello.Harlow.Gameplay.Tools {
             while (!cancellationToken.IsCancellationRequested) {
                 var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
+                _graze.ResetTensionPoints();
+                _tensionPointsDisplay.Value = 0;
                 _attackStrategy.Initialize(_audioPlayer, _dodgebox, _soul);
 
                 Routine.Run(_dodgebox.PerformProjectileAttackRoutine(_attackStrategy, cancellationToken: cts.Token));

@@ -20,8 +20,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         [SerializeField]
         private Vector2 _fullWidthSize;
-
-
+        
         public void SetDefaultHitboxSize() {
             _boxCollider.size = _defaultHitboxSize;
             _boxCollider.offset = _defaultHitboxOffset;

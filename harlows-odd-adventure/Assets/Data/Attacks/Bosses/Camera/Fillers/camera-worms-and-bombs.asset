@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: camera-worms-and-bombs
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraWormsAndBombsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 1
   _modules:
   - {fileID: 11400000, guid: 73bbc3063460d7f4abfe9ac51ad13443, type: 2}
   <BoxSize>k__BackingField: {x: 4, y: 3.5}
@@ -38,4 +38,4 @@ MonoBehaviour:
   _wormAttackDelaySeconds: 0.5
   _wormChargeTimeSeconds: 0.5
   _wormMoveThroughTimeSeconds: 2
-  _tensionPointsPerBullet: 10
+  _tensionPointsPerBullet: 2

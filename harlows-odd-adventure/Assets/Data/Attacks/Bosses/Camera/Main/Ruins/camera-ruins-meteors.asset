@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: camera-ruins-meteors
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraMeteorsAttackStrategy
   <AttackTimeSeconds>k__BackingField: 11
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0.7
   _modules: []
   <BoxSize>k__BackingField: {x: 4.6, y: 4.6}
   <BoxPosition>k__BackingField: {x: 0, y: -1.3}
@@ -41,4 +41,4 @@ MonoBehaviour:
   _lightningsMovementAcceleration: 1
   _lightningsMaxMovementSpeed: 4
   _lightningFadeInTimeSeconds: 0.1
-  _tensionPointsPerBox: 5
+  _tensionPointsPerBox: 1

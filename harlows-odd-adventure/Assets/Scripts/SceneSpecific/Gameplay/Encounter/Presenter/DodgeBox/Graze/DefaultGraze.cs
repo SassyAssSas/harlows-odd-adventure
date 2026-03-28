@@ -16,8 +16,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _encounterView = encounterView;
         }
 
-        protected override void OnMainGraze() {
-            _encounterModel.TensionPoints += 1;
+        protected override void OnMainGraze(float tensionPoints) {
+            _encounterModel.TensionPoints += tensionPoints;
             _encounterView.TensionPointsBar.SetValue(_encounterModel.RoundTensionPoints, false);
         }
 

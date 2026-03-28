@@ -92,7 +92,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         protected override void OnAttackFinished() {
-            boxes.ClearAndDestroy();
+            boxes.ClearAndDestroyMonoBehaviourGameObjects();
             lightningLayers.ClearAndDispose();
         }
 

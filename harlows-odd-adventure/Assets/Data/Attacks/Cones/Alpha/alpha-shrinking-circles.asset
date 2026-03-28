@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: alpha-shrinking-circles
   m_EditorClassIdentifier: 
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 0
   _modules: []
   <BoxSize>k__BackingField: {x: 4, y: 4}
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
@@ -25,5 +25,5 @@ MonoBehaviour:
   _startRadius: 5
   _circularMovementDistance: 100
   _shrinkTimeSeconds: 1.3
-  _tensionPointsPerBullet: 3
+  _tensionPointsPerBullet: 0.75
   _bulletFadeInTimeSeconds: 0.25

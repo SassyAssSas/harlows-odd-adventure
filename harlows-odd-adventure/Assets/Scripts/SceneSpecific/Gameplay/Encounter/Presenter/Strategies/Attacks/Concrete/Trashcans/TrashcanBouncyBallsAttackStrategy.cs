@@ -136,6 +136,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                         ball.Velocity = ball.Velocity.But(y: -_ballMaxFallSpeed);
                     }
 
+                    if (ball.PreviousFrameVelocity.y > 0 && ball.Velocity.y <= 0) {
+                        ball.Bullet.ResetTensionPoints();
+                    }
+
                     var position = ball.Bullet.RawPosition + Time.deltaTime * ball.Velocity;
 
                     if (position.y < minY) {
@@ -155,6 +159,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     var rotation = ball.Bullet.transform.eulerAngles.z + Time.deltaTime * _ballsRotationSpeed * -ball.Velocity.x;
 
                     ball.Bullet.SetRawPositionAndRotation(position, rotation);
+
+                    ball.PreviousFrameVelocity = ball.Velocity;
                 }
 
                 yield return Routine.NextFrame();
@@ -165,6 +171,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             public Bullet Bullet { get; }
 
             public Vector2 Velocity { get; set; }
+            public Vector2 PreviousFrameVelocity { get; set; }
 
             public Ball(Bullet bullet, Vector2 velocity) {
                 Bullet = bullet;

@@ -229,7 +229,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 yield return Routine.NextFrame();
             }
 
-            bullets.ClearAndDestroy();
+            bullets.ClearAndDestroyMonoBehaviourGameObjects();
         }
 
         private IEnumerator<Routine> ShowWarningRoutine(Vector2 position, Vector2 size, CancellationToken cancellationToken) {

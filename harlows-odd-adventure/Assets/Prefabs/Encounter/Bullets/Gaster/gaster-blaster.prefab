@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -774477593
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 3afdfbbff9c0bbf41ba39bc11f18f41c, type: 3}
@@ -154,7 +154,7 @@ MonoBehaviour:
   _pixelLength: 0.025
   _spriteRenderer: {fileID: 8181327602434721232}
   _collider: {fileID: 2386829584927587551}
-  <TensionPoints>k__BackingField: 5
+  <TensionPoints>k__BackingField: 1
   _boxCollider: {fileID: 2386829584927587551}
 --- !u!1 &8593280246971505617
 GameObject:
@@ -238,7 +238,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -774477593
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7006919500846164023, guid: ab2700e87202cfe41a16d4dee3cbfe5a, type: 3}

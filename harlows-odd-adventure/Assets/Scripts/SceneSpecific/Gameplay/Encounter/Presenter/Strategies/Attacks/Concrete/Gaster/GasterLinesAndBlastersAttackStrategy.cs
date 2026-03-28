@@ -70,7 +70,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 HandleBulletsRoutine(cancellationToken)
             );
 
-            bullets.ClearAndDestroy();
+            bullets.ClearAndDestroyMonoBehaviourGameObjects();
         }
 
         private IEnumerator<Routine> SpawnBlastersRoutine(CancellationToken cancellationToken) {

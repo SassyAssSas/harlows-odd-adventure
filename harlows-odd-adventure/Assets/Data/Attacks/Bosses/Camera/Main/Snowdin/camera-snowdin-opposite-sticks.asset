@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: camera-snowdin-opposite-sticks
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraOppositeSticksAttackStrategy
   <AttackTimeSeconds>k__BackingField: 8
-  <SecondaryTensionPoints>k__BackingField: 0.2
+  <SecondaryTensionPoints>k__BackingField: 1
   _modules: []
   <BoxSize>k__BackingField: {x: 3.5, y: 3.5}
   <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
@@ -36,3 +36,4 @@ MonoBehaviour:
   _bulletSpawnAnimationMaxScale: 1.25
   _bulletSpawnAnimationDelaySeconds: 0.1
   _bulletSpawnAnimationTimeSeconds: 0.15
+  _bulletMainTensionPoints: 2

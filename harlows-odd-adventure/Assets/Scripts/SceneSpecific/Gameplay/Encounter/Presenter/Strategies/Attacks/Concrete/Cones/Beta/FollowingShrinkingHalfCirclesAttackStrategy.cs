@@ -36,6 +36,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0.001f)]
         private float _bulletFadeInTimeSeconds;
 
+        [Header("Fairness")]
+        [SerializeField, Min(0.001f)]
+        private float _bulletMainTensionPoints;
+
         private WeightsFairnessSystem weights;
 
         protected override IEnumerator<Routine> OnPerformAttackRoutine(CancellationToken cancellationToken) {
@@ -61,6 +65,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     var bullet = Instantiate(_bulletPrefab, position, Quaternion.Euler(0f, 0f, angle + 180f));
                     bullet.transform.localScale = new Vector3(2f, 2f, 1f);
+                    bullet.TensionPoints = _bulletMainTensionPoints;
 
                     Routine.Run(bullet.FadeInRoutine(_bulletFadeInTimeSeconds, cancellationToken));
 
