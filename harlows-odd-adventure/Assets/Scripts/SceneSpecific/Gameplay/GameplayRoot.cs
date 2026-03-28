@@ -113,9 +113,6 @@ namespace Violoncello.Harlow.Gameplay {
                 if (_player.WasRoomExitTriggerHitThisFrame(out RoomExit exit)) {
                     yield return Routine.WaitForSubroutine(exit.PerformRoomSwitchRoutine());
 
-                    _encounterStarter.ResetWalkedDistanceCounter();
-                    _encounterStarter.RegenerateDistanceThreshold();
-
                     yield return Routine.NextFrame();
 
                     continue;

@@ -62,9 +62,6 @@ namespace Violoncello.Harlow.Gameplay {
 
             _cameraStatic.SetActive(room.EnableCameraStaticOverlay);
 
-            _encounterStarter.ResetWalkedDistanceCounter();
-            _encounterStarter.RegenerateDistanceThreshold();
-
             if (room.EnableMinimapOverlay) {
                 _mapView.gameObject.SetActive(true);
                 _mapView.SetActiveRoom(room);
@@ -90,6 +87,9 @@ namespace Violoncello.Harlow.Gameplay {
             if (scene.name != awaitingRoomName) {
                 return;
             }
+
+            _encounterStarter.ResetWalkedDistanceCounter();
+            _encounterStarter.RegenerateDistanceThreshold();
 
             var rootGameObject = scene.GetRootGameObjects()
                                       .FirstOrDefault(g => g.CompareTag("Room"));

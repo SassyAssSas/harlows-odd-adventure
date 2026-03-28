@@ -69,6 +69,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             playerMovedDistance = 0f;
         }
 
+        public void SetDistanceThreshold(float value) {
+            encounterDistanceThreshold = value;
+        }
+
         public void RegenerateDistanceThreshold() {
             var margin = Random.Range(-_sessionModel.CurrentRoom.WalkDistanceForEncounterMargin, _sessionModel.CurrentRoom.WalkDistanceForEncounterMargin);
             var averageDistance = _sessionModel.PartyMembers.All(m => m.Level >= _sessionModel.CurrentRoom.IncreaseAverageDistanceAtLevel)

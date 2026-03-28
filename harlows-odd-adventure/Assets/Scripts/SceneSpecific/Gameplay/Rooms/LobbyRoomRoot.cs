@@ -1,5 +1,7 @@
 using System.Linq;
 using UnityEngine;
+using Violoncello.Harlow.Gameplay.Encounters;
+using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class LobbyRoomRoot : RoomRoot {
@@ -17,6 +19,16 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private GameObject _shop;
+
+        [SerializeField]
+        private float _asrielGuardConeWalkedDistanceThreshold;
+
+        private EncounterStarter _encounterStarter;
+
+        [Inject]
+        private void Construct(EncounterStarter encounterStarter) {
+            _encounterStarter = encounterStarter;
+        }
 
         private void Awake() {
             _asriel.OnFirstInteractionComplete += OnAsrielFirstInteraction;
@@ -39,11 +51,15 @@ namespace Violoncello.Harlow.Gameplay {
             _asriel.Interacted = SessionModel.TalkedToAsriel;
 
             _maleRestroomExit.gameObject.SetActive(hasAsriel);
-
+            
             _camera.gameObject.SetActive(!SessionModel.KilledLobbyCamera);
 
             _trashcan.gameObject.SetActive(!SessionModel.KilledLobbyTrashcan);
             _shop.SetActive(SessionModel.KilledLobbyTrashcan);
+
+            if (!(SessionModel.TalkedToAsriel || SessionModel.KilledLobbyTrashcan)) {
+                _encounterStarter.SetDistanceThreshold(_asrielGuardConeWalkedDistanceThreshold);
+            }
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {
