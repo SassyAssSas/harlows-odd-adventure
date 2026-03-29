@@ -48,7 +48,7 @@ namespace Violoncello.Harlow.Gameplay {
             SceneManager.sceneLoaded -= InitializeRoom;
         }
 
-        public IEnumerator<Routine> SetActiveRoomRoutine(Room room, bool showRoomName) {
+        public IEnumerator<Routine> SetActiveRoomRoutine(Room room, bool showRoomName, bool fadeInBackgroundMusic = false) {
             if (activeRoom != null && SceneManager.GetSceneByName(activeRoom.SceneName).isLoaded) {
                 yield return Routine.WaitForAsyncOperation(SceneManager.UnloadSceneAsync(activeRoom.SceneName));
             }
@@ -73,7 +73,13 @@ namespace Violoncello.Harlow.Gameplay {
             if (activeRoom != null && activeRoom.Music != room.Music || activeRoom == null) {
                 _audioPlayer.StopBackgroundMusic();
                 _audioPlayer.SetBackgroundMusic(room.Music.Name);
-                _audioPlayer.PlayBackgroundMusic();
+
+                if (fadeInBackgroundMusic) {
+                    _audioPlayer.SoftPlayBackgroundMusic();
+                }
+                else {
+                    _audioPlayer.PlayBackgroundMusic();
+                }
             }
 
             if (showRoomName) {

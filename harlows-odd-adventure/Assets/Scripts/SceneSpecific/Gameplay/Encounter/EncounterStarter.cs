@@ -214,8 +214,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             if (resumeBackgroundMusicAfterwards) {
                 _audioPlayer.SetBackgroundMusicVolume(0f);
 
-                yield return Routine.NextFrame();
-
                 _audioPlayer.PlayOrResumeBackgroundMusic();
 
                 Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());

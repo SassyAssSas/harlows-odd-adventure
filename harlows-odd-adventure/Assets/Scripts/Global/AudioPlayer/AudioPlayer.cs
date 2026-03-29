@@ -22,6 +22,7 @@ namespace Violoncello.Harlow {
 
         private Sound backgroundMusic;
         public string CurrentBackgroundMusicName => backgroundMusic.Name;
+        public bool IsBackgroundMusicPlaying => backgroundMusic.IsPlaying;
 
         private CancellationTokenSource backgroundMusicRoutinesCts;
 
@@ -234,7 +235,7 @@ namespace Violoncello.Harlow {
             if (backgroundMusic != null) {
                 yield return Routine.WaitForSubroutine(EaseBackgroundMusicVolumeToDeafRoutine);
 
-                backgroundMusic.Stop();
+                StopBackgroundMusic();
             }
         }
 
@@ -242,6 +243,12 @@ namespace Violoncello.Harlow {
             if (backgroundMusic != null) {
                 backgroundMusic.Volume = value;
             } 
+        }
+
+        public IEnumerator<Routine> FadeOutAndStopBackgroundMusic(float timeSeconds) {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeOverTimeRoutine(0f, timeSeconds));
+
+            StopBackgroundMusic();
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine() {
@@ -252,8 +259,8 @@ namespace Violoncello.Harlow {
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(0f, speed));
         }
 
-        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafOverTimeRoutine(float timeSeconds) {
-            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeOverTimeRoutine(0f, timeSeconds));
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafOverTimeRoutine(float timeSeconds, Func<float, float> easing = null) {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeOverTimeRoutine(0f, timeSeconds, easing));
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDialogueRoutine() {
@@ -262,6 +269,10 @@ namespace Violoncello.Harlow {
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultRoutine() {
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeByPercentPerSecondRoutine(1f, _easeSpeed));
+        }
+
+        public IEnumerator<Routine> EaseBackgroundMusicVolumeToDefaultOverTimeRoutine(float timeSeconds, Func<float, float> easing = null) {
+            yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeOverTimeRoutine(1f, timeSeconds, easing));
         }
 
         public IEnumerator<Routine> PlayBuildupAndLoopBackgroundMusicRoutine(string buildupSoundName, string loopSoundName, CancellationToken cancellationToken) {
@@ -285,7 +296,7 @@ namespace Violoncello.Harlow {
 
             loopSound.PlayScheduled(AudioSettings.dspTime + buildupSound.SoundConfig.AudioClip.length);
 
-            yield return Routine.WaitUntil(() => loopSound.IsPlaying);
+            yield return Routine.WaitUntil(() => loopSound.IsPlaying, cancellationToken);
 
             backgroundMusic = loopSound;
 

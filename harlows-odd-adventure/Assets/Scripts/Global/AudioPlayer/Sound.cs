@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -97,29 +98,21 @@ namespace Violoncello.Harlow {
             yield return Routine.WaitForSubroutine(EaseVolumeByPercectPerSecondRoutine(cts.Token, targetVolume, easeSpeed));
         }
 
-        public IEnumerator<Routine> EaseVolumeOverTimeRoutine(float targetVolume, float timeSeconds) {
+        public IEnumerator<Routine> EaseVolumeOverTimeRoutine(float targetVolume, float timeSeconds, Func<float, float> easing = null) {
             cts?.Cancel();
             cts?.Dispose();
             cts = new();
 
-            yield return Routine.WaitForSubroutine(EaseVolumeOverTimeRoutine(cts.Token, targetVolume, timeSeconds));
+            yield return Routine.WaitForSubroutine(EaseVolumeOverTimeRoutine(cts.Token, targetVolume, timeSeconds, easing ?? Linear));
         }
 
-        private IEnumerator<Routine> EaseVolumeOverTimeRoutine(CancellationToken cancellationToken, float targetVolume, float timeSeconds) {
+        private IEnumerator<Routine> EaseVolumeOverTimeRoutine(CancellationToken cancellationToken, float targetVolume, float timeSeconds, Func<float, float> easing) {
             var startVolume = Volume;
             targetVolume = Mathf.Clamp01(targetVolume);
 
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = timeSeconds > 0
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / timeSeconds) 
-                    : 1f;
-
-                Volume = Mathf.Lerp(startVolume, targetVolume, elapsedTime);
-
-                yield return Routine.NextFrame();
-            }
+            yield return Routine.DoOverTime(timeSeconds, cancellationToken, (t) => {
+                Volume = Mathf.Lerp(startVolume, targetVolume, easing.Invoke(t));
+            });
         }
 
         private IEnumerator<Routine> EaseVolumeByPercectPerSecondRoutine(CancellationToken cancellationToken, float targetVolume, float easeSpeed) {
@@ -143,6 +136,10 @@ namespace Violoncello.Harlow {
 
                 yield return Routine.NextFrame();
             }
+        }
+
+        private static float Linear(float value) {
+            return value;
         }
     }
 }

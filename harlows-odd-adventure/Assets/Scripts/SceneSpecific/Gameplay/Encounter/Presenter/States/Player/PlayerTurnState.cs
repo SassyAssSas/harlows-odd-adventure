@@ -190,7 +190,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> VictoryRoutine(CancellationToken cancellationToken) {
-            _audioPlayer.StopBackgroundMusic();
+            Routine.Run(_audioPlayer.FadeOutAndStopBackgroundMusic(0.07f));
 
             var enemies = _encounter.GetEnemies();
 

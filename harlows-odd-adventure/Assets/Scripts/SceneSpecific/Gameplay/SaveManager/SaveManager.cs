@@ -154,7 +154,7 @@ namespace Violoncello.Harlow.Gameplay {
             };
         }
 
-        public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId) {
+        public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId, bool fadeInBackgroundMusic = false) {
             var settings = new HeapContainer<SettingsFile>();
 
             yield return Routine.WaitForSubroutine(SaveService.LoadSettingsFileRoutine(settings));
@@ -181,11 +181,11 @@ namespace Violoncello.Harlow.Gameplay {
             _navigationMenu.UpdateMinuatureStatsDisplay();
             _encounterStarter.ResetWalkedDistanceCounter();
 
-            yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save));
+            yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save, fadeInBackgroundMusic));
         }
 
-        private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save) {
-            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId], false));
+        private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save, bool fadeInBackgroundMusic = false) {
+            yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId], false, fadeInBackgroundMusic));
         }
 
         private bool WasSaveFileManuallyEdited(SaveFile saveFile) {

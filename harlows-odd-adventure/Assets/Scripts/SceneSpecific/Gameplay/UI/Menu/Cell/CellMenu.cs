@@ -203,11 +203,11 @@ namespace Violoncello.Harlow.Gameplay {
 
                 _projectModel.CurrentSaveFileID = slotId;
 
-                yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(slotId));
+                yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(slotId, true));
 
-                yield return Routine.WaitForSecondsRealtime(0.5f);
-
-                _audioPlayer.SoftPlayBackgroundMusic();
+                if (!_audioPlayer.IsBackgroundMusicPlaying) {
+                    _audioPlayer.SoftPlayBackgroundMusic();
+                }
 
                 yield return Routine.WaitForSubroutine(_cover.HideRoutine(0.5f));
             }
