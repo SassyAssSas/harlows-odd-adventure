@@ -16,16 +16,16 @@ MonoBehaviour:
   <SpacelessName>k__BackingField: PreciseCut
   <Description>k__BackingField: Chara focuses to try to hit the enemy's vital spot
     and cause BLEEDING.
-  <StatMenuDescription>k__BackingField: Has a 25% chance to give the enemy BLEEDING
+  <StatMenuDescription>k__BackingField: Has a 33% chance to give the enemy BLEEDING
     effect.
   <ActionText>k__BackingField: Chara aims for a vital spot!
   <AppendResultText>k__BackingField: 1
   <SuccessText>k__BackingField: '* {target} is BLEEDING!'
   <FailureText>k__BackingField: '* And misses!'
-  <TensionPointsCost>k__BackingField: 50
-  <ManaCost>k__BackingField: 20
+  <TensionPointsCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 40
   _statusEffect: {fileID: 11400000, guid: 27b69db57bdd525498e32066d67a5b92, type: 2}
-  _statusEffectChance: 0.25
+  _statusEffectChance: 0.34
   _sound: {fileID: 11400000, guid: 468d7ceb7993c784e8e03dd71c299d96, type: 2}
   _effectPopup: {fileID: 21300000, guid: 8bb51a10e42e95f4b9d815d8fefa0274, type: 3}
   _effectPopupSpawnDelaySeconds: 0.5

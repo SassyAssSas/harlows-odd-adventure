@@ -4,6 +4,9 @@ using UnityEngine;
 namespace Violoncello.Harlow.Gameplay.Encounters {
     [CreateAssetMenu(fileName = "New SingleOmegaTrafficConeEncounterStrategy", menuName = "Project/Encounters/Single OMEGA Traffic Cone")]
     public class SingleOmegaTrafficConeEncounterStrategy : DefaultEncounterStrategy {
+        [SerializeField]
+        private int _fleeAbilityMinLevel;
+
         [SerializeField, TextArea(2, 3)]
         private string _badFeelingFirstText;
 
@@ -15,7 +18,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override bool AllowFlee() {
             if (IsGuardCone()) {
-                if (SessionModel.PartyMembers.Any(m => m.Level >= 12)) {
+                if (SessionModel.PartyMembers.Any(m => m.Level >= _fleeAbilityMinLevel)) {
                     if (Model.FleeAttempts > 0) {
                         return true;
                     }
@@ -48,7 +51,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private bool IsFleeable() {
             if (IsGuardCone()) {
-                return SessionModel.PartyMembers.Any(m => m.Level >= 12);
+                return SessionModel.PartyMembers.Any(m => m.Level >= _fleeAbilityMinLevel);
             }
             else {
                 return false;

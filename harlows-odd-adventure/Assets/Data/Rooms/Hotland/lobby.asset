@@ -29,16 +29,16 @@ MonoBehaviour:
     <MinLevel>k__BackingField: 0
     <MinPartyMembersAmount>k__BackingField: 0
     <Fulfillment>k__BackingField: 1
-    <MaxLevel>k__BackingField: 14
+    <MaxLevel>k__BackingField: 15
     <MaxPartyMembersAmount>k__BackingField: 999
   - <Encounter>k__BackingField: {fileID: 11400000, guid: ef96e869dee98bc4fb582e3ede9ec711, type: 2}
-    <MinLevel>k__BackingField: 14
+    <MinLevel>k__BackingField: 15
     <MinPartyMembersAmount>k__BackingField: 0
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 999
     <MaxPartyMembersAmount>k__BackingField: 999
   - <Encounter>k__BackingField: {fileID: 11400000, guid: c721b159acac774409de3459c5506968, type: 2}
-    <MinLevel>k__BackingField: 15
+    <MinLevel>k__BackingField: 16
     <MinPartyMembersAmount>k__BackingField: 3
     <Fulfillment>k__BackingField: 0
     <MaxLevel>k__BackingField: 999

@@ -16,7 +16,8 @@ MonoBehaviour:
   <SpacelessName>k__BackingField: HealPrayer
   <Description>k__BackingField: Asriel invokes the lord Satan to heal all your non-down
     party members by 50% of their max health.
-  <StatMenuDescription>k__BackingField: Heals all your party members 50% HP.
+  <StatMenuDescription>k__BackingField: Heals all your non-down party members 50%
+    HP.
   <ActionText>k__BackingField: '* Asriel invokes the lord Satan!
 
     * Your party
@@ -24,7 +25,7 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
   <FailureText>k__BackingField: 
-  <TensionPointsCost>k__BackingField: 75
-  <ManaCost>k__BackingField: 50
+  <TensionPointsCost>k__BackingField: 50
+  <ManaCost>k__BackingField: 75
   _healPercentage: 0.5
   _healSound: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}

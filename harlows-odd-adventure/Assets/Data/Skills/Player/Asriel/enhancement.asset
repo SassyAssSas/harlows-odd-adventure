@@ -22,7 +22,7 @@ MonoBehaviour:
   <AppendResultText>k__BackingField: 0
   <SuccessText>k__BackingField: 
   <FailureText>k__BackingField: 
-  <TensionPointsCost>k__BackingField: 35
-  <ManaCost>k__BackingField: 30
+  <TensionPointsCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 50
   _sound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}
   _statusEffect: {fileID: 11400000, guid: 1bfb3637a8e9e27459db9baf62148652, type: 2}

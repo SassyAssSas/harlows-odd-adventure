@@ -20,6 +20,8 @@ MonoBehaviour:
   <OverrideRoomBackground>k__BackingField: 0
   <MinStartEnemySkillPoints>k__BackingField: 0
   <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0.1
     _items:
@@ -30,6 +32,7 @@ MonoBehaviour:
     <Level>k__BackingField: 13
     <Position>k__BackingField: {x: 0, y: 110}
     <Priority>k__BackingField: 0
+  _fleeAbilityMinLevel: 11
   _badFeelingFirstText: "* Traffic Cone OMEGA appeared!\n* You have a very bad feeling
     \n  about this."
   _badFeelingFlavorText: "* You have a very bad feeling \n  about this."
