@@ -23,7 +23,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private int _enemyTensionPoints;
         public int EnemySkillPoints {
             get => _enemyTensionPoints;
-            set => _enemyTensionPoints = Mathf.Clamp(value, 0, 100);
+            set {
+                _enemyTensionPoints = Mathf.Clamp(value, 0, 100);
+                Debug.Log(_enemyTensionPoints);
+            }
         }
 
         public int FleeAttempts { get; set; }

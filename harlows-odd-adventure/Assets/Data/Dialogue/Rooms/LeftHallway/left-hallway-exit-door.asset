@@ -18,11 +18,15 @@ MonoBehaviour:
       <Text>k__BackingField: "* This simulation doesn't\n  have a world outside\n 
         this building."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 263d9e47a59295a40b5a4a069c6290f3, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   - <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: "* The doors are wielded\n  shut."
+      <Text>k__BackingField: "* The doors are welded\n  shut."
       <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: a62790ecec1ff114cbfc9e281941217a, type: 2}
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []

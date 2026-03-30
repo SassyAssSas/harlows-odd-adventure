@@ -147,10 +147,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         ) {
             _stage = CalculateCurrentStage();
 
-            _audioPlayer.Pause("mus-location-main"); // TODO: Replace hardcoded sound names
+            _audioPlayer.PauseBackgroundMusic(); 
 
             _encounterMark.SetActive(true);
-            _audioPlayer.PlayOneShot("sfx-encounter");
+            _audioPlayer.PlayOneShot("sfx-encounter"); // TODO: Replace hardcoded sound names
 
             yield return Routine.WaitForSeconds(0.5f);
 

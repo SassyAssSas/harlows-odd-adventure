@@ -33,3 +33,4 @@ MonoBehaviour:
   _badFeelingFirstText: "* Traffic Cone OMEGA appeared!\n* You have a very bad feeling
     \n  about this."
   _badFeelingFlavorText: "* You have a very bad feeling \n  about this."
+  _distractedText: '* Traffic Cone is distracted!'

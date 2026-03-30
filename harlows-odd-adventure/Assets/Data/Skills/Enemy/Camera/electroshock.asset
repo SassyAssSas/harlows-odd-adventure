@@ -17,6 +17,6 @@ MonoBehaviour:
 
     *
     {target} is PARALYZED!'
-  <Cost>k__BackingField: 40
+  <Cost>k__BackingField: 50
   _effect: {fileID: 11400000, guid: 32725ad5460e2e24eb08a922a30b59c1, type: 2}
   _sound: {fileID: 11400000, guid: d697bc32d644a5f4a83f883f4455b0de, type: 2}

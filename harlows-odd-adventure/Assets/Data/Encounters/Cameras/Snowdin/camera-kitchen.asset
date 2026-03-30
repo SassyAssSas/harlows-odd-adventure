@@ -20,6 +20,8 @@ MonoBehaviour:
   <OverrideRoomBackground>k__BackingField: 1
   <MinStartEnemySkillPoints>k__BackingField: 0
   <MaxStartEnemySkillPoints>k__BackingField: 10
+  <MinEnemySkillPointsPerTurn>k__BackingField: 5
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 8
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

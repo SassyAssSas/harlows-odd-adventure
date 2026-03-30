@@ -144,12 +144,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> SelectFightActionRoutine(HeapContainer<bool> confirmedSelection, int characterId, CancellationToken cancellationToken) {
-            var enemySelectedId = new HeapContainer<int>();
+            var enemySelectedOrderId = new HeapContainer<int>();
+            var enemySelectedFixedId = new HeapContainer<int>();
 
-            yield return Routine.WaitForSubroutine(SelectEnemyRoutine(confirmedSelection, enemySelectedId, characterId, cancellationToken));
+            yield return Routine.WaitForSubroutine(SelectEnemyIdsRoutine(confirmedSelection, enemySelectedOrderId,  enemySelectedFixedId, characterId, cancellationToken));
 
             if (confirmedSelection) {
-                playerActions.Add(new FightPlayerAction(characterId, enemySelectedId));
+                playerActions.Add(new FightPlayerAction(characterId, enemySelectedOrderId, enemySelectedFixedId));
             }
         }
 
@@ -357,7 +358,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _view.Textbox.BottomDescription.gameObject.SetActive(false);
         }
 
-        private IEnumerator<Routine> SelectEnemyRoutine( HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedId, int characterId, CancellationToken cancellationToken) {
+        private IEnumerator<Routine> SelectEnemyIdsRoutine(HeapContainer<bool> confirmedSelection, HeapContainer<int> selectedOrderId, HeapContainer<int> selectedFixedId, int characterId, CancellationToken cancellationToken) {
             var character = _sessionModel.PartyMembers[characterId];
 
             _view.Textbox.EnemyButtonSelector.SetButtonsContent(_model.Enemies.Count, (id, button) => {
@@ -372,12 +373,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 enemyButton.Initialize(name, (float)enemyModel.Health / enemyModel.MaxHealth, enemyModel.Level, enemyModel.Level > character.Level);
             });
 
+            var selectedButtonId = new HeapContainer<int>();
+
             yield return Routine.WaitForSubroutine(_view.Textbox.EnemyButtonSelector.SelectButtonRoutine(
                 confirmedSelection: confirmedSelection,
-                selectedContentId: selectedId,
+                selectedContentId: selectedButtonId,
                 cancellationToken: cancellationToken,
                 hideSelfAfterSelection: true
             ));
+
+            selectedOrderId.Value = selectedButtonId;
+            selectedFixedId.Value = _model.Enemies.GetAtOrderIdWithMeta(selectedButtonId).FixedId;
         }
 
         private void UpdateTensitonAndManaPoints() {

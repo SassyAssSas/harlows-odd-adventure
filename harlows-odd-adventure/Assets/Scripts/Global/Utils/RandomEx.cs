@@ -60,5 +60,21 @@ namespace Violoncello.Harlow {
                 (list[n], list[k]) = (list[k], list[n]);
             }
         }
+
+        public static int SelectIdExcept(int lengthExclusive, int exception) {
+            if (lengthExclusive == 0) {
+                throw new System.Exception("Length was 0.");
+            }
+            else if (lengthExclusive == 1) {
+                return 0;
+            }
+
+            var id = Random.Range(0, lengthExclusive - 1);
+
+            return id < exception
+                ? id
+                : id + 1;
+
+        }
     }
 }

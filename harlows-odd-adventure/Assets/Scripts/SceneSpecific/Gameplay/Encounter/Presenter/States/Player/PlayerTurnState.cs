@@ -178,6 +178,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private IEnumerator<Routine> PerformFleeAction(HeapContainer<bool> fleeSuccessed, CancellationToken cancellationToken) {
             fleeSuccessed.Value = _encounter.AllowFlee();
 
+            _model.FleeAttempts++;
+
             if (fleeSuccessed.Value) {
                 _audioPlayer.StopBackgroundMusic();
 
@@ -190,7 +192,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         private IEnumerator<Routine> VictoryRoutine(CancellationToken cancellationToken) {
-            Routine.Run(_audioPlayer.FadeOutAndStopBackgroundMusic(0.07f));
+            Routine.Run(_audioPlayer.FadeOutAndStopBackgroundMusic(0.07f)); // ???
 
             var enemies = _encounter.GetEnemies();
 

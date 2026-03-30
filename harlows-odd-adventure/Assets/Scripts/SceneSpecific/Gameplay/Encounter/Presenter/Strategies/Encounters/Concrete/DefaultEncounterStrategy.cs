@@ -10,12 +10,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private int nextSkillUserFixedId;
         private int nextSkillId;
-        private WeightsFairnessSystem weights;
 
         protected override void Initialize() {
             nextSkillUserFixedId = -1;
             nextSkillId = -1;
-            ResetSkillWeights();
         }
 
         public override EnemyActions GetEnemyActions() {
@@ -25,9 +23,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             var alivePartyMembersIds = Model.GetAlivePartyMembersIds();
 
             if (!activeEnemiesFixedIds.Contains(nextSkillUserFixedId)) {
-                var activeEnemiesWithSkillsFixedIds = Model.GetActiveEnemiesFixedIds()
-                                                       .Where(i => Model.Enemies.GetAtFixedId(i).HasSkills())
-                                                       .ToArray();
+                var activeEnemiesWithSkillsFixedIds = Model.GetActiveEnemiesFixedIds()  
+                                                           .Where(i => Model.Enemies.GetAtFixedId(i).HasSkills())
+                                                           .ToArray();
 
                 if (activeEnemiesWithSkillsFixedIds.Length != 0) {
                     nextSkillUserFixedId = activeEnemiesWithSkillsFixedIds[Random.Range(0, activeEnemiesWithSkillsFixedIds.Length)];
@@ -38,9 +36,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             foreach (var enemyFixedId in activeEnemiesFixedIds) {
                 var enemyModel = Model.Enemies.GetAtFixedId(enemyFixedId);
 
-                if (enemyFixedId == nextSkillUserFixedId && enemyModel.Skills[nextSkillId].Cost <= Model.EnemySkillPoints && weights.GetRandomIdAndRecalculateWeights() == 0) {
-                    ResetSkillWeights();
-
+                if (enemyFixedId == nextSkillUserFixedId && enemyModel.Skills[nextSkillId].Cost <= Model.EnemySkillPoints) {
                     Model.EnemySkillPoints -= enemyModel.Skills[nextSkillId].Cost;
 
                     var strategy = enemyModel.Skills[nextSkillId].CreateEnemySkillStrategy();
@@ -66,10 +62,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public override IReadOnlyList<Enemy> GetEnemies() {
             return _enemies;
-        }
-
-        private void ResetSkillWeights() {
-            weights = new(2, 0.4f);
         }
     }
 }

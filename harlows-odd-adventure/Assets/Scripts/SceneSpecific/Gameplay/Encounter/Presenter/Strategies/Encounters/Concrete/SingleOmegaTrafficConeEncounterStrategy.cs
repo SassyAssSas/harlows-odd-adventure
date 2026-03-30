@@ -10,11 +10,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, TextArea(2, 3)]
         private string _badFeelingFlavorText;
 
+        [SerializeField, TextArea(2, 3)]
+        private string _distractedText;
+
         public override bool AllowFlee() {
-            if (SessionModel.PartyMembers.Count < 3) {
-                return SessionModel.PartyMembers.Any(m => m.Level >= 12) || SessionModel.TalkedToAsriel || SessionModel.KilledLobbyTrashcan
-                    ? base.AllowFlee()
-                    : false;
+            if (IsGuardCone()) {
+                if (SessionModel.PartyMembers.Any(m => m.Level >= 12)) {
+                    if (Model.FleeAttempts > 0) {
+                        return true;
+                    }
+                    else {
+                        return base.AllowFlee();
+                    }
+                }
+
+                return false;
             }
             else {
                 return base.AllowFlee();
@@ -27,19 +37,28 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 : _badFeelingFirstText;
         }
 
+
         public override string GetFlavorText() {
-            return IsFleeable()
-               ? base.GetFlavorText()
-               : _badFeelingFlavorText;
+            return IsGuardCone()
+               ? IsFleeable()
+                    ? _distractedText
+                    : _badFeelingFlavorText
+               : base.GetFlavorText();
         }
 
         private bool IsFleeable() {
-            if (SessionModel.PartyMembers.Count < 3) {
-                return SessionModel.PartyMembers.Any(m => m.Level >= 12) || SessionModel.TalkedToAsriel || SessionModel.KilledLobbyTrashcan;
+            if (IsGuardCone()) {
+                return SessionModel.PartyMembers.Any(m => m.Level >= 12);
             }
             else {
                 return false;
             }
+        }
+
+        private bool IsGuardCone() {
+            return SessionModel.PartyMembers.Count < 3 &&
+                   !SessionModel.TalkedToAsriel &&
+                   !SessionModel.KilledLobbyTrashcan;
         }
     }
 }

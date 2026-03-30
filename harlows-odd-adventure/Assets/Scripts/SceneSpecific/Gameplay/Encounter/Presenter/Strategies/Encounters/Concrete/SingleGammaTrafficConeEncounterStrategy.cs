@@ -12,9 +12,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, TextArea(2, 3)]
         private string _badFeelingFlavorText;
 
+        [SerializeField, TextArea(2, 3)]
+        private string _distractedText;
+
         public override bool AllowFlee() {
-            if (SessionModel.PartyMembers.Count == 1 && SessionModel.TalkedToChara) {
-                return SessionModel.PartyMembers[0].Level >= _fleeAbilityMinLevel && base.AllowFlee();
+            if (IsGuardCone()) {
+                if (SessionModel.PartyMembers[0].Level >= _fleeAbilityMinLevel) {
+                    if (Model.FleeAttempts > 0) {
+                        return true;
+                    }
+                    else {
+                        return base.AllowFlee();
+                    }
+                }
+
+                return false;
             }
             else {
                 return base.AllowFlee();
@@ -28,17 +40,21 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public override string GetFlavorText() {
-            return IsFleeable()
-               ? base.GetFlavorText()
-               : _badFeelingFlavorText;
+            return IsGuardCone()
+               ? IsFleeable()
+                    ? _distractedText
+                    : _badFeelingFlavorText
+               : base.GetFlavorText();
         }
 
         private bool IsFleeable() {
-            if (SessionModel.PartyMembers.Count == 1 && SessionModel.TalkedToChara) {
+            if (IsGuardCone()) {
                 return SessionModel.PartyMembers[0].Level >= _fleeAbilityMinLevel;
             }
 
             return true;
         }
+
+        private bool IsGuardCone() => SessionModel.PartyMembers.Count == 1 && SessionModel.TalkedToChara;
     }
 }

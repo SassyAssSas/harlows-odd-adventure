@@ -26,12 +26,19 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public bool OverrideRoomBackground { get; private set; }
 
-        [field: Header("Enemy Skill Points")]
+        [field: Header("Start Enemy Skill Points")]
         [field: SerializeField]
         public int MinStartEnemySkillPoints { get; private set; }
 
         [field: SerializeField]
         public int MaxStartEnemySkillPoints { get; private set; }
+
+        [field: Header("Per turnEnemy Skill Points")]
+        [field: SerializeField]
+        public int MinEnemySkillPointsPerTurn { get; private set; }
+
+        [field: SerializeField]
+        public int MaxEnemySkillPointsPerTurn { get; private set; }
 
         [field: Header("Drops")]
         [field: SerializeField]
@@ -99,10 +106,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         
         private void SwitchMusic(CancellationToken cancellationToken) {
             if (MusicBuildup != null) {
+                AudioPlayer.SetSoundVolume(MusicBuildup.Name, 1f);
+                AudioPlayer.SetSoundVolume(MusicLoop.Name, 1f);
                 Routine.Run(AudioPlayer.PlayBuildupAndLoopBackgroundMusicRoutine(MusicBuildup.Name, MusicLoop.Name, cancellationToken));
             }
             else {
                 AudioPlayer.SetBackgroundMusic(MusicLoop.Name);
+                AudioPlayer.SetBackgroundMusicVolume(1f);
                 AudioPlayer.PlayBackgroundMusic();
             }            
         }
@@ -137,7 +147,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void InitializeModel() {
             Model.Encounter = this;
-            Model.EnemySkillPoints = UnityEngine.Random.Range(MinStartEnemySkillPoints, MaxStartEnemySkillPoints + 1);
+            Model.EnemySkillPoints = Random.Range(MinStartEnemySkillPoints, MaxStartEnemySkillPoints + 1);
             Model.TensionPoints = 0;
 
             for (int i = 0; i < SessionModel.PartyMembers.Count; i++) {
@@ -171,7 +181,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                yield return Routine.WaitForSubroutine(EnemyTurnState.PerformRoutine(GetEnemyActions(), turn, turnResult, cancellationToken));
+                yield return Routine.WaitForSubroutine(EnemyTurnState.PerformRoutine(this, GetEnemyActions(), turn, turnResult, cancellationToken));
 
                 if (turnResult.Value.FinishedEncounter) {
                     result.Value = turnResult.Value.EncounterResult;
@@ -188,8 +198,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         public virtual bool AllowFlee() {
             var result = RandomEx.Roll(Mathf.Clamp01(0.5f + (Model.FleeAttempts * 0.1f)));
-
-            Model.FleeAttempts++;
 
             return result;
         }

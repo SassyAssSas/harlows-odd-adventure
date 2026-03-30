@@ -51,8 +51,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _developmentSettings = settings;
         }
 
-        public IEnumerator<Routine> PerformRoutine(EnemyActions actions, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
-            _model.EnemySkillPoints += 10;
+        public IEnumerator<Routine> PerformRoutine(EncounterStrategy encounterStrategy, EnemyActions actions, int turn, HeapContainer<EncounterTurnResult> result, CancellationToken cancellationToken) {
+            _model.EnemySkillPoints += Random.Range(encounterStrategy.MinEnemySkillPointsPerTurn, encounterStrategy.MaxEnemySkillPointsPerTurn + 1);
 
             ShowTargettedPartyMembersMarkers(actions.FightActions);
 
