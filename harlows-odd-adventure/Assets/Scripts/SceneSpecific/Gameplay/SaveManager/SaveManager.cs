@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.Saves;
@@ -100,6 +101,7 @@ namespace Violoncello.Harlow.Gameplay {
                 PlayerPositionX = _player.RawPosition.x,
                 PlayerPositionY = _player.RawPosition.y,
                 RoomId = _sessionModel.CurrentRoom.Id,
+                RoomBoundsId = _sessionModel.CurrentRoomBoundsId,
                 PlaytimeMinutes = minutes,
                 PlaytimeSeconds = seconds,
 
@@ -207,11 +209,12 @@ namespace Violoncello.Harlow.Gameplay {
         private void InitializeCamera(SaveFile save) {
             var playerPosition = new Vector2(save.PlayerPositionX, save.PlayerPositionY);
 
-            var bounds = _gameData.Rooms[save.RoomId].Bounds
-                                                     .Where(b => b.Contains(playerPosition))
-                                                     .Last();
+            if (save.RoomBoundsId >= _gameData.Rooms[save.RoomId].Bounds.Length) {
+                Debug.LogWarning("Room bounds id was out of range. Falling back to 0.");
+                save.RoomBoundsId = 0;
+            }
 
-            _camera.Bounds = bounds;
+            _camera.Bounds = _gameData.Rooms[save.RoomId].Bounds[save.RoomBoundsId];
             _camera.SetPosition(playerPosition);
         }
 
@@ -253,6 +256,7 @@ namespace Violoncello.Harlow.Gameplay {
             _sessionModel.Gold.Value = save.Gold;
             _sessionModel.Kills.Value = save.Kills;
             _sessionModel.CurrentRoom = _gameData.Rooms[save.RoomId];
+            _sessionModel.CurrentRoomBoundsId = save.RoomBoundsId;
 
             foreach (var pair in save.FoodItems) {
                 _sessionModel.FoodItems.Add(_gameData.FoodItems[pair.ItemId], pair.Amount);

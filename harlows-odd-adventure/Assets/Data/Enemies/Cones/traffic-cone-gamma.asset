@@ -25,12 +25,12 @@ MonoBehaviour:
   <ReduceRewardsConditionRange>k__BackingField: 0
   <MinGoldReward>k__BackingField: 72
   <MaxGoldReward>k__BackingField: 76
-  <MinReducedGoldReward>k__BackingField: 4
+  <MinReducedGoldReward>k__BackingField: 6
   <MaxReducedGoldReward>k__BackingField: 8
   <MinExperienceReward>k__BackingField: 140
   <MaxExperienceReward>k__BackingField: 150
   <MinReducedExperienceReward>k__BackingField: 12
-  <MaxReducedExperienceReward>k__BackingField: 17
+  <MaxReducedExperienceReward>k__BackingField: 14
   <Attacks>k__BackingField:
   - {fileID: 11400000, guid: d56f1fb823cf15a44b7ccf518b73f55e, type: 2}
   - {fileID: 11400000, guid: e0904ab6654e94b478d7228f79a1454f, type: 2}

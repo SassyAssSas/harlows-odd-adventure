@@ -194,6 +194,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var enemies = _encounter.GetEnemies();
 
+            var reducedRewards = false;
             var experience = 0;
             var gold = 0;
 
@@ -204,6 +205,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     _ => throw new System.NotImplementedException($"Unahndled case: {enemy.Config.ReduceRewardsConditionRange}"),
                 };
 
+                reducedRewards |= reduceRewards;
+
                 experience += reduceRewards
                     ? Random.Range(enemy.Config.MinReducedExperienceReward, enemy.Config.MaxReducedExperienceReward)
                     : Random.Range(enemy.Config.MinExperienceReward, enemy.Config.MaxExperienceReward);
@@ -213,18 +216,20 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     : Random.Range(enemy.Config.MinGoldReward, enemy.Config.MaxGoldReward);
             }
 
-            // Bonus gold for fighting multiple enemies
-            var enemyAmountBonus = enemies.Count switch {
-                2 => Mathf.RoundToInt(gold * 0.08f),
-                3 => Mathf.RoundToInt(gold * 0.15f),
-                _ => 0
-            };
+            if (!reducedRewards) {
+                // Bonus gold for fighting multiple enemies
+                var enemiesAmountBonus = enemies.Count switch {
+                    2 => Mathf.RoundToInt(gold * 0.08f),
+                    3 => Mathf.RoundToInt(gold * 0.15f),
+                    _ => 0
+                };
 
-            // Bonus gold for keeping tension points
-            var tensionBonus = Mathf.RoundToInt(gold * ((_model.TensionPoints - (_model.TensionPoints % 10)) * 0.001f));
+                // Bonus gold for keeping tension points
+                var tensionPointsBonus = Mathf.RoundToInt(gold * ((_model.TensionPoints - (_model.TensionPoints % 10)) * 0.001f));
 
-            gold += enemyAmountBonus + tensionBonus;
-
+                gold += enemiesAmountBonus + tensionPointsBonus;
+            }
+            
             _model.TensionPoints = 0;
             _view.TensionPointsBar.SetValue(0);
 

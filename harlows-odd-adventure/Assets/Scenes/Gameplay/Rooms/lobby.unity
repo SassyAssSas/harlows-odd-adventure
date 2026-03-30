@@ -2228,6 +2228,7 @@ MonoBehaviour:
   _keepPlayerY: 1
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: 81b9916195ffa82459162fbfda2a63a5, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 0
 --- !u!61 &453720445
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5329,6 +5330,7 @@ MonoBehaviour:
   _keepPlayerY: 0
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 1
 --- !u!61 &1118924228
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7595,6 +7597,7 @@ MonoBehaviour:
   _keepPlayerY: 0
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: 67289af86e133cf48a93c48308c81b0d, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 0
 --- !u!61 &1998018891
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7745,6 +7748,7 @@ MonoBehaviour:
   _keepPlayerY: 1
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: 44df217df4a87c44cae0441a64a59ce5, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 0
 --- !u!61 &2089546123
 BoxCollider2D:
   m_ObjectHideFlags: 0

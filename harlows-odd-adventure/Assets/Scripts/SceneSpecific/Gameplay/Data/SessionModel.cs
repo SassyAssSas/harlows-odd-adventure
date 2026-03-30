@@ -15,6 +15,7 @@ namespace Violoncello.Harlow.Gameplay {
             get => _currentRoom;
             set => _currentRoom = value;
         }
+        public int CurrentRoomBoundsId { get; set; }
 
         [field: SerializeField] 
         public ItemList<FoodItem> FoodItems { get; private set; }
@@ -111,7 +112,7 @@ namespace Violoncello.Harlow.Gameplay {
         public bool WasToySpearBoxOpened { get; set; }
         public bool WasJamburgersBoxOpened { get; set; }
         public bool WasKnifeBoxOpened { get; set; }
-
+        
         private void Awake() {
             FoodItems ??= new();
             EquipmentItems ??= new();

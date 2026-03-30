@@ -1178,7 +1178,7 @@ GameObject:
   - component: {fileID: 30424419}
   - component: {fileID: 30424421}
   - component: {fileID: 30424422}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1274,6 +1274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
   _boxCollider: {fileID: 30424421}
+  _rigidbody: {fileID: 30424422}
   _walkingSpeedPixelsPerSecond: 90
   _runningSpeedPixelsPerSecond: 150
   _interactionBoxFacingDistance: 0.5

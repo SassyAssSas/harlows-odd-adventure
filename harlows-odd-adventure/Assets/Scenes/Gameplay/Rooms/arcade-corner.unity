@@ -6531,6 +6531,7 @@ MonoBehaviour:
   _keepPlayerY: 0
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: 3ac8b78201e429347af88687a5bdcb24, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 1
 --- !u!61 &1147894945
 BoxCollider2D:
   m_ObjectHideFlags: 0

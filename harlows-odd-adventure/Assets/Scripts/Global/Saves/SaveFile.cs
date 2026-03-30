@@ -19,6 +19,9 @@ namespace Violoncello.Harlow.Global.Saves {
         [JsonProperty("room-id")]
         public int RoomId { get; set; }
 
+        [JsonProperty("room-bounds-id")]
+        public int RoomBoundsId { get; set; }
+
         [JsonProperty("playtime-minutes")]
         public int PlaytimeMinutes { get; set; }
 

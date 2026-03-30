@@ -12,7 +12,7 @@ namespace Violoncello.Harlow.Gameplay {
         private Trigger _regretTriggers;
         
         [SerializeField]
-        private Trigger _officeDoorTrigger;
+        private OfficeDoorTrigger _officeDoorTrigger;
 
         [SerializeField]
         private GameObject _officeDoor;
@@ -21,6 +21,10 @@ namespace Violoncello.Harlow.Gameplay {
             _camera.OnVictory += OnDefeatedCamera;
             _susTrigger.OnPerformComplete += OnSusPerformed;
             _regretTriggers.OnPerformComplete += OnRegretPerformed;
+        }
+
+        public void Start() {
+            _officeDoorTrigger.TryPerform();
         }
 
         private void OnDestroy() {

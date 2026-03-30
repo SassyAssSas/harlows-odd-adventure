@@ -27,6 +27,10 @@ namespace Violoncello.Harlow.Gameplay {
             _trashcan.OnVictory -= OnDefeatedTrashcan;
         }
 
+        public void Start() {
+            _officeDoorTrigger.TryPerform();
+        }
+
         public override void Initialize() {
             _camera.gameObject.SetActive(!SessionModel.KilledLeftHallwayCamera);
 

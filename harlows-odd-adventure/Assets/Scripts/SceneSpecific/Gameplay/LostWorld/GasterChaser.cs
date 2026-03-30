@@ -63,7 +63,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             _audioPlayer.PlayOneShot(_hitSound.Name);
 
-            _player.CanMove = false;
+            _player.EnabledMovement = false;
             _player.gameObject.SetActive(false);
 
             _fallenHarlow.gameObject.SetActive(true);

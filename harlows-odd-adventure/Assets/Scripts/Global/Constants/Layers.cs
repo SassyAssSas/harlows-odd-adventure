@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace Violoncello.Harlow {
     public static class Layers {
+        public const int Player = 3;
+        public static readonly LayerMask PlayerLayerMask = 1 << Player;
+
         public const int Wall = 6;
         public static readonly LayerMask WallLayerMask = 1 << Wall;
 

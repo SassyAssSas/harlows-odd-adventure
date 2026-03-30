@@ -1649,7 +1649,7 @@ Transform:
   m_GameObject: {fileID: 396127221}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.5, y: -27.5, z: 0}
+  m_LocalPosition: {x: -13.5, y: -26.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1667,6 +1667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68e37c85341863a4fb7ac73d6ffa49ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  collider: {fileID: 396127224}
   _officeDoor: {fileID: 683335129}
   _doorCloseSfx: {fileID: 11400000, guid: 57332dc4d8f8c6b41bd4a8f7cb239b27, type: 2}
 --- !u!61 &396127224
@@ -1713,7 +1714,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 3}
+  m_Size: {x: 1, y: 5}
   m_EdgeRadius: 0
 --- !u!1 &414035816
 GameObject:
@@ -3602,6 +3603,7 @@ MonoBehaviour:
   _keepPlayerY: 0
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: 67289af86e133cf48a93c48308c81b0d, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: de0931224af78704ab8353f270945f2d, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 0
 --- !u!61 &1998018891
 BoxCollider2D:
   m_ObjectHideFlags: 0

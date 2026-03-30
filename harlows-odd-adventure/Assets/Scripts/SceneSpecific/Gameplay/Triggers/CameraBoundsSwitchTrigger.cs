@@ -16,10 +16,12 @@ namespace Violoncello.Harlow.Gameplay {
         private float _cameraMoveToPlayerTimeSeconds;
 
         private CameraBehaviour _camera;
+        private SessionModel _sessionModel;
 
         [Inject]
-        private void Construct(CameraBehaviour camera) {
+        private void Construct(SessionModel sessionModel, CameraBehaviour camera) {
             _camera = camera;
+            _sessionModel = sessionModel;
         }
 
         public IEnumerator<Routine> PerformRoutine(CancellationToken cancellationToken = default) {
@@ -28,6 +30,7 @@ namespace Violoncello.Harlow.Gameplay {
             }
 
             _camera.Bounds = _room.Bounds[_boundsId];
+            _sessionModel.CurrentRoomBoundsId = _boundsId;
 
             yield return Routine.WaitForSubroutine(_camera.MoveToPlayerPositionOverTimeRoutine(_cameraMoveToPlayerTimeSeconds, cancellationToken));
         }

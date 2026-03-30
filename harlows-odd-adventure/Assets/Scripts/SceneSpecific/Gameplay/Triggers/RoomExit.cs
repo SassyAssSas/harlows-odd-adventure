@@ -22,6 +22,10 @@ namespace Violoncello.Harlow.Gameplay {
         [field: SerializeField]
         public Room TargetRoom { get; private set; }
 
+        [field: SerializeField]
+        public int TargetRoomCameraBoundsId { get; private set; }
+
+        private SessionModel _sessionModel;
         private RoomManager _roomManager;
         private Player _player;
         private PartyManager _partyManager;
@@ -30,12 +34,14 @@ namespace Violoncello.Harlow.Gameplay {
 
         [Inject]
         private void Construct(
+            SessionModel sessionModel,
             RoomManager roomManager,
             Player player,
             PartyManager partyManager,
             CameraBehaviour camera,
             Cover cover
         ) {
+            _sessionModel = sessionModel;
             _roomManager = roomManager;
             _player = player;
             _partyManager = partyManager;
@@ -51,9 +57,9 @@ namespace Violoncello.Harlow.Gameplay {
             _player.Warp(targetPosition);
             _partyManager.WarpToPlayer();
 
-            var bounds = TargetRoom.Bounds.First(b => b.Contains(targetPosition));
+            _sessionModel.CurrentRoomBoundsId = TargetRoomCameraBoundsId;
 
-            _camera.Bounds = bounds;
+            _camera.Bounds = TargetRoom.Bounds[TargetRoomCameraBoundsId];
             _camera.FollowPlayer();
 
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(TargetRoom, true));
@@ -80,7 +86,7 @@ namespace Violoncello.Harlow.Gameplay {
             Gizmos.DrawLine(transform.position, playerTargetPosition);
         }
 
-        public Vector3 GetPlayerTargetPosition(Vector2 playerCurrentPosition) {
+        private Vector3 GetPlayerTargetPosition(Vector2 playerCurrentPosition) {
             var fullTargetPosition = transform.position + (Vector3)_playerRelativePosition;
 
             var x = _keepPlayerX

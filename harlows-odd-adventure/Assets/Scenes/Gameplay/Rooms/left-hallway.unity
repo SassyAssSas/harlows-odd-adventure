@@ -2195,6 +2195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68e37c85341863a4fb7ac73d6ffa49ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  collider: {fileID: 1202976292}
   _officeDoor: {fileID: 732040466}
   _doorCloseSfx: {fileID: 11400000, guid: 57332dc4d8f8c6b41bd4a8f7cb239b27, type: 2}
 --- !u!58 &1202976292
@@ -2411,6 +2412,7 @@ MonoBehaviour:
   _keepPlayerY: 1
   <OwnRoom>k__BackingField: {fileID: 11400000, guid: cea1971390e1b074ca9761efa4ff18ee, type: 2}
   <TargetRoom>k__BackingField: {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
+  <TargetRoomCameraBoundsId>k__BackingField: 0
 --- !u!61 &1376968600
 BoxCollider2D:
   m_ObjectHideFlags: 0

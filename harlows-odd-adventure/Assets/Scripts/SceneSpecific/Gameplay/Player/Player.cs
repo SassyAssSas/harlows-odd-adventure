@@ -6,10 +6,13 @@ using Violoncello.Routines;
 using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
-    [RequireComponent(typeof(BoxCollider2D))]
+    [RequireComponent(typeof(BoxCollider2D), typeof(Rigidbody2D))]
     public class Player : Actor {
         [SerializeField, GetComponent]
         private BoxCollider2D _boxCollider;
+
+        [SerializeField, GetComponent]
+        private Rigidbody2D _rigidbody;
 
         [Header("Movement")]
         [SerializeField, Min(0)]
@@ -51,10 +54,12 @@ namespace Violoncello.Harlow.Gameplay {
 
         private Observable<Vector2> _movementDirection = new();
         public override IReadOnlyObservable<Vector2> MovementDirection => _movementDirection;
-
-        public bool CanMove { get; set; } = true;
-        public bool CanInteract { get; set; } = true;
         
+        public bool EnabledInteractions { get; set; } = true;
+        public bool EnabledMovement { get; set; } = true;
+
+        public bool CanMove => EnabledMovement;
+
         private RoomExit currentFrameHitRoomExit;
         private CameraBoundsSwitchTrigger currentFrameHitCameraBoundsSwitchTrigger;
         private Trigger currentFrameHitTrigger;
@@ -118,7 +123,7 @@ namespace Violoncello.Harlow.Gameplay {
                     break;
             }
         }
-
+        
         public override ActorState GetActorState() {
             return new ActorState(this, RoundPosition, _movementDirection, _deltaRawPosition, _facingDirection, _isRunning, _isMoving);
         }
@@ -151,7 +156,7 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
-            if (input.Player.Z.WasPressedThisFrame() && CanInteract) {
+            if (input.Player.Z.WasPressedThisFrame() && EnabledInteractions) {
                 var position = RoundPosition + _interactionBoxOffset + _facingDirection.Value * _interactionBoxFacingDistance;
                 var size = _facingDirection.Value.x == 0
                     ? new Vector2(_interactionBoxFacingWidth, _interactionBoxFacingLength)

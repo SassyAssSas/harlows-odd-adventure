@@ -57,7 +57,7 @@ namespace Violoncello.Harlow.Gameplay.LostWorld {
             _audioPlayer.StopBackgroundMusic();
 
             _navigationMenu.CanBeOpened = false;
-            _player.CanInteract = false;
+            _player.EnabledInteractions = false;
 
             Routine.Run(HandleDoorMovementRoutine(cancellationToken));
 
