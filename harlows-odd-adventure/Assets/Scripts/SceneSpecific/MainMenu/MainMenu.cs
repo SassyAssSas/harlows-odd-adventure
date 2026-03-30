@@ -13,6 +13,9 @@ namespace Violoncello.Harlow.MM {
     public class MainMenu : Menu {
         [SerializeField, GetComponent]
         private RectTransform _rectTransform;
+        
+        [SerializeField]
+        private ScrollCredits _scrollCredits;
 
         [SerializeField]
         private GameObject _intro;
@@ -137,7 +140,7 @@ namespace Violoncello.Harlow.MM {
         }
 
         private IEnumerator<Routine> OnCreditsButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {
-            yield break;
+            yield return Routine.WaitForSubroutine(_scrollCredits.PerformRoutine(cancellationToken));
         }
 
         private IEnumerator<Routine> OnExitButtonPressed(CancellationToken cancellationToken, HeapContainer<bool> finishExecution) {

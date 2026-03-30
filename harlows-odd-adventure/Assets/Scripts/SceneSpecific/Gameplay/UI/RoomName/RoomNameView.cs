@@ -55,13 +55,13 @@ namespace Violoncello.Harlow.Gameplay {
 
         private IEnumerator<Routine> FadeInRoutine(CancellationToken cancellationToken) {
             yield return Routine.DoOverTime(_fadeInTimeSeconds, cancellationToken, (t) => {
-                _canvasGroup.alpha = Easing.InSine(t);
+                _canvasGroup.alpha = Easing.OutSine(t);
             });
         }
 
         private IEnumerator<Routine> FadeOutRoutine(CancellationToken cancellationToken) {
             yield return Routine.DoOverTime(_fadeOutTimeSeconds, cancellationToken, (t) => {
-                _canvasGroup.alpha = Easing.OutSine(1f - t);
+                _canvasGroup.alpha = Easing.InSine(1f - t);
             });
         }
     }

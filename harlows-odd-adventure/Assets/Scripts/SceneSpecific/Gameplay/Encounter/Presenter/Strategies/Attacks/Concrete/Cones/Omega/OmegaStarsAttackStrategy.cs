@@ -122,7 +122,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private IEnumerator<Routine> StarFadeInRoutine(Star star, CancellationToken cancellationToken) {
             yield return Routine.DoOverTime(_starFadeInTimeSeconds, cancellationToken, (t) => {
                 foreach (var bullet in star.Bullets) {
-                    bullet.Alpha = Easing.InSine(t);
+                    bullet.Alpha = Easing.OutSine(t);
                 }
             });
         }
