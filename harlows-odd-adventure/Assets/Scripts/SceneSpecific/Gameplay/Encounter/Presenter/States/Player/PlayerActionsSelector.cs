@@ -70,9 +70,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.BottomInfoPanel.SetSelectedCharacter(characterOrderId, false);
 
-            var flavorText = turn == 0 || encounter.FlavorText.Length == 0
-                    ? encounter.FirstText
-                    : encounter.FlavorText[UnityEngine.Random.Range(0, encounter.FlavorText.Length)];
+            var flavorText = turn == 0
+                 ? encounter.GetFirstText()
+                 : encounter.GetFlavorText();
 
             var typeTextboxText = true;
 
@@ -341,7 +341,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 ((TextButton)button).Text = "Flee";
             });
 
-            _view.Textbox.BottomDescription.text = "(Your turn will be skipped.)";
+            _view.Textbox.BottomDescription.text = "Your turn will be skipped.";
 
             var selectedId = new HeapContainer<int>();
 

@@ -152,15 +152,27 @@ namespace Violoncello.Harlow.Gameplay {
 
         public IEnumerator<Routine> AttemptInteractRoutine(CancellationToken cancellationToken) {
             if (input.Player.Z.WasPressedThisFrame() && CanInteract) {
-                var boxSize = _facingDirection.Value.x == 0
+                var position = RoundPosition + _interactionBoxOffset + _facingDirection.Value * _interactionBoxFacingDistance;
+                var size = _facingDirection.Value.x == 0
                     ? new Vector2(_interactionBoxFacingWidth, _interactionBoxFacingLength)
                     : new Vector2(_interactionBoxFacingLength, _interactionBoxFacingWidth);
-                var origin = RoundPosition + _interactionBoxOffset + _facingDirection.Value * _interactionBoxFacingDistance;
 
-                var hit = Physics2D.OverlapBox(origin, boxSize, 0f, Layers.InteractableWallLayerMask | Layers.InteractableLayerMask);
+                var results = Physics2D.OverlapBoxAll(position, size, 0f, Layers.InteractableWallLayerMask | Layers.InteractableLayerMask);
 
-                if (hit) {
-                    if (hit.gameObject.TryGetComponent(out IInteractable interactable)) {
+                if (results.Length > 0) {
+                    var minDistance = float.PositiveInfinity;
+                    var closestIndex = 0;
+
+                    for (int i = 0; i < results.Length; i++) {
+                        var distance = Vector2.Distance(RoundPosition, results[i].transform.position);
+
+                        if (minDistance > distance) {
+                            minDistance = distance;
+                            closestIndex = i;
+                        }
+                    }
+
+                    if (results[closestIndex].TryGetComponent(out IInteractable interactable)) {
                         yield return Routine.WaitForSubroutine(interactable.PerformInteractionRoutine(this, cancellationToken));
 
                         yield return Routine.NextFrame();

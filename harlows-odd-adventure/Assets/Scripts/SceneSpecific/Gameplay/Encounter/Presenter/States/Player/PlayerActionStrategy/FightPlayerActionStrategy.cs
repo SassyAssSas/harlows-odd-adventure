@@ -229,7 +229,12 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             damage -= enemyModel.Defense;
 
-            return Mathf.RoundToInt(damage);
+            var roundDamage = Mathf.RoundToInt(damage);
+            if (roundDamage < 0) {
+                roundDamage = 0;
+            }
+
+            return roundDamage;
         }
     }
 }

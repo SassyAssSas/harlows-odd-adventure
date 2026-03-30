@@ -22,6 +22,9 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private SoundConfig _jevilTextSfx;
 
+        [SerializeField]
+        private float _textDelaySeconds = 0.5f;
+
         private InputService input;
 
         private AudioPlayer _audioPlayer;
@@ -60,7 +63,7 @@ namespace Violoncello.Harlow.Gameplay {
 
             yield return Routine.WaitForSubroutine(_cover.HideRoutine(1f));
 
-            yield return Routine.WaitForSeconds(0.75f);
+            yield return Routine.WaitForSeconds(_textDelaySeconds);
 
             yield return Routine.WaitForSubroutine(_textTyper.TypeTextRoutine(new("* You fucked up.", 25, textSfx: _jevilTextSfx), false, cancellationToken));
 

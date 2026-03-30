@@ -282,7 +282,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 5
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -1493,7 +1493,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 5
+  m_SortingLayer: 7
   m_SortingOrder: 31
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -6224,7 +6224,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
   _spriteRenderer: {fileID: 750622322}
-  _item: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
+  _item: {fileID: 11400000, guid: 7db1b384eb0e7f74e980a393068b553c, type: 2}
   _amount: 1
   _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
   _closedSprite: {fileID: -6834524911116659543, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
@@ -7993,7 +7993,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1052029775
-  m_SortingLayer: 5
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}

@@ -28,6 +28,12 @@ namespace Violoncello.Harlow.Gameplay {
 
         private CancellationTokenSource cts;
 
+        private void OnDestroy() {
+            cts?.Cancel();
+            cts?.Dispose();
+            cts = null;
+        }
+        
         public IEnumerator<Routine> ShowRoomRoutine(string name, CancellationToken cancellationToken = default) {
             cts?.Cancel();
             cts?.Dispose();
@@ -48,31 +54,15 @@ namespace Violoncello.Harlow.Gameplay {
         }
 
         private IEnumerator<Routine> FadeInRoutine(CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _fadeInTimeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeInTimeSeconds)
-                    : 1f;
-
-                _canvasGroup.alpha = elapsedTime;
-
-                yield return Routine.NextFrame();
-            }   
+            yield return Routine.DoOverTime(_fadeInTimeSeconds, cancellationToken, (t) => {
+                _canvasGroup.alpha = Easing.InSine(t);
+            });
         }
 
         private IEnumerator<Routine> FadeOutRoutine(CancellationToken cancellationToken) {
-            var elapsedTime = 0f;
-
-            while (elapsedTime != 1f && !cancellationToken.IsCancellationRequested) {
-                elapsedTime = _fadeOutTimeSeconds > 0f
-                    ? Mathf.Clamp01(elapsedTime + Time.deltaTime / _fadeOutTimeSeconds)
-                    : 1f;
-
-                _canvasGroup.alpha = 1f - elapsedTime;
-
-                yield return Routine.NextFrame();
-            }
+            yield return Routine.DoOverTime(_fadeOutTimeSeconds, cancellationToken, (t) => {
+                _canvasGroup.alpha = Easing.OutSine(1f - t);
+            });
         }
     }
 }

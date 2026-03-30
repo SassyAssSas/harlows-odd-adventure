@@ -6044,7 +6044,8 @@ MonoBehaviour:
   _rightSprite: {fileID: -6754077898989445400, guid: a99f325f00f78234bbb477d58745272b, type: 3}
   _defaultDirection: 0
   <Interacted>k__BackingField: 0
-  _requiredItem: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
+  _toyKnifeKeyItem: {fileID: 11400000, guid: 7db1b384eb0e7f74e980a393068b553c, type: 2}
+  _toyKnife: {fileID: 11400000, guid: e9f5e8a1cebea8943a68533b540de9da, type: 2}
   _forceConditionFulfilled: 0
 --- !u!1 &1174171966
 GameObject:
@@ -8765,7 +8766,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.025, y: 0}
+  m_Offset: {x: -0.025, y: -0.1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -8775,7 +8776,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 1}
+  m_Size: {x: 1.45, y: 1.3}
   m_EdgeRadius: 0
 --- !u!212 &2091401717
 SpriteRenderer:

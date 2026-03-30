@@ -21,12 +21,16 @@ namespace Violoncello.Harlow.EditorScripts {
 
             if (canvasGroup.alpha > 0) {
                 if (GUILayout.Button("Hide", GUILayout.MinWidth(ButtonWidthPixels), GUILayout.MinHeight(ButtonHeightPixels))) {
+                    EditorUtility.SetDirty(target);
+
                     _alpha = canvasGroup.alpha;
                     canvasGroup.alpha = 0f;
                 }
             }
             else {
                 if (GUILayout.Button("Show", GUILayout.MinWidth(ButtonWidthPixels), GUILayout.MinHeight(ButtonHeightPixels))) {
+                    EditorUtility.SetDirty(target);
+
                     canvasGroup.alpha = _alpha;
                 }
             }

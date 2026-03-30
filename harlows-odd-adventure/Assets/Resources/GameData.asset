@@ -78,6 +78,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c20a21273e96e6241a52af7c198c3eef, type: 2}
   _keyItems:
   - {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
+  - {fileID: 11400000, guid: 7db1b384eb0e7f74e980a393068b553c, type: 2}
   _rooms:
   - {fileID: 11400000, guid: ac77ee60e46d17a4696494e32894ffc4, type: 2}
   - {fileID: 11400000, guid: 3ac8b78201e429347af88687a5bdcb24, type: 2}

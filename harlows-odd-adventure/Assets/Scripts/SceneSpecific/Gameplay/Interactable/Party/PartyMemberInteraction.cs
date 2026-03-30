@@ -91,8 +91,6 @@ namespace Violoncello.Harlow.Gameplay {
 
                     gameObject.SetActive(false);
 
-                    OnRecruited();
-
                     OnRecruitSuccess?.Invoke(this);
                 }
                 else {
@@ -148,6 +146,9 @@ namespace Violoncello.Harlow.Gameplay {
             var level = Mathf.Min(_characterLevel, harlowLevel);
 
             var characterModel = new CharacterModel(_character, level);
+
+            OnCharacterRecruited(characterModel);
+
             _sessionModel.PartyMembers.Add(characterModel);
             
             _partyManager.AddFollower(_character);
@@ -157,7 +158,7 @@ namespace Violoncello.Harlow.Gameplay {
             _audioPlayer.SoftResumeBackgroundMusic();
         }
 
-        protected virtual void OnRecruited() {
+        protected virtual void OnCharacterRecruited(CharacterModel characterModel) {
             
         }
 

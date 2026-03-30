@@ -1053,6 +1053,15 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ToggleEncounters"",
+                    ""type"": ""Button"",
+                    ""id"": ""8312a7a0-301b-4343-9fc4-ceb5e289f850"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1064,6 +1073,17 @@ namespace Violoncello.Harlow
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Restart"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fa57b3c5-6908-47af-bfe4-a7ee43822fa2"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ToggleEncounters"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1162,6 +1182,7 @@ namespace Violoncello.Harlow
             // Development
             m_Development = asset.FindActionMap("Development", throwIfNotFound: true);
             m_Development_Restart = m_Development.FindAction("Restart", throwIfNotFound: true);
+            m_Development_ToggleEncounters = m_Development.FindAction("ToggleEncounters", throwIfNotFound: true);
         }
 
         ~@InputService()
@@ -1657,6 +1678,7 @@ namespace Violoncello.Harlow
         private readonly InputActionMap m_Development;
         private List<IDevelopmentActions> m_DevelopmentActionsCallbackInterfaces = new List<IDevelopmentActions>();
         private readonly InputAction m_Development_Restart;
+        private readonly InputAction m_Development_ToggleEncounters;
         /// <summary>
         /// Provides access to input actions defined in input action map "Development".
         /// </summary>
@@ -1672,6 +1694,10 @@ namespace Violoncello.Harlow
             /// Provides access to the underlying input action "Development/Restart".
             /// </summary>
             public InputAction @Restart => m_Wrapper.m_Development_Restart;
+            /// <summary>
+            /// Provides access to the underlying input action "Development/ToggleEncounters".
+            /// </summary>
+            public InputAction @ToggleEncounters => m_Wrapper.m_Development_ToggleEncounters;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1701,6 +1727,9 @@ namespace Violoncello.Harlow
                 @Restart.started += instance.OnRestart;
                 @Restart.performed += instance.OnRestart;
                 @Restart.canceled += instance.OnRestart;
+                @ToggleEncounters.started += instance.OnToggleEncounters;
+                @ToggleEncounters.performed += instance.OnToggleEncounters;
+                @ToggleEncounters.canceled += instance.OnToggleEncounters;
             }
 
             /// <summary>
@@ -1715,6 +1744,9 @@ namespace Violoncello.Harlow
                 @Restart.started -= instance.OnRestart;
                 @Restart.performed -= instance.OnRestart;
                 @Restart.canceled -= instance.OnRestart;
+                @ToggleEncounters.started -= instance.OnToggleEncounters;
+                @ToggleEncounters.performed -= instance.OnToggleEncounters;
+                @ToggleEncounters.canceled -= instance.OnToggleEncounters;
             }
 
             /// <summary>
@@ -1997,6 +2029,13 @@ namespace Violoncello.Harlow
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnRestart(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ToggleEncounters" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnToggleEncounters(InputAction.CallbackContext context);
         }
     }
 }

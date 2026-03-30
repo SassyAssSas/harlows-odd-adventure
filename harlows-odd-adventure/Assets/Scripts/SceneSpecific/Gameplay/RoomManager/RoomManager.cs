@@ -55,11 +55,14 @@ namespace Violoncello.Harlow.Gameplay {
 
             awaitingRoomName = room.SceneName;
 
-            yield return Routine.WaitForAsyncOperation(SceneManager.LoadSceneAsync(room.SceneName, LoadSceneMode.Additive));
-
             _difficultyView.Difficulty = room.Difficulty;
             _sessionModel.CurrentRoom = room;
 
+            _encounterStarter.ResetWalkedDistanceCounter();
+            _encounterStarter.RegenerateDistanceThreshold();
+
+            yield return Routine.WaitForAsyncOperation(SceneManager.LoadSceneAsync(room.SceneName, LoadSceneMode.Additive));
+            
             _cameraStatic.SetActive(room.EnableCameraStaticOverlay);
 
             if (room.EnableMinimapOverlay) {
@@ -93,9 +96,6 @@ namespace Violoncello.Harlow.Gameplay {
             if (scene.name != awaitingRoomName) {
                 return;
             }
-
-            _encounterStarter.ResetWalkedDistanceCounter();
-            _encounterStarter.RegenerateDistanceThreshold();
 
             var rootGameObject = scene.GetRootGameObjects()
                                       .FirstOrDefault(g => g.CompareTag("Room"));

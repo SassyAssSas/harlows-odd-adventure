@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fff7b028e90eda141a62aa9de806e1b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 471d28a852c340747a078d993d919c28, type: 3}
   m_Name: traffic-cone-omega-1
   m_EditorClassIdentifier: 
   <MusicBuildup>k__BackingField: {fileID: 11400000, guid: d08fd2eae578f8647a667c948ddbafd0, type: 2}

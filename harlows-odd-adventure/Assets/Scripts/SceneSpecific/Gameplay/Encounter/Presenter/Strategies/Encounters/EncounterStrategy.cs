@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -195,10 +194,22 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             return result;
         }
 
+        public virtual string GetFirstText() {
+            return FirstText;
+        }
+        
+        public virtual string GetFlavorText() {
+            if (FlavorText?.Length > 0) {
+                return FlavorText[Random.Range(0, FlavorText.Length)];
+            }
+
+            return FirstText;
+        }
+
         public abstract EnemyActions GetEnemyActions();
         public abstract IReadOnlyList<Enemy> GetEnemies();
         
-        [Serializable]
+        [System.Serializable]
         public class Enemy {
             [field: SerializeField]
             public EnemyConfig Config { get; private set; }

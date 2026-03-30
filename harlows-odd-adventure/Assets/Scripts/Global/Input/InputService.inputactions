@@ -965,6 +965,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleEncounters",
+                    "type": "Button",
+                    "id": "8312a7a0-301b-4343-9fc4-ceb5e289f850",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -976,6 +985,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fa57b3c5-6908-47af-bfe4-a7ee43822fa2",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ToggleEncounters",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

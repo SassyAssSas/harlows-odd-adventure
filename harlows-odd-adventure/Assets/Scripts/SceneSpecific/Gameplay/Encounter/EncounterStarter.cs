@@ -36,9 +36,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [SerializeField, Min(0f)]
         private float _ominousSoundDelaySeconds;
 
-        [Header("Debug")]
-        [SerializeField]
-        private bool _enableEncounters;
+        [field: Header("Debug")]
+        [field: SerializeField]
+        public bool EnableEncounters { get; set; } = true;
 
         private int _stage;
 
@@ -72,7 +72,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public void SetDistanceThreshold(float value) {
             encounterDistanceThreshold = value;
         }
-
+        
         public void RegenerateDistanceThreshold() {
             var margin = Random.Range(-_sessionModel.CurrentRoom.WalkDistanceForEncounterMargin, _sessionModel.CurrentRoom.WalkDistanceForEncounterMargin);
             var averageDistance = _sessionModel.PartyMembers.All(m => m.Level >= _sessionModel.CurrentRoom.IncreaseAverageDistanceAtLevel)
@@ -83,7 +83,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         }
 
         public IEnumerator<Routine> AttemptStartEncounterRoutine(HeapContainer<EncounterResult> result, CancellationToken cancellationToken) {
-            if (!_sessionModel.KilledStageTrafficCone || !_enableEncounters || _sessionModel.CurrentRoom.Difficulty == Difficulty.Safe) {
+            if (!_sessionModel.KilledStageTrafficCone || !EnableEncounters || _sessionModel.CurrentRoom.Difficulty == Difficulty.Safe) {
                 yield break;
             }
 
@@ -213,6 +213,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             if (resumeBackgroundMusicAfterwards) {
                 _audioPlayer.SetBackgroundMusicVolume(0f);
+
+                yield return Routine.NextFrame();
 
                 _audioPlayer.PlayOrResumeBackgroundMusic();
 

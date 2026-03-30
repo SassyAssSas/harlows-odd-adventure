@@ -25,7 +25,7 @@ MonoBehaviour:
   <EnableSaving>k__BackingField: 1
   <Difficulty>k__BackingField: 3
   <Encounters>k__BackingField:
-  - <Encounter>k__BackingField: {fileID: 11400000, guid: 6c0763bb7ad434d44aebd6f016f367ec, type: 2}
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: 3257884cc3e62e34ead003f1160c7e6d, type: 2}
     <MinLevel>k__BackingField: 0
     <MinPartyMembersAmount>k__BackingField: 0
     <Fulfillment>k__BackingField: 1

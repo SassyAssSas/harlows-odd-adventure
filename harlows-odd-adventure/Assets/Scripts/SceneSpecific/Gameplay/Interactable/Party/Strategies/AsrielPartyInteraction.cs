@@ -14,7 +14,7 @@ namespace Violoncello.Harlow.Gameplay {
             return SessionModel.KeyItems.Any(p => p.Item == _requiredItem) || _forceConditionFulfilled;
         }
 
-        protected override void OnRecruited() {
+        protected override void OnCharacterRecruited(CharacterModel characterModel) {
             SessionModel.KeyItems.Remove(_requiredItem, 1);
         }
     }
