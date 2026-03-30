@@ -184,6 +184,16 @@ namespace Violoncello.Harlow.Gameplay {
             return value;
         }
 
+        public bool HasEquipmentOfType(EquipmentType slot) {
+            return slot switch {
+                EquipmentType.Weapon => WeaponSlot.ContainsItem(),
+                EquipmentType.Armor => ArmorSlot.ContainsItem(),
+                EquipmentType.Shield => ShieldSlot.ContainsItem(),
+                EquipmentType.Boost => BoostSlot.ContainsItem(),
+                _ => throw new NotImplementedException($"Unhandled case: {slot}"),
+            };
+        }
+
         public bool TryGetEquipmentByType(EquipmentType slot, out Equipment equipment) {
             return slot switch {
                 EquipmentType.Weapon => WeaponSlot.TryGetEquipment(out equipment),
@@ -202,6 +212,25 @@ namespace Violoncello.Harlow.Gameplay {
                 EquipmentType.Boost => BoostSlot.TrySetEquipment(replacement),
                 _ => throw new NotImplementedException($"Unhandled case: {slot}"),
             };
+        }
+
+        public void RemoveEquipmentOfType(EquipmentType slot) {
+            switch (slot) {
+                case EquipmentType.Weapon:
+                    WeaponSlot.Clear();
+                    break;
+                case EquipmentType.Armor:
+                    ArmorSlot.Clear();
+                    break;
+                case EquipmentType.Shield:
+                    ShieldSlot.Clear();
+                    break;
+                case EquipmentType.Boost:
+                    BoostSlot.Clear();
+                    break;
+                default:
+                    throw new NotImplementedException($"Unhandled case: {slot}");
+            }
         }
 
         public void SetEquipmentInFittingSlot(Equipment equipment) {

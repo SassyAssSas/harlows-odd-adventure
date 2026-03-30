@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Violoncello.Harlow.Gameplay.Shop;
 using Violoncello.Harlow.Global.UI;
 using Violoncello.Routines;
 using Zenject;
@@ -152,7 +150,9 @@ namespace Violoncello.Harlow.Gameplay {
             var confirmedEquipmentSlotSelection = new HeapContainer<bool>();
             var selectedEquipmentSlotId = new HeapContainer<int>();
 
-            var filteredItems = Array.Empty<ItemAmountPair<Equipment>>();
+            var filteredItems = new List<ItemAmountPair<Equipment>>();
+
+            var blockSelectionCondition = new Func<int, bool>((id) => filteredItems.Count == 0 && !characterModel.HasEquipmentOfType((EquipmentType)id));
 
             var onSlotButtonSwitch = new Action<int, int>((previous, current) => {
                 _itemsLabeledSeparator.SetState(current);
@@ -175,8 +175,6 @@ namespace Violoncello.Harlow.Gameplay {
                 }
             });
 
-            var blockSelectionCondition = new Func<int, bool>((id) => filteredItems.Length == 0);
-
             onSlotButtonSwitch.Invoke(0, 0);
 
             while (!cancellationToken.IsCancellationRequested) {
@@ -184,7 +182,7 @@ namespace Violoncello.Harlow.Gameplay {
                     confirmedEquipmentSlotSelection,
                     selectedEquipmentSlotId,
                     cancellationToken,
-                    onSlotButtonSwitch, 
+                    onSlotButtonSwitch,
                     blockSelectionCondition
                 ));
 
@@ -193,9 +191,30 @@ namespace Violoncello.Harlow.Gameplay {
                 }
 
                 _currentEquipmentSlotId = selectedEquipmentSlotId.Value;
+                var currentEquipmentType = (EquipmentType)_currentEquipmentSlotId;
 
                 var confirmedItemSelection = new HeapContainer<bool>();
                 var selectedItemId = new HeapContainer<int>();
+
+                if (filteredItems.Count == 0) {
+                    if (characterModel.TryGetEquipmentByType(currentEquipmentType, out Equipment e)) {
+                        _sessionModel.EquipmentItems.Add(e, 1);
+                        characterModel.RemoveEquipmentOfType(currentEquipmentType);
+
+                        filteredItems = FilterEquipment(characterModel, _currentEquipmentSlotId);
+                        SetItemButtonsContent(filteredItems);
+                        SetEquippedItemsButtonsContent(_currentPartyMemberId);
+
+                        _attackDisplay.Value = characterModel.GetTotalAttack();
+                        _defenseDisplay.Value = characterModel.GetTotalDefense();
+                    }
+                    else {
+                        Debug.LogError("Item disappeared???");
+                        continue;
+                    }
+                    
+                    SetItemButtonsContent(filteredItems);
+                }
 
                 onItemButtonSwitch.Invoke(0, 0);
                 
@@ -268,13 +287,13 @@ namespace Violoncello.Harlow.Gameplay {
             });
         }
 
-        private ItemAmountPair<Equipment>[] FilterEquipment(CharacterModel characterModel, int slotId) {
+        private List<ItemAmountPair<Equipment>> FilterEquipment(CharacterModel characterModel, int slotId) {
             return _sessionModel.EquipmentItems.Where(l => l.Item.Type == (EquipmentType)slotId && (!l.Item.UseWhitelist || l.Item.EquipWhilelist.Contains(characterModel.Config)))
-                                                                                                                                                 .ToArray();
+                                                                                                                                                 .ToList();
         }
 
-        private void SetItemButtonsContent(ItemAmountPair<Equipment>[] items) {
-            _itemSelector.SetButtonsContent(items.Length, (id, button) => {
+        private void SetItemButtonsContent(List<ItemAmountPair<Equipment>> items) {
+            _itemSelector.SetButtonsContent(items.Count, (id, button) => {
                 var textButton = (LabelValueButton)button;
                 var pair = items[id];
 
