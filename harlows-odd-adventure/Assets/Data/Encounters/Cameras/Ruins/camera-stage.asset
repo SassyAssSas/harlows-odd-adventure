@@ -27,6 +27,6 @@ MonoBehaviour:
     _items: []
   _enemies:
   - <Config>k__BackingField: {fileID: 11400000, guid: 082ec46597a58c342b171bd967a7cd66, type: 2}
-    <Level>k__BackingField: 5
+    <Level>k__BackingField: 7
     <Position>k__BackingField: {x: 0, y: 110}
     <Priority>k__BackingField: 0
