@@ -16,6 +16,7 @@ MonoBehaviour:
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 9758df212551e0c4aa895a4c0a797d72, type: 2}
   <FirstText>k__BackingField: '* Right Vent Camera appeared!'
   <FlavorText>k__BackingField: []
+  <GuaranteedFleeingMinLevel>k__BackingField: 999
   <Background>k__BackingField: {fileID: 21300000, guid: be1b6e41c14ca494d9cff61faa895e5d, type: 3}
   <OverrideRoomBackground>k__BackingField: 1
   <MinStartEnemySkillPoints>k__BackingField: 10

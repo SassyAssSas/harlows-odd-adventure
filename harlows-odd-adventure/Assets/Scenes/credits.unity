@@ -3350,7 +3350,7 @@ MonoBehaviour:
 
     Victor3333
 
-    BeMy01'
+    chona'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
@@ -5181,7 +5181,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 16}
+  m_AnchoredPosition: {x: 0, y: -2}
   m_SizeDelta: {x: 0, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &682728577
@@ -8181,12 +8181,7 @@ MonoBehaviour:
 
     Asterion
 
-    NathaxGaming
-
-
-
-
-'
+    NathaxGaming'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
@@ -8331,11 +8326,7 @@ MonoBehaviour:
 
     lossas
 
-    Lilithian
-
-    chona
-
-    Perpetrator'
+    Lilithian'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}

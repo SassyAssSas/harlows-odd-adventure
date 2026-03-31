@@ -16,8 +16,13 @@ MonoBehaviour:
   <MusicLoop>k__BackingField: {fileID: 11400000, guid: 0c91f466ee78a424798758d73a06967d, type: 2}
   <FirstText>k__BackingField: '* Traffic Cones ALPHA appeared!'
   <FlavorText>k__BackingField: []
+  <GuaranteedFleeingMinLevel>k__BackingField: 5
   <Background>k__BackingField: {fileID: 0}
   <OverrideRoomBackground>k__BackingField: 0
+  <MinStartEnemySkillPoints>k__BackingField: 0
+  <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0.1
     _items:

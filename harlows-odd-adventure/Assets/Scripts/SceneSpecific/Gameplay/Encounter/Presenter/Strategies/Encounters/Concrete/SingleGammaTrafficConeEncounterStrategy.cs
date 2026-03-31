@@ -16,6 +16,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         private string _distractedText;
 
         public override bool AllowFlee() {
+            if (IsFleeingGuaranteedThisTurn()) {
+                return true;
+            }
+
             if (IsGuardCone()) {
                 if (SessionModel.PartyMembers[0].Level >= _fleeAbilityMinLevel) {
                     if (Model.FleeAttempts > 0) {

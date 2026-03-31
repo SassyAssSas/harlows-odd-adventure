@@ -246,9 +246,13 @@ namespace Violoncello.Harlow {
         }
 
         public IEnumerator<Routine> FadeOutAndStopBackgroundMusic(float timeSeconds) {
+            var startVolume = backgroundMusic.Volume;
+
             yield return Routine.WaitForSubroutine(backgroundMusic.EaseVolumeOverTimeRoutine(0f, timeSeconds));
 
             StopBackgroundMusic();
+
+            backgroundMusic.Volume = startVolume;
         }
 
         public IEnumerator<Routine> EaseBackgroundMusicVolumeToDeafRoutine() {

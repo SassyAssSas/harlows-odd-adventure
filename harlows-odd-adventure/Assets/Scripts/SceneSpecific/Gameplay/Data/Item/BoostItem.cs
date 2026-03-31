@@ -4,9 +4,12 @@ namespace Violoncello.Harlow.Gameplay {
     [CreateAssetMenu(fileName = "New Boost Item", menuName = "Project/Items/Boost")]
     public class BoostItem : Equipment {
         [field: Header("Boost Item")]
-        [field: Header("Encounter Beginning Boosts")]
+        [field: Header("General Boosts")]
         [field: SerializeField]
         public int StartTensionPointsAddition { get; private set; }
+
+        [field: SerializeField]
+        public bool EnableGuaranteedFleeAbility { get; private set; }
 
         [field: Header("Restore Stats per Turn")]
         [field: SerializeField]

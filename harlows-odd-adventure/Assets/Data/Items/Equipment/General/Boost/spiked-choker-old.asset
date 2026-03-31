@@ -10,28 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ddca92d43b9b9b4bb37a1adedb56f98, type: 3}
-  m_Name: red-ribbon
+  m_Name: spiked-choker-old
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BoostItem
-  <Id>k__BackingField: 44
-  <Name>k__BackingField: Red Ribbon
-  <ShortName>k__BackingField: RedRibbon
-  <ShortestName>k__BackingField: RedRibbon
-  <PluralName>k__BackingField: Red Ribbons
+  <Id>k__BackingField: 42
+  <Name>k__BackingField: OLDSpiked Choker
+  <ShortName>k__BackingField: OLDSpikedChoker
+  <ShortestName>k__BackingField: OLDS.Choker
+  <PluralName>k__BackingField: Spiked Chokers
   <BuyPrice>k__BackingField: 80
   <SellPrice>k__BackingField: 40
   _autoSellPrice: 1
   <Description>k__BackingField:
     <Avatar>k__BackingField: {fileID: 0}
     <TextLine>k__BackingField:
-      <Text>k__BackingField: 
-      <CharactersPerSecond>k__BackingField: 0
+      <Text>k__BackingField: "* \"Spiked Choker\" - starts the\n  battle with 25%
+        extra TP.\n* It's a little too tight."
+      <CharactersPerSecond>k__BackingField: 25
       <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
-      <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
-  <ShopDescription>k__BackingField: Increases the graze area by 15%.
+  <ShopDescription>k__BackingField: Starts the battle with extra 25% TP.
   <CattyDescription>k__BackingField:
-    <Text>k__BackingField: "* It's\n  super\n  pretty!"
+    <Text>k__BackingField: "* You look\n  like you\n  might be \n  into it!"
     <CharactersPerSecond>k__BackingField: 25
     <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
@@ -42,8 +43,9 @@ MonoBehaviour:
   <Type>k__BackingField: 3
   <UseWhitelist>k__BackingField: 0
   <EquipWhilelist>k__BackingField: []
-  <StartTensionPointsAddition>k__BackingField: 0
+  <StartTensionPointsAddition>k__BackingField: 25
+  <EnableGuaranteedFleeAbility>k__BackingField: 0
   <GiveManaPercentageEachTurn>k__BackingField: 0
   <ExtraInvincibilityFrames>k__BackingField: 0
-  <IncreaseGrazeArea>k__BackingField: 1
+  <IncreaseGrazeArea>k__BackingField: 0
   <EnableDashAbility>k__BackingField: 0

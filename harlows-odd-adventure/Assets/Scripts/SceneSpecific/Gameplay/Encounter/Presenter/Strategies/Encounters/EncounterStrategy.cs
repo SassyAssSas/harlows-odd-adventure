@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 using Violoncello.Routines;
@@ -19,6 +20,9 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField, TextArea]
         public string[] FlavorText { get; private set; }
 
+        [field: SerializeField]
+        public int GuaranteedFleeingMinLevel { get; private set; }
+
         [field: Header("Background")]
         [field: SerializeField]
         public Sprite Background { get; private set; }
@@ -33,13 +37,13 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         [field: SerializeField]
         public int MaxStartEnemySkillPoints { get; private set; }
 
-        [field: Header("Per turnEnemy Skill Points")]
+        [field: Header("Per Turn Enemy Skill Points")]
         [field: SerializeField]
         public int MinEnemySkillPointsPerTurn { get; private set; }
 
         [field: SerializeField]
         public int MaxEnemySkillPointsPerTurn { get; private set; }
-
+        
         [field: Header("Drops")]
         [field: SerializeField]
         public ItemDropTable ItemDropTable { get; private set; }
@@ -192,16 +196,27 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
+        protected bool IsFleeingGuaranteedThisTurn() {
+            if (SessionModel.PartyMembers.Any(c => c.Level >= GuaranteedFleeingMinLevel)) {
+                return true;
+            }
+
+            return Model.FleeAttempts > 0 && SessionModel.PartyMembers.Any(c => c.TryGetEquipmentByType(EquipmentType.Boost, out Equipment equipment) && equipment is BoostItem boost && boost.EnableGuaranteedFleeAbility);
+        }
+
         protected virtual void Initialize() {
             
         }
 
         public virtual bool AllowFlee() {
-            var result = RandomEx.Roll(Mathf.Clamp01(0.5f + (Model.FleeAttempts * 0.1f)));
-
-            return result;
+            if (IsFleeingGuaranteedThisTurn()) {
+                return true;
+            }
+            else {
+                return RandomEx.Roll(Mathf.Clamp01(0.5f + (Model.FleeAttempts * 0.1f)));
+            }
         }
-
+        
         public virtual string GetFirstText() {
             return FirstText;
         }

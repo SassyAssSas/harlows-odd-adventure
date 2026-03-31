@@ -184,6 +184,10 @@ MonoBehaviour:
       - {fileID: 11400000, guid: 20492d40adb60634ab98754f18fe2d6e, type: 2}
       - {fileID: 11400000, guid: f66b83d7e1c088247be9bc7ecffc80af, type: 2}
   _encounter: {fileID: 11400000, guid: 2eaab4571e48fb249a12a7fa54338375, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &7007725
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -276,7 +280,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1408629882675920031, guid: b16cc50c1351ad74c9714912eb6a566d, type: 3}
@@ -336,7 +340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -348,6 +352,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: ef96e869dee98bc4fb582e3ede9ec711, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &111470786
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -440,7 +448,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2137196453, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -531,7 +539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -543,6 +551,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: abcece4579c8da7479bc3f8f4744cd60, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &168694484
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -635,7 +647,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1949011170, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -695,7 +707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -707,6 +719,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 592e266318cdb4d4380d4c09662894ee, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &178829637
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -799,7 +815,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -859,7 +875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -871,6 +887,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 6c1d2c9bfebe0c44cade1deebea3949c, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &240659146
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -963,7 +983,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7177122420945242438, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -3186,7 +3206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -3198,6 +3218,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: eaadf4c5d5aa002468239321f23e879b, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &377676763
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3290,7 +3314,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1006565180, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -3350,7 +3374,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -3362,6 +3386,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: c721b159acac774409de3459c5506968, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &379411551
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3454,7 +3482,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 649109025, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -3514,7 +3542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -3526,6 +3554,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: e3ff127daf3c0824f88b7a6595c7c299, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &404051456
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3618,7 +3650,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 264802930, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -4572,7 +4604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -4584,6 +4616,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 5d03201cbc5a6434b92d24681984d41b, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &476321356
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4676,7 +4712,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 52cf5fa040d265142b1a3cbd3f6a8edc, type: 3}
@@ -4736,7 +4772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -4748,6 +4784,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: cd601834df9c933488cd06139d8bc3f8, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &503195753
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4840,7 +4880,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -4900,7 +4940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -4912,6 +4952,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 15b3f7cf4d6339c4a977ce260bb82a50, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &661743838
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5004,7 +5048,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -958024726, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -5100,7 +5144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -5112,6 +5156,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 08e060e7fd4b3a543ae0c6880d6cdcb8, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &689880512
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5204,7 +5252,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1524969069, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -6247,7 +6295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -6259,6 +6307,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 556fd65b4b5cbf74eb415a085355257f, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &996473355
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6351,7 +6403,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5135765108329095290, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -6456,7 +6508,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -6468,6 +6520,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: c4d43140547676e45967850eb9386e9c, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1062835897
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6560,7 +6616,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 700751435, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -6620,7 +6676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -6632,6 +6688,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: dca143cc33be9c94daff7da4e39d7eee, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1196355325
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6724,7 +6784,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -6821,7 +6881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -6833,6 +6893,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 72d0a8522d78d874393829c70d46c797, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1234013531
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6925,7 +6989,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -6985,7 +7049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -6997,6 +7061,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 3253ab81aa9a18844b45433aeb5b3d16, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1265162538
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7089,7 +7157,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 52cf5fa040d265142b1a3cbd3f6a8edc, type: 3}
@@ -7221,7 +7289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -7233,6 +7301,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: db7c1ee7d516b6e4dab283a9f31aba65, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1528811845
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7325,7 +7397,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 52cf5fa040d265142b1a3cbd3f6a8edc, type: 3}
@@ -7421,7 +7493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -7433,6 +7505,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 84934bb4cfa36264fbd47f0ac89e6c8b, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1652738299
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7525,7 +7601,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 52cf5fa040d265142b1a3cbd3f6a8edc, type: 3}
@@ -7585,7 +7661,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -7597,6 +7673,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 6c0763bb7ad434d44aebd6f016f367ec, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1668274757
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7689,7 +7769,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8947728848793253430, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -7749,7 +7829,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -7761,6 +7841,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 2d0b684d465d41643ac543b9080ee9c1, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1681665181
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7853,7 +7937,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7948953492266986216, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -7994,7 +8078,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 614ad8446a3f8a042844967074726a2c, type: 3}
@@ -8069,7 +8153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -8081,6 +8165,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: ff7cd89c7681deb45890318a65fbfaec, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1856615799
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8173,7 +8261,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2843491398950357765, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -8233,7 +8321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -8245,6 +8333,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: d53f83fa9adbc194291d29c4b6af09f3, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1900188927
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8337,7 +8429,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -522782046, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
@@ -8433,7 +8525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -8445,6 +8537,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 88300820709b2364ba9ff31b130cf9b2, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1948243621
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8537,7 +8633,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1005657026, guid: 023fe8632c4e7e448b99b9e3d138fba4, type: 3}
@@ -8597,7 +8693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -8609,6 +8705,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 9fd5ab8f02e4f784789679e240e75a43, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &1990471656
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8701,7 +8801,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 52cf5fa040d265142b1a3cbd3f6a8edc, type: 3}
@@ -8761,7 +8861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pixelLength: 0.05
-  _canFlee: 0
+  _canFlee: 1
   _requireConfirmation: 1
   _confirmation:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
@@ -8773,6 +8873,10 @@ MonoBehaviour:
       <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
       <ExtraTextSfxSoundsConfigs>k__BackingField: []
   _encounter: {fileID: 11400000, guid: 44b5702976a75874c85943f6c01f7cbe, type: 2}
+  _notificationSound: {fileID: 0}
+  _notitifcationText: 
+  _notitifcationDelaySeconds: 0
+  _showNotification: 0
 --- !u!61 &2045431160
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8865,7 +8969,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2034228587
-  m_SortingLayer: 2
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -471605375, guid: fcdf0fde95dd7f44eb117461033d9783, type: 3}
