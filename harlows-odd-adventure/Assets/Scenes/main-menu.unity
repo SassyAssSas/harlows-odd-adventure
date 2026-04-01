@@ -4419,7 +4419,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -478.5}
+  m_AnchoredPosition: {x: 0, y: -414.5}
   m_SizeDelta: {x: 0, y: 312}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &480850274
@@ -7814,7 +7814,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -3085}
+  m_AnchoredPosition: {x: 0, y: -3021}
   m_SizeDelta: {x: 0, y: 440}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &765996057
@@ -12853,11 +12853,7 @@ MonoBehaviour:
 
     lossas
 
-    Lilithian
-
-    chona
-
-    Perpetrator'
+    Lilithian'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
   m_sharedMaterial: {fileID: 5788926032861411198, guid: 57d213bfffa749e46a91876678862c9f, type: 2}
@@ -14928,7 +14924,7 @@ MonoBehaviour:
   _backgroundFadeInTimeSeconds: 0.75
   _backgroundFadeOutTimeSeconds: 0.75
   _startVerticalPosition: -500
-  _maxVerticalPosition: 3045
+  _maxVerticalPosition: 2981
   _scrollTimeSeconds: 50
   _fadeOutDelaySeconds: 3.5
 --- !u!1 &1622307663
@@ -17237,7 +17233,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -912}
+  m_AnchoredPosition: {x: 0, y: -848}
   m_SizeDelta: {x: 0, y: 1619}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1879544513
@@ -20478,7 +20474,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -2593}
+  m_AnchoredPosition: {x: 0, y: -2529}
   m_SizeDelta: {x: 0, y: 440}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2127416607
