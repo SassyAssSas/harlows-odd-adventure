@@ -6,6 +6,9 @@ namespace Violoncello.Harlow.Gameplay {
         [SerializeField]
         private KeyItem _requiredItem;
 
+        [SerializeField]
+        private Equipment _presetShield;
+
         [Header("Debug")]
         [SerializeField]
         private bool _forceConditionFulfilled;
@@ -16,6 +19,7 @@ namespace Violoncello.Harlow.Gameplay {
 
         protected override void OnCharacterRecruited(CharacterModel characterModel) {
             SessionModel.KeyItems.Remove(_requiredItem, 1);
+            characterModel.SetEquipmentInFittingSlot(_presetShield);
         }
     }
 }

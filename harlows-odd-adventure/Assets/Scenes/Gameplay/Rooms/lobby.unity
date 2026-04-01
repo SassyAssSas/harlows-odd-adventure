@@ -6359,6 +6359,7 @@ MonoBehaviour:
   _defaultDirection: 1
   <Interacted>k__BackingField: 0
   _requiredItem: {fileID: 11400000, guid: ebaf83ad623e8fb4b9b3f127084926f6, type: 2}
+  _presetShield: {fileID: 11400000, guid: e8e309db7c401b549b8d201b301ce97e, type: 2}
   _forceConditionFulfilled: 0
 --- !u!1 &1552721095
 GameObject:
