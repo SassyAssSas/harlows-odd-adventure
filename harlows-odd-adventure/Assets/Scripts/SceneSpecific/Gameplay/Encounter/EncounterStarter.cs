@@ -58,11 +58,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             _audioPlayer = audioPlayer;
             _partyManager = partyManager;
         }
-
-        private void Start() {
-            ResetWalkedDistanceCounter();
-            RegenerateDistanceThreshold();
-        }
         
         public void ResetWalkedDistanceCounter() {
             playerPreviousPosition = _player.RawPosition;

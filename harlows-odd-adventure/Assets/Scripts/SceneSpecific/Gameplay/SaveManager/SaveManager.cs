@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using UnityEngine;
 using Violoncello.Harlow.Gameplay.Encounters;
 using Violoncello.Harlow.Global.Saves;
@@ -95,7 +94,7 @@ namespace Violoncello.Harlow.Gameplay {
             var seconds = _sessionModel.PreSessionPlaytimeSeconds + (int)timePlayed.TotalSeconds % 60;
             var minutes = _sessionModel.PreSessionPlaytimeMinutes + (int)timePlayed.TotalMinutes;
 
-            return new SaveFile() {
+            var file = new SaveFile() {
                 Gold = _sessionModel.Gold,
                 Kills = _sessionModel.Kills,
                 PlayerPositionX = _player.RawPosition.x,
@@ -154,6 +153,10 @@ namespace Violoncello.Harlow.Gameplay {
                     BoostId = characterModel.BoostSlot.TryGetEquipment(out BoostItem boost) ? boost.Id : -1
                 }).ToArray(),
             };
+
+            file.GenerateHash();
+
+            return file;
         }
 
         public IEnumerator<Routine> InitializeSessionRoutine(int saveFileId, bool fadeInBackgroundMusic = false) {
@@ -167,9 +170,17 @@ namespace Violoncello.Harlow.Gameplay {
             }
             else {
                 var loadedSave = SaveService.LoadSaveFile(saveFileId);
-                save = WasSaveFileManuallyEdited(loadedSave)
-                    ? GetLostWorldSaveFile()
-                    : loadedSave;
+
+                if (!loadedSave.Checksum() && !loadedSave.FoundEaster) {
+                    save = GetLostWorldSaveFile();
+                    loadedSave.FoundEaster = true;
+                    loadedSave.GenerateHash();
+
+                    yield return Routine.WaitForSubroutine(SaveService.CreateSaveFileRoutine(loadedSave, saveFileId));
+                }
+                else {
+                    save = loadedSave;
+                }
             }
 
             ValidateSettingsFile(settings);
@@ -181,7 +192,6 @@ namespace Violoncello.Harlow.Gameplay {
             InitializeAudioPlayer(settings);
 
             _navigationMenu.UpdateMinuatureStatsDisplay();
-            _encounterStarter.ResetWalkedDistanceCounter();
 
             yield return Routine.WaitForSubroutine(InitializeRoomManagerRoutine(save, fadeInBackgroundMusic));
         }
@@ -189,11 +199,7 @@ namespace Violoncello.Harlow.Gameplay {
         private IEnumerator<Routine> InitializeRoomManagerRoutine(SaveFile save, bool fadeInBackgroundMusic = false) {
             yield return Routine.WaitForSubroutine(_roomManager.SetActiveRoomRoutine(_gameData.Rooms[save.RoomId], false, fadeInBackgroundMusic));
         }
-
-        private bool WasSaveFileManuallyEdited(SaveFile saveFile) {
-            return false; // TEMP
-        }
-
+        
         private void ValidateSettingsFile(SettingsFile settings) {
             settings.MusicVolume = Mathf.Clamp(settings.MusicVolume, 0, 100);
             settings.VoiceVolume = Mathf.Clamp(settings.VoiceVolume, 0, 100);

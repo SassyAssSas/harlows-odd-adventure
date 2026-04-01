@@ -1,6 +1,8 @@
+using System;
+using System.Security.Cryptography;
+using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
-using System;
 
 namespace Violoncello.Harlow.Global.Saves {
     public class SaveFile {
@@ -117,6 +119,44 @@ namespace Violoncello.Harlow.Global.Saves {
 
         [JsonProperty("jamburgers-box-opened")]
         public bool WasJamburgersBoxOpened { get; set; }
+
+        [JsonProperty("found-easter")]
+        public bool FoundEaster { get; set; }
+
+        [JsonProperty("hash")]
+        public string Hash { get; set; }
+
+        public void GenerateHash() {
+            Hash = CreateHash();
+
+            UnityEngine.Debug.Log(Hash);
+        }
+
+        public bool Checksum() {
+            return Hash == CreateHash();
+        }
+
+        private string CreateHash() {
+            var text = Gold.ToString();
+
+            return GetHashString(text);
+        }
+        
+        private static string GetHashString(string inputString) {
+            var sb = new StringBuilder();
+
+            foreach (byte b in GetHash(inputString)) {
+                sb.Append(b.ToString("X2"));
+            }
+
+            return sb.ToString();
+        }
+
+        private static byte[] GetHash(string inputString) {
+            using var algorithm = SHA256.Create();
+
+            return algorithm.ComputeHash(Encoding.UTF8.GetBytes(inputString));
+        }
 
         public SaveFile() {
             PartyMembers = Array.Empty<PartyMember>();
