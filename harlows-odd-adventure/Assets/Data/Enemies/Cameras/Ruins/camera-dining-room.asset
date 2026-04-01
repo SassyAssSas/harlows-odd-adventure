@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Camera
   <ShortName>k__BackingField: Camera
-  <MaxHealth>k__BackingField: 350
+  <MaxHealth>k__BackingField: 240
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 13
-  <MaxAttack>k__BackingField: 16
-  <ProjectileDamage>k__BackingField: 5
+  <MinAttack>k__BackingField: 12
+  <MaxAttack>k__BackingField: 13
+  <ProjectileDamage>k__BackingField: 4
   <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
-  <ReduceRewardsAtLevel>k__BackingField: 10
+  <ReduceRewardsAtLevel>k__BackingField: 9
   <ReduceRewardsConditionRange>k__BackingField: 1
-  <MinGoldReward>k__BackingField: 120
-  <MaxGoldReward>k__BackingField: 140
+  <MinGoldReward>k__BackingField: 80
+  <MaxGoldReward>k__BackingField: 100
   <MinReducedGoldReward>k__BackingField: 20
   <MaxReducedGoldReward>k__BackingField: 30
   <MinExperienceReward>k__BackingField: 20

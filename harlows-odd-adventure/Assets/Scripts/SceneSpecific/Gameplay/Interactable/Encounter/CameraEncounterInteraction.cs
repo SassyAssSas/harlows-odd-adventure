@@ -14,7 +14,7 @@ namespace Violoncello.Harlow.Gameplay {
             if (result == EncounterResult.Victory) {
                 gameObject.SetActive(false);
 
-                yield return Routine.WaitForSeconds(0.75f);
+                yield return Routine.WaitForSeconds(0.25f);
 
                 Textbox.Show();
 

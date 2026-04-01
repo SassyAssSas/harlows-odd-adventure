@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 275b9c2e69bbd2a40a8ea2045c57bdf9, type: 3}
   m_Name: gaster-devil-worms
   m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterDevilWormsAttackStrategy
-  <AttackTimeSeconds>k__BackingField: 9.5
+  <AttackTimeSeconds>k__BackingField: 9.3
   <SecondaryTensionPoints>k__BackingField: 1
   _modules: []
   <BoxSize>k__BackingField: {x: 3.8, y: 3.8}

@@ -57,9 +57,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             if (IsGuardCone()) {
                 return SessionModel.PartyMembers.Any(m => m.Level >= _fleeAbilityMinLevel);
             }
-            else {
-                return false;
-            }
+
+            return true;
         }
 
         private bool IsGuardCone() {

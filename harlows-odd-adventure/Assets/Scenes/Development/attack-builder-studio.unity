@@ -1543,7 +1543,7 @@ MonoBehaviour:
   _soul: {fileID: 778301918}
   _graze: {fileID: 1061803182}
   _tensionPointsDisplay: {fileID: 1970327667}
-  _attackStrategy: {fileID: 11400000, guid: 3121c833ac37a844fafdc87ff9a6233e, type: 2}
+  _attackStrategy: {fileID: 11400000, guid: 48f313bd6f441774d85ae184fd358e8d, type: 2}
 --- !u!1 &1970327665
 GameObject:
   m_ObjectHideFlags: 0

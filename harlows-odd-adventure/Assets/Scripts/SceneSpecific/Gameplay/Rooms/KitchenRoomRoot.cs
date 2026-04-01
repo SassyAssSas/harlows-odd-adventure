@@ -1,5 +1,7 @@
 using System.Linq;
 using UnityEngine;
+using Violoncello.Harlow.Gameplay.Encounters;
+using Zenject;
 
 namespace Violoncello.Harlow.Gameplay {
     public class KitchenRoomRoot : RoomRoot {
@@ -14,6 +16,16 @@ namespace Violoncello.Harlow.Gameplay {
 
         [SerializeField]
         private PartyMemberInteraction _chara;
+
+        [SerializeField]
+        private float _firstWalkDistanceThreshold = 40f;
+
+        private EncounterStarter _encounterStarter;
+
+        [Inject]
+        private void Construct(EncounterStarter encounterStarter) {
+            _encounterStarter = encounterStarter;
+        }
 
         private void Awake() {
             _chara.OnFirstInteractionComplete += OnCharaFirstInteraction;
@@ -35,6 +47,8 @@ namespace Violoncello.Harlow.Gameplay {
 
             _trashcan.gameObject.SetActive(!SessionModel.KilledKitchenTrashcan);
             _shop.SetActive(SessionModel.KilledKitchenTrashcan);
+
+            _encounterStarter.SetDistanceThreshold(_firstWalkDistanceThreshold);
         }
 
         private void OnDefeatedCamera(CameraEncounterInteraction sender) {

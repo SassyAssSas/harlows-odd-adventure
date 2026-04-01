@@ -37,7 +37,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 var enemyModel = Model.Enemies.GetAtFixedId(enemyFixedId);
 
                 if (enemyFixedId == nextSkillUserFixedId && enemyModel.Skills[nextSkillId].Cost <= Model.EnemySkillPoints) {
-                    Model.EnemySkillPoints -= enemyModel.Skills[nextSkillId].Cost;
+                    Model.EnemySkillPoints = 0; // It's like this on purpose so they can't spam skills after being knocked out
 
                     var strategy = enemyModel.Skills[nextSkillId].CreateEnemySkillStrategy();
                     strategy.Initialize(View, Model, SessionModel, enemyModel, AudioPlayer);

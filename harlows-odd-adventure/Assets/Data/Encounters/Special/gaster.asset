@@ -17,11 +17,15 @@ MonoBehaviour:
   <FirstText>k__BackingField: '* Gaster appeared!
 
     * The final battle begins!'
-  <FlavorText>k__BackingField: []
+  <FlavorText>k__BackingField:
+  - '* Gaster appeared!'
+  <GuaranteedFleeingMinLevel>k__BackingField: 0
   <Background>k__BackingField: {fileID: 21300000, guid: 39820d4d3a51a82499d8e21bcd20bf68, type: 3}
   <OverrideRoomBackground>k__BackingField: 1
   <MinStartEnemySkillPoints>k__BackingField: 0
   <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

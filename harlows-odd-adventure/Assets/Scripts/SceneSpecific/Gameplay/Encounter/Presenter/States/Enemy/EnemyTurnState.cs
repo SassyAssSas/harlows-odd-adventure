@@ -193,15 +193,18 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var onHit = new System.Action<Bullet, Vector2>((bullet, soulPosition) => {
                 lastHitSoulPosition = soulPosition;
+                
+                var partyMembersIds = actions.Select(a => a.PartyMemberId)
+                                             .Distinct();
 
-                foreach (var action in actions) {
-                    PreActionAlivePartyMembersIds = _model.GetAlivePartyMembersIds();
+                foreach (var partyMemberId in partyMembersIds) {
+                    var greatestProjectileDamage = actions.Where(a => a.PartyMemberId == partyMemberId)
+                                                          .Max(a => _model.Enemies.GetAtFixedId(a.EnemyFixedId).ProjectileDamage);
 
-                    var characterModelWrapper = _model.PartyMembers[action.PartyMemberId];
-                    var enemy = _model.Enemies.GetAtFixedId(action.EnemyFixedId);
+                    var characterModelWrapper = _model.PartyMembers[partyMemberId];
                     var damage = characterModelWrapper.IsDefending
-                        ? Mathf.Max(1, Mathf.RoundToInt(enemy.ProjectileDamage * 0.4f))
-                        : enemy.ProjectileDamage;
+                      ? Mathf.Max(1, Mathf.RoundToInt(greatestProjectileDamage * 0.4f))
+                      : greatestProjectileDamage;
 
                     characterModelWrapper.CharacterModel.Damage(damage);
 
@@ -330,7 +333,6 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
         private void UpdateTargetsViews() {
             if (_model.PartyMembers.Count > 1) {
-                Debug.Log("Updating targets views.");
                 _view.BottomInfoPanel.UpdateTargets();
             }
         }
@@ -371,14 +373,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             var isBlind = attackingEnemy.StatusEffects.HasEffect(Effect.Blind);
             var accuracy = isBlind
-                ? Random.Range(0.5f, 0.75f)
+                ? Random.Range(0.65f, 0.7f)
                 : 1f;
 
-            var damage = Mathf.RoundToInt(Random.Range(attackingEnemy.MinAttack, attackingEnemy.MaxAttack + 1) * accuracy);
+            var damage = Random.Range(attackingEnemy.MinAttack, attackingEnemy.MaxAttack + 1);
 
-            return isBlind // If they're blinded - they might miss completely
-                ? Mathf.Max(damage - defense, 0)
-                : Mathf.Max(damage - defense, 1);
+            return isBlind 
+                ? Mathf.RoundToInt(Mathf.Max(damage - defense, 0) * accuracy)
+                : Mathf.RoundToInt(Mathf.Max(damage - defense, 1) * accuracy);
         }
     }
 }

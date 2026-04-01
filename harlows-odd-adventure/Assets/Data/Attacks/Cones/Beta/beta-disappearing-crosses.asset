@@ -19,7 +19,7 @@ MonoBehaviour:
   <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
   _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
   _firstCrossSpawnTimeSeconds: 0.15
-  _crossSpawnTimeSeconds: 0.8
+  _crossSpawnTimeSeconds: 1
   _bulletsPerStar: 5
   _startRadius: 1.8
   _chargeRadius: 2.15

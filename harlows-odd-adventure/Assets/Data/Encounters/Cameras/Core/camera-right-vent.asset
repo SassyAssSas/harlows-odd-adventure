@@ -22,7 +22,7 @@ MonoBehaviour:
   <MinStartEnemySkillPoints>k__BackingField: 10
   <MaxStartEnemySkillPoints>k__BackingField: 20
   <MinEnemySkillPointsPerTurn>k__BackingField: 10
-  <MaxEnemySkillPointsPerTurn>k__BackingField: 14
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 10
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []

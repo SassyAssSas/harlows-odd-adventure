@@ -6034,7 +6034,7 @@ MonoBehaviour:
     <Avatar>k__BackingField: {fileID: 5842335430117776062, guid: 1df57b6ae204039468f78036b6b907e1, type: 3}
     <TextLine>k__BackingField:
       <Text>k__BackingField: "* Engage the camera\n  motherfucker?\xA7\n  <color=#808080>[Camera's
-        LV 15]</color>"
+        LV 14]</color>"
       <CharactersPerSecond>k__BackingField: 25
       <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 11400000, guid: 5b274aa47f87956468d6c3ebd95dba1b, type: 2}

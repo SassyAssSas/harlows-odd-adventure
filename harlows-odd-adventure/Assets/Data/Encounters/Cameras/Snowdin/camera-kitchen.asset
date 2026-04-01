@@ -21,13 +21,13 @@ MonoBehaviour:
   <OverrideRoomBackground>k__BackingField: 1
   <MinStartEnemySkillPoints>k__BackingField: 0
   <MaxStartEnemySkillPoints>k__BackingField: 10
-  <MinEnemySkillPointsPerTurn>k__BackingField: 5
-  <MaxEnemySkillPointsPerTurn>k__BackingField: 8
+  <MinEnemySkillPointsPerTurn>k__BackingField: 8
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 10
   <ItemDropTable>k__BackingField:
     <DropChance>k__BackingField: 0
     _items: []
   _enemies:
   - <Config>k__BackingField: {fileID: 11400000, guid: 827e3d81dc8e144448ecbd30382c02e9, type: 2}
-    <Level>k__BackingField: 11
+    <Level>k__BackingField: 10
     <Position>k__BackingField: {x: 0, y: 110}
     <Priority>k__BackingField: 0

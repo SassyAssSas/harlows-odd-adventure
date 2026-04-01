@@ -24,9 +24,9 @@ MonoBehaviour:
   <ReduceRewardsAtLevel>k__BackingField: 999
   <ReduceRewardsConditionRange>k__BackingField: 1
   <MinGoldReward>k__BackingField: 500
-  <MaxGoldReward>k__BackingField: 600
-  <MinReducedGoldReward>k__BackingField: 580
-  <MaxReducedGoldReward>k__BackingField: 620
+  <MaxGoldReward>k__BackingField: 520
+  <MinReducedGoldReward>k__BackingField: 200
+  <MaxReducedGoldReward>k__BackingField: 180
   <MinExperienceReward>k__BackingField: 9999
   <MaxExperienceReward>k__BackingField: 9999
   <MinReducedExperienceReward>k__BackingField: 9999

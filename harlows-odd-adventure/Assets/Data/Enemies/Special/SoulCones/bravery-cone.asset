@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Bravery Cone
   <ShortName>k__BackingField: Bravery Cone
-  <MaxHealth>k__BackingField: 250
+  <MaxHealth>k__BackingField: 300
   <Defense>k__BackingField: 4
-  <MinAttack>k__BackingField: 42
-  <MaxAttack>k__BackingField: 45
-  <ProjectileDamage>k__BackingField: 7
+  <MinAttack>k__BackingField: 38
+  <MaxAttack>k__BackingField: 39
+  <ProjectileDamage>k__BackingField: 8
   <Sprite>k__BackingField: {fileID: -1168087085, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
   <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
   <ReduceRewardsAtLevel>k__BackingField: 999

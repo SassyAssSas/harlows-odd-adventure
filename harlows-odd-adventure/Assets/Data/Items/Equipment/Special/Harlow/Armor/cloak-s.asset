@@ -25,16 +25,20 @@ MonoBehaviour:
     <TextLine>k__BackingField:
       <Text>k__BackingField: 
       <CharactersPerSecond>k__BackingField: 0
+      <TextSfxMinDelaySeconds>k__BackingField: 0
       <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
       <TextSfxSoundConfig>k__BackingField: {fileID: 0}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <ShopDescription>k__BackingField: 
   <CattyDescription>k__BackingField:
     <Text>k__BackingField: "* Will\n  look\n  perfect\n  on you!"
     <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
     <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
     <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
   <Attack>k__BackingField: 0
-  <Defense>k__BackingField: 16
+  <Defense>k__BackingField: 14
   <Type>k__BackingField: 1
   <UseWhitelist>k__BackingField: 1
   <EquipWhilelist>k__BackingField:
