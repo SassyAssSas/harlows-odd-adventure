@@ -108,7 +108,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     characterModelWrapper.IsTargeted = true;
 
-                    _view.BottomInfoPanel.UpdateTargets();
+                    UpdateTargetsViews();
                 }
 
                 var enemyModel = _model.Enemies.GetAtFixedId(action.EnemyFixedId);
@@ -132,7 +132,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     break;
                 }
 
-                _view.BottomInfoPanel.UpdatePartyMembersInformation();
+                _view.BottomInfoPanel.UpdatePartyMembersInformation(updateTargets: _model.PartyMembers.Count > 1);
 
                 if (damage > 0) {
                     _audioPlayer.PlayOneShot(_audioConfig.EnemyDealingDamageSfx.Name);
@@ -210,7 +210,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                     }
                 }
 
-                _view.BottomInfoPanel.UpdatePartyMembersInformation();
+                _view.BottomInfoPanel.UpdatePartyMembersInformation(updateTargets: _model.PartyMembers.Count > 1);
                 
                 if (!AnyPartyMemberAlive()) {
                     cts?.Cancel();
@@ -325,7 +325,14 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 wrapper.IsTargeted = true;
             }
 
-            _view.BottomInfoPanel.UpdateTargets();
+            UpdateTargetsViews();
+        }
+
+        private void UpdateTargetsViews() {
+            if (_model.PartyMembers.Count > 1) {
+                Debug.Log("Updating targets views.");
+                _view.BottomInfoPanel.UpdateTargets();
+            }
         }
 
         private void UpdateStatusEffects() {

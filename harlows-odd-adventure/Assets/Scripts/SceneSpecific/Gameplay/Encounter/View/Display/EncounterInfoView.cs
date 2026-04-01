@@ -93,7 +93,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
         public void UpdateTargets() {
             for (int i = 0; i < _characterInfoDisplays.Length; i++) {
                 var characterInfoView = _characterInfoDisplays[i];
-               
+
                 if (characterInfoView.isActiveAndEnabled) {
                     characterInfoView.IsTargeted = _encounterModel.PartyMembers[i].IsTargeted;
                 }
@@ -120,7 +120,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             }
         }
 
-        public void UpdatePartyMembersInformation() {
+        public void UpdatePartyMembersInformation(bool updateTargets = true) {
             for (int i = 0; i < _characterInfoDisplays.Length; i++) {
                 var characterInfoView = _characterInfoDisplays[i];
 
@@ -129,7 +129,11 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                     characterInfoView.gameObject.SetActive(true);
                     characterInfoView.Initialize(characterModelWrapper.CharacterModel, (CharacterInfoDisplaySize)_sessionModel.PartyMembers.Count);
-                    characterInfoView.IsTargeted = characterModelWrapper.IsTargeted;
+
+                    if (updateTargets) {
+                        characterInfoView.IsTargeted = characterModelWrapper.IsTargeted;
+                    }
+                   
                     characterInfoView.Color = characterModelWrapper.CharacterModel.Health == 0 || characterModelWrapper.StatusEffects.HasEffect(Effect.SkipTurn)
                         ? _deadColor
                         : characterModelWrapper.CharacterModel.AssociatedColor;
