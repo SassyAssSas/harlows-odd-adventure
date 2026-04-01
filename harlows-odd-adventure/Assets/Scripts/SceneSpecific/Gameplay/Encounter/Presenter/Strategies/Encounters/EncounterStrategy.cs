@@ -101,8 +101,10 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             ResetView();
             Model.Reset();
 
-            AudioPlayer.StopBackgroundMusic();
-            AudioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
+            if (result != EncounterResult.Defeat) {
+                AudioPlayer.StopBackgroundMusic();
+                AudioPlayer.SetBackgroundMusic(previousBackgroundMusicName);
+            }
 
             View.Camera.enabled = false;
             previousMainCamera.enabled = true;

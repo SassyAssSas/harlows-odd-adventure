@@ -78,7 +78,7 @@ namespace Violoncello.Harlow.Gameplay {
                 harlowInTheMiddle: true, 
                 canFlee: false,
                 hideCoverAfterwards: false,
-                resumeBackgroundMusicAfterwards: false
+                resumeBackgroundMusicAfterVictory: false
             ));
 
             if (result == EncounterResult.Victory) {

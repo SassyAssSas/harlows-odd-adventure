@@ -100,7 +100,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
                 var encounter = encounters[Random.Range(0, encounters.Count)];
 
-                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result,cancellationToken));
+                yield return Routine.WaitForSubroutine(StartEncounterRoutine(encounter, result, cancellationToken));
             }
         }
 
@@ -111,7 +111,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bool harlowInTheMiddle = false,
             bool canFlee = true,
             bool hideCoverAfterwards = true,
-            bool resumeBackgroundMusicAfterwards = true
+            bool resumeBackgroundMusicAfterVictory = true,
+            bool resumeBackgroundMusicAfterDefeat = true
         ) {
             _stage = CalculateCurrentStage();
 
@@ -125,7 +126,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 harlowInTheMiddle: harlowInTheMiddle,
                 canFlee: canFlee,
                 hideCoverAfterwards: hideCoverAfterwards,
-                resumeBackgroundMusicAfterwards: resumeBackgroundMusicAfterwards
+                resumeBackgroundMusicAfterVictory: resumeBackgroundMusicAfterVictory,
+                resumeBackgroundMusicAfterDefeat: resumeBackgroundMusicAfterDefeat
             ));
 
             Routine.Run(OnEncounterFinishedRoutine(cancellationToken));
@@ -138,7 +140,8 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
             bool harlowInTheMiddle = false,
             bool canFlee = true,
             bool hideCoverAfterwards = true,
-            bool resumeBackgroundMusicAfterwards = true
+            bool resumeBackgroundMusicAfterVictory = true,
+            bool resumeBackgroundMusicAfterDefeat = true
         ) {
             _stage = CalculateCurrentStage();
 
@@ -206,7 +209,17 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
                 _cover.Hide(0.5f);
             }
 
-            if (resumeBackgroundMusicAfterwards) {
+            if (result != EncounterResult.Defeat && resumeBackgroundMusicAfterVictory) {
+                _audioPlayer.SetBackgroundMusicVolume(0f);
+
+                yield return Routine.NextFrame();
+
+                _audioPlayer.PlayOrResumeBackgroundMusic();
+
+                Routine.Run(_audioPlayer.EaseBackgroundMusicVolumeToDefaultRoutine());
+            }
+            else if (result == EncounterResult.Defeat && resumeBackgroundMusicAfterDefeat) {
+                _audioPlayer.SetBackgroundMusic(_sessionModel.CurrentRoom.Music.Name);
                 _audioPlayer.SetBackgroundMusicVolume(0f);
 
                 yield return Routine.NextFrame();

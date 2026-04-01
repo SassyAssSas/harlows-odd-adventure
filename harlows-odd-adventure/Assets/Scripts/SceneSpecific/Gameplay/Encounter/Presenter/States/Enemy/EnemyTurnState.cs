@@ -247,7 +247,7 @@ namespace Violoncello.Harlow.Gameplay.Encounters {
 
             _view.DespawnAllEnemies();
 
-            yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID));
+            yield return Routine.WaitForSubroutine(_saveManager.InitializeSessionRoutine(_projectModel.CurrentSaveFileID, false, false));
         }
 
         private List<DoubleIdCollectionItem<EnemyModel>> GetActiveEnemies() {
