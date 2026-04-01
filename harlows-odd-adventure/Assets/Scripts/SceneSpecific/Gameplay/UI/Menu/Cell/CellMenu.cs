@@ -99,6 +99,10 @@ namespace Violoncello.Harlow.Gameplay {
             var navigationConfirmedSelection = new HeapContainer<bool>();
             var navigationSelectedId = new HeapContainer<int>();
 
+            var blockSelectionCondition = new Func<int, bool>((id) => {
+                return id == 0 && !_roomManager.ActiveRoom.EnableSaving;
+            });
+
             var onNavigationButtonSelectionSwitch = new Action<int, int>((previousId, currentId) => {
                 navigationSubselectors[previousId].gameObject.SetActive(false);
                 navigationSubselectors[previousId].Show();
@@ -111,7 +115,14 @@ namespace Violoncello.Harlow.Gameplay {
             navigationSubselectors[navigationSelectedId.Value].ShowPreview();
 
             while (!cancellationToken.IsCancellationRequested) {
-                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(navigationConfirmedSelection, navigationSelectedId, cancellationToken, onNavigationButtonSelectionSwitch, keepButtonSelectedOnConfirm: true));
+                yield return Routine.WaitForSubroutine(_navigationButtonSelector.SelectButtonRoutine(
+                    navigationConfirmedSelection,
+                    navigationSelectedId,
+                    cancellationToken,
+                    onNavigationButtonSelectionSwitch,
+                    blockSelectionCondition,
+                    keepButtonSelectedOnConfirm: true
+                ));
 
                 if (!navigationConfirmedSelection) {
                     break;
