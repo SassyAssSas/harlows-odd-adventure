@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12323, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: DFC
+  m_EditorClassIdentifier: 
+  m_Presets:
+  - m_Name: Harlow
+    m_Color: {r: 0.8352941, g: 0.20784314, b: 0.8509804, a: 1}
+  - m_Name: Chara
+    m_Color: {r: 1, g: 0, b: 0, a: 1}
+  - m_Name: Asriel
+    m_Color: {r: 0, g: 0.88235295, b: 0.03529412, a: 1}
+  - m_Name: Inactive
+    m_Color: {r: 0.38039216, g: 0.30588236, b: 0.41960785, a: 1}
+  - m_Name: Yellow
+    m_Color: {r: 1, g: 1, b: 0, a: 1}
+  - m_Name: Cyan
+    m_Color: {r: 0, g: 1, b: 0.99999976, a: 1}
+  - m_Name: TP
+    m_Color: {r: 0.99607843, g: 0.627451, b: 0.2509804, a: 1}
+  - m_Name: TP MAX
+    m_Color: {r: 1, g: 0.8156863, b: 0.1254902, a: 1}
+  - m_Name: TP BG
+    m_Color: {r: 0.5019608, g: 0, b: 0, a: 1}
+  - m_Name: MN BG
+    m_Color: {r: 0, g: 0.3490566, b: 0.3490566, a: 1}

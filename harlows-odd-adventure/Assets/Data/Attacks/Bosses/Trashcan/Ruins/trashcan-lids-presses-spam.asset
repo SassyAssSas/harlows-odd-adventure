@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ea79f5e2633f843ab1241c7151d1cf, type: 3}
+  m_Name: trashcan-lids-presses-spam
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanPressSpamAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.85
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4, y: 4}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
+  _trashcanLidPressPrefab: {fileID: 6792441618457323400, guid: fc266127b785ba84694ef8a8e93b4e7a, type: 3}
+  _firstSpawnDelaySeconds: 0.15
+  _spawnDelaySeconds: 0.9
+  _lidsDistance: 5
+  _warningTimeSeconds: 0.75
+  _lidsStayCompressedTimeSeconds: 0.2
+  _lidsFadeInTimeSeconds: 0.35
+  _lidsFadeOutTimeSeconds: 0.35

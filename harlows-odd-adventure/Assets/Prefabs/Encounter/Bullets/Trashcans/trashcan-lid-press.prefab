@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2803994765866011433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6361083992075272144}
+  - component: {fileID: 6792441618457323400}
+  m_Layer: 0
+  m_Name: trashcan-lid-press
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6361083992075272144
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2803994765866011433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2019565406978099218}
+  - {fileID: 1963074964413808760}
+  - {fileID: 417404284895753384}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6792441618457323400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2803994765866011433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd5775bc00dda5947b07c457447d5a27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanLidPress
+  _pixelLength: 0.025
+  _leftBullet: {fileID: 4372728641729016542}
+  _rightBullet: {fileID: 4294116025826212532}
+  _warningRay: {fileID: 1130918121064151074}
+  _warningRayWidth: 1.5
+  <DefaultPressTimeSeconds>k__BackingField: 0.1
+  <DefaultSpreadTimeSeconds>k__BackingField: 0.5
+--- !u!1001 &250588767451737732
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6361083992075272144}
+    m_Modifications:
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051216529496040071, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_Name
+      value: left-trashcan-lid-bullet
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+--- !u!4 &2019565406978099218 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+  m_PrefabInstance: {fileID: 250588767451737732}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4372728641729016542 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4599662447161695322, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+  m_PrefabInstance: {fileID: 250588767451737732}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b64eface8bc80bb4c90659d355067781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
+--- !u!1001 &306960995327682286
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6361083992075272144}
+    m_Modifications:
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6051216529496040071, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+      propertyPath: m_Name
+      value: right-trashcan-lid-bullet
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+--- !u!4 &1963074964413808760 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2268887468297234070, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+  m_PrefabInstance: {fileID: 306960995327682286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4294116025826212532 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4599662447161695322, guid: c113d3dabc772c94491a6cc13eecc7ae, type: 3}
+  m_PrefabInstance: {fileID: 306960995327682286}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b64eface8bc80bb4c90659d355067781, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.Bullet
+--- !u!1001 &5722512780578023849
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6361083992075272144}
+    m_Modifications:
+    - target: {fileID: 2319307688782119810, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_Name
+      value: WarningRay
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+--- !u!4 &417404284895753384 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5377467221152079105, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  m_PrefabInstance: {fileID: 5722512780578023849}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1130918121064151074 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  m_PrefabInstance: {fileID: 5722512780578023849}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a6156bf8573b0e46ae9337ef0da4069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.WarningRay

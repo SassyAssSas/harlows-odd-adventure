@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 471d28a852c340747a078d993d919c28, type: 3}
+  m_Name: traffic-cone-final-3
+  m_EditorClassIdentifier: 
+  <MusicBuildup>k__BackingField: {fileID: 0}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: e85a2b8172a52954fbbd28bd7ced0d12, type: 2}
+  <FirstText>k__BackingField: '* Traffic Cones FINAL appeared!'
+  <FlavorText>k__BackingField: []
+  <GuaranteedFleeingMinLevel>k__BackingField: 20
+  <Background>k__BackingField: {fileID: 0}
+  <OverrideRoomBackground>k__BackingField: 0
+  <MinStartEnemySkillPoints>k__BackingField: 0
+  <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0.1
+    _items:
+    - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
+    - {fileID: 11400000, guid: 4931dc8756662b04184ff0695fae9fae, type: 2}
+  _enemies:
+  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+    <Level>k__BackingField: 17
+    <Position>k__BackingField: {x: -160, y: 110}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+    <Level>k__BackingField: 17
+    <Position>k__BackingField: {x: 0, y: 110}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 6b7badc19394e044a86fb2d91ed8c051, type: 2}
+    <Level>k__BackingField: 17
+    <Position>k__BackingField: {x: 160, y: 110}
+    <Priority>k__BackingField: 0

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
+  m_Name: camera-kitchen
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Camera
+  <ShortName>k__BackingField: Camera
+  <MaxHealth>k__BackingField: 600
+  <Defense>k__BackingField: 4
+  <MinAttack>k__BackingField: 28
+  <MaxAttack>k__BackingField: 32
+  <ProjectileDamage>k__BackingField: 6
+  <Sprite>k__BackingField: {fileID: -4566190091907096745, guid: e064a41b6c283ec488c3ceb43570145f, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
+  <ReduceRewardsAtLevel>k__BackingField: 14
+  <ReduceRewardsConditionRange>k__BackingField: 1
+  <MinGoldReward>k__BackingField: 160
+  <MaxGoldReward>k__BackingField: 180
+  <MinReducedGoldReward>k__BackingField: 20
+  <MaxReducedGoldReward>k__BackingField: 30
+  <MinExperienceReward>k__BackingField: 80
+  <MaxExperienceReward>k__BackingField: 100
+  <MinReducedExperienceReward>k__BackingField: 20
+  <MaxReducedExperienceReward>k__BackingField: 40
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 6f3344cb30e2ab34382f6de7ebe04810, type: 2}
+  - {fileID: 11400000, guid: 3d6590539f337dd418b12bb65debba33, type: 2}
+  - {fileID: 11400000, guid: f7214081770480b44af979391f4d8355, type: 2}
+  - {fileID: 11400000, guid: ec853beeba321cf4085ab4d49cf3acc0, type: 2}
+  - {fileID: 11400000, guid: 4af9b5aec5c2f0e40b44133e8f963f2a, type: 2}
+  <Skills>k__BackingField:
+  - {fileID: 11400000, guid: 3edd08693fd45ba44993b1d60e6c194b, type: 2}
+  <ImmuneToSkills>k__BackingField: []

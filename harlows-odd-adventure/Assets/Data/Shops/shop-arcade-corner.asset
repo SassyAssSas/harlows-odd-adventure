@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502246a84a5ef6e47ac03d487704ab9f, type: 3}
+  m_Name: shop-arcade-corner
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 0
+  <Background>k__BackingField: {fileID: 21300000, guid: 31a7312e8d3eb98478d7df92f3f68889, type: 3}
+  <FoodItems>k__BackingField:
+  - {fileID: 11400000, guid: 0f0a75187dcb3c04da014a8480cbd89b, type: 2}
+  - {fileID: 11400000, guid: 3e46864d7c6f97941b9c06660629c1a6, type: 2}
+  - {fileID: 11400000, guid: ac1fa6c4d6d7e5441ba145645ddc1ac8, type: 2}
+  - {fileID: 11400000, guid: 4931dc8756662b04184ff0695fae9fae, type: 2}
+  - {fileID: 11400000, guid: fa5e54c952a2e134b8bef6c1c7f2b2e5, type: 2}
+  - {fileID: 11400000, guid: 563e7ac2278dc7c46802619990d2092d, type: 2}
+  <EquipmentItems>k__BackingField:
+  - {fileID: 11400000, guid: b7c0d20c40eb729439280371d1843574, type: 2}
+  - {fileID: 11400000, guid: d871ccdaab25a4e4cb32054550d5b222, type: 2}
+  - {fileID: 11400000, guid: 4987da28784f8a64fb49697cb8aa9ee0, type: 2}
+  - {fileID: 11400000, guid: fb873fd1c0859704d8d31c428fec0017, type: 2}
+  - {fileID: 11400000, guid: 7483eeb1227b0f4499b0811bdb3fe011, type: 2}
+  - {fileID: 11400000, guid: c743e3d29c612bf409a999903ed551ed, type: 2}
+  - {fileID: 11400000, guid: 474a26079fae0bb499ea5cd6f08d1c4b, type: 2}
+  - {fileID: 11400000, guid: a996719f42e4c1649b2386f960eaaae7, type: 2}
+  <Skills>k__BackingField: []
+  <BrattyGreetingTextLine>k__BackingField:
+    <Text>k__BackingField: "* Harlow!\n* Buy our\n  shit!"
+    <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <CattyGreetingTextLine>k__BackingField:
+    <Text>k__BackingField: "* Yeah!\n* Buy our\n  shit!"
+    <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []

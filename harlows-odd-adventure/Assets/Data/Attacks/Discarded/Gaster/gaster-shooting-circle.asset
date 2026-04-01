@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658c79d1a4b6528449e9112dc9ceef78, type: 3}
+  m_Name: gaster-shooting-circle
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterShootingCircleAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _boxBulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _spawnPointVerticalDistance: 5
+  _spawnRadius: 1
+  _spawnMinAngleDistance: 15
+  _spawnMaxAngleDistance: 40
+  _sprayAngle: 55
+  _firstSnakeSpawnDelaySeconds: 0.15
+  _snakeSpawnDelaySeconds: 0.35
+  _boxSpawnDelaySeconds: 0.06
+  _boxMaxSize: 1.5
+  _boxMinSize: 0.75
+  _boxInitialMovementSpeed: 3
+  _boxMaxMovementSpeed: 8
+  _boxMovementSpeedAcceleration: 3
+  _boxRotationSpeed: 360
+  _boxesPerSnake: 3
+  _boxesRotationAngleOffset: 15
+  _bulletFadeInTimeSeconds: 0.25

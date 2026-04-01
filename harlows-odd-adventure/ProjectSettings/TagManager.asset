@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Root
+  - Room
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Player
+  - Water
+  - UI
+  - Wall
+  - InteractableWall
+  - Exit
+  - Bullet
+  - CameraTrigger
+  - Interactable
+  - Trigger
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Background
+    uniqueID: 2039744465
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Soul
+    uniqueID: 1029457763
+    locked: 0
+  - name: Bullets
+    uniqueID: 3520489703
+    locked: 0
+  - name: BulletSpawnMarkers
+    uniqueID: 650449525
+    locked: 0
+  - name: Characters
+    uniqueID: 2034228587
+    locked: 0
+  - name: Encounter Cover
+    uniqueID: 2339402581
+    locked: 0
+  - name: Player
+    uniqueID: 3643484257
+    locked: 0
+  - name: Foreground
+    uniqueID: 3242937521
+    locked: 0
+  - name: UI
+    uniqueID: 3646591705
+    locked: 0
+  m_RenderingLayers:
+  - Default

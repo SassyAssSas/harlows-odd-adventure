@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92be0544e3b8bc94dbef6b253080b8f0, type: 3}
+  m_Name: gaster-whirlpool
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CirclesToCenterAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 10.75
+  <SecondaryTensionPoints>k__BackingField: 0.2
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4.25, y: 4.25}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
+  _gasterBlaster: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _spawnRadius: 6
+  _spawnersAmount: 5
+  _rotationSpeed: 65
+  _bulletMovementSpeed: 3.5
+  _bulletFadeInTimeSeconds: 1
+  _bulletSpawnDelaySeconds: 0.5
+  _gasterBlasterSpawnDelaySeconds: 0.05
+  _gasterShootDelaySeconds: 0.75
+  _gasterBlasterSpawns:
+  - values:
+    - <ShootPosition>k__BackingField: {x: 4, y: 1.5}
+      <OffScreenSpawnPosition>k__BackingField: {x: 10, y: 3}
+      <Rotation>k__BackingField: 270
+    - <ShootPosition>k__BackingField: {x: -4, y: 1.5}
+      <OffScreenSpawnPosition>k__BackingField: {x: -10, y: 3}
+      <Rotation>k__BackingField: 90
+  - values:
+    - <ShootPosition>k__BackingField: {x: 4, y: -1.5}
+      <OffScreenSpawnPosition>k__BackingField: {x: 10, y: -3}
+      <Rotation>k__BackingField: 270
+    - <ShootPosition>k__BackingField: {x: -4, y: -1.5}
+      <OffScreenSpawnPosition>k__BackingField: {x: -10, y: -3}
+      <Rotation>k__BackingField: 90
+  - values:
+    - <ShootPosition>k__BackingField: {x: 1.5, y: 4}
+      <OffScreenSpawnPosition>k__BackingField: {x: 3, y: 10}
+      <Rotation>k__BackingField: 0
+  - values:
+    - <ShootPosition>k__BackingField: {x: -1.5, y: 4}
+      <OffScreenSpawnPosition>k__BackingField: {x: -3, y: 10}
+      <Rotation>k__BackingField: 0

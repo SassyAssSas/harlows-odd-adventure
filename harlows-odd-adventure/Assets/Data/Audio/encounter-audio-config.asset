@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f30f4f74f22ca42b8fb0b7e80b7bd4, type: 3}
+  m_Name: encounter-audio-config
+  m_EditorClassIdentifier: 
+  <TextSfx>k__BackingField: {fileID: 11400000, guid: c50b8f1df7482594b9089b5dfbd50377, type: 2}
+  <EnemyDealingDamageSfx>k__BackingField: {fileID: 11400000, guid: 5864b91ac6c40c149b5205a532029487, type: 2}
+  <EnemyGettingDamagedSfx>k__BackingField: {fileID: 11400000, guid: 5864b91ac6c40c149b5205a532029487, type: 2}
+  <EnemyChargingUp>k__BackingField: {fileID: 11400000, guid: 149cf255764931c409452c103e63981b, type: 2}
+  <SlashSfx>k__BackingField: {fileID: 11400000, guid: ca213d786c2b9a84caa160148487ba9c, type: 2}
+  <LevelUpSfx>k__BackingField: {fileID: 11400000, guid: 61646ea375db89a49905120534e63831, type: 2}
+  <HitBlockedSfx>k__BackingField: {fileID: 11400000, guid: 3e81af30793d12d45b3b68dcf9f2951a, type: 2}
+  <FleeSfx>k__BackingField: {fileID: 11400000, guid: 59f15ced58f0c304dba8bb3a77a8f7eb, type: 2}
+  <HealSfx>k__BackingField: {fileID: 11400000, guid: d56ce7f142594b54fa7359b227a8f700, type: 2}
+  <HurtSfx>k__BackingField: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+  <DeathScreams>k__BackingField:
+  - {fileID: 11400000, guid: bf1638049e79f724e91d9b4a01a86cdb, type: 2}
+  - {fileID: 11400000, guid: 7558047951bfe02478da47bda5e75c81, type: 2}
+  - {fileID: 11400000, guid: 77e88aa2c1657ba45897ea9182c53b12, type: 2}
+  - {fileID: 11400000, guid: 93c02577a617af24798867483412531e, type: 2}
+  - {fileID: 11400000, guid: d925ab95dc569964ab02a9749cbbbbf6, type: 2}
+  - {fileID: 11400000, guid: 2b14d383a63800b428eca6d3b92711bc, type: 2}
+  - {fileID: 11400000, guid: 9d3aa11d534753541a6a28dd227f3798, type: 2}
+  - {fileID: 11400000, guid: 3e9700c80ed86034f8d3d425c78b5c3e, type: 2}
+  - {fileID: 11400000, guid: df29f4c30f200ca4a82dbdb211c63d67, type: 2}
+  - {fileID: 11400000, guid: a2f08014c44415d429b987cd3c29addc, type: 2}

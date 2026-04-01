@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
+  m_Name: traffic-cone-gamma
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Traffic Cone GAMMA
+  <ShortName>k__BackingField: Cone GAMMA
+  <MaxHealth>k__BackingField: 280
+  <Defense>k__BackingField: 4
+  <MinAttack>k__BackingField: 22
+  <MaxAttack>k__BackingField: 24
+  <ProjectileDamage>k__BackingField: 5
+  <Sprite>k__BackingField: {fileID: 21300000, guid: c81709ee205ef2349bcd6025081c4097, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
+  <ReduceRewardsAtLevel>k__BackingField: 14
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 72
+  <MaxGoldReward>k__BackingField: 76
+  <MinReducedGoldReward>k__BackingField: 6
+  <MaxReducedGoldReward>k__BackingField: 8
+  <MinExperienceReward>k__BackingField: 140
+  <MaxExperienceReward>k__BackingField: 150
+  <MinReducedExperienceReward>k__BackingField: 12
+  <MaxReducedExperienceReward>k__BackingField: 14
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: d56f1fb823cf15a44b7ccf518b73f55e, type: 2}
+  - {fileID: 11400000, guid: e0904ab6654e94b478d7228f79a1454f, type: 2}
+  - {fileID: 11400000, guid: 8a45d6ce7fde03a4c9018cd6fbccebc6, type: 2}
+  - {fileID: 11400000, guid: 33585650cb2ec7e46b1702309101b1b1, type: 2}
+  <Skills>k__BackingField: []
+  <ImmuneToSkills>k__BackingField: []

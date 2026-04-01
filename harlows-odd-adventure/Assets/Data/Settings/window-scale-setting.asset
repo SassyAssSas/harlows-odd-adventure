@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e5654cc7f1843428f7c34dbb451aee, type: 3}
+  m_Name: window-scale-setting
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Window Scale
+  <Description>k__BackingField: 'Toggles the window scale. You can also use F5 key.
+
+    Each
+    value stands for additional 640x480 pixels.'

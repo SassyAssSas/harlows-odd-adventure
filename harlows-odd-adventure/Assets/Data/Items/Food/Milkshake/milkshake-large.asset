@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff8ea8ef1ef9014ea48ab3b42aa5041, type: 3}
+  m_Name: milkshake-large
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 6
+  <Name>k__BackingField: Large Milkshake
+  <ShortName>k__BackingField: L-Milkshake
+  <ShortestName>k__BackingField: L-Shake
+  <PluralName>k__BackingField: Large Milkshakes
+  <BuyPrice>k__BackingField: 20
+  <SellPrice>k__BackingField: 10
+  _autoSellPrice: 0
+  <Description>k__BackingField:
+    <Avatar>k__BackingField: {fileID: 0}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: '* "XL-Shake" - Restores 50% MN
+
+        * It''s chocolate
+        flavored.'
+      <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: 'Restores
+
+    50% MN
+
+    Chocolate flavored.'
+  <CattyDescription>k__BackingField:
+    <Text>k__BackingField: "* Best\n  thing\n  they got\n  here!"
+    <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: 
+  <OverrideEncounterDescription>k__BackingField: 0
+  <RestoreMana>k__BackingField: 50
+  <RestoreManaInPercents>k__BackingField: 1
+  <RestoreHealth>k__BackingField: 0
+  <RestoreHealthInPercents>k__BackingField: 0
+  <RestoreHealthForFallen>k__BackingField: 0
+  <RestoreHealthForFallenInPercents>k__BackingField: 0
+  <CanBeUsedOnFallen>k__BackingField: 0
+  <ClearsStatusEffects>k__BackingField: 0

@@ -1,0 +1,68 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Violoncello.Harlow.Global.UI;
+
+namespace Violoncello.Harlow.Gameplay {
+    public class CharacterFeedButton : MenuButton {
+        public override bool Selected { get; set; }
+
+        [SerializeField]
+        private Image _avatar;
+        public Sprite Avatar {
+            get => _avatar.sprite;
+            set => _avatar.sprite = value;
+        }
+
+        [SerializeField]
+        private TextMeshProUGUI _nameDisplay;
+        public string Name {
+            get => _nameDisplay.text;
+            set => _nameDisplay.text = value;
+        }
+
+        [SerializeField]
+        private SlashValueDisplay _healthValueDisplay;
+
+        [SerializeField]
+        private BarDisplay _healthBar;
+
+        public int Health {
+            get => _healthValueDisplay.Value;
+            set {
+                _healthValueDisplay.Value = value;
+                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
+            }
+        }
+
+        public int MaxHealth {
+            get => _healthValueDisplay.MaxValue;
+            set {
+                _healthValueDisplay.MaxValue = value;
+                _healthBar.FillingPercentage = (float)_healthValueDisplay.Value / _healthValueDisplay.MaxValue;
+            }
+        }
+
+        [SerializeField]
+        private PercentageValueDisplay _manaValueDisplay;
+
+        [SerializeField]
+        private BarDisplay _manaBar;
+
+        public int Mana {
+            get => _healthValueDisplay.Value;
+            set {
+                _manaValueDisplay.Value = value;
+                _manaBar.FillingPercentage = (float)value / 100;
+            }
+        }
+
+        public void Initialize(CharacterModel data) {
+            Avatar = data.Config.MenuAvatar;
+            Name = data.Config.Name;
+            MaxHealth = data.MaxHealth;
+            Health = data.Health;
+            Mana = data.Mana;
+        }
+    }
+}

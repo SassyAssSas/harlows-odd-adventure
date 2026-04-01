@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a9d28761b6a27b4697ffae8cfbea425, type: 3}
+  m_Name: Chara
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 1
+  <Name>k__BackingField: Chara
+  <Class>k__BackingField: FIGHTER
+  <AnimatorController>k__BackingField: {fileID: 9100000, guid: 36d1b59c0bb4ae443ba3603982d120c3, type: 2}
+  <MenuAvatar>k__BackingField: {fileID: 4662123735922085908, guid: f3e184dd7b339a64ca5c340d4da11e44, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: b8a60bbff5849d846a61ae895d1042c4, type: 3}
+  <Soul>k__BackingField: 0
+  <AssociatedColor>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+  <AttackMultiplier>k__BackingField: 1.5
+  <DefenseMultiplier>k__BackingField: 1
+  <Skills>k__BackingField:
+  - {fileID: 11400000, guid: 68bb50449ffb88144869548b4725e45a, type: 2}
+  - {fileID: 11400000, guid: 0f2a8030b26754f4590c3f5e178fac1f, type: 2}
+  - {fileID: 11400000, guid: a5a74080c253d094caa96fc683dcdf15, type: 2}
+  - {fileID: 11400000, guid: 08e1544aed441f4429e44188efea533a, type: 2}

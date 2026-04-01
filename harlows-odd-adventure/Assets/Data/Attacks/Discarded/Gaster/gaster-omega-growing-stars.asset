@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b9c6d82a5ee614094f3dc49955c0ca, type: 3}
+  m_Name: gaster-omega-growing-stars
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GrowingStarsAttackStrategy
+  <BoxSize>k__BackingField: {x: 4.5, y: 4}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 800
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
+  _bulletsPerStarAmount: 6
+  _starMinRadius: 0.5
+  _starMaxRadius: 2
+  _starRotationSpeed: 30
+  _starMovementSpeed: 0.8
+  _starSpawnDelaySeconds: 4.4
+  _spawnAreaVerticalOffset: 3
+  _starExpandTimeSeconds: 0.5
+  _starShrinkTimeSeconds: 0.5
+  _starStayExpandedTimeSeconds: 0.6
+  _starStayShrinkedTimeSeconds: 0.6
+  _bulletsRotationTimeSeconds: 0.4
+  _gasterBlasterConfigs:
+  - <SpawnPosition>k__BackingField: {x: -8.8, y: 10}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: -1.8, y: 3}
+    <ShootRotation>k__BackingField: 0
+    <ShootDelaySeconds>k__BackingField: 1
+  - <SpawnPosition>k__BackingField: {x: 8.8, y: 10}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: 1.8, y: 3}
+    <ShootRotation>k__BackingField: 0
+    <ShootDelaySeconds>k__BackingField: 1
+  _gasterBlasterSpawnDelaySeconds: 0
+  _bulletsRotationEasingIntensity: 3

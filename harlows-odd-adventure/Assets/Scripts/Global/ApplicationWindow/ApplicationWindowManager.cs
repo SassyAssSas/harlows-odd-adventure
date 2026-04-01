@@ -1,0 +1,92 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Violoncello.Harlow {
+    public class ApplicationWindowManager : IDisposable {
+        private SettingsModel _settingsModel;
+
+        private InputService input;
+
+        public ApplicationWindowManager(SettingsModel settingsModel) {
+            _settingsModel = settingsModel;
+
+            OnSettingsWindowScaleChanged(_settingsModel.WindowScale.Value);
+
+            _settingsModel.Fullscreen.ValueChanged += OnSettingsFullscreenChanged;
+            _settingsModel.WindowScale.ValueChanged += OnSettingsWindowScaleChanged;
+
+            input = new();
+            input.Enable();
+
+            input.Player.FullscreenToggle.started += OnFullScreenToggleInputStarted;
+            input.Player.WindowScaleToggle.started += OnWindowScaleToggleInputStarted;
+        }
+
+        public void Dispose() {
+            input.Disable();
+            input.Dispose();
+
+            input.Player.FullscreenToggle.started -= OnFullScreenToggleInputStarted;
+            input.Player.WindowScaleToggle.started -= OnWindowScaleToggleInputStarted;
+
+            _settingsModel.Fullscreen.ValueChanged -= OnSettingsFullscreenChanged;
+            _settingsModel.WindowScale.ValueChanged -= OnSettingsWindowScaleChanged;
+        }
+
+        public void SetFullScreenMode(bool value) {
+            OnSettingsFullscreenChanged(value);
+        }
+
+        public void SetWindowScale(int value) {
+            OnSettingsWindowScaleChanged(value);
+        }
+
+        private void OnWindowScaleToggleInputStarted(InputAction.CallbackContext context) {
+            _settingsModel.WindowScale.ToggleValue();
+        }
+
+        private void OnFullScreenToggleInputStarted(InputAction.CallbackContext context) {
+            _settingsModel.Fullscreen.ToggleValue();
+        }
+
+        private void OnSettingsFullscreenChanged(bool value) {
+            if (value) {
+                var width = Mathf.RoundToInt(Screen.currentResolution.height / 3 * 4);
+                
+                Screen.SetResolution(width, Screen.currentResolution.height, UnityEngine.FullScreenMode.FullScreenWindow);
+            }
+            else {
+                var resolution = new Vector2Int(640, 480) * _settingsModel.WindowScale.Value;
+
+                Screen.SetResolution(resolution.x, resolution.y, false);
+            }
+        }
+
+        private void OnSettingsWindowScaleChanged(int windowScale) {
+            if (_settingsModel.Fullscreen.Value) {
+                return;
+            }
+
+            var resolution = new Vector2Int(640, 480) * _settingsModel.WindowScale.Value;
+
+            Screen.SetResolution(resolution.x, resolution.y, false);
+        }
+
+        private void OnSettingsFPSModeChanged(FPSMode fpsMode) {
+            switch (fpsMode) {
+                case FPSMode.CLASSIC:
+                    Application.targetFrameRate = 30;
+                    QualitySettings.vSyncCount = 0;
+                    break;
+                case FPSMode.SMOOTH:
+                    Application.targetFrameRate = -1;
+                    QualitySettings.vSyncCount = 1;
+                    break;
+                default:
+                    throw new NotImplementedException($"Unahndled FPS mode case: {fpsMode}");
+            }
+        }
+    }
+}

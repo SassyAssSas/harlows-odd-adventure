@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff8ea8ef1ef9014ea48ab3b42aa5041, type: 3}
+  m_Name: revive-mint
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 8
+  <Name>k__BackingField: Revive Mint
+  <ShortName>k__BackingField: Revive Mint
+  <ShortestName>k__BackingField: RevMint
+  <PluralName>k__BackingField: Revive Mints
+  <BuyPrice>k__BackingField: 50
+  <SellPrice>k__BackingField: 25
+  _autoSellPrice: 1
+  <Description>k__BackingField:
+    <Avatar>k__BackingField: {fileID: 0}
+    <TextLine>k__BackingField:
+      <Text>k__BackingField: "* \"Revive Mint\" - Revives fallen\n  ally with 50%
+        HP / Heals 25% HP\n* A green minty crystal."
+      <CharactersPerSecond>k__BackingField: 25
+      <TextSfxMinDelaySeconds>k__BackingField: 0
+      <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+      <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+      <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <ShopDescription>k__BackingField: 'Heals 20% HP
+
+    Revives fallen ally with 50%
+    HP'
+  <CattyDescription>k__BackingField:
+    <Text>k__BackingField: "* Found it\n  in a\n  dark\n  closet!"
+    <CharactersPerSecond>k__BackingField: 25
+    <TextSfxMinDelaySeconds>k__BackingField: 0
+    <VoiceDubSoundConfig>k__BackingField: {fileID: 0}
+    <TextSfxSoundConfig>k__BackingField: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+    <ExtraTextSfxSoundsConfigs>k__BackingField: []
+  <EncounterDescription>k__BackingField: Revives ally with 50% HP
+  <OverrideEncounterDescription>k__BackingField: 1
+  <RestoreMana>k__BackingField: 0
+  <RestoreManaInPercents>k__BackingField: 0
+  <RestoreHealth>k__BackingField: 20
+  <RestoreHealthInPercents>k__BackingField: 1
+  <RestoreHealthForFallen>k__BackingField: 50
+  <RestoreHealthForFallenInPercents>k__BackingField: 1
+  <CanBeUsedOnFallen>k__BackingField: 1
+  <ClearsStatusEffects>k__BackingField: 0

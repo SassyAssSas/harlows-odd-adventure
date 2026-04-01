@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
+  m_Name: bravery-cone
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Bravery Cone
+  <ShortName>k__BackingField: Bravery Cone
+  <MaxHealth>k__BackingField: 300
+  <Defense>k__BackingField: 4
+  <MinAttack>k__BackingField: 38
+  <MaxAttack>k__BackingField: 39
+  <ProjectileDamage>k__BackingField: 8
+  <Sprite>k__BackingField: {fileID: -1168087085, guid: 1e3379ea869ab144bb5269854655d977, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
+  <ReduceRewardsAtLevel>k__BackingField: 999
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 0
+  <MaxGoldReward>k__BackingField: 0
+  <MinReducedGoldReward>k__BackingField: 0
+  <MaxReducedGoldReward>k__BackingField: 0
+  <MinExperienceReward>k__BackingField: 0
+  <MaxExperienceReward>k__BackingField: 0
+  <MinReducedExperienceReward>k__BackingField: 0
+  <MaxReducedExperienceReward>k__BackingField: 0
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: bf0db6ca4b7e559469255b9829b7c7a6, type: 2}
+  - {fileID: 11400000, guid: 247efcb314429fa4e9ffe6da43613bd1, type: 2}
+  - {fileID: 11400000, guid: 0ea1140042af3f54b9a14495bc93d63a, type: 2}
+  - {fileID: 11400000, guid: 260a1eba937170c41827dde26815e348, type: 2}
+  - {fileID: 11400000, guid: d25e43ffcfbdf37429c2b2df590bd40c, type: 2}
+  <Skills>k__BackingField: []
+  <ImmuneToSkills>k__BackingField: []

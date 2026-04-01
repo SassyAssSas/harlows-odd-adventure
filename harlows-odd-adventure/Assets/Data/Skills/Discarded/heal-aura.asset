@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fec7c41de5294f44b416b7afefe0512, type: 3}
+  m_Name: heal-aura
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.HealAuraSkill
+  <Name>k__BackingField: Heal Aura
+  <SpacelessName>k__BackingField: HealAura
+  <Description>k__BackingField: Asriel creates a healing aura around your party member
+    that heals 10% HP per turn for three turns.
+  <StatMenuDescription>k__BackingField: Heals one of your party member's 10% HP per
+    turn for three turns.
+  <UsageText>k__BackingField: '* Asriel creates a healing aura around {target}.'
+  <TensionPointsCost>k__BackingField: 20
+  <ManaCost>k__BackingField: 50
+  _statusEffect: {fileID: 11400000, guid: c3a86bc505123df4ab4a17653bc4185a, type: 2}
+  _sound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}

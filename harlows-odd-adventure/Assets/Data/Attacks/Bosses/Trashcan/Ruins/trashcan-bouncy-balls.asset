@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c46f84a0f1136594c9bb5b7e6647bec5, type: 3}
+  m_Name: trashcan-bouncy-balls
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanBouncyBallsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.85
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _bulletPrefab: {fileID: 4453647591926017888, guid: c137bf5d878ab174790b7282c3c850a4, type: 3}
+  _spawnAreaVerticalDistance: 2.5
+  _spawnAreaSize: {x: 3, y: 1}
+  _ballsAmount: 3
+  _firstSpawnDelaySeconds: 0.15
+  _spawnDelaySeconds: 1.2
+  _ballMinScale: 1.5
+  _ballMaxScale: 2
+  _ballMinHorizontalVelocity: 1
+  _ballMaxHorizontalVelocity: 2
+  _ballInitialFallSpeed: 2
+  _ballMaxFallSpeed: 7.25
+  _ballFallSpeedAcceleration: 9.8
+  _ballsRotationSpeed: 120
+  _wallsHorizontalMargin: 0.5
+  _floorVerticalMargin: 0.5
+  _tensionPointsPerBullet: 2
+  _columnsAmount: 3
+  _weightCost: 1
+  _ballFadeInTimeSeconds: 0.5

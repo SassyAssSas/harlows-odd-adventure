@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3dbe9080bf1f174d8a1da6e305c167b, type: 3}
+  m_Name: gaster
+  m_EditorClassIdentifier: 
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: 47052560d8d62e848b4fba8f6da970b3, type: 2}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: baeb8677db5ed9f47b5a3f3a087f39a5, type: 2}
+  <FirstText>k__BackingField: '* Gaster appeared!
+
+    * The final battle begins!'
+  <FlavorText>k__BackingField:
+  - '* Gaster appeared!'
+  <GuaranteedFleeingMinLevel>k__BackingField: 0
+  <Background>k__BackingField: {fileID: 21300000, guid: 39820d4d3a51a82499d8e21bcd20bf68, type: 3}
+  <OverrideRoomBackground>k__BackingField: 1
+  <MinStartEnemySkillPoints>k__BackingField: 0
+  <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0
+    _items: []
+  _gaster:
+    <Config>k__BackingField: {fileID: 11400000, guid: cb5bd6d6fe2da3541a2fd79d35f45748, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 0, y: 110}
+    <Priority>k__BackingField: 1
+  _cones:
+  - <Config>k__BackingField: {fileID: 11400000, guid: e14e6568147330d498814063f3e0ad9a, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 145, y: 50}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 7d4665ee5d6dfcc4f8c231e195df2960, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -145, y: 50}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 85779bdf88e402540abb9c561a3fdac7, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -215, y: 135}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: ae322cde7c58b2f41a04f85d830367a4, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 215, y: 135}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 31bde4175958d4041a86c5f95b814885, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: -100, y: 145}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 2c29ef67d97646a4f9ff80f901327605, type: 2}
+    <Level>k__BackingField: 20
+    <Position>k__BackingField: {x: 100, y: 145}
+    <Priority>k__BackingField: 0
+  _healSkill: {fileID: 11400000, guid: 253710bd192547d4fb37b70e85e8ae32, type: 2}

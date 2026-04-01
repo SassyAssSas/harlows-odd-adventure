@@ -1,0 +1,23 @@
+{
+    "name": "Violoncello.Harlow.MainMenu",
+    "rootNamespace": "Violoncello.Harlow.MainMenu",
+    "references": [
+        "GUID:9afd917633179064faedc8ec8b9957b0",
+        "GUID:3dafb37bb9a46d748aa212b0c491ea01",
+        "GUID:f362a8a6e5ca2534b95a92f2b5be7f2e",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:41f75489088e5124ba20d5fa74459b05",
+        "GUID:649a0a7b00eae3f4ea209a947487721a",
+        "GUID:6ae2bea772a69e54684227a8d40c1a9f"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61c6f1d21a8444f40bb3d765461b62b2, type: 3}
+  m_Name: electroshocked
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.StatusEffectConfig
+  <Icon>k__BackingField: {fileID: -2072514400, guid: 2be712bb8fc58f64f84a3f0abf9df615, type: 3}
+  <Effects>k__BackingField: 1
+  <Type>k__BackingField: 1
+  <MinLastsTurns>k__BackingField: 3
+  <MaxLastsTurns>k__BackingField: 3

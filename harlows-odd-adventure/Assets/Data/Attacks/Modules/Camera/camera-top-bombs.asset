@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92fe666beeb085a42b78a1e5ecf90d4b, type: 3}
+  m_Name: camera-top-bombs
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CameraTopBombsAttackModule
+  _crossBombPrefab: {fileID: 2599273391499179502, guid: a1d49efe9ee0191458d130e0b40e6be1, type: 3}
+  _warningRayPrefab: {fileID: 4673512674098205067, guid: 5497f879605cb6946ba15d09faf6fff9, type: 3}
+  _bombsSpawnLineVerticalDistance: 3
+  _bombsSpawnLineLength: 3
+  _firstBombSpawnDelaySeconds: 0.5
+  _bombsSpawnDelaySeconds: 1
+  _bombFlickerCycles: 8
+  _bombsColumnsAmount: 6
+  _bombFadeInTimeSeconds: 0.5

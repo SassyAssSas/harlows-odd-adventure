@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/bootstrap.unity
+    guid: f19e8d2fffd6e5847a4a260efe3379f2
+  - enabled: 1
+    path: Assets/Scenes/disclaimer.unity
+    guid: 3bb798c2ae655f74a8678956e5e6baad
+  - enabled: 1
+    path: Assets/Scenes/main-menu.unity
+    guid: 308872b711fced24c8af38d8d00ccccd
+  - enabled: 1
+    path: Assets/Scenes/credits.unity
+    guid: 0aeb48e0f45f3444997d6dd5eee17439
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/persistent-gameplay.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/dining-room.unity
+    guid: 221132b69037e7f44a90995ad1196a3d
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/arcade-corner.unity
+    guid: 78671b4d989d2e04fb6b6d0057fd201a
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/bone-zone.unity
+    guid: 3e932264c17eba440a03a3bb39f67fdd
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/kitchen.unity
+    guid: f72d92f7239547f45bf9097d5a49eed3
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/left-hallway.unity
+    guid: 16a0890a47102734e905d76c87f22e83
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/lobby.unity
+    guid: b115559c38d6bc540965f4001f3cb324
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/men-restroom.unity
+    guid: c9261f53f65c8564d9affb34fb403ecf
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/office.unity
+    guid: bd55dcfca606c50408a122d16a05904f
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/right-vent.unity
+    guid: a9fefd5e4f27b4942b12d5d711a6e6f3
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/women-restroom.unity
+    guid: 7744e3834ed74494fb3952a414c88a3d
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/Special/lost-world.unity
+    guid: 2e2fa1d798576c2458b8e0c6b1c3a47e
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/Special/extra-stage.unity
+    guid: 5f84cf5a656db5f4aa2e539be4eaeceb
+  - enabled: 1
+    path: Assets/Scenes/Gameplay/Rooms/Testing/room-test-3.unity
+    guid: 4a8e432ad10524349b8716a563e89358
+  m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: b4aacbd3dd16efa4eb4a32e0a901bfd9, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4b4736291ddbf1e4aa9e15740df0cfdf, type: 3}
+  m_UseUCBPForAssetBundles: 0

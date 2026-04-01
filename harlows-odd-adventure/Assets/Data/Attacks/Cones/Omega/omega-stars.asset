@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6585703fdb98a46847ff8f9ac312d2, type: 3}
+  m_Name: omega-stars
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.OmegaStarsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0
+  _modules: []
+  <BoxSize>k__BackingField: {x: 6, y: 2.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -2.35}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _spawnAreaDistance: {x: 2, y: 3.5}
+  _spawnAreaSize: {x: 8, y: 2.5}
+  _firstStarSpawnDelay: 0.15
+  _starSpawnDelay: 1
+  _starsMovementDistance: {x: -2, y: -3}
+  _starsMovementTimeSeconds: 1
+  _starRadius: 0.35
+  _conesPerStar: 5
+  _starMinRotationSpeed: 40
+  _starMaxRotationSpeed: 60
+  _columnsAmount: 6
+  _columnWeightCost: 1
+  _starFadeInTimeSeconds: 0.5

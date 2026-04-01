@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f75b9db244433f44a8a42cef9041ba05, type: 3}
+  m_Name: encasing-circle-big-attack-module
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.EncasingCircleAttackModule
+  _prefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _encasingCircleConesAmount: 16
+  _encasingCircleStartRadius: 3
+  _encasingCircleTargetRadius: 1.7
+  _circleShrinkTimeSeconds: 1
+  _encasingCircleRotationSpeed: 60

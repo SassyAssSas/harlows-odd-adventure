@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275b9c2e69bbd2a40a8ea2045c57bdf9, type: 3}
+  m_Name: gaster-devil-worms
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.GasterDevilWormsAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 9.3
+  <SecondaryTensionPoints>k__BackingField: 1
+  _modules: []
+  <BoxSize>k__BackingField: {x: 3.8, y: 3.8}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.6999999}
+  _bulletPrefab: {fileID: 540630938016135912, guid: 69e2f9b5b8cd8fe4bb4466887203c9d7, type: 3}
+  _gasterBlasterPrefab: {fileID: 3822887824933803459, guid: b7de86ab20a87dd4ca68ce5713b45ff3, type: 3}
+  _gasterBlastersWeightsCost: 0.6
+  _tensionPointsPerWormBullet: 2.5
+  _maxCenterDistance: 3.5
+  _wormsAmount: 4
+  _wormBulletsSpawnDelay: 0.2
+  _firstGasterBlasterSpawnDelay: 0.5
+  _gasterBlasterSpawnDelay: 2.25
+  _bulletsPerWorm: 3
+  _wormRotationSpeed: 45
+  _wormFirstChangeSideAdditionalDelaySeconds: 0.5
+  _wormChangeSideDelaySeconds: 0.75
+  _wormChangeSideTimeSeconds: 1.5
+  _wormBulletMinSize: 0.5
+  _wormBulletMaxSize: 2.5
+  _wormBulletRotationOffset: 15
+  _wormBulletRotationSpeed: 180
+  _bulletFadeInTimeSeconds: 0.5
+  _gasterBlastersShootDelaySeconds: 1
+  _topHorizontalGasterBlastersConfigs:
+  - <SpawnPosition>k__BackingField: {x: -10, y: 1}
+    <SpawnRotation>k__BackingField: -90
+    <ShootPosition>k__BackingField: {x: -3.5, y: 1}
+    <ShootRotation>k__BackingField: 90
+  - <SpawnPosition>k__BackingField: {x: 10, y: 1}
+    <SpawnRotation>k__BackingField: 90
+    <ShootPosition>k__BackingField: {x: 3.5, y: 1}
+    <ShootRotation>k__BackingField: -90
+  _bottomHorizontalGasterBlastersConfigs:
+  - <SpawnPosition>k__BackingField: {x: -10, y: -1}
+    <SpawnRotation>k__BackingField: -90
+    <ShootPosition>k__BackingField: {x: -3.5, y: -1}
+    <ShootRotation>k__BackingField: 90
+  - <SpawnPosition>k__BackingField: {x: 10, y: -1}
+    <SpawnRotation>k__BackingField: 90
+    <ShootPosition>k__BackingField: {x: 3.5, y: -1}
+    <ShootRotation>k__BackingField: -90
+  _leftVerticalGasterBlastersConfigs:
+  - <SpawnPosition>k__BackingField: {x: -1, y: 10}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: -1, y: 3.5}
+    <ShootRotation>k__BackingField: 0
+  _rightVerticalGasterBlastersConfigs:
+  - <SpawnPosition>k__BackingField: {x: 1, y: 10}
+    <SpawnRotation>k__BackingField: 180
+    <ShootPosition>k__BackingField: {x: 1, y: 3.5}
+    <ShootRotation>k__BackingField: 0

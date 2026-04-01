@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d9a25de01f8e14b876ec5041679bad, type: 3}
+  m_Name: trashcan-pour-trash
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.TrashcanPourTrashAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.25
+  _modules: []
+  <BoxSize>k__BackingField: {x: 3.75, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  _bulletPrefab: {fileID: 4453647591926017888, guid: c137bf5d878ab174790b7282c3c850a4, type: 3}
+  _trashcanPrefab: {fileID: 8190112336373490906, guid: d2925fcbd5874454b9c78882ea1a1bff, type: 3}
+  _bulletSpawnLineVerticalDistance: 3
+  _bulletSpawnLineWidth: 1.5
+  _bulletSpreadLineWidth: 2.6
+  _bulletSpawnMaxVerticalOffset: 0.1
+  _bulletDespawnLineVerticalDistance: 5
+  _bulletsPerLayer: 5
+  _layersAmount: 2
+  _layerSpawnDelaySeconds: 0
+  _bulletMinInitialFallSpeed: 0.5
+  _bulletMaxInitialFallSpeed: 2
+  _bulletMinFallSpeedAcceleration: 2
+  _bulletMaxFallSpeedAcceleration: 3
+  _maxBulletFallSpeed: 3.5
+  _bulletsSpreadTimeSeconds: 0.75
+  _trashcanTopPosition: {x: 0, y: 5.5}
+  _trashcanBottomPosition: {x: 0, y: 4}
+  _trashcanFirstMoveDelaySeconds: 0.3
+  _trashcanMoveUpTimeSeconds: 0.5
+  _trashcanStayUpTimeSeconds: 0.5
+  _trashcanMoveDownTimeSeconds: 0.2
+  _bulletFadeInTimeSeconds: 0.25
+  _drawSpawnLineGizmos: 1
+  _drawDespawnLineGizmos: 1
+  _drawTrashcanMovementGizmos: 1

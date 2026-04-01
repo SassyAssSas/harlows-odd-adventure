@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f0eb359fb31db48b10aa294cc18a3b, type: 3}
+  m_Name: barricade
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.BarrierSkill
+  <Name>k__BackingField: Barricade
+  <SpacelessName>k__BackingField: Barricade
+  <Description>k__BackingField: Asriel builds a barricade from random shit around
+    your party member that inreases their DEF by 30% for 3 turns.
+  <StatMenuDescription>k__BackingField: Increases one of your party member's DEF
+    stat by 30% for three turns.
+  <ActionText>k__BackingField: '* Asriel builds a barricade around {target}!'
+  <AppendResultText>k__BackingField: 0
+  <SuccessText>k__BackingField: 
+  <FailureText>k__BackingField: 
+  <TensionPointsCost>k__BackingField: 10
+  <ManaCost>k__BackingField: 50
+  _statusEffect: {fileID: 11400000, guid: 447a417dd26023e429387fb563f67a06, type: 2}
+  _sound: {fileID: 11400000, guid: b6c0970ac8d22b444880864dfbff07e5, type: 2}

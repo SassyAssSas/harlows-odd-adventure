@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b07d40ac297d544aa0c17d53d1ae29, type: 3}
+  m_Name: beta-rain
+  m_EditorClassIdentifier: 
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.15
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4, y: 4.25}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.4749999}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _spawnAreaVerticalDistance: 3
+  _spawnAreaSize: {x: 4, y: 0.5}
+  _despawnLineVerticalDistance: 5.5
+  _firstBulletSpawnDelaySeconds: 0.15
+  _bulletSpawnDelaySeconds: 0.125
+  _bigBulletFrequency: 2
+  _maxHorizontalVelocity: 0.5
+  _bulletInitialFallSpeed: 2
+  _bulletMaxFallSpeed: 5
+  _bulletFallSpeedAcceleration: 4
+  _bulletFadeInTimeSeconds: 0.5
+  _fairnessLines:
+    <LinesAmount>k__BackingField: 6
+    <SelectedLineBlockTimeSeconds>k__BackingField: 0.3
+    <NearbyRowsBlockTimeSeconds>k__BackingField: 0.225
+  _drawSpawnAreaGizmos: 1
+  _drawColumnsGizmos: 1

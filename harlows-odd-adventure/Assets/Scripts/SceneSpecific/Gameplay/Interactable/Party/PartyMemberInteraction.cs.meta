@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 03b686667a441be4ba2042957a94b9df
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _firstInteractionDialogue: {instanceID: 0}
+  - _secondaryInteractionCondititionFulfulledDialogue: {instanceID: 0}
+  - _secondaryInteractionCondititionNotFulfulledDialogue: {instanceID: 0}
+  - _partyEnterSound: {fileID: 11400000, guid: ef3256932221bd347a1f11b20f4c0633, type: 2}
+  - _character: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

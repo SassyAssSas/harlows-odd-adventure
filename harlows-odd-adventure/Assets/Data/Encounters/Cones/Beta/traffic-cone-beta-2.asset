@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 471d28a852c340747a078d993d919c28, type: 3}
+  m_Name: traffic-cone-beta-2
+  m_EditorClassIdentifier: 
+  <MusicBuildup>k__BackingField: {fileID: 11400000, guid: f2fcf63613d0a5646a1856c5054b9873, type: 2}
+  <MusicLoop>k__BackingField: {fileID: 11400000, guid: 2b81f5ecaee31fa468f3a2caa33032fb, type: 2}
+  <FirstText>k__BackingField: '* Traffic Cones BETA appeared!'
+  <FlavorText>k__BackingField: []
+  <GuaranteedFleeingMinLevel>k__BackingField: 9
+  <Background>k__BackingField: {fileID: 0}
+  <OverrideRoomBackground>k__BackingField: 0
+  <MinStartEnemySkillPoints>k__BackingField: 0
+  <MaxStartEnemySkillPoints>k__BackingField: 0
+  <MinEnemySkillPointsPerTurn>k__BackingField: 0
+  <MaxEnemySkillPointsPerTurn>k__BackingField: 0
+  <ItemDropTable>k__BackingField:
+    <DropChance>k__BackingField: 0.1
+    _items:
+    - {fileID: 11400000, guid: b04d8997c7e873c4f8d421b8671af8b7, type: 2}
+    - {fileID: 11400000, guid: 5e51ea538d185264ea3f7332913c237f, type: 2}
+  _enemies:
+  - <Config>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
+    <Level>k__BackingField: 5
+    <Position>k__BackingField: {x: -80, y: 110}
+    <Priority>k__BackingField: 0
+  - <Config>k__BackingField: {fileID: 11400000, guid: 218489834f4bda14ea5f9692bee687a5, type: 2}
+    <Level>k__BackingField: 5
+    <Position>k__BackingField: {x: 80, y: 110}
+    <Priority>k__BackingField: 0

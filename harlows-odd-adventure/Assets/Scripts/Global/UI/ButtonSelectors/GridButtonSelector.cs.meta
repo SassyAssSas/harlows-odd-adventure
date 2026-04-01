@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 257bb4acd2f325840acd0b73a8737b60
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _selectionMarker: {instanceID: 0}
+  - _horizontalPageDisplay: {instanceID: 0}
+  - _verticalPageDisplay: {instanceID: 0}
+  - _selectSound: {fileID: 11400000, guid: d8ceb4ad758b664459b0effd099dabea, type: 2}
+  - _moveSound: {fileID: 11400000, guid: d337b4a5778e69f4b9de9f0b058317c0, type: 2}
+  - _blockSound: {fileID: 11400000, guid: d317fe24c83e9b843ad3fd763dab3435, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

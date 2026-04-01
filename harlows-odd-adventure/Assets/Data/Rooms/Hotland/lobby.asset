@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea66aa4b8200844ea2f9fff319985cb, type: 3}
+  m_Name: lobby
+  m_EditorClassIdentifier: 
+  <Id>k__BackingField: 5
+  _scene: {fileID: 102900000, guid: b115559c38d6bc540965f4001f3cb324, type: 3}
+  <SceneName>k__BackingField: lobby
+  <Name>k__BackingField: Lobby
+  <Music>k__BackingField: {fileID: 11400000, guid: a361e60ff76c4ba45b254e003d696a66, type: 2}
+  <Bounds>k__BackingField:
+  - m_Center: {x: 11, y: -34, z: 0}
+    m_Extent: {x: 8, y: 9, z: 0}
+  <EnableCameraStaticOverlay>k__BackingField: 1
+  <EnableMinimapOverlay>k__BackingField: 1
+  <EnableSaving>k__BackingField: 1
+  <Difficulty>k__BackingField: 4
+  <Encounters>k__BackingField:
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: 556fd65b4b5cbf74eb415a085355257f, type: 2}
+    <MinLevel>k__BackingField: 0
+    <MinPartyMembersAmount>k__BackingField: 0
+    <Fulfillment>k__BackingField: 1
+    <MaxLevel>k__BackingField: 15
+    <MaxPartyMembersAmount>k__BackingField: 999
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: ef96e869dee98bc4fb582e3ede9ec711, type: 2}
+    <MinLevel>k__BackingField: 15
+    <MinPartyMembersAmount>k__BackingField: 0
+    <Fulfillment>k__BackingField: 0
+    <MaxLevel>k__BackingField: 999
+    <MaxPartyMembersAmount>k__BackingField: 999
+  - <Encounter>k__BackingField: {fileID: 11400000, guid: c721b159acac774409de3459c5506968, type: 2}
+    <MinLevel>k__BackingField: 16
+    <MinPartyMembersAmount>k__BackingField: 3
+    <Fulfillment>k__BackingField: 0
+    <MaxLevel>k__BackingField: 999
+    <MaxPartyMembersAmount>k__BackingField: 999
+  <EncounterBackground>k__BackingField: {fileID: 21300000, guid: f1bd92ffc6816e140ba07266855d5bf2, type: 3}
+  <AverageWalkDistanceForEncounter>k__BackingField: 30
+  <WalkDistanceForEncounterMargin>k__BackingField: 2
+  <IncreaseAverageDistanceAtLevel>k__BackingField: 17

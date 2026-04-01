@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881c74f225cc76847b7e1da363bfc927, type: 3}
+  m_Name: gamma-four-side-sprays
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 4}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.5999999}
+  <Modules>k__BackingField: []
+  <AttackTimeSeconds>k__BackingField: 7.5
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _sprayDelaySeconds: 1
+  _lineSprayDelaySeconds: 0.75
+  _layerDelaySeconds: 0.125
+  _sprayEdgeDistance: 3
+  _sprayAngle: 75
+  _sprayBulletDelaySeconds: 0.05
+  _bulletsPerSpray: 5
+  _bulletSpeed: 3
+  _bulletLifeTimeSeconds: 2.5
+  _bulletFadeInTimeSeconds: 0.25
+  _bulletFadeOutTimeSeconds: 0.25

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c20ca3da80f44df44beebffc1eda105d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _item: {instanceID: 0}
+  - _textSfx: {fileID: 11400000, guid: 48091d8f22afd024da5b749ce8c17f23, type: 2}
+  - _closedSprite: {fileID: -6834524911116659543, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
+  - _openSprite: {fileID: 5045073161074915229, guid: 6b69e7ff0a565f543a7f643ae30b3ffe, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

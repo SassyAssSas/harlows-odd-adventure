@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8afeb677401ecfd49bb93d7254bd8340, type: 3}
+  m_Name: trashcan-arcade-corner
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: Trash Can
+  <ShortName>k__BackingField: Trash Can
+  <MaxHealth>k__BackingField: 600
+  <Defense>k__BackingField: 4
+  <MinAttack>k__BackingField: 20
+  <MaxAttack>k__BackingField: 24
+  <ProjectileDamage>k__BackingField: 6
+  <Sprite>k__BackingField: {fileID: 21300000, guid: 4191081a22b4bcd44910138d77601457, type: 3}
+  <EffectIconsOffset>k__BackingField: {x: 0, y: 0}
+  <ReduceRewardsAtLevel>k__BackingField: 999
+  <ReduceRewardsConditionRange>k__BackingField: 0
+  <MinGoldReward>k__BackingField: 100
+  <MaxGoldReward>k__BackingField: 120
+  <MinReducedGoldReward>k__BackingField: 80
+  <MaxReducedGoldReward>k__BackingField: 100
+  <MinExperienceReward>k__BackingField: 100
+  <MaxExperienceReward>k__BackingField: 110
+  <MinReducedExperienceReward>k__BackingField: 100
+  <MaxReducedExperienceReward>k__BackingField: 110
+  <Attacks>k__BackingField:
+  - {fileID: 11400000, guid: 5401e622cf679bc4d89b1b9d151f3476, type: 2}
+  - {fileID: 11400000, guid: 1747f166c6d45ae45b701cf7ede07dd6, type: 2}
+  - {fileID: 11400000, guid: 314a792123ab0aa498f7839da83800b5, type: 2}
+  - {fileID: 11400000, guid: 88ecad0c4b3fd004189af88921d377db, type: 2}
+  <Skills>k__BackingField:
+  - {fileID: 11400000, guid: 4f8fdf3e24cd9f64a8ced2c603c07192, type: 2}
+  <ImmuneToSkills>k__BackingField: []

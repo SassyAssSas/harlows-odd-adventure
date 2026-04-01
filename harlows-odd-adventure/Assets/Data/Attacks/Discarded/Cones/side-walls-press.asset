@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 394f5ffed39fee3459cf60b20746e767, type: 3}
+  m_Name: side-walls-press
+  m_EditorClassIdentifier: 
+  <BoxSize>k__BackingField: {x: 4, y: 3.5}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.8499999}
+  <AttackTimeSeconds>k__BackingField: 5
+  _prefab: {fileID: -4624075679705342104, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletsPerWall: 5
+  _verticalMargin: 0.4
+  _horizontalOffset: 0.5
+  _wallWaveIntensity: 0.25
+  _wallWaveDensity: 2
+  _wallWaveSpeed: 4
+  _bulletMaxSpeed: 6.5
+  _bulletAccelerationTimeSeconds: 1.35
+  _bulletLifeTime: 2
+  _shotsBeforeLongDelay: 3
+  _shootDelayTimeSeconds: 0.3
+  _shootLongDelayTimeSeconds: 0.6

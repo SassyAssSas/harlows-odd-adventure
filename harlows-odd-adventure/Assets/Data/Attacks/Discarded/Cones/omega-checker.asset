@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ee289d6432f63641b27e5d9490f4e38, type: 3}
+  m_Name: omega-checker
+  m_EditorClassIdentifier: Violoncello.Harlow.Gameplay::Violoncello.Harlow.Gameplay.Encounters.CheckerRainAttackStrategy
+  <AttackTimeSeconds>k__BackingField: 8
+  <SecondaryTensionPoints>k__BackingField: 0.1
+  _modules: []
+  <BoxSize>k__BackingField: {x: 4.25, y: 4.75}
+  <BoxPosition>k__BackingField: {x: 0, y: -1.2249999}
+  _bulletPrefab: {fileID: 3380254981788904049, guid: 147a2c955795d6d4bac81c95bc87f2fc, type: 3}
+  _bulletsPerLine: 5
+  _waveSpawnY: 3
+  _waveDisappearY: -3
+  _waveLineWidth: 3.5
+  _waveLineSpawnDelaySeconds: 0.6
+  _waveLineMovementSpeed: 2
+  _waveLineFadeInTimeSeconds: 0.5
+  _aimBulletSpawnAreaDistace: 3.5
+  _aimBulletSpawnAreaSize: {x: 1, y: 2}
+  _aimBulletMaxX: 5
+  _aimBulletSpawnDelaySeconds: 1
+  _aimBulletMovementSpeed: 3
