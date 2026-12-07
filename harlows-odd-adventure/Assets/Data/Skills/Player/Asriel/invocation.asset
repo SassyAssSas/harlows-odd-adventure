@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: invocation
   m_EditorClassIdentifier: 
   <Name>k__BackingField: Invocation
-  <SpacelessName>k__BackingField: HealPrayer
+  <SpacelessName>k__BackingField: Invocation
   <Description>k__BackingField: Asriel invokes the lord Satan to heal all your non-down
     party members by 50% of their max health.
   <StatMenuDescription>k__BackingField: Heals all your non-down party members 50%
